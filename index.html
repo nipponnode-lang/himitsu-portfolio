@@ -5,11 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta name="description" content="Himitsu 秘密 — playable game prototypes, music, scripts, and faceless video from one quiet workbench in Indonesia." />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000" />
+    <meta name="theme-color" id="theme-color-meta" content="#ffffff" />
+    <link rel="canonical" href="https://himitsu-portfolio.pages.dev/" />
+    <link rel="alternate" hreflang="id" href="https://himitsu-portfolio.pages.dev/?lang=id" />
+    <link rel="alternate" hreflang="en" href="https://himitsu-portfolio.pages.dev/?lang=en" />
+    <link rel="alternate" hreflang="ja" href="https://himitsu-portfolio.pages.dev/?lang=jp" />
+    <link rel="alternate" hreflang="x-default" href="https://himitsu-portfolio.pages.dev/" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Himitsu 秘密 — Games, Music &amp; Stories" />
     <meta property="og:description" content="Playable game prototypes, music, scripts, and faceless video from one quiet workbench in Indonesia." />
+    <meta property="og:url" content="https://himitsu-portfolio.pages.dev/" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="id_ID" />
+    <meta property="og:locale:alternate" content="ja_JP" />
     <meta property="og:image" content="https://himitsu-portfolio.pages.dev/assets/og-room13.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -18,6 +26,12 @@
     <meta name="twitter:title" content="Himitsu 秘密 — Games, Music &amp; Stories" />
     <meta name="twitter:description" content="Playable game prototypes, music, scripts, and faceless video from one quiet workbench in Indonesia." />
     <meta name="twitter:image" content="https://himitsu-portfolio.pages.dev/assets/og-room13.jpg" />
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@graph":[
+        {"@type":"WebSite","name":"Himitsu 秘密 — Games, Music & Stories","url":"https://himitsu-portfolio.pages.dev/","inLanguage":["id","en","ja"],"author":{"@id":"https://himitsu-portfolio.pages.dev/#himitsu"}},
+        {"@type":"Person","@id":"https://himitsu-portfolio.pages.dev/#himitsu","name":"Himitsu","alternateName":"秘密","url":"https://himitsu-portfolio.pages.dev/","description":"Game concepts and prototypes, music, fiction and game scripts, faceless video concepts, and device repair from Indonesia.","knowsLanguage":["id","en","ja"]}
+      ]}
+    </script>
     <script>
       (function () {
         var root = document.documentElement;
@@ -27,24 +41,32 @@
           storedLang = window.localStorage.getItem("himitsu:lang");
           storedTheme = window.localStorage.getItem("himitsu:theme");
         } catch (e) {}
-        var lang = storedLang;
+        var paramLang = null;
+        try {
+          var q = new URLSearchParams(window.location.search).get("lang");
+          if (q === "jp") q = "ja";
+          if (q === "id" || q === "en" || q === "ja") paramLang = q;
+        } catch (e) {}
+        var lang = paramLang || storedLang;
         if (lang !== "id" && lang !== "en" && lang !== "ja") {
           var nav = (navigator.languages && navigator.languages[0]) || navigator.language || "";
           lang = /^ja\b/i.test(nav) ? "ja" : (/^id\b/i.test(nav) ? "id" : "en");
         }
-        /* Preloader intro: sekali per sesi, dilewati saat reduced-motion.
+        /* Preferensi gerak manual (toggle header) menimpa sistem bila dipilih. */
+        var storedMotion = null;
+        try { storedMotion = window.localStorage.getItem("himitsu:motion"); } catch (e) {}
+        var systemReduce = false;
+        try { systemReduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) {}
+        var motionReduced = storedMotion === "reduce" || (storedMotion !== "full" && systemReduce);
+        root.setAttribute("data-motion", motionReduced ? "reduce" : "full");
+        /* Preloader intro: sekali per sesi; dilewati saat reduced-motion dan
+           saat pengunjung datang lewat tautan langsung ke section tertentu.
            Tanpa JS kelas ini tidak ada dan preloader tetap tersembunyi. */
         try {
           var introSeen = window.sessionStorage.getItem("himitsu:intro");
-          var reduceIntro = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-          if (!introSeen && !reduceIntro) root.classList.add("preloading");
-        } catch (e) {
-          try {
-            if (!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
-              root.classList.add("preloading");
-            }
-          } catch (e2) {}
-        }
+          var deepLink = !!(window.location.hash && window.location.hash.length > 1);
+          if (!introSeen && !motionReduced && !deepLink) root.classList.add("preloading");
+        } catch (e) {}
         root.setAttribute("lang", lang);
         root.setAttribute("data-lang", lang);
         var theme = storedTheme;
@@ -56,11 +78,14 @@
         }
         root.setAttribute("data-theme", theme);
         root.style.colorScheme = theme;
+        var themeMeta = document.getElementById("theme-color-meta");
+        if (themeMeta) themeMeta.setAttribute("content", theme === "dark" ? "#000000" : "#ffffff");
       })();
     </script>
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png" />
+    <link rel="manifest" href="assets/manifest.webmanifest" />
     <title>Himitsu 秘密 — Games, Music &amp; Stories</title>
     <link rel="preload" href="assets/fonts/ibm-plex-sans-var.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin />
@@ -77,9 +102,9 @@
         --paper-2: rgba(0, 0, 0, 0.045);
         --paper-3: rgba(0, 0, 0, 0.09);
         --ink: #000;
-        --ink-2: rgba(0, 0, 0, 0.68);
+        --ink-2: rgba(0, 0, 0, 0.8);
         --line: rgba(0, 0, 0, 0.2);
-        --line-strong: rgba(0, 0, 0, 0.52);
+        --line-strong: rgba(0, 0, 0, 0.62);
         --dot: rgba(0, 0, 0, 0.16);
         --header-bg: rgba(255, 255, 255, 0.88);
         --shadow: 8px 8px 0 #000;
@@ -101,9 +126,9 @@
         --paper-2: rgba(255, 255, 255, 0.07);
         --paper-3: rgba(255, 255, 255, 0.13);
         --ink: #fff;
-        --ink-2: rgba(255, 255, 255, 0.72);
+        --ink-2: rgba(255, 255, 255, 0.84);
         --line: rgba(255, 255, 255, 0.26);
-        --line-strong: rgba(255, 255, 255, 0.56);
+        --line-strong: rgba(255, 255, 255, 0.66);
         --dot: rgba(255, 255, 255, 0.2);
         --header-bg: rgba(0, 0, 0, 0.88);
         --shadow: 8px 8px 0 #fff;
@@ -742,7 +767,7 @@
       .hero .spec-line .dot:nth-of-type(6) { animation-delay: 0.8s; }
       @keyframes specDotPulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
       h1 .line-1 { position: relative; display: inline-block; max-width: 100%; animation: heroLine 860ms var(--ease-out) 160ms backwards; }
-      h1 .hl { display: inline-block; max-width: 100%; animation: heroLine 860ms var(--ease-out) 300ms backwards, hlShine 7.5s ease-in-out 1.6s infinite; }
+      h1 .hl { display: inline-block; max-width: 100%; animation: heroLine 860ms var(--ease-out) 300ms backwards, hlShine 2.6s ease-in-out 1.6s 1; }
       @keyframes heroLine { from { opacity: 0; transform: translateY(0.55em) skewY(1.2deg); } to { opacity: 1; transform: translateY(0) skewY(0); } }
       @keyframes heroRise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
       .hero .lede { animation: heroRise 780ms var(--ease-out) 460ms backwards; }
@@ -759,7 +784,6 @@
       .spec-rows .spec-row:nth-child(3) { animation-delay: 800ms; }
       .hero-poster img { animation: posterZoom 1400ms var(--ease-out) 480ms backwards; }
       @keyframes posterZoom { from { transform: scale(1.09); } to { transform: scale(1); } }
-      .sheet-id { animation: idBlink 3.2s ease-in-out infinite; }
       @keyframes idBlink { 0%, 100% { opacity: 0.62; } 50% { opacity: 1; } }
 
       /* ---------- Blitz headline: kilat + glitch halus B/W ---------- */
@@ -809,17 +833,17 @@
       }
 
       /* ---------- 2) Reveal scroll tiap section ---------- */
-      html.js [data-reveal] { opacity: 0; transform: translateY(26px) scale(0.99); }
+      html.js [data-reveal] { transform: translateY(26px) scale(0.99); }
       html.js [data-reveal].in {
-        opacity: 1; transform: translateY(0) scale(1);
-        transition: opacity 640ms var(--ease-out), transform 640ms var(--ease-out);
+        transform: translateY(0) scale(1);
+        transition: transform 640ms var(--ease-out);
         transition-delay: var(--reveal-delay, 0ms);
       }
       html.js .work[data-reveal] { transform: translateY(34px) scale(0.988); }
       html.js .work[data-reveal].in { transform: translateY(0) scale(1); }
       .section-head h2, .section-head .kanji-tag { transition: transform 720ms var(--ease-out), opacity 720ms var(--ease-out); }
-      html.js .section-head:not(.in) h2 { opacity: 0; transform: translateX(-26px); }
-      html.js .section-head:not(.in) .kanji-tag { opacity: 0; transform: translateY(10px) rotate(-8deg) scale(0.7); }
+      html.js .section-head:not(.in) h2 { transform: translateX(-26px); }
+      html.js .section-head:not(.in) .kanji-tag { transform: translateY(10px) rotate(-8deg) scale(0.7); }
       .section-head.in .kanji-tag { animation: kanjiTagPop 700ms var(--ease-out) 260ms backwards; }
       @keyframes kanjiTagPop {
         0% { transform: translateY(10px) rotate(-8deg) scale(0.7); }
@@ -892,7 +916,7 @@
         background: linear-gradient(100deg, transparent, var(--paper-3), transparent);
         transform: translateX(-180%); pointer-events: none;
       }
-      .script-sheet.is-live::after { animation: redactScan 7s ease-in-out infinite; }
+      .script-sheet:hover::after, .script-sheet:focus-within::after { animation: redactScan 1.6s ease-in-out 1; }
       @keyframes redactScan {
         0%, 68% { transform: translateX(-180%); }
         92%, 100% { transform: translateX(420%); }
@@ -912,8 +936,6 @@
       .tools li:hover { transform: translateY(-3px) rotate(-1.2deg) scale(1.04); }
       .plain-list li .tick { transition: transform var(--dur) var(--ease); display: inline-block; }
       .plain-list li:hover .tick { transform: translateX(4px) scaleX(1.5); }
-      .brand .kanji { animation: brandKanji 5s ease-in-out infinite; }
-      @keyframes brandKanji { 0%, 88%, 100% { transform: translateY(0) rotate(0); } 92% { transform: translateY(-3px) rotate(-5deg); } 96% { transform: translateY(0) rotate(3deg); } }
 
       /* ---------- 4) Pilihan Shiro: tilt + glare ikut pointer,
              waveform hidup, scan garis redaksi (di atas) ---------- */
@@ -932,13 +954,7 @@
       }
       .sheet.tilting::after { opacity: 1; }
       .waveform span { transform-origin: 50% 50%; }
-      .waveform-wrap.is-live .waveform span { animation: eqDance 1.15s ease-in-out infinite alternate; }
-      .waveform-wrap.is-live .waveform span:nth-child(3n) { animation-duration: 0.9s; animation-delay: 0.14s; }
-      .waveform-wrap.is-live .waveform span:nth-child(4n) { animation-duration: 1.35s; animation-delay: 0.28s; }
-      .waveform-wrap.is-live .waveform span:nth-child(5n) { animation-duration: 0.78s; animation-delay: 0.07s; }
-      .waveform-wrap.is-live .waveform span:nth-child(7n) { animation-duration: 1.55s; animation-delay: 0.42s; }
-      @keyframes eqDance { from { transform: scaleY(0.68); } to { transform: scaleY(1.1); } }
-      .wave-label { animation: idBlink 3.2s ease-in-out infinite; }
+      /* Waveform diam: motif statis sampai file audio asli terpasang. */
       @media (max-width: 640px) {
         .hero-glyph-a { font-size: 76px; bottom: 1%; opacity: 0.38; }
         .hero-glyph-b { font-size: 58px; right: 2%; opacity: 0.32; }
@@ -948,7 +964,7 @@
 
       /* Entrance selesai: lepas animasi masuk agar blitz tidak memutarnya ulang */
       h1.entered .line-1 { animation: none; }
-      h1.entered .hl { animation: hlShine 7.5s ease-in-out infinite; }
+      h1.entered .hl { animation: none; }
       h1.entered.blitzing .line-1 { animation: blitzJitter 460ms steps(1, end) both; }
       h1.entered.blitzing .hl { animation: hlFlash 460ms var(--ease-out) both; }
 
@@ -1038,6 +1054,142 @@
       html.preloading .hero-poster, html.preloading .spec-rows .spec-row,
       html.preloading .hero-poster img, html.preloading .sheet-id { animation: none; }
 
+
+      /* ============================================================
+         Komponen tambahan: strip Now, meta karya, galeri, rute
+         playtest, share, dialog, chip pengingat game, toggle gerak
+         ============================================================ */
+      .motion-toggle .icon-motion-off { opacity: 0; transform: rotate(-40deg) scale(0.6); }
+      .motion-toggle .icon-motion-on { opacity: 1; transform: rotate(0) scale(1); }
+      :root[data-motion="reduce"] .motion-toggle .icon-motion-on { opacity: 0; transform: rotate(40deg) scale(0.6); }
+      :root[data-motion="reduce"] .motion-toggle .icon-motion-off { opacity: 1; transform: rotate(0) scale(1); }
+      .motion-toggle[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+      .now-strip {
+        display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-5);
+        padding-block: var(--space-4); border-bottom: 1.5px solid var(--line);
+        font-size: 0.95rem;
+      }
+      .now-label {
+        font-family: "IBM Plex Mono", "Noto Sans JP", monospace; font-size: 0.8rem; font-weight: 500;
+        border: 1.5px solid var(--ink); border-radius: 999px; padding: 4px var(--space-3);
+        display: inline-flex; align-items: center; gap: var(--space-2); white-space: nowrap;
+      }
+      .now-label::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }
+      .now-strip ul { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5); list-style: none; margin: 0; padding: 0; color: var(--ink-2); }
+      .now-strip li::before { content: "— "; font-family: "IBM Plex Mono", monospace; }
+      .now-date { font-family: "IBM Plex Mono", "Noto Sans JP", monospace; font-size: 0.8rem; color: var(--ink-2); margin-left: auto; white-space: nowrap; }
+
+      .work-meta {
+        font-family: "IBM Plex Mono", "Noto Sans JP", monospace; font-size: 0.82rem; color: var(--ink-2);
+        margin: 0 0 var(--space-4);
+      }
+      .process-note {
+        border: 1.5px solid var(--line); border-radius: var(--radius-md); background: var(--paper-2);
+        padding: var(--space-3) var(--space-4); margin: 0 0 var(--space-5); max-width: 78ch; font-size: 0.95rem;
+      }
+      .process-note strong { font-family: "IBM Plex Mono", "Noto Sans JP", monospace; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.04em; }
+      .process-note p { margin: 4px 0 0; color: var(--ink-2); }
+
+      .poster-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-3); align-self: flex-start; }
+      .poster-chips .poster-chip { margin-bottom: 0; }
+      .poster-chip.size-chip { background: #000; color: #fff; border-color: #fff; box-shadow: 3px 3px 0 rgba(255,255,255,0.85); }
+
+      .gallery { margin-top: var(--space-5); }
+      .gallery-head {
+        display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-3);
+        font-family: "IBM Plex Mono", "Noto Sans JP", monospace; font-size: 0.82rem; font-weight: 500;
+      }
+      .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); }
+      .gallery-item {
+        position: relative; display: block; width: 100%; padding: 0; text-align: left;
+        border: 1.5px solid var(--ink); border-radius: var(--radius-md); overflow: hidden; background: #000;
+        box-shadow: 4px 4px 0 var(--ink);
+        transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+      }
+      .gallery-item:hover, .gallery-item:focus-visible { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
+      .gallery-item:active { transform: scale(0.98); }
+      .gallery-item img {
+        display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover;
+        filter: grayscale(1) contrast(1.05);
+        transition: filter 480ms var(--ease), transform 640ms var(--ease-out);
+      }
+      .gallery-item:hover img, .gallery-item:focus-visible img { filter: grayscale(0) contrast(1); transform: scale(1.04); }
+      .gallery-cap {
+        display: block; background: var(--paper); color: var(--ink);
+        font-family: "IBM Plex Mono", "Noto Sans JP", monospace; font-size: 0.74rem; line-height: 1.45;
+        padding: var(--space-2) var(--space-3); border-top: 1.5px solid var(--ink);
+      }
+
+      .playtest-route {
+        border: 1.5px solid var(--ink); border-radius: var(--radius-lg); background: var(--paper);
+        box-shadow: 6px 6px 0 var(--ink); padding: var(--space-5); margin-top: var(--space-6);
+      }
+      .playtest-route h4 {
+        font-family: "Archivo", "Noto Sans JP", sans-serif; font-weight: 800; letter-spacing: -0.015em;
+        font-size: 1.25rem; margin: 0 0 var(--space-2);
+      }
+      .playtest-route .route-lede { color: var(--ink-2); margin: 0 0 var(--space-4); max-width: 72ch; }
+      .route-steps { list-style: none; counter-reset: step; margin: 0 0 var(--space-4); padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--space-3); }
+      .route-steps li {
+        counter-increment: step; border: 1.5px solid var(--line-strong); border-radius: var(--radius-md);
+        padding: var(--space-3) var(--space-4); font-size: 0.95rem;
+      }
+      .route-steps li::before {
+        content: counter(step, decimal-leading-zero);
+        display: block; font-family: "IBM Plex Mono", monospace; font-size: 0.78rem; font-weight: 500; margin-bottom: 4px;
+      }
+      .route-questions { margin: 0 0 var(--space-4); padding-left: 1.2em; color: var(--ink-2); }
+      .route-questions li { margin-bottom: 4px; }
+
+      .share-btn { margin-left: var(--space-2); }
+      .work-head .share-btn { flex: 0 0 auto; }
+
+      dialog.hmt-dialog {
+        border: 1.5px solid var(--ink); border-radius: var(--radius-lg); background: var(--paper); color: var(--ink);
+        box-shadow: 10px 10px 0 var(--ink); padding: 0; max-width: min(92vw, 560px); width: 100%;
+      }
+      dialog.hmt-dialog::backdrop { background: rgba(0,0,0,0.72); }
+      .dialog-body { padding: var(--space-6); }
+      .dialog-body h2, .dialog-body h3 {
+        font-family: "Archivo", "Noto Sans JP", sans-serif; font-weight: 800; letter-spacing: -0.015em;
+        margin: 0 0 var(--space-3); font-size: 1.4rem; line-height: 1.15;
+      }
+      .dialog-body p { color: var(--ink-2); margin: 0 0 var(--space-4); }
+      .dialog-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: flex-end; }
+      .secret-kanji { font-family: "Noto Sans JP", sans-serif; font-weight: 700; font-size: 3rem; line-height: 1; margin-bottom: var(--space-3); }
+      dialog.lightbox { max-width: min(94vw, 1080px); }
+      .lightbox-figure { margin: 0; }
+      .lightbox-figure img { display: block; width: 100%; max-height: 76svh; object-fit: contain; background: #000; }
+      .lightbox-bar {
+        display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap;
+        padding: var(--space-3) var(--space-4); border-top: 1.5px solid var(--ink);
+      }
+      .lightbox-cap { font-family: "IBM Plex Mono", "Noto Sans JP", monospace; font-size: 0.82rem; margin-right: auto; }
+      .lightbox-count { font-family: "IBM Plex Mono", monospace; font-size: 0.82rem; color: var(--ink-2); }
+
+      .toast {
+        position: fixed; left: 50%; bottom: calc(var(--space-5) + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        transform: translate(-50%, 16px); z-index: 120; opacity: 0; pointer-events: none;
+        background: var(--ink); color: var(--paper); border: 1.5px solid var(--ink); border-radius: 999px;
+        padding: var(--space-3) var(--space-5); font-weight: 600; font-size: 0.92rem; max-width: 92vw; text-align: center;
+        transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+      }
+      .toast.show { opacity: 1; transform: translate(-50%, 0); }
+      .game-reminder {
+        position: fixed; right: var(--space-4);
+        bottom: calc(var(--space-4) + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        z-index: 110; display: inline-flex; align-items: center; gap: var(--space-2);
+        min-height: var(--control-h-sm); padding: 0 var(--space-4);
+        background: var(--ink); color: var(--paper); border: 1.5px solid var(--paper); border-radius: 999px;
+        font-weight: 600; font-size: 0.9rem; box-shadow: 4px 4px 0 rgba(128,128,128,0.7);
+        opacity: 0; visibility: hidden; transform: translateY(12px);
+        transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease), visibility var(--dur);
+      }
+      .game-reminder[hidden] { display: none; }
+      .game-reminder.show { opacity: 1; visibility: visible; transform: translateY(0); }
+      .game-reminder:active { transform: scale(0.96); }
+
       /* ---------- Responsif ---------- */
       @media (max-width: 980px) {
         .hero-inner { grid-template-columns: 1fr; padding-block: var(--space-10) var(--space-10); }
@@ -1046,7 +1198,7 @@
         .split { grid-template-columns: 1fr; }
       }
       @media (max-width: 1020px) {
-        :root { --header-h: 67px; --index-h: 64px; }
+        :root { --header-h: 97px; --index-h: 64px; }
         .header-inner {
           grid-template-columns: auto 1fr auto; padding-inline: var(--space-4);
           row-gap: 0; min-height: 0; padding-block: var(--space-2) 0;
@@ -1055,21 +1207,21 @@
         .header-controls { grid-column: 3; grid-row: 1; }
         .site-nav {
           grid-column: 1 / -1; grid-row: 2; justify-content: center; flex-wrap: nowrap;
-          border-top: 1px solid var(--line); margin-top: var(--space-2);
-          max-height: 56px; overflow: hidden;
+          border-top: 1px solid var(--line); margin-top: var(--space-1);
         }
-        .site-nav a { padding-inline: var(--space-3); }
-        .site-header.scrolled .header-inner { padding-block: 6px; }
-        .site-header.scrolled .site-nav {
-          max-height: 0; opacity: 0; visibility: hidden; margin-top: 0; border-top-color: transparent;
-        }
+        .site-nav a { padding-inline: var(--space-3); min-height: 40px; }
+        .site-nav .nav-wa { min-height: 40px; }
+        .site-header.scrolled .header-inner { padding-block: 4px 0; }
+        .site-header.scrolled .site-nav a { min-height: 36px; font-size: 0.9rem; }
       }
       @media (max-width: 860px) {
         .archive-index {
           flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain;
-          -webkit-overflow-scrolling: touch; scrollbar-width: none;
+          -webkit-overflow-scrolling: touch; scrollbar-width: none; scroll-behavior: smooth;
           margin-inline: calc(-1 * var(--space-6)); padding-inline: var(--space-6);
           padding-block: 10px; scroll-padding-inline: var(--space-6);
+          -webkit-mask-image: linear-gradient(to right, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%);
+          mask-image: linear-gradient(to right, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%);
         }
         .archive-index::-webkit-scrollbar { display: none; }
       }
@@ -1108,6 +1260,23 @@
         .lang-toggle button { min-width: 40px; padding-inline: var(--space-2); }
         .brand { font-size: 1.08rem; }
       }
+      @media (max-width: 640px) {
+        .gallery-grid { grid-template-columns: 1fr; }
+        .gallery-item img { aspect-ratio: 16 / 9; }
+        .playtest-route { padding: var(--space-4); box-shadow: 4px 4px 0 var(--ink); }
+        .now-date { margin-left: 0; }
+        .dialog-body { padding: var(--space-5); }
+        .dialog-actions .btn { flex: 1 1 auto; }
+      }
+      @media (max-width: 420px) {
+        .header-inner { padding-inline: 10px; gap: 6px; }
+        .brand { font-size: 0.98rem; gap: 5px; }
+        .header-controls { gap: 5px; }
+        .lang-toggle { padding: 2px; }
+        .lang-toggle button { min-width: 31px; min-height: 38px; padding-inline: 1px; font-size: 0.78rem; }
+        .theme-toggle, .motion-toggle { width: 38px; height: 38px; }
+        .site-nav a { padding-inline: 7px; font-size: 0.84rem; }
+      }
       @media (max-width: 380px) {
         .header-inner { padding-inline: var(--space-3); gap: var(--space-2); }
         .header-controls { gap: 6px; }
@@ -1124,9 +1293,38 @@
           animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
           transition-duration: 0.01ms !important;
         }
-        html.js [data-reveal] { transform: none; }
+        html.js [data-reveal] { opacity: 1 !important; transform: none; }
         html.js .section-head .rule { transform: scaleX(1); }
+        html.js .section-head:not(.in) h2, html.js .section-head:not(.in) .kanji-tag { opacity: 1; transform: none; }
         .ticker-track { animation: none; }
+      }
+      /* Toggle manual "kurangi animasi" di header */
+      :root[data-motion="reduce"] { scroll-behavior: auto; }
+      :root[data-motion="reduce"] *, :root[data-motion="reduce"] *::before, :root[data-motion="reduce"] *::after {
+        animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      :root[data-motion="reduce"] [data-reveal] { opacity: 1 !important; transform: none !important; }
+      :root[data-motion="reduce"] .section-head .rule { transform: scaleX(1); }
+      :root[data-motion="reduce"] .section-head:not(.in) h2,
+      :root[data-motion="reduce"] .section-head:not(.in) .kanji-tag { opacity: 1; transform: none; }
+      :root[data-motion="reduce"] .ticker-track { animation: none; }
+      :root[data-motion="reduce"] .hero::before, :root[data-motion="reduce"] .hero::after,
+      :root[data-motion="reduce"] .hero-kanji, :root[data-motion="reduce"] .hero-glyph { animation: none; }
+
+      /* ---------- Cetak: semua konten terlihat, chrome disembunyikan ---------- */
+      @media print {
+        .site-header, .ticker, #preloader, #progress, .archive-index,
+        .toast, .game-reminder, .skip-link, dialog.hmt-dialog { display: none !important; }
+        html.js [data-reveal], html.js .section-head:not(.in) h2,
+        html.js .section-head:not(.in) .kanji-tag {
+          opacity: 1 !important; transform: none !important; animation: none !important;
+        }
+        html.js .section-head .rule { transform: scaleX(1) !important; }
+        .hero::before, .hero::after, .hero-kanji, .hero-glyph { display: none !important; }
+        .stage, .sheet, .playtest-route, .gallery-item { box-shadow: none !important; }
+        .work, .section { break-inside: avoid-page; }
+        body { padding-bottom: 0; }
       }
     </style>
   </head>
@@ -1148,6 +1346,11 @@
       <symbol id="icon-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></symbol>
       <symbol id="icon-clapperboard" viewBox="0 0 24 24"><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"></path><path d="m6.2 5.3 3.1 3.9"></path><path d="m12.4 3.4 3.1 4"></path><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"></path></symbol>
       <symbol id="icon-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></symbol>
+      <symbol id="icon-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.59 13.51 6.83 3.98"></path><path d="m15.41 6.51-6.82 3.98"></path></symbol>
+      <symbol id="icon-motion-on" viewBox="0 0 24 24"><path d="M2 12c2.5 0 2.5-6 5-6s2.5 12 5 12 2.5-12 5-12 2.5 6 5 6"></path></symbol>
+      <symbol id="icon-motion-off" viewBox="0 0 24 24"><path d="M2 12h20"></path><path d="m4 4 16 16"></path></symbol>
+      <symbol id="icon-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"></path></symbol>
+      <symbol id="icon-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></symbol>
       <symbol id="icon-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></symbol>
       <symbol id="icon-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></symbol>
     </svg>
@@ -1184,6 +1387,10 @@
             <button type="button" data-lang="en" aria-pressed="true" aria-label="English">EN</button>
             <button type="button" data-lang="ja" aria-pressed="false" aria-label="日本語">JP</button>
           </div>
+          <button type="button" class="theme-toggle motion-toggle" data-motion-toggle aria-pressed="false" aria-label="Reduce animation" title="Reduce animation">
+            <svg class="icon icon-motion-on" aria-hidden="true"><use href="#icon-motion-on"></use></svg>
+            <svg class="icon icon-motion-off" aria-hidden="true"><use href="#icon-motion-off"></use></svg>
+          </button>
           <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode" title="Dark mode">
             <svg class="icon icon-moon" aria-hidden="true"><use href="#icon-moon"></use></svg>
             <svg class="icon icon-sun" aria-hidden="true"><use href="#icon-sun"></use></svg>
@@ -1205,8 +1412,8 @@
               <span data-id-text="Cerita" data-en-text="Story" data-ja-text="物語">Story</span><span class="dot">·</span>
               <span>ID / EN / JP</span>
             </p>
-            <h1 aria-label="Himitsu fixes devices — and builds worlds inside them."><span class="line-1" data-blitz="Himitsu fixes devices —" data-id-text="Himitsu memperbaiki perangkat —" data-en-text="Himitsu fixes devices —" data-ja-text="Himitsuは&#8203;デバイスを直し——">Himitsu fixes devices —</span>
-              <span class="hl" data-id-text="dan menciptakan dunia di dalamnya." data-en-text="and builds worlds inside them." data-ja-text="そして、&#8203;その中に&#8203;世界を作る。">and builds worlds inside them.</span></h1>
+            <h1><span class="visually-hidden" data-id-text="Himitsu memperbaiki perangkat — dan menciptakan dunia di dalamnya." data-en-text="Himitsu fixes devices — and builds worlds inside them." data-ja-text="Himitsuはデバイスを直し——そして、その中に世界を作る。">Himitsu fixes devices — and builds worlds inside them.</span><span aria-hidden="true"><span class="line-1" data-blitz="Himitsu fixes devices —" data-id-text="Himitsu memperbaiki perangkat —" data-en-text="Himitsu fixes devices —" data-ja-text="Himitsuは&#8203;デバイスを直し——">Himitsu fixes devices —</span>
+              <span class="hl" data-id-text="dan menciptakan dunia di dalamnya." data-en-text="and builds worlds inside them." data-ja-text="そして、&#8203;その中に&#8203;世界を作る。">and builds worlds inside them.</span></span></h1>
             <p class="lede" data-id-text="Prototipe game horor yang bisa langsung dimainkan di halaman ini, playtest simulasi restoran, video faceless, dan naskah di baliknya — dibuat dari satu meja kerja yang tenang di Indonesia." data-en-text="A playable horror game prototype right on this page, a restaurant-management playtest, a faceless video, and the script behind them — made from one quiet workbench in Indonesia." data-ja-text="このページでそのまま遊べるホラーゲームのプロトタイプ、レストラン経営のプレイテスト、フェイスレス動画、そしてその背景にある脚本——インドネシアの静かな作業机から生まれた作品です。">A playable horror game prototype right on this page, a restaurant-management playtest, a faceless video, and the script behind them — made from one quiet workbench in Indonesia.</p>
             <div class="hero-ctas">
               <a class="btn btn-primary" href="#room13" data-hero-play><svg class="icon icon-sm icon-fill icon-play" aria-hidden="true"><use href="#icon-play"></use></svg><span data-id-text="Mainkan prototipenya" data-en-text="Play the prototype" data-ja-text="プロトタイプをプレイ">Play the prototype</span></a>
@@ -1253,6 +1460,19 @@
         <div class="ticker-track" id="ticker-track"></div>
       </div>
 
+      <!-- Strip Now: perbarui tanggal dan isi daftar ini saat status berubah. -->
+      <div class="wrap">
+        <div class="now-strip" data-reveal>
+          <span class="now-label" data-id-text="Sedang dikerjakan" data-en-text="Now" data-ja-text="進行中">Now</span>
+          <ul>
+            <li data-id-text="Room 13 — prototipe Day 0 playable di halaman ini" data-en-text="Room 13 — Day 0 prototype playable on this page" data-ja-text="Room 13 — このページで遊べるDay 0プロトタイプ">Room 13 — Day 0 prototype playable on this page</li>
+            <li data-id-text="Restaurant Playtest — terbuka untuk feedback" data-en-text="Restaurant Playtest — open for feedback" data-ja-text="Restaurant Playtest — 感想募集中">Restaurant Playtest — open for feedback</li>
+            <li data-id-text="Musik FL Studio — preview menyusul, menunggu ekspor" data-en-text="FL Studio music — preview coming, waiting on the export" data-ja-text="FL Studioの音楽 — プレビューは書き出し待ち">FL Studio music — preview coming, waiting on the export</li>
+          </ul>
+          <span class="now-date"><time datetime="2026-12-16" data-id-text="16 Des 2026" data-en-text="Dec 16, 2026" data-ja-text="2026年12月16日">Dec 16, 2026</time></span>
+        </div>
+      </div>
+
       <section class="section wrap" id="archive">
         <div class="section-head" data-reveal>
           <h2 data-id-text="Arsip karya" data-en-text="Work archive" data-ja-text="作品アーカイブ">Work archive</h2>
@@ -1274,11 +1494,17 @@
             <span class="row-tag"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-gamepad-2"></use></svg><span>GAME · HTML5</span></span>
             <h3>Faded Within: Room 13</h3>
             <span class="row-status" data-id-text="Prototipe playable · Day 0" data-en-text="Playable prototype · Day 0" data-ja-text="プレイ可能なプロトタイプ · Day 0">Playable prototype · Day 0</span>
+            <button type="button" class="btn btn-ghost btn-small share-btn" data-share="room13" data-id-aria="Bagikan tautan Faded Within: Room 13" data-en-aria="Share a link to Faded Within: Room 13" data-ja-aria="Faded Within: Room 13のリンクを共有" aria-label="Share a link to Faded Within: Room 13"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-share"></use></svg><span data-id-text="Bagikan" data-en-text="Share" data-ja-text="共有">Share</span></button>
           </div>
+          <p class="work-meta" data-id-text="2026 · prototipe HTML5 di browser · aset Blender · target Episode 1 di Unity low-poly/retro" data-en-text="2026 · HTML5 browser prototype · Blender assets · Episode 1 targeted for low-poly/retro Unity" data-ja-text="2026 · ブラウザ向けHTML5プロトタイプ · Blenderアセット · Episode 1はローポリ／レトロUnityを想定">2026 · HTML5 browser prototype · Blender assets · Episode 1 targeted for low-poly/retro Unity</p>
           <p class="work-desc" data-id-text="Horor psikologis kriminal tanpa supranatural. Sisca, mahasiswi keperawatan penerima beasiswa dari Jakarta, merantau dan terpaksa tinggal di Kamar 13 — kamar kos putri yang kosong enam bulan. Di Day 0 ini kamu menemaninya pindah: temui penjaga kos, lihat kamarnya di lantai dua, mampir ke warung seberang, lalu masak mie instan untuk malam pertama." data-en-text="A psychological crime horror with nothing supernatural. Sisca, a scholarship nursing student from Jakarta, moves away from home and has to take Room 13 — a room in a girls' boarding house that sat empty for six months. In this Day 0 you move in with her: meet the caretaker, see her second-floor room, stop by the stall across the street, then cook instant noodles for the first night." data-ja-text="超自然現象のない、心理犯罪ホラー。ジャカルタ出身で奨学金を受ける看護学生シスカは、故郷を離れ、半年間空き部屋だった女子寮の13号室に入ることになる。このDay 0では、彼女の引っ越しに付き添う。寮の管理人に会い、2階の自室を見て、向かいの屋台に寄り、初日の夜にインスタント麺を作る。">A psychological crime horror with nothing supernatural. Sisca, a scholarship nursing student from Jakarta, moves away from home and has to take Room 13 — a room in a girls' boarding house that sat empty for six months. In this Day 0 you move in with her: meet the caretaker, see her second-floor room, stop by the stall across the street, then cook instant noodles for the first night.</p>
           <p class="work-role" data-id-text="Peran Himitsu: konsep, naskah &amp; prototipe" data-en-text="Himitsu's role: concept, script &amp; prototype" data-ja-text="Himitsuの役割：企画、脚本＆プロトタイプ">Himitsu's role: concept, script &amp; prototype</p>
           <p class="cw"><svg class="icon" aria-hidden="true"><use href="#icon-triangle-alert"></use></svg><span><strong data-id-text="Peringatan konten:" data-en-text="Content warning:" data-ja-text="コンテンツ警告：">Content warning:</strong> <span data-id-text="tema teror, penguntitan, dan kekerasan (tanpa adegan eksplisit). Mainkan hanya kalau kamu nyaman." data-en-text="themes of terror, stalking, and violence (nothing explicit). Play only if you are comfortable with that." data-ja-text="恐怖、ストーキング、暴力を扱います（露骨な描写はありません）。問題ない場合のみプレイしてください。">themes of terror, stalking, and violence (nothing explicit). Play only if you are comfortable with that.</span></span></p>
 
+            <div class="process-note">
+              <strong data-id-text="CATATAN PROSES" data-en-text="PROCESS NOTE" data-ja-text="制作メモ">PROCESS NOTE</strong>
+              <p data-id-text="Day 0 sengaja difokuskan ke satu malam kedatangan: objektif berurutan dari gerbang ke kamar ke warung, supaya rasa tidak aman tumbuh dari aturan kos dan hal-hal kecil — bukan dari supranatural. Naskah v2 jadi fondasinya; prototipe ini menguji apakah urutan itu terasa jelas dan menegangkan saat dimainkan." data-en-text="Day 0 is deliberately focused on one arrival night: objectives in sequence from gate to room to stall, so the unease grows out of boarding-house rules and small things — not the supernatural. Script v2 is the foundation; this prototype tests whether that sequence reads clearly and feels tense in play." data-ja-text="Day 0は意図的に到着の夜に絞っています。門から部屋、屋台へと目標が順に進み、不安は超自然ではなく寮のルールや小さな違和感から育ちます。脚本v2が土台で、このプロトタイプはその流れが分かりやすく、緊張感を持って遊べるかを試すものです。">Day 0 is deliberately focused on one arrival night: objectives in sequence from gate to room to stall, so the unease grows out of boarding-house rules and small things — not the supernatural. Script v2 is the foundation; this prototype tests whether that sequence reads clearly and feels tense in play.</p>
+            </div>
             <dl class="spec-list">
               <div><dt data-id-text="Platform" data-en-text="Platform" data-ja-text="プラットフォーム">Platform</dt><dd data-id-text="Browser (HTML5) · desktop &amp; HP" data-en-text="Browser (HTML5) · desktop &amp; phone" data-ja-text="ブラウザ（HTML5）· デスクトップ＆スマートフォン">Browser (HTML5) · desktop &amp; phone</dd></div>
               <div><dt data-id-text="Bahasa" data-en-text="Language" data-ja-text="言語">Language</dt><dd data-id-text="Indonesia (dialog &amp; objektif)" data-en-text="Indonesian (dialogue &amp; objectives)" data-ja-text="インドネシア語（会話＆目標）">Indonesian (dialogue &amp; objectives)</dd></div>
@@ -1296,7 +1522,10 @@
                        alt="Actual gameplay screenshot from Faded Within: Room 13 Day 0 — Sisca arrives at the Kos Putri Melati gate, objective to meet Pak Sularso at the guard post" />
                 </picture>
                 <div class="poster-shade"></div>
-                <span class="poster-chip"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-camera"></use></svg><span data-id-text="Screenshot asli dari game" data-en-text="Actual in-game screenshot" data-ja-text="ゲーム内の実際のスクリーンショット">Actual in-game screenshot</span></span>
+                <span class="poster-chips">
+                  <span class="poster-chip"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-camera"></use></svg><span data-id-text="Screenshot asli dari game" data-en-text="Actual in-game screenshot" data-ja-text="ゲーム内の実際のスクリーンショット">Actual in-game screenshot</span></span>
+                  <span class="poster-chip size-chip" data-id-text="±1,6 MB · dimuat saat ditekan" data-en-text="±1.6 MB · loads when pressed" data-ja-text="±1.6 MB · 押してから読み込み">±1.6 MB · loads when pressed</span>
+                </span>
                 <p class="poster-kicker" data-id-text="DAY 0 · PINDAH KE KAMAR 13" data-en-text="DAY 0 · MOVING INTO ROOM 13" data-ja-text="DAY 0 · 13号室への引っ越し">DAY 0 · MOVING INTO ROOM 13</p>
                 <p class="poster-title">Faded Within: Room 13</p>
                 <p class="poster-sub" data-id-text="Prototipe playable langsung di browser. Klik layar game untuk mengunci mouse, Esc untuk melepas." data-en-text="A playable prototype right in your browser. Click the game screen to lock the mouse, Esc to release it." data-ja-text="ブラウザでそのまま遊べるプロトタイプです。ゲーム画面をクリックするとマウスが固定され、Escで解除されます。">A playable prototype right in your browser. Click the game screen to lock the mouse, Esc to release it.</p>
@@ -1313,7 +1542,50 @@
             </div>
           </div>
           <p class="controls-line"><b>W</b> <b>A</b> <b>S</b> <b>D</b> <span data-id-text="jalan" data-en-text="move" data-ja-text="移動">move</span> · <b>Shift</b> <span data-id-text="jalan cepat" data-en-text="walk faster" data-ja-text="早歩き">walk faster</span> · <b>Mouse</b> <span data-id-text="kamera (klik untuk mengunci, Esc lepas)" data-en-text="camera (click to lock, Esc to release)" data-ja-text="カメラ（クリックで固定、Escで解除）">camera (click to lock, Esc to release)</span> · <b>E</b> <span data-id-text="interaksi / lanjut dialog" data-en-text="interact / advance dialogue" data-ja-text="操作／会話を進める">interact / advance dialogue</span><br /><span data-id-text="Di HP: joystick kiri untuk jalan, geser sisi kanan layar untuk kamera, tombol E untuk interaksi." data-en-text="On a phone: left joystick to move, swipe the right side for the camera, E button to interact." data-ja-text="スマートフォンでは、左のジョイスティックで移動、画面右側をスワイプしてカメラ、Eボタンで操作します。">On a phone: left joystick to move, swipe the right side for the camera, E button to interact.</span></p>
-          <a class="btn btn-ghost btn-small wa-feedback" target="_blank" rel="noopener" data-wa="room13" href="https://wa.me/6285123395842?text=Hi%20Himitsu%2C%20I%20played%20the%20Faded%20Within%3A%20Room%2013%20Day%200%20prototype%20and%20would%20like%20to%20share%20playtest%20feedback."><svg class="icon icon-sm icon-chat" aria-hidden="true"><use href="#icon-message-circle"></use></svg><span data-id-text="Kirim feedback playtest Faded Within via WhatsApp" data-en-text="Send Faded Within playtest feedback on WhatsApp" data-ja-text="Faded Withinのプレイテスト感想をWhatsAppで送る">Send Faded Within playtest feedback on WhatsApp</span></a>
+
+          <div class="gallery" data-gallery="room13">
+            <p class="gallery-head"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-camera"></use></svg><span data-id-text="Galeri screenshot asli — ketuk untuk memperbesar" data-en-text="Actual screenshot gallery — tap to enlarge" data-ja-text="実際のスクリーンショット集 — タップで拡大">Actual screenshot gallery — tap to enlarge</span></p>
+            <div class="gallery-grid">
+              <button type="button" class="gallery-item" data-gallery-item data-full="assets/room13-poster.jpg"
+                      data-id-cap="Tiba di gerbang Kos Putri Melati — objektif Day 0 dan dialog Sisca"
+                      data-en-cap="Arriving at the Kos Putri Melati gate — Day 0 objective and Sisca's dialogue"
+                      data-ja-cap="Kos Putri Melatiの門に到着 — Day 0の目標とシスカの会話">
+                <picture><source type="image/webp" srcset="assets/room13-poster-640.webp" /><img src="assets/room13-poster-640.jpg" width="640" height="360" loading="lazy" alt="" /></picture>
+                <span class="gallery-cap" data-id-text="Tiba di gerbang — objektif &amp; dialog" data-en-text="Arriving at the gate — objective &amp; dialogue" data-ja-text="門に到着 — 目標と会話">Arriving at the gate — objective &amp; dialogue</span>
+              </button>
+              <button type="button" class="gallery-item" data-gallery-item data-full="assets/room13-hero.jpg"
+                      data-id-cap="Pak Sularso di pos jaga, gerbang Kos Putri Melati saat senja"
+                      data-en-cap="Pak Sularso at the guard post, Kos Putri Melati gate at dusk"
+                      data-ja-cap="守衛所のスラルソさん、夕暮れのKos Putri Melatiの門">
+                <picture><source type="image/webp" srcset="assets/room13-hero-640.webp" /><img src="assets/room13-hero-640.jpg" width="640" height="427" loading="lazy" alt="" /></picture>
+                <span class="gallery-cap" data-id-text="Pak Sularso di pos jaga" data-en-text="Pak Sularso at the guard post" data-ja-text="守衛所のスラルソさん">Pak Sularso at the guard post</span>
+              </button>
+              <button type="button" class="gallery-item" data-gallery-item data-full="assets/room13-gallery-title.jpg"
+                      data-id-cap="Layar judul Day 0 — Pindah ke Kamar 13, ringkasan cerita dan kontrol"
+                      data-en-cap="Day 0 title screen — Moving into Room 13, story summary and controls"
+                      data-ja-cap="Day 0のタイトル画面 — 13号室への引っ越し、物語の概要と操作">
+                <picture><source type="image/webp" srcset="assets/room13-gallery-title.webp" /><img src="assets/room13-gallery-title.jpg" width="1132" height="637" loading="lazy" alt="" /></picture>
+                <span class="gallery-cap" data-id-text="Layar judul Day 0" data-en-text="Day 0 title screen" data-ja-text="Day 0のタイトル画面">Day 0 title screen</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="playtest-route">
+            <h4 data-id-text="Rute playtest 5 menit" data-en-text="The 5-minute playtest route" data-ja-text="5分プレイテストルート">The 5-minute playtest route</h4>
+            <p class="route-lede" data-id-text="Baru pertama kali? Ikuti empat langkah Day 0 ini, lalu kirim kesanmu — tiga pertanyaan singkat di bawah sudah disiapkan di pesan WhatsApp-nya." data-en-text="First time here? Follow these four Day 0 steps, then send your impressions — the three short questions below are already prepared in the WhatsApp message." data-ja-text="初めての方は、Day 0のこの4ステップを進めてから感想を送ってください。下の3つの短い質問はWhatsAppメッセージに用意されています。">First time here? Follow these four Day 0 steps, then send your impressions — the three short questions below are already prepared in the WhatsApp message.</p>
+            <ol class="route-steps">
+              <li data-id-text="Temui Pak Sularso di pos jaga dekat gerbang." data-en-text="Meet Pak Sularso at the guard post by the gate." data-ja-text="門のそばの守衛所でスラルソさんに会う。">Meet Pak Sularso at the guard post by the gate.</li>
+              <li data-id-text="Lihat Kamar 13 di lantai dua." data-en-text="See Room 13 on the second floor." data-ja-text="2階の13号室を見る。">See Room 13 on the second floor.</li>
+              <li data-id-text="Mampir ke warung di seberang jalan." data-en-text="Stop by the stall across the street." data-ja-text="向かいの屋台に寄る。">Stop by the stall across the street.</li>
+              <li data-id-text="Masak mie instan untuk malam pertama." data-en-text="Cook instant noodles for the first night." data-ja-text="初日の夜にインスタント麺を作る。">Cook instant noodles for the first night.</li>
+            </ol>
+            <ul class="route-questions">
+              <li data-id-text="Kontrolnya terasa bagaimana?" data-en-text="How did the controls feel?" data-ja-text="操作感はどうでしたか？">How did the controls feel?</li>
+              <li data-id-text="Objektifnya selalu jelas, atau ada yang membingungkan?" data-en-text="Were the objectives always clear, or was anything confusing?" data-ja-text="目標は常に分かりやすかったですか？分かりにくい点はありましたか？">Were the objectives always clear, or was anything confusing?</li>
+              <li data-id-text="Rasa tegangnya dapat, atau masih datar?" data-en-text="Did the tension land, or did it feel flat?" data-ja-text="緊張感は伝わりましたか？それとも平坦でしたか？">Did the tension land, or did it feel flat?</li>
+            </ul>
+            <a class="btn btn-ghost btn-small wa-feedback" target="_blank" rel="noopener" data-wa="room13route" href="https://wa.me/6285123395842?text=Hi%20Himitsu%2C%20I%20played%20the%20Faded%20Within%3A%20Room%2013%20Day%200%20prototype."><svg class="icon icon-sm icon-chat" aria-hidden="true"><use href="#icon-message-circle"></use></svg><span data-id-text="Kirim feedback rute playtest via WhatsApp" data-en-text="Send playtest-route feedback on WhatsApp" data-ja-text="プレイテストルートの感想をWhatsAppで送る">Send playtest-route feedback on WhatsApp</span></a>
+          </div>
         </article>
 
         <article class="work" id="restaurant" data-reveal>
@@ -1321,10 +1593,16 @@
             <span class="row-tag"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-gamepad-2"></use></svg><span>GAME · HTML5</span></span>
             <h3>Restaurant Playtest</h3>
             <span class="row-status" data-id-text="Playtest" data-en-text="Playtest" data-ja-text="プレイテスト">Playtest</span>
+            <button type="button" class="btn btn-ghost btn-small share-btn" data-share="restaurant" data-id-aria="Bagikan tautan Restaurant Playtest" data-en-aria="Share a link to Restaurant Playtest" data-ja-aria="Restaurant Playtestのリンクを共有" aria-label="Share a link to Restaurant Playtest"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-share"></use></svg><span data-id-text="Bagikan" data-en-text="Share" data-ja-text="共有">Share</span></button>
           </div>
+          <p class="work-meta" data-id-text="2026 · prototipe HTML5 di browser · klik/ketuk · berbahasa Indonesia" data-en-text="2026 · HTML5 browser prototype · click/tap · in Indonesian" data-ja-text="2026 · ブラウザ向けHTML5プロトタイプ · クリック／タップ · インドネシア語">2026 · HTML5 browser prototype · click/tap · in Indonesian</p>
           <p class="work-desc" data-id-text="Simulasi pengelolaan restoran berbahasa Indonesia: terima pesanan, antar makanan, bersihkan meja, jaga kesabaran tamu, dan naikkan level, uang, serta popularitas restorannya hari demi hari — diselingi kuis masakan Indonesia dari dapur." data-en-text="An Indonesian-language restaurant-management simulation: take orders, serve dishes, clear tables, keep guests patient, and grow the restaurant's level, money, and popularity day by day — with Indonesian cooking quizzes from the kitchen in between." data-ja-text="インドネシア語のレストラン経営シミュレーション。注文を受け、料理を運び、テーブルを片付け、客の我慢を保ちながら、日ごとに店のレベル・資金・人気を育てていく。合間には厨房からインドネシア料理クイズも出題される。">An Indonesian-language restaurant-management simulation: take orders, serve dishes, clear tables, keep guests patient, and grow the restaurant's level, money, and popularity day by day — with Indonesian cooking quizzes from the kitchen in between.</p>
           <p class="work-role" data-id-text="Peran Himitsu: konsep &amp; prototipe playtest" data-en-text="Himitsu's role: concept &amp; playtest prototype" data-ja-text="Himitsuの役割：企画＆プレイテスト用プロトタイプ">Himitsu's role: concept &amp; playtest prototype</p>
 
+            <div class="process-note">
+              <strong data-id-text="CATATAN PROSES" data-en-text="PROCESS NOTE" data-ja-text="制作メモ">PROCESS NOTE</strong>
+              <p data-id-text="Loop hariannya dibangun dari empat tekanan yang saling tarik: pesanan, dapur, meja kotor, dan kesabaran tamu. Kuis masakan Indonesia disisipkan di sela-selanya supaya ritmenya tidak monoton — playtest ini menguji apakah kesibukannya terasa seru, bukan melelahkan." data-en-text="The daily loop is built from four pressures pulling against each other: orders, the kitchen, dirty tables, and guest patience. Indonesian cooking quizzes sit in between so the rhythm never goes flat — this playtest checks whether the busyness feels fun rather than exhausting." data-ja-text="1日のループは、注文・厨房・汚れたテーブル・客の我慢という4つの圧力の綱引きでできています。合間にインドネシア料理クイズを挟み、リズムが単調にならないようにしました。このプレイテストでは、忙しさが疲れるものではなく楽しいものに感じられるかを確かめています。">The daily loop is built from four pressures pulling against each other: orders, the kitchen, dirty tables, and guest patience. Indonesian cooking quizzes sit in between so the rhythm never goes flat — this playtest checks whether the busyness feels fun rather than exhausting.</p>
+            </div>
             <dl class="spec-list">
               <div><dt data-id-text="Platform" data-en-text="Platform" data-ja-text="プラットフォーム">Platform</dt><dd data-id-text="Browser (HTML5) · desktop &amp; HP" data-en-text="Browser (HTML5) · desktop &amp; phone" data-ja-text="ブラウザ（HTML5）· デスクトップ＆スマートフォン">Browser (HTML5) · desktop &amp; phone</dd></div>
               <div><dt data-id-text="Bahasa" data-en-text="Language" data-ja-text="言語">Language</dt><dd data-id-text="Indonesia" data-en-text="Indonesian" data-ja-text="インドネシア語">Indonesian</dd></div>
@@ -1342,7 +1620,10 @@
                        alt="Actual gameplay screenshot from Restaurant Playtest — Warung Kuro from above: tables and chairs, server Sari, cook Bima in the kitchen, level, money, and popularity HUD" />
                 </picture>
                 <div class="poster-shade"></div>
-                <span class="poster-chip"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-camera"></use></svg><span data-id-text="Screenshot asli dari game" data-en-text="Actual in-game screenshot" data-ja-text="ゲーム内の実際のスクリーンショット">Actual in-game screenshot</span></span>
+                <span class="poster-chips">
+                  <span class="poster-chip"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-camera"></use></svg><span data-id-text="Screenshot asli dari game" data-en-text="Actual in-game screenshot" data-ja-text="ゲーム内の実際のスクリーンショット">Actual in-game screenshot</span></span>
+                  <span class="poster-chip size-chip" data-id-text="±1,4 MB · dimuat saat ditekan" data-en-text="±1.4 MB · loads when pressed" data-ja-text="±1.4 MB · 押してから読み込み">±1.4 MB · loads when pressed</span>
+                </span>
                 <p class="poster-kicker" data-id-text="SIMULASI RESTORAN · BAHASA INDONESIA" data-en-text="RESTAURANT SIMULATION · IN INDONESIAN" data-ja-text="レストラン経営シミュレーション · インドネシア語">RESTAURANT SIMULATION · IN INDONESIAN</p>
                 <p class="poster-title">Restaurant Playtest</p>
                 <p class="poster-sub" data-id-text="Kelola Warung Kuro: pesanan, dapur, meja, kesabaran tamu — dan kuis masakan Indonesia di sela-selanya." data-en-text="Run Warung Kuro: orders, kitchen, tables, guest patience — and Indonesian cooking quizzes in between." data-ja-text="Warung Kuroを経営しよう。注文、厨房、テーブル、客の我慢——合間にはインドネシア料理クイズも。">Run Warung Kuro: orders, kitchen, tables, guest patience — and Indonesian cooking quizzes in between.</p>
@@ -1359,6 +1640,33 @@
             </div>
           </div>
           <p class="controls-line" data-id-text="Dimainkan dengan klik/ketuk: pesanan, dapur, dan meja diatur langsung dari layar game." data-en-text="Played by clicking/tapping: orders, kitchen, and tables are managed right on the game screen." data-ja-text="クリック／タップでプレイします。注文、厨房、テーブルはゲーム画面で直接管理します。">Played by clicking/tapping: orders, kitchen, and tables are managed right on the game screen.</p>
+
+          <div class="gallery" data-gallery="restaurant">
+            <p class="gallery-head"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-camera"></use></svg><span data-id-text="Galeri screenshot asli — ketuk untuk memperbesar" data-en-text="Actual screenshot gallery — tap to enlarge" data-ja-text="実際のスクリーンショット集 — タップで拡大">Actual screenshot gallery — tap to enlarge</span></p>
+            <div class="gallery-grid">
+              <button type="button" class="gallery-item" data-gallery-item data-full="assets/restaurant-poster.jpg"
+                      data-id-cap="Warung Kuro dari atas — HUD level, uang, popularitas, dan jam buka"
+                      data-en-cap="Warung Kuro from above — level, money, popularity, and opening-hours HUD"
+                      data-ja-cap="上から見たWarung Kuro — レベル・資金・人気・営業時間のHUD">
+                <picture><source type="image/webp" srcset="assets/restaurant-poster-640.webp" /><img src="assets/restaurant-poster-640.jpg" width="640" height="360" loading="lazy" alt="" /></picture>
+                <span class="gallery-cap" data-id-text="Warung Kuro dari atas + HUD" data-en-text="Warung Kuro from above + HUD" data-ja-text="上から見たWarung Kuro＋HUD">Warung Kuro from above + HUD</span>
+              </button>
+              <button type="button" class="gallery-item" data-gallery-item data-full="assets/restaurant-gallery-quiz.jpg"
+                      data-id-cap="Pagi hari pertama pukul 08.01 — banner kuis masakan Indonesia: santan"
+                      data-en-cap="First morning at 08:01 — Indonesian cooking quiz banner: coconut milk"
+                      data-ja-cap="初日の朝8時1分 — インドネシア料理クイズのバナー：ココナッツミルク">
+                <picture><source type="image/webp" srcset="assets/restaurant-gallery-quiz.webp" /><img src="assets/restaurant-gallery-quiz.jpg" width="1440" height="720" loading="lazy" alt="" /></picture>
+                <span class="gallery-cap" data-id-text="Kuis masakan di pagi pertama" data-en-text="Cooking quiz on the first morning" data-ja-text="初日の朝の料理クイズ">Cooking quiz on the first morning</span>
+              </button>
+              <button type="button" class="gallery-item" data-gallery-item data-full="assets/restaurant-gallery-guests.jpg"
+                      data-id-cap="Tamu mulai berdatangan pukul 08.10 — Sari dan Bima bersiap di area makan dan dapur"
+                      data-en-cap="Guests start arriving at 08:10 — Sari and Bima ready in the dining area and kitchen"
+                      data-ja-cap="8時10分、客が来店し始める — 食事エリアと厨房でサリとビマが待機">
+                <picture><source type="image/webp" srcset="assets/restaurant-gallery-guests.webp" /><img src="assets/restaurant-gallery-guests.jpg" width="1440" height="720" loading="lazy" alt="" /></picture>
+                <span class="gallery-cap" data-id-text="Tamu mulai berdatangan" data-en-text="Guests start arriving" data-ja-text="客が来店し始める">Guests start arriving</span>
+              </button>
+            </div>
+          </div>
           <a class="btn btn-ghost btn-small wa-feedback" target="_blank" rel="noopener" data-wa="restaurant" href="https://wa.me/6285123395842?text=Hi%20Himitsu%2C%20I%20tried%20the%20Restaurant%20Playtest%20and%20would%20like%20to%20share%20playtest%20feedback."><svg class="icon icon-sm icon-chat" aria-hidden="true"><use href="#icon-message-circle"></use></svg><span data-id-text="Kirim feedback Restaurant Playtest via WhatsApp" data-en-text="Send Restaurant Playtest feedback on WhatsApp" data-ja-text="Restaurant Playtestの感想をWhatsAppで送る">Send Restaurant Playtest feedback on WhatsApp</span></a>
         </article>
 
@@ -1367,22 +1675,25 @@
             <div class="work-head">
               <span class="row-tag"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-clapperboard"></use></svg><span data-id-text="FACELESS" data-en-text="FACELESS" data-ja-text="フェイスレス">FACELESS</span></span>
               <h3 data-id-text="Kosong Enam Bulan — Part 1" data-en-text="Empty for Six Months — Part 1" data-ja-text="半年間、空き部屋だった — Part 1">Empty for Six Months — Part 1</h3>
+              <button type="button" class="btn btn-ghost btn-small share-btn" data-share="faceless" data-id-aria="Bagikan tautan video faceless" data-en-aria="Share a link to the faceless video" data-ja-aria="フェイスレス動画のリンクを共有" aria-label="Share a link to the faceless video"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-share"></use></svg><span data-id-text="Bagikan" data-en-text="Share" data-ja-text="共有">Share</span></button>
             </div>
+            <p class="work-meta" data-id-text="2026 · vertikal 9:16 · narasi Indonesia · caption ID/EN/JP" data-en-text="2026 · vertical 9:16 · Indonesian narration · ID/EN/JP captions" data-ja-text="2026 · 縦型9:16 · インドネシア語ナレーション · ID/EN/JP字幕">2026 · vertical 9:16 · Indonesian narration · ID/EN/JP captions</p>
             <p class="work-desc" data-id-text="Contoh faceless content vertikal dari dunia Room 13: Sisca tiba di Kamar 13, peraturan gerbang jam 21.00, dan aturan satu nomor dari warung seberang. Ditutup ajakan ke Part 2." data-en-text="A vertical faceless-content sample from the Room 13 world: Sisca arrives at Room 13, the 21.00 gate rule, and the one-number rule from the stall across the street. It closes with a hook into Part 2." data-ja-text="Room 13の世界を描く縦型フェイスレス動画のサンプル。シスカが13号室に到着し、21時の門限と、向かいの屋台の「番号は一つだけ」というルールが示される。最後はPart 2へのフックで締めくくられる。">A vertical faceless-content sample from the Room 13 world: Sisca arrives at Room 13, the 21.00 gate rule, and the one-number rule from the stall across the street. It closes with a hook into Part 2.</p>
             <p class="cw"><svg class="icon" aria-hidden="true"><use href="#icon-triangle-alert"></use></svg><span><strong data-id-text="Peringatan konten:" data-en-text="Content warning:" data-ja-text="コンテンツ警告：">Content warning:</strong> <span data-id-text="tema teror dan penguntitan, tanpa adegan eksplisit." data-en-text="themes of terror and stalking, nothing explicit." data-ja-text="恐怖とストーキングを扱います。露骨な描写はありません。">themes of terror and stalking, nothing explicit.</span></span></p>
             <dl class="spec-list">
               <div><dt data-id-text="Format" data-en-text="Format" data-ja-text="形式">Format</dt><dd data-id-text="Video vertikal 9:16 · 0:57" data-en-text="Vertical video 9:16 · 0:57" data-ja-text="縦型動画 9:16 · 0:57">Vertical video 9:16 · 0:57</dd></div>
-              <div><dt data-id-text="Bahasa" data-en-text="Language" data-ja-text="言語">Language</dt><dd data-id-text="Narasi Indonesia · caption ID/EN" data-en-text="Indonesian narration · ID/EN captions" data-ja-text="インドネシア語ナレーション · ID/EN字幕">Indonesian narration · ID/EN captions</dd></div>
+              <div><dt data-id-text="Bahasa" data-en-text="Language" data-ja-text="言語">Language</dt><dd data-id-text="Narasi Indonesia · caption ID/EN/JP" data-en-text="Indonesian narration · ID/EN/JP captions" data-ja-text="インドネシア語ナレーション · ID/EN/JP字幕">Indonesian narration · ID/EN/JP captions</dd></div>
               <div><dt data-id-text="Status" data-en-text="Status" data-ja-text="状態">Status</dt><dd data-id-text="Part 1 · contoh faceless" data-en-text="Part 1 · faceless sample" data-ja-text="Part 1 · フェイスレス動画サンプル">Part 1 · faceless sample</dd></div>
             </dl>
             <div class="video-frame">
-              <video controls preload="none" playsinline poster="assets/room13-part1-poster.jpg"
+              <video controls preload="none" playsinline poster="assets/room13-part1-poster.webp"
                      data-id-aria="Video faceless Kosong Enam Bulan — Room 13 Part 1"
                      data-en-aria="Faceless video Empty for Six Months — Room 13 Part 1" data-ja-aria="フェイスレス動画『半年間、空き部屋だった』— Room 13 Part 1"
                      aria-label="Faceless video Empty for Six Months — Room 13 Part 1">
                 <source src="assets/room13-part1.mp4" type="video/mp4" />
                 <track kind="captions" src="assets/room13-part1.id.vtt" srclang="id" label="Bahasa Indonesia" />
                 <track kind="captions" src="assets/room13-part1.en.vtt" srclang="en" label="English" />
+                <track kind="captions" src="assets/room13-part1.ja.vtt" srclang="ja" label="日本語" />
               </video>
               <p class="video-meta">ROOM 13 · PART 1 · 0:57 · 9:16</p>
               <details class="transcript">
@@ -1390,7 +1701,7 @@
                 <div class="transcript-body">
                   <p data-id-text="Kamar ini kosong enam bulan. Malam ini, aku yang menempatinya. Namaku Sisca. Delapan belas jam dari Jakarta demi beasiswa perawat. Kos dekat kampus terlalu mahal. Uangku tidak cukup untuk memilih. Pak Sularso cuma berpesan satu hal: gerbang dikunci jam sembilan." data-en-text="This room sat empty for six months. Tonight, I'm the one moving in. My name is Sisca. Eighteen hours from Jakarta for a nursing scholarship. Boarding houses near campus are too expensive. I don't have enough money to be picky. Pak Sularso left me just one message: the gate is locked at nine." data-ja-text="この部屋は半年間、空き部屋だった。今夜、入るのは私。私の名前はシスカ。看護の奨学金のためにジャカルタから18時間。大学近くの寮は高すぎる。選り好みできるお金はない。スラルソさんが残した言葉は一つだけ。門は9時に閉まる。">This room sat empty for six months. Tonight, I'm the one moving in. My name is Sisca. Eighteen hours from Jakarta for a nursing scholarship. Boarding houses near campus are too expensive. I don't have enough money to be picky. Pak Sularso left me just one message: the gate is locked at nine.</p>
                   <p data-id-text="Di warung, Pak Harjo memberiku nomornya. Pesanan hanya dari nomor ini. Bukan yang lain. Pulang, lampu lorong berkedip sekali. Aku tidak mengomentarinya. Saat aku makan, motor berhenti di depan gerbang. Mesinnya mati. Lama. Lalu pergi. Besok hari pertama kuliah. Aku kira ini awal yang baik." data-en-text="At the stall, Pak Harjo gave me his number. Orders only from this number. No other. Coming home, the corridor light flickered once. I didn't comment on it. While I was eating, a motorcycle stopped in front of the gate. Its engine died. A long time. Then it left. Tomorrow is my first day of classes. I thought this was a good beginning." data-ja-text="屋台でハルジョさんは番号を教えてくれた。注文はこの番号からだけ。他からはだめ。帰り道、廊下の明かりが一度瞬いた。私は何も言わなかった。食事中、バイクが門の前で止まった。エンジンが止まった。長い間。そして去っていった。明日は授業の初日。これが良い始まりだと思っていた。">At the stall, Pak Harjo gave me his number. Orders only from this number. No other. Coming home, the corridor light flickered once. I didn't comment on it. While I was eating, a motorcycle stopped in front of the gate. Its engine died. A long time. Then it left. Tomorrow is my first day of classes. I thought this was a good beginning.</p>
-                  <p data-id-text="Transkrip dari caption bawaan video; caption ID/EN juga tersedia lewat tombol CC pada pemutar." data-en-text="Transcript from the video's burned-in captions; ID/EN captions are also available via the player's CC button." data-ja-text="動画に焼き込まれた字幕からの文字起こしです。ID/EN字幕はプレーヤーのCCボタンからも利用できます。">Transcript from the video's burned-in captions; ID/EN captions are also available via the player's CC button.</p>
+                  <p data-id-text="Transkrip dari caption bawaan video; caption ID/EN/JP juga tersedia lewat tombol CC pada pemutar." data-en-text="Transcript from the video's burned-in captions; ID/EN/JP captions are also available via the player's CC button." data-ja-text="動画に焼き込まれた字幕からの文字起こしです。ID/EN/JP字幕はプレーヤーのCCボタンからも利用できます。">Transcript from the video's burned-in captions; ID/EN/JP captions are also available via the player's CC button.</p>
                 </div>
               </details>
             </div>
@@ -1402,7 +1713,9 @@
                 <span class="row-tag"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-file-text"></use></svg><span data-id-text="NASKAH" data-en-text="SCRIPT" data-ja-text="脚本">SCRIPT</span></span>
                 <h3 data-id-text="Faded Within: Room 13 — Naskah v2" data-en-text="Faded Within: Room 13 — Script v2" data-ja-text="Faded Within: Room 13 — 脚本v2">Faded Within: Room 13 — Script v2</h3>
                 <span class="row-status" data-id-text="Naskah fondasi resmi" data-en-text="Official foundation script" data-ja-text="公式基礎脚本">Official foundation script</span>
+                <button type="button" class="btn btn-ghost btn-small share-btn" data-share="script" data-id-aria="Bagikan tautan naskah Room 13" data-en-aria="Share a link to the Room 13 script" data-ja-aria="Room 13脚本のリンクを共有" aria-label="Share a link to the Room 13 script"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-share"></use></svg><span data-id-text="Bagikan" data-en-text="Share" data-ja-text="共有">Share</span></button>
               </div>
+              <p class="work-meta" data-id-text="Naskah revisi v2 · berbahasa Indonesia · target Unity low-poly/retro" data-en-text="Revised script v2 · in Indonesian · targeted for low-poly/retro Unity" data-ja-text="改訂稿v2 · インドネシア語 · ローポリ／レトロUnityを想定">Revised script v2 · in Indonesian · targeted for low-poly/retro Unity</p>
               <div class="script-sheet">
                 <span class="sheet-id" data-id-text="HMT-秘密 / NASKAH REVISI V2" data-en-text="HMT-秘密 / REVISED SCRIPT V2" data-ja-text="HMT-秘密 / 改訂稿 V2">HMT-秘密 / REVISED SCRIPT V2</span>
                 <p data-id-text="Sisca, mahasiswi keperawatan penerima beasiswa dari Jakarta, merantau dan terpaksa tinggal di Kamar 13 — kamar kos putri yang kosong enam bulan. Horor psikologis kriminal tentang teror dan kewaspadaan: ancamannya manusia, bukan supranatural." data-en-text="Sisca, a scholarship nursing student from Jakarta, moves away from home and has to live in Room 13 — a boarding-house room that sat empty for six months. A psychological crime horror about terror and vigilance: the threat is human, not supernatural." data-ja-text="奨学金を受けるジャカルタ出身の看護学生シスカは、故郷を離れ、半年間空き部屋だった女子寮の13号室で暮らすことになる。恐怖と警戒を描く心理犯罪ホラーであり、脅威は超自然ではなく人間である。">Sisca, a scholarship nursing student from Jakarta, moves away from home and has to live in Room 13 — a boarding-house room that sat empty for six months. A psychological crime horror about terror and vigilance: the threat is human, not supernatural.</p>
@@ -1425,7 +1738,9 @@
                 <span class="row-tag"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-music"></use></svg><span data-id-text="MUSIK" data-en-text="MUSIC" data-ja-text="音楽">MUSIC</span></span>
                 <h3 data-id-text="Preview track FL Studio" data-en-text="FL Studio track preview" data-ja-text="FL Studioトラックのプレビュー">FL Studio track preview</h3>
                 <span class="row-status pending" data-id-text="Menyusul" data-en-text="Coming soon" data-ja-text="近日公開">Coming soon</span>
+                <button type="button" class="btn btn-ghost btn-small share-btn" data-share="music" data-id-aria="Bagikan tautan slot musik" data-en-aria="Share a link to the music slot" data-ja-aria="音楽スロットのリンクを共有" aria-label="Share a link to the music slot"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-share"></use></svg><span data-id-text="Bagikan" data-en-text="Share" data-ja-text="共有">Share</span></button>
               </div>
+              <p class="work-meta" data-id-text="FL Studio 2025 · preview track menunggu ekspor file asli" data-en-text="FL Studio 2025 · track preview waiting on the real file export" data-ja-text="FL Studio 2025 · トラックプレビューは実際のファイルの書き出し待ち">FL Studio 2025 · track preview waiting on the real file export</p>
               <div class="waveform-wrap">
                 <div class="waveform" data-waveform role="img" data-id-aria="Motif waveform statis — belum ada audio yang bisa diputar" data-en-aria="Static waveform motif — no audio to play yet" data-ja-aria="静的な波形モチーフ — まだ再生できる音声はありません" aria-label="Static waveform motif — no audio to play yet"></div>
                 <span class="wave-label" data-id-text="Motif visual · belum bisa diputar" data-en-text="Visual motif · not playable yet" data-ja-text="視覚モチーフ · まだ再生できません">Visual motif · not playable yet</span>
@@ -1485,14 +1800,56 @@
       <span data-id-text="Game · Musik · Cerita" data-en-text="Games · Music · Stories" data-ja-text="ゲーム · 音楽 · 物語">Games · Music · Stories</span>
       <span class="foot-credit">Made with <span class="foot-heart" aria-hidden="true">♥</span><span class="visually-hidden">love</span> by Himitsu &amp; Shiro (Muse)</span>
       <span class="spacer"></span>
-      <span class="mono" data-foot-lang>Active language: English</span>
+      <span class="mono" data-foot-lang>Reading in English</span>
       <span>© <span data-year>2026</span> Himitsu</span>
       <a class="foot-top" href="#top"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-arrow-up"></use></svg><span data-id-text="Kembali ke atas" data-en-text="Back to top" data-ja-text="トップへ戻る">Back to top</span></a>
     </footer>
 
+    <dialog class="hmt-dialog lightbox" id="lightbox" aria-labelledby="lightbox-cap">
+      <figure class="lightbox-figure">
+        <img id="lightbox-img" alt="" />
+        <figcaption class="lightbox-bar">
+          <span class="lightbox-cap" id="lightbox-cap"></span>
+          <span class="lightbox-count" id="lightbox-count" aria-hidden="true"></span>
+          <button type="button" class="btn btn-ghost btn-small" data-lightbox-prev data-id-aria="Screenshot sebelumnya" data-en-aria="Previous screenshot" data-ja-aria="前のスクリーンショット" aria-label="Previous screenshot"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-chevron-left"></use></svg></button>
+          <button type="button" class="btn btn-ghost btn-small" data-lightbox-next data-id-aria="Screenshot berikutnya" data-en-aria="Next screenshot" data-ja-aria="次のスクリーンショット" aria-label="Next screenshot"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></button>
+          <button type="button" class="btn btn-primary btn-small" data-lightbox-close><svg class="icon icon-sm icon-close" aria-hidden="true"><use href="#icon-x"></use></svg><span data-id-text="Tutup" data-en-text="Close" data-ja-text="閉じる">Close</span></button>
+        </figcaption>
+      </figure>
+    </dialog>
+
+    <dialog class="hmt-dialog" id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+      <div class="dialog-body">
+        <h3 id="confirm-title" data-id-text="Muat ulang game?" data-en-text="Reload the game?" data-ja-text="ゲームを再読み込みしますか？">Reload the game?</h3>
+        <p id="confirm-text" data-id-text="Game sedang berjalan. Memuat ulang akan membuang progres sesi ini dan memulai lagi dari layar judul." data-en-text="The game is running. Reloading will discard this session's progress and start again from the title screen." data-ja-text="ゲームが実行中です。再読み込みすると、このセッションの進行状況は失われ、タイトル画面からやり直しになります。">The game is running. Reloading will discard this session's progress and start again from the title screen.</p>
+        <div class="dialog-actions">
+          <button type="button" class="btn btn-ghost" data-confirm-cancel data-id-text="Batal" data-en-text="Cancel" data-ja-text="キャンセル">Cancel</button>
+          <button type="button" class="btn btn-primary" data-confirm-ok data-id-text="Ya, muat ulang" data-en-text="Yes, reload" data-ja-text="はい、再読み込み">Yes, reload</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="hmt-dialog" id="secret-dialog" aria-labelledby="secret-title">
+      <div class="dialog-body">
+        <div class="secret-kanji" aria-hidden="true">秘密</div>
+        <h3 id="secret-title" data-id-text="Arsip kecil, kamar 13" data-en-text="A small archive, room 13" data-ja-text="小さなアーカイブ、13号室">A small archive, room 13</h3>
+        <p data-id-text="Kamu mengetuk 秘密 tiga belas kali, jadi pintu ini terbuka. Tidak ada spoiler di sini — hanya terima kasih sudah mampir, memainkan prototipenya, dan membaca sampai sejauh ini. Sisanya tetap rahasia, untuk sekarang." data-en-text="You tapped 秘密 thirteen times, so this door opened. No spoilers in here — just thanks for stopping by, playing the prototypes, and reading this far. The rest stays secret, for now." data-ja-text="秘密を13回タップしたので、この扉が開きました。ここにネタバレはありません。立ち寄って、プロトタイプを遊んで、ここまで読んでくれてありがとう。残りは今のところ秘密です。">You tapped 秘密 thirteen times, so this door opened. No spoilers in here — just thanks for stopping by, playing the prototypes, and reading this far. The rest stays secret, for now.</p>
+        <div class="dialog-actions">
+          <button type="button" class="btn btn-primary" data-secret-close data-id-text="Tutup pintunya" data-en-text="Close the door" data-ja-text="扉を閉じる">Close the door</button>
+        </div>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <button type="button" class="game-reminder" id="game-reminder" hidden>
+      <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-gamepad-2"></use></svg>
+      <span data-id-text="Game masih berjalan — kembali" data-en-text="Game still running — back to it" data-ja-text="ゲームは実行中です — 戻る">Game still running — back to it</span>
+    </button>
+
     <script>
       (function () {
-        var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var reduceMotion = document.documentElement.getAttribute("data-motion") === "reduce";
+        function motionReduced() { return reduceMotion; }
         var main = document.querySelector("main");
         var langAttr = document.documentElement.getAttribute("data-lang");
         var currentLang = (langAttr === "en" || langAttr === "ja") ? langAttr : "id";
@@ -1529,6 +1886,8 @@
         function setTheme(theme, persist) {
           document.documentElement.setAttribute("data-theme", theme);
           document.documentElement.style.colorScheme = theme;
+          var themeMeta = document.getElementById("theme-color-meta");
+          if (themeMeta) themeMeta.setAttribute("content", theme === "dark" ? "#000000" : "#ffffff");
           if (persist) { themeChosen = true; store("himitsu:theme", theme); }
           syncThemeToggle();
         }
@@ -1541,6 +1900,35 @@
             if (!themeChosen) setTheme(event.matches ? "dark" : "light", false);
           };
           if (systemTheme.addEventListener) systemTheme.addEventListener("change", onSystemTheme);
+        }
+
+        /* ---------- Toggle manual kurangi animasi ---------- */
+        var motionToggle = document.querySelector("[data-motion-toggle]");
+        function syncMotionToggle() {
+          if (!motionToggle) return;
+          motionToggle.setAttribute("aria-pressed", reduceMotion ? "true" : "false");
+          var label = currentLang === "ja"
+            ? (reduceMotion ? "アニメーションを有効にする" : "アニメーションを減らす")
+            : currentLang === "en"
+            ? (reduceMotion ? "Enable animation" : "Reduce animation")
+            : (reduceMotion ? "Aktifkan animasi" : "Kurangi animasi");
+          motionToggle.setAttribute("aria-label", label);
+          motionToggle.setAttribute("title", label);
+        }
+        if (motionToggle) {
+          motionToggle.addEventListener("click", function () {
+            reduceMotion = !reduceMotion;
+            document.documentElement.setAttribute("data-motion", reduceMotion ? "reduce" : "full");
+            store("himitsu:motion", reduceMotion ? "reduce" : "full");
+            if (reduceMotion) {
+              document.querySelectorAll("[data-reveal], .archive-index").forEach(function (el) { el.classList.add("in"); });
+              var h = document.querySelector("h1");
+              if (h) h.classList.remove("blitzing");
+              var bk = document.querySelector(".brand .kanji");
+              if (bk) { bk.textContent = "秘密"; bk.classList.remove("decoding"); }
+            }
+            syncMotionToggle();
+          });
         }
 
         /* ---------- Bahasa ID/EN + WhatsApp kontekstual ---------- */
@@ -1575,6 +1963,14 @@
             labelId: "Kirim feedback playtest Faded Within via WhatsApp",
             labelJa: "Faded Withinのプレイテスト感想をWhatsAppで送る"
           },
+          room13route: {
+            en: "Hi Himitsu, I followed the 5-minute Room 13 Day 0 playtest route (Pak Sularso → Room 13 → the stall → instant noodles).\n\nControls: \nObjective clarity: \nTension: \nMost confusing part: ",
+            id: "Halo Himitsu, saya mengikuti rute playtest 5 menit Room 13 Day 0 (Pak Sularso → Kamar 13 → warung → mie instan).\n\nKontrol: \nKejelasan objektif: \nRasa tegang: \nBagian paling membingungkan: ",
+            ja: "こんにちは、Himitsuさん。Room 13 Day 0の5分プレイテストルート（スラルソさん → 13号室 → 屋台 → インスタント麺）を進めました。\n\n操作感：\n目標の分かりやすさ：\n緊張感：\n一番分かりにくかった点：",
+            labelEn: "Send Room 13 playtest-route feedback on WhatsApp",
+            labelId: "Kirim feedback rute playtest Room 13 via WhatsApp",
+            labelJa: "Room 13プレイテストルートの感想をWhatsAppで送る"
+          },
           restaurant: {
             en: "Hi Himitsu, I tried the Restaurant Playtest and would like to share playtest feedback.",
             id: "Halo Himitsu, saya sudah mencoba Restaurant Playtest dan ingin mengirim feedback playtest.",
@@ -1588,17 +1984,17 @@
           en: {
             title: "Himitsu 秘密 — Games, Music & Stories",
             desc: "Himitsu 秘密 — playable game prototypes, music, scripts, and faceless video from one quiet workbench in Indonesia.",
-            footLang: "Active language: English"
+            footLang: "Reading in English", locale: "en_US"
           },
           id: {
             title: "Himitsu 秘密 — Game, Musik & Cerita",
             desc: "Himitsu 秘密 — prototipe game yang bisa dimainkan, musik, naskah, dan video faceless dari satu meja kerja yang tenang di Indonesia.",
-            footLang: "Bahasa aktif: Indonesia"
+            footLang: "Dibaca dalam Bahasa Indonesia", locale: "id_ID"
           },
           ja: {
             title: "Himitsu 秘密 — ゲーム、音楽、物語",
             desc: "Himitsu 秘密 — プレイ可能なゲームのプロトタイプ、音楽、脚本、フェイスレス動画。インドネシアの静かな作業机から。",
-            footLang: "現在の言語：日本語"
+            footLang: "日本語で表示中", locale: "ja_JP"
           }
         };
         function setMeta(selector, attr, value) {
@@ -1614,7 +2010,7 @@
             }
             if (!anyShowing) return;
             for (var j = 0; j < tracks.length; j++) {
-              tracks[j].mode = tracks[j].language === (currentLang === "ja" ? "en" : currentLang) ? "showing" : "disabled";
+              tracks[j].mode = tracks[j].language === currentLang ? "showing" : "disabled";
             }
           });
         }
@@ -1635,10 +2031,11 @@
           });
           var blitzLine = document.querySelector("h1 .line-1");
           if (blitzLine) blitzLine.setAttribute("data-blitz", blitzLine.textContent);
-          var hlLine = document.querySelector("h1 .hl");
-          if (blitzLine && hlLine) {
-            blitzLine.parentElement.setAttribute("aria-label", blitzLine.textContent + " " + hlLine.textContent);
-          }
+          document.querySelectorAll("[data-gallery-item]").forEach(function (item) {
+            var cap = item.getAttribute("data-" + lang + "-cap") || item.getAttribute("data-en-cap");
+            var suffix = lang === "ja" ? "（拡大）" : lang === "en" ? " (enlarge)" : " (perbesar)";
+            if (cap) item.setAttribute("aria-label", cap + suffix);
+          });
           document.querySelectorAll("[data-id-alt]").forEach(function (node) {
             var alt = node.getAttribute("data-" + lang + "-alt");
             if (alt === null) alt = node.getAttribute("data-en-alt");
@@ -1665,7 +2062,16 @@
           setMeta('meta[name="twitter:description"]', "content", META[lang].desc);
           var footLang = document.querySelector("[data-foot-lang]");
           if (footLang) footLang.textContent = META[lang].footLang;
+          setMeta('meta[property="og:locale"]', "content", META[lang].locale);
+          if (persist) {
+            try {
+              var params = new URLSearchParams(window.location.search);
+              params.set("lang", lang === "ja" ? "jp" : lang);
+              window.history.replaceState(null, "", window.location.pathname + "?" + params.toString() + window.location.hash);
+            } catch (e) {}
+          }
           syncVideoTracks();
+          syncMotionToggle();
           syncLangThumb();
           window.requestAnimationFrame(syncLangThumb);
           syncThemeToggle();
@@ -1691,6 +2097,7 @@
 
         /* ---------- Reveal hemat (IntersectionObserver) ---------- */
         var revealEls = document.querySelectorAll("[data-reveal], .archive-index");
+        function revealAll() { revealEls.forEach(function (el) { el.classList.add("in"); }); }
         if ("IntersectionObserver" in window && !reduceMotion) {
           var revealIO = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
@@ -1699,10 +2106,26 @@
                 revealIO.unobserve(entry.target);
               }
             });
-          }, { threshold: 0.1, rootMargin: "0px 0px -6% 0px" });
+          }, { threshold: 0.01, rootMargin: "0px 0px 12% 0px" });
           revealEls.forEach(function (el) { revealIO.observe(el); });
+          /* Failsafe: apa pun yang terjadi, tidak ada konten/kontrol yang
+             tertinggal tak terlihat (IO gagal, screenshot full-page, lompat hash). */
+          window.setTimeout(revealAll, 2500);
         } else {
-          revealEls.forEach(function (el) { el.classList.add("in"); });
+          revealAll();
+        }
+        window.addEventListener("beforeprint", revealAll);
+        if (window.location.hash && window.location.hash.length > 1) {
+          var hashTarget = null;
+          try { hashTarget = document.querySelector(window.location.hash); } catch (e) {}
+          if (hashTarget) {
+            var node = hashTarget;
+            while (node && node !== document.body) {
+              if (node.hasAttribute && node.hasAttribute("data-reveal")) node.classList.add("in");
+              node = node.parentElement;
+            }
+            if (hashTarget.hasAttribute("data-reveal")) hashTarget.classList.add("in");
+          }
         }
 
         /* ---------- Navigasi aktif + progres baca + header menyusut ---------- */
@@ -1737,7 +2160,7 @@
                 a.classList.toggle("active", isActive);
                 if (isActive && attr === "data-index" && window.innerWidth <= 860) {
                   var bar = a.parentElement;
-                  var delta = a.getBoundingClientRect().left - bar.getBoundingClientRect().left - 16;
+                  var delta = a.getBoundingClientRect().left - bar.getBoundingClientRect().left - 40;
                   bar.scrollTo({ left: bar.scrollLeft + delta, behavior: reduceMotion ? "auto" : "smooth" });
                 }
               });
@@ -1755,6 +2178,54 @@
         var mediaStops = [];
         function stopOtherMedia(exceptId) {
           mediaStops.forEach(function (stop) { stop(exceptId); });
+        }
+
+        /* ---------- Konfirmasi sebelum Reload membuang progres ---------- */
+        var confirmDialog = document.getElementById("confirm-dialog");
+        var pendingReload = null;
+        function askReload(onConfirm) {
+          if (!confirmDialog || typeof confirmDialog.showModal !== "function") { onConfirm(); return; }
+          pendingReload = onConfirm;
+          confirmDialog.showModal();
+          var cancel = confirmDialog.querySelector("[data-confirm-cancel]");
+          if (cancel) cancel.focus();
+        }
+        if (confirmDialog) {
+          confirmDialog.querySelector("[data-confirm-cancel]").addEventListener("click", function () {
+            pendingReload = null;
+            confirmDialog.close();
+          });
+          confirmDialog.querySelector("[data-confirm-ok]").addEventListener("click", function () {
+            var fn = pendingReload;
+            pendingReload = null;
+            confirmDialog.close();
+            if (fn) fn();
+          });
+          confirmDialog.addEventListener("close", function () { pendingReload = null; });
+        }
+
+        /* Pengingat: game berjalan tapi stage di luar layar */
+        var gameReminder = document.getElementById("game-reminder");
+        var offscreenGames = {};
+        function syncGameReminder() {
+          if (!gameReminder) return;
+          var ids = Object.keys(offscreenGames).filter(function (k) { return offscreenGames[k]; });
+          if (ids.length) {
+            gameReminder.hidden = false;
+            window.requestAnimationFrame(function () { gameReminder.classList.add("show"); });
+            gameReminder.setAttribute("data-target", ids[0]);
+          } else {
+            gameReminder.classList.remove("show");
+            window.setTimeout(function () {
+              if (!gameReminder.classList.contains("show")) gameReminder.hidden = true;
+            }, 240);
+          }
+        }
+        if (gameReminder) {
+          gameReminder.addEventListener("click", function () {
+            var stage = document.querySelector('[data-game="' + gameReminder.getAttribute("data-target") + '"]');
+            if (stage) stage.scrollIntoView({ behavior: motionReduced() ? "auto" : "smooth", block: "center" });
+          });
         }
 
         /* ---------- Bingkai game playable ----------
@@ -1913,6 +2384,8 @@
             poster.hidden = false;
             reloadBtn.hidden = true;
             closeBtn.hidden = true;
+            offscreenGames[gameId] = false;
+            syncGameReminder();
             if (reason === "other") {
               setStatus("Dihentikan — media lain diputar. Tekan Mainkan untuk lanjut lagi.",
                         "Stopped — other media is playing. Press Play to continue.",
@@ -1927,7 +2400,19 @@
           }
 
           playBtn.addEventListener("click", function () { load({ focusFrame: true }); });
-          reloadBtn.addEventListener("click", function () { load({ focusFrame: false }); });
+          reloadBtn.addEventListener("click", function () {
+            if (frame) askReload(function () { load({ focusFrame: false }); });
+            else load({ focusFrame: false });
+          });
+          if ("IntersectionObserver" in window) {
+            var stageIO = new IntersectionObserver(function (entries) {
+              entries.forEach(function (entry) {
+                offscreenGames[gameId] = !!frame && !entry.isIntersecting;
+                syncGameReminder();
+              });
+            }, { threshold: 0.08 });
+            stageIO.observe(stage);
+          }
           closeBtn.addEventListener("click", function () { closeGame("manual"); });
           stage.querySelector("[data-fullscreen]").addEventListener("click", function () {
             function fullscreenFailed() {
@@ -1964,7 +2449,7 @@
           var stage = document.querySelector('[data-game="room13"]');
           if (!stage || stage.getAttribute("data-state") !== "idle") return;
           var btn = stage.querySelector("[data-play]");
-          if (!btn || reduceMotion) return;
+          if (!btn || motionReduced()) return;
           btn.classList.remove("pulse");
           void btn.offsetWidth;
           btn.classList.add("pulse");
@@ -1998,7 +2483,7 @@
         var headline = document.querySelector("h1");
         var lastBlitz = 0;
         function blitz() {
-          if (reduceMotion || !headline || document.hidden) return;
+          if (motionReduced() || !headline || document.hidden) return;
           var now = Date.now();
           if (now - lastBlitz < 1400) return;
           lastBlitz = now;
@@ -2009,7 +2494,6 @@
         }
         if (headline && finePointer) headline.addEventListener("pointerenter", blitz);
         window.setTimeout(blitz, 1900 + introDelay);
-        window.setInterval(function () { if (heroVisible) blitz(); }, 6800);
         document.querySelectorAll("[data-lang]").forEach(function (b) {
           b.addEventListener("click", function () { window.setTimeout(blitz, 220); });
         });
@@ -2027,14 +2511,14 @@
               if (entry.target === heroEl) heroVisible = entry.isIntersecting;
             });
           }, { threshold: 0.04 });
-          [heroEl, document.querySelector(".waveform-wrap"), document.querySelector(".script-sheet")]
+          [heroEl, document.querySelector(".script-sheet")]
             .forEach(function (el) { if (el) liveIO.observe(el); });
         } else {
           if (heroEl) heroEl.classList.add("is-live");
         }
 
         /* Parallax pointer halus (lerp via rAF, berhenti saat diam) */
-        if (heroEl && finePointer && !reduceMotion) {
+        if (heroEl && finePointer) {
           var targetX = 0, targetY = 0, curX = 0, curY = 0, parallaxRaf = null;
           function parallaxStep() {
             curX += (targetX - curX) * 0.07;
@@ -2046,7 +2530,7 @@
             } else { parallaxRaf = null; }
           }
           heroEl.addEventListener("pointermove", function (event) {
-            if (!heroVisible || document.hidden) return;
+            if (!heroVisible || document.hidden || motionReduced()) return;
             var rect = heroEl.getBoundingClientRect();
             targetX = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
             targetY = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
@@ -2060,8 +2544,9 @@
 
         /* Tilt 3D + glare kartu Secret archive mengikuti pointer */
         var sheetEl = document.querySelector(".sheet");
-        if (sheetEl && finePointer && !reduceMotion) {
+        if (sheetEl && finePointer) {
           sheetEl.addEventListener("pointermove", function (event) {
+            if (motionReduced()) return;
             var rect = sheetEl.getBoundingClientRect();
             var px = (event.clientX - rect.left) / rect.width;
             var py = (event.clientY - rect.top) / rect.height;
@@ -2081,7 +2566,7 @@
 
         /* Entrance headline selesai -> kunci keadaan akhir */
         if (headline) {
-          window.setTimeout(function () { headline.classList.add("entered"); }, reduceMotion ? 60 : 1350 + introDelay);
+          window.setTimeout(function () { headline.classList.add("entered"); }, motionReduced() ? 60 : 1350 + introDelay);
         }
 
         /* Decode matrix B/W: kanji logo beracak lalu mengunci jadi 秘密 */
@@ -2089,7 +2574,7 @@
         var brandLink = document.querySelector(".brand");
         var decodeTimer = null;
         function decodeKanji() {
-          if (reduceMotion || !brandKanji || decodeTimer || document.hidden) return;
+          if (motionReduced() || !brandKanji || decodeTimer || document.hidden) return;
           var pool = "秘密作品技能";
           var target = "秘密";
           var frame = 0;
@@ -2116,7 +2601,6 @@
           brandLink.addEventListener("focus", decodeKanji);
         }
         window.setTimeout(decodeKanji, 1100 + introDelay);
-        window.setInterval(decodeKanji, 9500);
 
         /* ---------- Preloader intro: decode 秘密, tirai terbelah ---------- */
         (function runIntro() {
@@ -2126,7 +2610,7 @@
           var preKanji = pre.querySelector(".pre-kanji");
           var finished = false;
           document.body.style.overflow = "hidden";
-          if (preKanji && !reduceMotion) {
+          if (preKanji && !motionReduced()) {
             var pool = "秘密作品技能修理";
             var target = "秘密";
             var frame = 0;
@@ -2164,7 +2648,133 @@
             }
           });
           window.setTimeout(finishIntro, 1050);
+          window.setTimeout(function () {
+            document.body.style.overflow = "";
+            document.documentElement.classList.remove("preloading");
+            if (pre.parentNode) pre.remove();
+          }, 2600);
         })();
+
+        /* ---------- Toast ---------- */
+        var toast = document.getElementById("toast");
+        var toastTimer = null;
+        function showToast(msg) {
+          if (!toast) return;
+          toast.textContent = msg;
+          toast.classList.add("show");
+          if (toastTimer) window.clearTimeout(toastTimer);
+          toastTimer = window.setTimeout(function () { toast.classList.remove("show"); }, 2600);
+        }
+
+        /* ---------- Share / salin tautan per karya ---------- */
+        var SHARE_TITLES = {
+          room13: "Faded Within: Room 13 — Himitsu 秘密",
+          restaurant: "Restaurant Playtest — Himitsu 秘密",
+          faceless: "Kosong Enam Bulan — Part 1 — Himitsu 秘密",
+          script: "Faded Within: Room 13 — Script v2 — Himitsu 秘密",
+          music: "FL Studio track preview — Himitsu 秘密"
+        };
+        document.querySelectorAll("[data-share]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var id = btn.getAttribute("data-share");
+            var langParam = currentLang === "ja" ? "jp" : currentLang;
+            var url = "https://himitsu-portfolio.pages.dev/?lang=" + langParam + "#" + id;
+            var title = SHARE_TITLES[id] || "Himitsu 秘密";
+            function copied() {
+              showToast(currentLang === "ja" ? "リンクをコピーしました" : currentLang === "en" ? "Link copied" : "Tautan disalin");
+            }
+            function copyFallback() {
+              var ta = document.createElement("textarea");
+              ta.value = url;
+              ta.setAttribute("readonly", "");
+              ta.style.position = "fixed";
+              ta.style.opacity = "0";
+              document.body.appendChild(ta);
+              ta.select();
+              try { document.execCommand("copy"); copied(); }
+              catch (e) { showToast(url); }
+              ta.remove();
+            }
+            if (navigator.share) {
+              navigator.share({ title: title, url: url }).catch(function (err) {
+                if (!err || err.name !== "AbortError") copyFallback();
+              });
+            } else if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(url).then(copied).catch(copyFallback);
+            } else {
+              copyFallback();
+            }
+          });
+        });
+
+        /* ---------- Lightbox galeri BNW ---------- */
+        var lightbox = document.getElementById("lightbox");
+        if (lightbox && typeof lightbox.showModal === "function") {
+          var lbImg = document.getElementById("lightbox-img");
+          var lbCap = document.getElementById("lightbox-cap");
+          var lbCount = document.getElementById("lightbox-count");
+          var lbItems = [];
+          var lbIndex = 0;
+          var lbReturnFocus = null;
+          function lbShow(i) {
+            lbIndex = (i + lbItems.length) % lbItems.length;
+            var item = lbItems[lbIndex];
+            var cap = item.getAttribute("data-" + currentLang + "-cap") || item.getAttribute("data-en-cap") || "";
+            lbImg.src = item.getAttribute("data-full");
+            lbImg.alt = cap;
+            lbCap.textContent = cap;
+            lbCount.textContent = (lbIndex + 1) + " / " + lbItems.length;
+          }
+          document.querySelectorAll("[data-gallery]").forEach(function (gallery) {
+            var items = Array.prototype.slice.call(gallery.querySelectorAll("[data-gallery-item]"));
+            items.forEach(function (item, idx) {
+              item.addEventListener("click", function () {
+                lbItems = items;
+                lbReturnFocus = item;
+                lbShow(idx);
+                lightbox.showModal();
+                var closeBtn = lightbox.querySelector("[data-lightbox-close]");
+                if (closeBtn) closeBtn.focus();
+              });
+            });
+          });
+          lightbox.querySelector("[data-lightbox-prev]").addEventListener("click", function () { lbShow(lbIndex - 1); });
+          lightbox.querySelector("[data-lightbox-next]").addEventListener("click", function () { lbShow(lbIndex + 1); });
+          lightbox.querySelector("[data-lightbox-close]").addEventListener("click", function () { lightbox.close(); });
+          lightbox.addEventListener("keydown", function (event) {
+            if (event.key === "ArrowLeft") lbShow(lbIndex - 1);
+            else if (event.key === "ArrowRight") lbShow(lbIndex + 1);
+          });
+          lightbox.addEventListener("click", function (event) {
+            if (event.target === lightbox) lightbox.close();
+          });
+          lightbox.addEventListener("close", function () {
+            lbImg.removeAttribute("src");
+            if (lbReturnFocus) lbReturnFocus.focus();
+          });
+        }
+
+        /* ---------- Easter egg: ketuk 秘密 13 kali ---------- */
+        var secretDialog = document.getElementById("secret-dialog");
+        var secretTaps = 0;
+        var secretTimer = null;
+        if (brandLink && secretDialog && typeof secretDialog.showModal === "function") {
+          brandLink.addEventListener("click", function () {
+            secretTaps++;
+            if (secretTimer) window.clearTimeout(secretTimer);
+            secretTimer = window.setTimeout(function () { secretTaps = 0; }, 4000);
+            if (secretTaps >= 13) {
+              secretTaps = 0;
+              secretDialog.showModal();
+              var closeBtn = secretDialog.querySelector("[data-secret-close]");
+              if (closeBtn) closeBtn.focus();
+            }
+          });
+          secretDialog.querySelector("[data-secret-close]").addEventListener("click", function () { secretDialog.close(); });
+          secretDialog.addEventListener("click", function (event) {
+            if (event.target === secretDialog) secretDialog.close();
+          });
+        }
 
         var yearNode = document.querySelector("[data-year]");
         if (yearNode) yearNode.textContent = String(new Date().getFullYear());

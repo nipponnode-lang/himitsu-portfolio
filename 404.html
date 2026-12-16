@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="robots" content="noindex" />
+    <title>Kamar ini kosong — Himitsu 秘密</title>
+    <style>
+      :root { color-scheme: light; --paper:#fff; --ink:#000; --ink-2:rgba(0,0,0,.78); --dot:rgba(0,0,0,.16); --line:rgba(0,0,0,.25); }
+      @media (prefers-color-scheme: dark) {
+        :root { color-scheme: dark; --paper:#000; --ink:#fff; --ink-2:rgba(255,255,255,.82); --dot:rgba(255,255,255,.2); --line:rgba(255,255,255,.3); }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin:0; min-height:100svh; display:grid; place-items:center; padding:24px;
+        background:var(--paper); color:var(--ink);
+        background-image:radial-gradient(circle, var(--dot) 1.2px, transparent 1.7px);
+        background-size:20px 20px;
+        font-family:system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.6;
+      }
+      main { max-width:560px; text-align:center; background:var(--paper); border:1.5px solid var(--ink); border-radius:12px; box-shadow:8px 8px 0 var(--ink); padding:40px 32px; }
+      .kanji { font-size:64px; font-weight:700; line-height:1; letter-spacing:.06em; }
+      h1 { font-size:clamp(1.8rem,6vw,2.6rem); line-height:1.1; margin:16px 0 8px; letter-spacing:-.02em; }
+      p { color:var(--ink-2); margin:0 0 8px; }
+      .mono { font-family:ui-monospace,monospace; font-size:.85rem; }
+      a.btn {
+        display:inline-flex; align-items:center; min-height:48px; padding:0 20px; margin-top:20px;
+        background:var(--ink); color:var(--paper); border:1.5px solid var(--ink); border-radius:8px;
+        font-weight:600; text-decoration:none;
+      }
+      a.btn:hover, a.btn:focus-visible { background:var(--paper); color:var(--ink); box-shadow:4px 4px 0 var(--ink); }
+      :focus-visible { outline:3px solid var(--ink); outline-offset:2px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="kanji" aria-hidden="true">秘密</div>
+      <p class="mono">404 · HMT-秘密</p>
+      <h1>Kamar ini kosong.</h1>
+      <p>Halaman yang kamu cari tidak ada di arsip ini — mungkin sudah pindah, atau memang belum pernah ditempati.</p>
+      <p lang="en">This room is empty. The page you are looking for is not in this archive.</p>
+      <p lang="ja">この部屋は空です。お探しのページはこのアーカイブにはありません。</p>
+      <a class="btn" href="https://himitsu-portfolio.pages.dev/">Kembali ke arsip · Back to the archive · アーカイブへ戻る</a>
+    </main>
+  </body>
+</html>
