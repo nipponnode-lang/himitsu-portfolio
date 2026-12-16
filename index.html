@@ -266,6 +266,12 @@
       .site-nav a:hover { background: var(--paper-3); }
       .site-nav a:active { transform: scale(0.97); }
       .header-controls { justify-self: end; display: flex; align-items: center; gap: var(--space-2); }
+      /* Label baris kontrol + tombol hamburger: hanya hidup di mode mobile
+         (panel menu). Di desktop barisnya transparan (display: contents)
+         sehingga susunan toggle kanan tidak berubah sama sekali. */
+      .control-row { display: contents; }
+      .control-label { display: none; }
+      .menu-toggle { display: none; }
       .site-nav .nav-wa { margin-left: var(--space-2); min-height: var(--control-h-sm); }
       .lang-toggle {
         position: relative; display: inline-flex; align-items: center;
@@ -1015,8 +1021,13 @@
         background-size: 20px 20px;
         transition: transform 620ms var(--ease-out);
       }
-      .pre-panel-top { top: 0; border-bottom: 1.5px solid var(--ink); }
-      .pre-panel-bottom { bottom: 0; border-top: 1.5px solid var(--ink); }
+      /* Sambungan tirai TANPA garis: garis di tengah viewport selalu
+         menabrak blok teks yang terpusat di resolusi berapa pun.
+         Tepi panel baru diberi garis+bayangan saat tirai terbelah. */
+      .pre-panel-top { top: 0; }
+      .pre-panel-bottom { bottom: 0; }
+      #preloader.done .pre-panel-top { box-shadow: 0 1.5px 0 var(--ink), 0 20px 36px rgba(128, 128, 128, 0.35); }
+      #preloader.done .pre-panel-bottom { box-shadow: 0 -1.5px 0 var(--ink), 0 -20px 36px rgba(128, 128, 128, 0.35); }
       #preloader.done .pre-panel-top { transform: translateY(-101%); }
       #preloader.done .pre-panel-bottom { transform: translateY(101%); }
       .pre-inner {
@@ -1038,9 +1049,28 @@
         font-size: clamp(1.5rem, 5vw, 2.2rem); letter-spacing: -0.01em; line-height: 1.1;
         animation: heroRise 680ms var(--ease-out) 440ms backwards;
       }
+      /* Garis pembatas intro: elemen nyata di antara nama dan penjelasan,
+         jaraknya dikunci flex-gap (12px di kedua sisi) di semua resolusi,
+         lebarnya sama persis dengan bar progres di bawahnya. */
+      .pre-rule {
+        width: min(240px, 56vw); height: 1.5px; background: var(--ink);
+        transform-origin: 50% 50%;
+        animation: preRuleIn 640ms var(--ease-out) 560ms backwards;
+      }
+      @keyframes preRuleIn { from { transform: scaleX(0); opacity: 0; } to { transform: scaleX(1); opacity: 1; } }
       .pre-sub {
         font-family: "IBM Plex Mono", "Noto Sans JP", monospace; font-size: 0.84rem; color: var(--ink-2);
+        max-width: 36ch; text-wrap: balance;
         animation: heroRise 680ms var(--ease-out) 680ms backwards;
+      }
+      /* Layar pendek (landscape HP): blok intro dikecilkan proporsional
+         supaya tidak pernah menyentuh tepi atas/bawah. */
+      @media (max-height: 520px) {
+        .pre-inner { gap: var(--space-2); padding-block: var(--space-4); }
+        .pre-kanji { font-size: clamp(38px, 9vh, 56px); }
+        .pre-name { font-size: 1.3rem; }
+        .pre-sub { font-size: 0.8rem; }
+        .pre-bar { margin-top: var(--space-1); }
       }
       .pre-bar {
         width: min(240px, 56vw); height: 3px; margin-top: var(--space-3);
@@ -1202,22 +1232,69 @@
         .work-grid { grid-template-columns: 1fr; }
         .split { grid-template-columns: 1fr; }
       }
+      /* Header mobile/tablet: dua baris presisi.
+         Baris 1: logo Himitsu 秘密 (kiri) + tombol hamburger (kanan).
+         Garis pembatas, lalu baris 2: Arsip · Kemampuan · Perbaikan · WA.
+         Semua toggle (bahasa/animasi/tema) masuk panel hamburger.
+         Tinggi header tetap (tanpa shrink saat scroll) agar layout tidak
+         bergeser: 8 + 44 + 8 + 1 + 3 + 44 + 4 = 112px = --header-h.
+         Jarak 8px di kedua sisi garis pembatas dan 4px di sekeliling
+         tombol WhatsApp, jadi tidak ada elemen yang menyentuh garis. */
       @media (max-width: 1020px) {
-        :root { --header-h: 97px; --index-h: 64px; }
+        :root { --header-h: 112px; --index-h: 64px; }
         .header-inner {
-          grid-template-columns: auto 1fr auto; padding-inline: var(--space-4);
+          grid-template-columns: 1fr auto; padding-inline: var(--space-4);
           row-gap: 0; min-height: 0; padding-block: var(--space-2) 0;
         }
         .brand { grid-column: 1; grid-row: 1; }
-        .header-controls { grid-column: 3; grid-row: 1; }
-        .site-nav {
-          grid-column: 1 / -1; grid-row: 2; justify-content: center; flex-wrap: nowrap;
-          border-top: 1px solid var(--line); margin-top: var(--space-1);
+        .menu-toggle {
+          grid-column: 2; grid-row: 1; justify-self: end;
+          position: relative; width: var(--control-h-sm); height: var(--control-h-sm);
+          display: inline-flex; align-items: center; justify-content: center;
+          border: 1.5px solid var(--line-strong); border-radius: 999px; overflow: hidden;
+          transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease),
+            border-color var(--dur) var(--ease), transform var(--dur-fast) var(--ease);
         }
-        .site-nav a { padding-inline: var(--space-3); min-height: 40px; }
-        .site-nav .nav-wa { min-height: 40px; }
-        .site-header.scrolled .header-inner { padding-block: 4px 0; }
-        .site-header.scrolled .site-nav a { min-height: 36px; font-size: 0.9rem; }
+        .menu-toggle:active { transform: scale(0.94); }
+        .menu-toggle[aria-expanded="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+        .menu-toggle .icon { position: absolute; transition: opacity var(--dur) var(--ease), transform var(--dur-slow) var(--ease-out); }
+        .menu-toggle .icon-menu-close { opacity: 0; transform: rotate(-50deg) scale(0.6); }
+        .menu-toggle[aria-expanded="true"] .icon-menu-open { opacity: 0; transform: rotate(50deg) scale(0.6); }
+        .menu-toggle[aria-expanded="true"] .icon-menu-close { opacity: 1; transform: rotate(0) scale(1); }
+        .site-nav {
+          grid-column: 1 / -1; grid-row: 2; justify-self: stretch;
+          justify-content: center; flex-wrap: nowrap;
+          border-top: 1px solid var(--line); margin-top: var(--space-2);
+          padding-block: 3px var(--space-1);
+        }
+        .site-nav a { padding-inline: var(--space-3); min-height: var(--control-h-sm); }
+        .site-nav .nav-wa { min-height: var(--control-h-sm); }
+        /* Panel menu: melayang di bawah header, sejajar tepi kanan padding */
+        .header-controls {
+          position: absolute; top: calc(100% + var(--space-2)); right: var(--space-4); z-index: 85;
+          width: min(320px, calc(100vw - 2 * var(--space-4)));
+          flex-direction: column; align-items: stretch; gap: 0;
+          padding: var(--space-2);
+          background: var(--paper); border: 1.5px solid var(--ink); border-radius: var(--radius-lg);
+          box-shadow: 6px 6px 0 var(--ink);
+          opacity: 0; visibility: hidden; pointer-events: none;
+          transform: translateY(-8px) scale(0.98); transform-origin: calc(100% - 22px) 0;
+          transition: opacity var(--dur) var(--ease), transform var(--dur-slow) var(--ease-out),
+            visibility var(--dur);
+        }
+        .header-controls.open {
+          opacity: 1; visibility: visible; pointer-events: auto;
+          transform: translateY(0) scale(1);
+        }
+        .control-row {
+          display: flex; align-items: center; justify-content: space-between;
+          gap: var(--space-4); min-height: 56px; padding-inline: var(--space-3);
+        }
+        .control-row + .control-row { border-top: 1px solid var(--line); }
+        .control-label { display: block; font-weight: 600; font-size: 0.95rem; white-space: nowrap; }
+        /* Target sentuh panel selalu ≥44px, tidak ikut aturan shrink lama */
+        .header-controls .lang-toggle button { min-width: 48px; min-height: var(--control-h-sm); padding-inline: var(--space-3); font-size: 0.85rem; }
+        .header-controls .theme-toggle, .header-controls .motion-toggle { width: var(--control-h-sm); height: var(--control-h-sm); }
       }
       @media (max-width: 860px) {
         .archive-index {
@@ -1262,7 +1339,6 @@
         .site-nav a { padding-inline: 6px; font-size: 0.86rem; }
         .site-nav .nav-wa { padding-inline: 0; width: var(--control-h-sm); }
         .site-nav .nav-wa .wa-text { display: none; }
-        .lang-toggle button { min-width: 40px; padding-inline: var(--space-2); }
         .brand { font-size: 1.08rem; }
       }
       @media (max-width: 640px) {
@@ -1273,22 +1349,13 @@
         .dialog-body { padding: var(--space-5); }
         .dialog-actions .btn { flex: 1 1 auto; }
       }
-      @media (max-width: 420px) {
-        .header-inner { padding-inline: 10px; gap: 6px; }
-        .brand { font-size: 0.98rem; gap: 5px; }
-        .header-controls { gap: 5px; }
-        .lang-toggle { padding: 2px; }
-        .lang-toggle button { min-width: 31px; min-height: 38px; padding-inline: 1px; font-size: 0.78rem; }
-        .theme-toggle, .motion-toggle { width: 38px; height: 38px; }
-        .site-nav a { padding-inline: 7px; font-size: 0.84rem; }
-      }
+      /* Logo tidak dikecilkan lagi di lebar kecil: baris 1 hanya berisi
+         logo + hamburger, jadi selalu muat penuh sampai 320px. Yang
+         menyesuaikan hanya baris nav di bawah garis pembatas. */
       @media (max-width: 380px) {
-        .header-inner { padding-inline: var(--space-3); gap: var(--space-2); }
-        .header-controls { gap: 6px; }
-        .lang-toggle button { min-width: 36px; padding-inline: 2px; }
-        .site-nav a { padding-inline: 6px; font-size: 0.84rem; }
-        .site-nav .nav-wa { padding-inline: var(--space-2); }
-        .site-nav .nav-wa .wa-text { display: none; }
+        .site-nav { gap: 2px; }
+        .site-nav a { padding-inline: 5px; font-size: 0.8rem; }
+        .site-nav .nav-wa { margin-left: var(--space-1); }
         .archive-index a { padding-inline: var(--space-3); font-size: 0.86rem; }
         .poster-chip { font-size: 0.7rem; }
       }
@@ -1341,6 +1408,7 @@
       <symbol id="icon-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></symbol>
       <symbol id="icon-maximize" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3"></path><path d="M21 8V5a2 2 0 0 0-2-2h-3"></path><path d="M3 16v3a2 2 0 0 0 2 2h3"></path><path d="M16 21h3a2 2 0 0 0 2-2v-3"></path></symbol>
       <symbol id="icon-x" viewBox="0 0 24 24"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></symbol>
+      <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 6h16"></path><path d="M4 12h16"></path><path d="M4 18h16"></path></symbol>
       <symbol id="icon-external-link" viewBox="0 0 24 24"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></symbol>
       <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></symbol>
       <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></symbol>
@@ -1370,6 +1438,7 @@
       <div class="pre-inner">
         <div class="pre-kanji">秘密</div>
         <div class="pre-name">Himitsu</div>
+        <div class="pre-rule" aria-hidden="true"></div>
         <div class="pre-sub" data-id-text="Membuka arsip rahasia" data-en-text="Opening the secret archive" data-ja-text="秘密のアーカイブを開いています">Opening the secret archive</div>
         <div class="pre-bar"><span></span></div>
       </div>
@@ -1387,22 +1456,36 @@
             <svg class="icon icon-sm icon-chat" aria-hidden="true"><use href="#icon-message-circle"></use></svg><span class="wa-text" data-id-text="Chat WhatsApp" data-en-text="Chat on WhatsApp" data-ja-text="WhatsAppでチャット">Chat on WhatsApp</span>
           </a>
         </nav>
-        <div class="header-controls">
-          <div class="lang-toggle" role="group" aria-label="Bahasa / Language / 言語">
-            <span class="lang-thumb" aria-hidden="true"></span>
-            <button type="button" data-lang="id" aria-pressed="false" aria-label="Bahasa Indonesia">ID</button>
-            <button type="button" data-lang="en" aria-pressed="true" aria-label="English">EN</button>
-            <button type="button" data-lang="ja" aria-pressed="false" aria-label="日本語">JP</button>
+        <div class="header-controls" id="header-controls">
+          <div class="control-row">
+            <span class="control-label" data-id-text="Bahasa" data-en-text="Language" data-ja-text="言語">Language</span>
+            <div class="lang-toggle" role="group" aria-label="Bahasa / Language / 言語">
+              <span class="lang-thumb" aria-hidden="true"></span>
+              <button type="button" data-lang="id" aria-pressed="false" aria-label="Bahasa Indonesia">ID</button>
+              <button type="button" data-lang="en" aria-pressed="true" aria-label="English">EN</button>
+              <button type="button" data-lang="ja" aria-pressed="false" aria-label="日本語">JP</button>
+            </div>
           </div>
-          <button type="button" class="theme-toggle motion-toggle" data-motion-toggle aria-pressed="false" aria-label="Reduce animation" title="Reduce animation">
-            <svg class="icon icon-motion-on" aria-hidden="true"><use href="#icon-motion-on"></use></svg>
-            <svg class="icon icon-motion-off" aria-hidden="true"><use href="#icon-motion-off"></use></svg>
-          </button>
-          <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode" title="Dark mode">
-            <svg class="icon icon-moon" aria-hidden="true"><use href="#icon-moon"></use></svg>
-            <svg class="icon icon-sun" aria-hidden="true"><use href="#icon-sun"></use></svg>
-          </button>
+          <div class="control-row">
+            <span class="control-label" data-id-text="Animasi" data-en-text="Animation" data-ja-text="アニメーション">Animation</span>
+            <button type="button" class="theme-toggle motion-toggle" data-motion-toggle aria-pressed="false" aria-label="Reduce animation" title="Reduce animation">
+              <svg class="icon icon-motion-on" aria-hidden="true"><use href="#icon-motion-on"></use></svg>
+              <svg class="icon icon-motion-off" aria-hidden="true"><use href="#icon-motion-off"></use></svg>
+            </button>
+          </div>
+          <div class="control-row">
+            <span class="control-label" data-id-text="Tema" data-en-text="Theme" data-ja-text="テーマ">Theme</span>
+            <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode" title="Dark mode">
+              <svg class="icon icon-moon" aria-hidden="true"><use href="#icon-moon"></use></svg>
+              <svg class="icon icon-sun" aria-hidden="true"><use href="#icon-sun"></use></svg>
+            </button>
+          </div>
         </div>
+        <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="header-controls"
+                data-id-aria="Menu bahasa, animasi, dan tema" data-en-aria="Language, animation and theme menu" data-ja-aria="言語・アニメーション・テーマのメニュー" aria-label="Language, animation and theme menu">
+          <svg class="icon icon-menu-open" aria-hidden="true"><use href="#icon-menu"></use></svg>
+          <svg class="icon icon-menu-close" aria-hidden="true"><use href="#icon-x"></use></svg>
+        </button>
       </div>
     </header>
 
@@ -2086,6 +2169,38 @@
         document.querySelectorAll("[data-lang]").forEach(function (b) {
           b.addEventListener("click", function () { setLang(b.getAttribute("data-lang"), true, true); });
         });
+
+        /* ---------- Menu hamburger mobile: bahasa + animasi + tema ----------
+           Hanya tampil ≤1020px (CSS). Panel yang sama dengan kontrol header
+           desktop, jadi tidak ada state ganda. Tutup: tombol lagi, klik di
+           luar, Esc, atau setelah memilih bahasa. Toggle tema/animasi
+           membiarkan panel terbuka agar hasilnya langsung terlihat. */
+        var menuToggle = document.querySelector("[data-menu-toggle]");
+        var headerControls = document.getElementById("header-controls");
+        function menuOpen() { return headerControls.classList.contains("open"); }
+        function setMenu(open) {
+          headerControls.classList.toggle("open", open);
+          menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
+          if (open) { syncLangThumb(); window.requestAnimationFrame(syncLangThumb); }
+        }
+        if (menuToggle && headerControls) {
+          menuToggle.addEventListener("click", function () { setMenu(!menuOpen()); });
+          document.addEventListener("pointerdown", function (event) {
+            if (!menuOpen()) return;
+            if (!headerControls.contains(event.target) && !menuToggle.contains(event.target)) setMenu(false);
+          });
+          document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape" && menuOpen()) { setMenu(false); menuToggle.focus(); }
+          });
+          headerControls.querySelectorAll("[data-lang]").forEach(function (b) {
+            b.addEventListener("click", function () {
+              if (window.innerWidth <= 1020) setMenu(false);
+            });
+          });
+          window.addEventListener("resize", function () {
+            if (window.innerWidth > 1020 && menuOpen()) setMenu(false);
+          });
+        }
 
         /* ---------- Ticker judul karya ---------- */
         var tickerItems = [
