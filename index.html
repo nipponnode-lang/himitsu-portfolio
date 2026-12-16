@@ -52,10 +52,9 @@
           if (q === "id" || q === "en" || q === "ja") paramLang = q;
         } catch (e) {}
         var lang = paramLang || storedLang;
-        if (lang !== "id" && lang !== "en" && lang !== "ja") {
-          var nav = (navigator.languages && navigator.languages[0]) || navigator.language || "";
-          lang = /^ja\b/i.test(nav) ? "ja" : (/^id\b/i.test(nav) ? "id" : "en");
-        }
+        /* Bahasa awal dipatenkan EN untuk pengunjung baru (keputusan
+           Himitsu); pilihan tersimpan dan ?lang= tetap dihormati. */
+        if (lang !== "id" && lang !== "en" && lang !== "ja") lang = "en";
         /* Preferensi gerak manual (toggle header) menimpa sistem bila dipilih. */
         var storedMotion = null;
         try { storedMotion = window.localStorage.getItem("himitsu:motion"); } catch (e) {}
@@ -863,6 +862,7 @@
          tirai intro sejak muat: tirai terbelah di 1,6 dtk membuka
          hero yang sudah selesai — tidak ada frame abu-abu/kosong,
          kartu arsip tidak pernah tampil kosong memotong teks intro. */
+      .hero .open-badge { animation: heroRise 520ms var(--ease-out) 0ms backwards; }
       .hero .spec-line { animation: heroRise 520ms var(--ease-out) 0ms backwards; }
       .hero .spec-line .dot { animation: specDotPulse 2.6s ease-in-out infinite; }
       .hero .spec-line .dot:nth-of-type(4) { animation-delay: 0.4s; }
@@ -891,6 +891,7 @@
       @keyframes posterZoom { from { transform: scale(1.05); } to { transform: scale(1); } }
       /* Skip intro lebih awal / tirai selesai: entrance langsung ke
          keadaan akhir, tidak ada sisa frame setengah jadi. */
+      html.intro-settled .hero .open-badge,
       html.intro-settled .hero .spec-line, html.intro-settled h1 .line-1,
       html.intro-settled h1 .hl, html.intro-settled .hero .lede,
       html.intro-settled .hero .hero-ctas, html.intro-settled .hero .hero-ctas .btn,
@@ -900,6 +901,7 @@
       }
       /* Putar ulang intro: entrance di-restart di balik tirai tertutup
          (kelas ini dilepas frame berikutnya oleh JS). */
+      .hero.entrance-off .open-badge,
       .hero.entrance-off .spec-line, .hero.entrance-off h1 .line-1,
       .hero.entrance-off h1 .hl, .hero.entrance-off .lede,
       .hero.entrance-off .hero-ctas, .hero.entrance-off .hero-ctas .btn,
@@ -1005,6 +1007,7 @@
       .archive-index.in a:nth-child(3) { animation-delay: 140ms; }
       .archive-index.in a:nth-child(4) { animation-delay: 210ms; }
       .archive-index.in a:nth-child(5) { animation-delay: 280ms; }
+      .archive-index.in a:nth-child(6) { animation-delay: 340ms; }
       @keyframes pillIn { from { opacity: 0.35; transform: translateY(8px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
       .repair-strip.in h3 .icon { animation: wrenchSwing 900ms var(--ease-out) 240ms backwards; transform-origin: 70% 30%; }
       @keyframes wrenchSwing {
@@ -1346,6 +1349,87 @@
       .route-questions { margin: 0 0 var(--space-4); padding-left: 1.2em; color: var(--ink-2); }
       .route-questions li { margin-bottom: 4px; }
 
+      /* ---------- Badge ketersediaan hero ---------- */
+      .open-badge {
+        display: inline-flex; align-items: center; gap: var(--space-2);
+        min-height: var(--control-h-sm); padding: 0 var(--space-4); margin-bottom: var(--space-4);
+        border: 1.5px solid var(--ink); border-radius: 999px; background: var(--paper);
+        font-family: "IBM Plex Mono", "Noto Sans JP", monospace; font-size: 0.84rem; font-weight: 500;
+        text-decoration: none; box-shadow: 3px 3px 0 var(--ink);
+        transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease),
+          background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+      }
+      .open-badge::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--ink); flex: 0 0 auto; }
+      .open-badge:hover, .open-badge:focus-visible { background: var(--ink); color: var(--paper); transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+      .open-badge:hover::before, .open-badge:focus-visible::before { background: var(--paper); }
+      .open-badge:active { transform: scale(0.97); box-shadow: 1px 1px 0 var(--ink); }
+
+      /* ---------- Poster Kampung Mati + aksen ASCII ---------- */
+      .kampung-poster { position: relative; aspect-ratio: 16 / 9; max-height: 720px; background: #000; overflow: hidden; container-type: inline-size; }
+      .kampung-poster picture, .kampung-poster img.poster-img { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .kampung-poster img.poster-img { object-fit: cover; filter: grayscale(1) contrast(1.06); transition: filter 520ms var(--ease), opacity 420ms var(--ease); }
+      .kampung-poster:hover img.poster-img, .kampung-poster:focus-visible img.poster-img { filter: grayscale(0) contrast(1); }
+      .ascii-layer {
+        position: absolute; inset: 0; margin: 0; overflow: hidden; pointer-events: none;
+        background: #000; color: #fff; opacity: 0;
+        font-family: "IBM Plex Mono", monospace; font-size: 7px; font-size: 1.12cqw; line-height: 1.05; letter-spacing: 0;
+        white-space: pre; user-select: none;
+        transition: opacity 420ms var(--ease);
+      }
+      /* ASCII hanya aksen hover/fokus di poster ini — bukan latar.
+         Reduced-motion: lapisan tidak pernah tampil. */
+      .kampung-poster:hover .ascii-layer, .kampung-poster:focus-visible .ascii-layer { opacity: 1; }
+      :root[data-motion="reduce"] .ascii-layer { display: none; }
+      @media (prefers-reduced-motion: reduce) { .ascii-layer { display: none; } }
+      .kampung-poster .poster-chips { position: absolute; top: var(--space-4); left: var(--space-4); z-index: 2; margin: 0; }
+      .kampung-poster .ascii-hint {
+        position: absolute; right: var(--space-4); bottom: var(--space-4); z-index: 2;
+        background: #000; color: #fff; border: 1.5px solid #fff; border-radius: 999px;
+        font-family: "IBM Plex Mono", "Noto Sans JP", monospace; font-size: 0.72rem; font-weight: 500;
+        padding: 4px var(--space-3); pointer-events: none;
+      }
+      :root[data-motion="reduce"] .kampung-poster .ascii-hint { display: none; }
+
+      /* ---------- Seksi layanan ---------- */
+      .services { margin-top: var(--space-12); scroll-margin-top: calc(var(--header-h) + 16px); }
+      .services h3 {
+        font-family: "Archivo", "Noto Sans JP", sans-serif; font-weight: 800; letter-spacing: -0.018em;
+        font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.12; margin: 0 0 var(--space-3);
+      }
+      .service-list { list-style: none; margin: var(--space-5) 0 0; padding: 0; border-top: 1.5px solid var(--ink); }
+      .service-list li {
+        display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5);
+        padding: var(--space-4) var(--space-2); border-bottom: 1px solid var(--line);
+        transition: background-color var(--dur) var(--ease), padding-left var(--dur) var(--ease);
+      }
+      .service-list li:hover { background: var(--paper-2); padding-left: var(--space-4); }
+      .service-main { flex: 1 1 320px; min-width: 0; display: flex; gap: var(--space-4); align-items: flex-start; }
+      .service-main .icon { margin-top: 3px; }
+      .service-name { font-weight: 600; font-size: 1.06rem; display: block; }
+      .service-desc { color: var(--ink-2); font-size: 0.96rem; display: block; margin-top: 2px; max-width: 62ch; }
+      .service-list .btn { flex: 0 0 auto; }
+
+      /* ---------- Repair: detail Google Business ---------- */
+      .repair-facts {
+        display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5);
+        margin-top: var(--space-4); font-family: "IBM Plex Mono", "Noto Sans JP", monospace; font-size: 0.84rem;
+      }
+      .repair-facts span { display: inline-flex; align-items: center; gap: var(--space-2); white-space: nowrap; }
+
+      /* ---------- Kartu musik SoundCloud ---------- */
+      .music-card {
+        border: 1.5px solid var(--ink); border-radius: var(--radius-md); background: var(--paper);
+        box-shadow: 5px 5px 0 var(--ink); padding: var(--space-5); margin-bottom: var(--space-4);
+        transition: transform var(--dur-slow) var(--ease-out), box-shadow var(--dur-slow) var(--ease-out);
+      }
+      .music-card:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--ink); }
+      .music-title { font-family: "Archivo", "Noto Sans JP", sans-serif; font-weight: 800; letter-spacing: -0.015em; font-size: 1.3rem; margin: 0 0 2px; }
+      .music-meta { font-family: "IBM Plex Mono", "Noto Sans JP", monospace; font-size: 0.82rem; color: var(--ink-2); margin: 0 0 var(--space-4); }
+      .music-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+      .music-embed { margin-top: var(--space-4); border: 1.5px solid var(--ink); border-radius: var(--radius-md); overflow: hidden; background: #000; }
+      .music-embed iframe { display: block; width: 100%; height: 166px; border: 0; filter: grayscale(1) contrast(1.05); }
+      .music-embed[hidden] { display: none; }
+
       .share-btn { margin-left: var(--space-2); }
       .work-head .share-btn { flex: 0 0 auto; }
       /* (Posisi Share diatur grid .work-head di atas.) */
@@ -1618,6 +1702,13 @@
         .archive-index a { padding-inline: var(--space-3); font-size: 0.86rem; }
         .poster-chip { font-size: 0.7rem; }
       }
+      @media (max-width: 640px) {
+        .service-list .btn { flex: 1 1 100%; }
+        .music-actions .btn { flex: 1 1 100%; }
+        .kampung-poster .poster-chips { top: var(--space-3); left: var(--space-3); }
+        .kampung-poster .ascii-hint { display: none; }
+        .open-badge { font-size: 0.8rem; }
+      }
       /* Header landscape ponsel: satu baris ringkas (logo · nav · menu),
          tidak lagi makan ~29% tinggi layar. */
       @media (max-width: 1020px) and (max-height: 500px) and (orientation: landscape) {
@@ -1681,7 +1772,8 @@
         }
         html.js .section-head .rule, html.js .section-head.armed .rule { transform: scaleX(1) !important; }
         .hero::before, .hero::after, .hero-kanji, .hero-glyph { display: none !important; }
-        .stage, .sheet, .playtest-route, .gallery-item { box-shadow: none !important; }
+        .stage, .sheet, .playtest-route, .gallery-item, .music-card, .open-badge { box-shadow: none !important; }
+        .ascii-layer, .ascii-hint, .music-embed { display: none !important; }
         .work, .section { break-inside: avoid-page; }
         body { padding-bottom: 0; }
       }
@@ -1714,6 +1806,11 @@
       <symbol id="icon-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></symbol>
       <symbol id="icon-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></symbol>
       <symbol id="icon-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></symbol>
+      <symbol id="icon-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></symbol>
+      <symbol id="icon-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.123 2.123 0 0 0 1.597-1.16z"></path></symbol>
+      <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></symbol>
+      <symbol id="icon-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></symbol>
+      <symbol id="icon-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></symbol>
     </svg>
 
     <a class="skip-link" href="#archive" data-id-text="Lompat ke arsip karya" data-en-text="Skip to the work archive" data-ja-text="作品アーカイブへスキップ">Skip to the work archive</a>
@@ -1783,6 +1880,7 @@
         <span class="hero-glyph hero-glyph-b" aria-hidden="true">技能</span>
         <div class="wrap hero-inner">
           <div data-reveal>
+            <a class="open-badge" href="#services"><span data-id-text="Terbuka untuk komisi &amp; kolaborasi" data-en-text="Open for commissions &amp; collaboration" data-ja-text="依頼・コラボレーション受付中">Open for commissions &amp; collaboration</span></a>
             <p class="spec-line">
               <span data-id-text="Game" data-en-text="Game" data-ja-text="ゲーム">Game</span><span class="dot">·</span>
               <span data-id-text="Musik" data-en-text="Music" data-ja-text="音楽">Music</span><span class="dot">·</span>
@@ -1826,7 +1924,7 @@
               </div>
               <div class="spec-row">
                 <dt data-id-text="Di halaman ini" data-en-text="On this page" data-ja-text="このページの内容">On this page</dt>
-                <dd data-id-text="2 game playable · 1 video faceless · naskah v2" data-en-text="2 playable games · 1 faceless video · script v2" data-ja-text="プレイ可能なゲーム2本 · フェイスレス動画1本 · 脚本v2">2 playable games · 1 faceless video · script v2</dd>
+                <dd data-id-text="3 game (2 playable di sini) · 1 video faceless · naskah v2 · sample musik" data-en-text="3 games (2 playable here) · 1 faceless video · script v2 · music sample" data-ja-text="ゲーム3本（うち2本はここでプレイ可能）· フェイスレス動画1本 · 脚本v2 · 音楽サンプル">3 games (2 playable here) · 1 faceless video · script v2 · music sample</dd>
               </div>
             </dl>
           </aside>
@@ -1844,7 +1942,8 @@
           <ul>
             <li data-id-text="Room 13 — prototipe Day 0 playable di halaman ini" data-en-text="Room 13 — Day 0 prototype playable on this page" data-ja-text="Room 13 — このページで遊べるDay 0プロトタイプ">Room 13 — Day 0 prototype playable on this page</li>
             <li data-id-text="Restaurant Playtest — terbuka untuk feedback" data-en-text="Restaurant Playtest — open for feedback" data-ja-text="Restaurant Playtest — 感想募集中">Restaurant Playtest — open for feedback</li>
-            <li data-id-text="Musik FL Studio — preview menyusul, menunggu ekspor" data-en-text="FL Studio music — preview coming, waiting on the export" data-ja-text="FL Studioの音楽 — プレビューは書き出し待ち">FL Studio music — preview coming, waiting on the export</li>
+            <li data-id-text="Kampung Mati — co-op PvE FPS survival, karya ketiga di arsip" data-en-text="Kampung Mati — co-op PvE FPS survival, third work in the archive" data-ja-text="Kampung Mati — 協力PvE FPSサバイバル、アーカイブ3作目">Kampung Mati — co-op PvE FPS survival, third work in the archive</li>
+            <li data-id-text="Sample musik SAMPLE PHONK DRIFT — dengarkan lewat SoundCloud" data-en-text="Music sample SAMPLE PHONK DRIFT — listen via SoundCloud" data-ja-text="音楽サンプル SAMPLE PHONK DRIFT — SoundCloudで試聴">Music sample SAMPLE PHONK DRIFT — listen via SoundCloud</li>
           </ul>
         </div>
       </div>
@@ -1855,11 +1954,12 @@
           <span class="rule" aria-hidden="true"></span>
           <span class="kanji-tag" aria-hidden="true">作品</span>
         </div>
-        <p class="section-lede" data-reveal data-id-text="Karya aslinya: dua prototipe game yang bisa dimainkan langsung di bingkai di bawah, contoh video faceless, dan naskah di balik Room 13. Poster tiap game adalah screenshot asli dari gamenya. Game baru dimuat setelah kamu menekan tombol main, jadi halaman tetap ringan." data-en-text="The real work: two game prototypes playable right inside the frames below, a faceless video sample, and the script behind Room 13. Each game poster is an actual screenshot from that game. Games only load after you press play, so the page stays light." data-ja-text="実際の作品です。下のフレーム内でそのまま遊べるゲームのプロトタイプ2本、フェイスレス動画のサンプル、そしてRoom 13の背景にある脚本。各ゲームのポスターは、そのゲームの実際のスクリーンショットです。ゲームは再生を押してから読み込まれるため、ページは軽いままです。">The real work: two game prototypes playable right inside the frames below, a faceless video sample, and the script behind Room 13. Each game poster is an actual screenshot from that game. Games only load after you press play, so the page stays light.</p>
+        <p class="section-lede" data-reveal data-id-text="Karya aslinya: dua prototipe game yang bisa dimainkan langsung di bingkai di bawah, satu game co-op multiplayer dengan poster dan galeri screenshot asli, contoh video faceless, sample musik, dan naskah di balik Room 13. Poster tiap game adalah screenshot asli dari gamenya. Game playable baru dimuat setelah kamu menekan tombol main, jadi halaman tetap ringan." data-en-text="The real work: two game prototypes playable right inside the frames below, one co-op multiplayer game shown with a poster and actual screenshot gallery, a faceless video sample, a music sample, and the script behind Room 13. Each game poster is an actual screenshot from that game. Playable games only load after you press play, so the page stays light." data-ja-text="実際の作品です。下のフレーム内でそのまま遊べるゲームのプロトタイプ2本、ポスターと実際のスクリーンショット集で紹介する協力マルチプレイゲーム1本、フェイスレス動画のサンプル、音楽サンプル、そしてRoom 13の背景にある脚本。各ゲームのポスターは、そのゲームの実際のスクリーンショットです。プレイ可能なゲームは再生を押してから読み込まれるため、ページは軽いままです。">The real work: two game prototypes playable right inside the frames below, one co-op multiplayer game shown with a poster and actual screenshot gallery, a faceless video sample, a music sample, and the script behind Room 13. Each game poster is an actual screenshot from that game. Playable games only load after you press play, so the page stays light.</p>
 
         <nav class="archive-index" data-id-aria="Indeks arsip karya" data-en-aria="Work archive index" data-ja-aria="作品アーカイブの索引" aria-label="Work archive index">
           <a href="#room13" data-index="room13"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-gamepad-2"></use></svg>Faded Within: Room 13</a>
           <a href="#restaurant" data-index="restaurant"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-gamepad-2"></use></svg>Restaurant Playtest</a>
+          <a href="#kampung" data-index="kampung"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-gamepad-2"></use></svg>Kampung Mati</a>
           <a href="#faceless" data-index="faceless"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-clapperboard"></use></svg><span data-id-text="Video faceless" data-en-text="Faceless video" data-ja-text="フェイスレス動画">Faceless video</span></a>
           <a href="#script" data-index="script"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-file-text"></use></svg><span data-id-text="Naskah" data-en-text="Script" data-ja-text="脚本">Script</span></a>
           <a href="#music" data-index="music"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-music"></use></svg><span data-id-text="Musik" data-en-text="Music" data-ja-text="音楽">Music</span></a>
@@ -2051,6 +2151,81 @@
           <a class="btn btn-ghost btn-small wa-feedback" target="_blank" rel="noopener" data-wa="restaurant" href="https://wa.me/6285123395842?text=Hi%20Himitsu%2C%20I%20tried%20the%20Restaurant%20Playtest%20and%20would%20like%20to%20share%20playtest%20feedback."><svg class="icon icon-sm icon-chat icon-wa" aria-hidden="true"><use href="#icon-whatsapp"></use></svg><span data-id-text="Kirim feedback Restaurant Playtest via WhatsApp" data-en-text="Send Restaurant Playtest feedback on WhatsApp" data-ja-text="Restaurant Playtestの感想をWhatsAppで送る">Send Restaurant Playtest feedback on WhatsApp</span></a>
         </article>
 
+        <article class="work" id="kampung" data-reveal>
+          <div class="work-head">
+            <span class="row-tag"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-gamepad-2"></use></svg><span>GAME · CO-OP FPS</span></span>
+            <h3>Kampung Mati</h3>
+            <span class="row-status" data-id-text="Co-op multiplayer · butuh server" data-en-text="Co-op multiplayer · needs a server" data-ja-text="協力マルチプレイ · サーバーが必要">Co-op multiplayer · needs a server</span>
+            <button type="button" class="btn btn-ghost btn-small share-btn" data-share="kampung" data-id-aria="Bagikan tautan Kampung Mati" data-en-aria="Share a link to Kampung Mati" data-ja-aria="Kampung Matiのリンクを共有" aria-label="Share a link to Kampung Mati"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-share"></use></svg><span data-id-text="Bagikan" data-en-text="Share" data-ja-text="共有">Share</span></button>
+          </div>
+          <p class="work-meta" data-id-text="2026 · FPS co-op PvE survival open-world · Three.js + server Node/WebSocket · berbahasa Indonesia" data-en-text="2026 · co-op PvE open-world FPS survival · Three.js + Node/WebSocket server · in Indonesian" data-ja-text="2026 · 協力PvEオープンワールドFPSサバイバル · Three.js＋Node/WebSocketサーバー · インドネシア語">2026 · co-op PvE open-world FPS survival · Three.js + Node/WebSocket server · in Indonesian</p>
+          <p class="work-desc" data-id-text="Bertahan hidup bersama teman di Kampung Sukamaju (240m × 240m) yang dikepung zombie: pilih latar belakang warga — Petugas Hansip, Anak Warung, Montir Bengkel, atau Anak Pramuka — lalu jarah warung dan rumah, rakit busur bambu senyap, pasang barikade dan ranjau, bangun api unggun dan tenda, dan tolong rekan yang sekarat. Ada siklus siang–malam, hujan tropis, paket bantuan BNPB, dan gelombang Malam Kelabu. Karena multiplayer-nya berjalan di server Node/WebSocket, game ini tidak bisa dimainkan langsung di halaman ini — poster dan galeri di bawah adalah screenshot asli dari sesi co-op lokal." data-en-text="Survive with friends in Kampung Sukamaju (240m × 240m), a village besieged by zombies: pick a resident background — night-watch officer, stall kid, workshop mechanic, or scout — then loot stalls and houses, craft a silent bamboo bow, place barricades and traps, build campfires and tents, and rescue downed teammates. There is a day–night cycle, tropical rain, BNPB relief drops, and Grey Night attack waves. Because its multiplayer runs on a Node/WebSocket server, this game cannot be played right on this page — the poster and gallery below are actual screenshots from a local co-op session." data-ja-text="ゾンビに包囲されたKampung Sukamaju（240m×240m）で仲間と生き延びよう。住民の背景——夜警、屋台の子、整備工場の職人、スカウト——を選び、屋台や家を漁り、静かな竹の弓を作り、バリケードや罠を設置し、焚き火やテントを建て、倒れた仲間を救助する。昼夜サイクル、熱帯の雨、BNPBの救援物資、そして「灰色の夜」の襲撃ウェーブもある。マルチプレイはNode/WebSocketサーバーで動くため、このページでは直接プレイできない——下のポスターとギャラリーはローカル協力セッションの実際のスクリーンショットである。">Survive with friends in Kampung Sukamaju (240m × 240m), a village besieged by zombies: pick a resident background — night-watch officer, stall kid, workshop mechanic, or scout — then loot stalls and houses, craft a silent bamboo bow, place barricades and traps, build campfires and tents, and rescue downed teammates. There is a day–night cycle, tropical rain, BNPB relief drops, and Grey Night attack waves. Because its multiplayer runs on a Node/WebSocket server, this game cannot be played right on this page — the poster and gallery below are actual screenshots from a local co-op session.</p>
+          <p class="work-role" data-id-text="Peran Himitsu: konsep &amp; pengembangan game co-op" data-en-text="Himitsu's role: concept &amp; co-op game development" data-ja-text="Himitsuの役割：企画＆協力ゲーム開発">Himitsu's role: concept &amp; co-op game development</p>
+          <div class="process-note">
+            <strong data-id-text="CATATAN PROSES" data-en-text="PROCESS NOTE" data-ja-text="制作メモ">PROCESS NOTE</strong>
+            <p data-id-text="Dunia dan simulasinya otoritatif di server: zombie bereaksi terhadap pandangan, senter, langkah lari, tembakan, dan kentongan, sementara tiga keahlian survivor (Bertarung, Tukang, Atletik) naik level saat bermain. Dioptimalkan ringan untuk laptop dengan grafis terintegrasi — teman satu Wi-Fi/LAN bisa ikut lewat browser." data-en-text="The world and simulation are server-authoritative: zombies react to sight, flashlights, sprinting footsteps, gunshots, and the kentongan drum, while three survivor skills (Fighting, Crafting, Athletics) level up as you play. Optimized to run lightly on laptops with integrated graphics — friends on the same Wi-Fi/LAN can join from their browser." data-ja-text="世界とシミュレーションはサーバー権威型。ゾンビは視界、懐中電灯、走る足音、銃声、ケントンガンの音に反応し、3つのサバイバースキル（戦闘・工作・運動）はプレイ中にレベルアップする。内蔵グラフィックスのノ⁠ー⁠ト⁠パ⁠ソ⁠コ⁠ンでも軽く動くよう最適化され、同じWi-Fi/LANの友達はブラウザから参加できる。">The world and simulation are server-authoritative: zombies react to sight, flashlights, sprinting footsteps, gunshots, and the kentongan drum, while three survivor skills (Fighting, Crafting, Athletics) level up as you play. Optimized to run lightly on laptops with integrated graphics — friends on the same Wi-Fi/LAN can join from their browser.</p>
+          </div>
+          <dl class="spec-list">
+            <div><dt data-id-text="Platform" data-en-text="Platform" data-ja-text="プラットフォーム">Platform</dt><dd data-id-text="Browser + server lokal/LAN (Node/WebSocket)" data-en-text="Browser + local/LAN server (Node/WebSocket)" data-ja-text="ブラウザ＋ローカル/LANサーバー（Node/WebSocket）">Browser + local/LAN server (Node/WebSocket)</dd></div>
+            <div><dt data-id-text="Mode" data-en-text="Mode" data-ja-text="モード">Mode</dt><dd data-id-text="Co-op PvE multiplayer · 4 latar belakang warga" data-en-text="Co-op PvE multiplayer · 4 resident backgrounds" data-ja-text="協力PvEマルチプレイ · 住民の背景4種">Co-op PvE multiplayer · 4 resident backgrounds</dd></div>
+            <div><dt data-id-text="Kontrol" data-en-text="Controls" data-ja-text="操作">Controls</dt><dd data-id-text="WASD + mouse · E interaksi · Tab tas/crafting · M peta" data-en-text="WASD + mouse · E interact · Tab bag/crafting · M map" data-ja-text="WASD＋マウス · E操作 · Tabバッグ/クラフト · Mマップ">WASD + mouse · E interact · Tab bag/crafting · M map</dd></div>
+            <div><dt data-id-text="Status" data-en-text="Status" data-ja-text="状態">Status</dt><dd data-id-text="Build co-op · tidak playable di halaman ini" data-en-text="Co-op build · not playable on this page" data-ja-text="協力ビルド · このページではプレイ不可">Co-op build · not playable on this page</dd></div>
+          </dl>
+          <div class="stage" data-game="kampung">
+            <div class="kampung-poster" tabindex="0" data-ascii-poster
+                 data-id-aria="Poster Kampung Mati — screenshot asli Jalan Utama Sukamaju. Arahkan kursor atau fokus untuk melihat versi ASCII."
+                 data-en-aria="Kampung Mati poster — actual screenshot of Jalan Utama Sukamaju. Hover or focus to see the ASCII version."
+                 data-ja-aria="Kampung Matiのポスター — Jalan Utama Sukamajuの実際のスクリーンショット。ホバーまたはフォーカスでASCII版が表示されます。"
+                 aria-label="Kampung Mati poster — actual screenshot of Jalan Utama Sukamaju. Hover or focus to see the ASCII version.">
+              <picture>
+                <source type="image/webp" srcset="assets/kampung-poster-640.webp 640w, assets/kampung-poster-960.webp 960w, assets/kampung-poster.webp 1600w" sizes="(max-width: 1180px) 100vw, 1132px" />
+                <img class="poster-img" src="assets/kampung-poster.jpg" srcset="assets/kampung-poster-640.jpg 640w, assets/kampung-poster-960.jpg 960w, assets/kampung-poster.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1132px" width="1600" height="900" loading="lazy"
+                     data-id-alt="Screenshot asli gameplay Kampung Mati — Jalan Utama Sukamaju pagi hari, Pos Ronda, gerobak Bakso Mas Joko, golok karat di tangan, HUD misi bertahan"
+                     data-en-alt="Actual gameplay screenshot from Kampung Mati — Jalan Utama Sukamaju in the morning, the guard post, Bakso Mas Joko cart, a rusty machete in hand, survival-mission HUD"
+                     data-ja-alt="Kampung Matiの実際のゲーム画面 — 朝のJalan Utama Sukamaju、見張り小屋、Bakso Mas Jokoの屋台、手には錆びた山刀、生存ミッションのHUD"
+                     alt="Actual gameplay screenshot from Kampung Mati — Jalan Utama Sukamaju in the morning, the guard post, Bakso Mas Joko cart, a rusty machete in hand, survival-mission HUD" />
+              </picture>
+              <pre class="ascii-layer" data-ascii-layer aria-hidden="true"></pre>
+              <span class="poster-chips">
+                <span class="poster-chip"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-camera"></use></svg><span data-id-text="Screenshot asli dari game" data-en-text="Actual in-game screenshot" data-ja-text="ゲーム内の実際のスクリーンショット">Actual in-game screenshot</span></span>
+                <span class="poster-chip size-chip" data-id-text="Co-op · butuh server" data-en-text="Co-op · needs a server" data-ja-text="協力プレイ · サーバーが必要">Co-op · needs a server</span>
+              </span>
+              <span class="ascii-hint" aria-hidden="true">ASCII</span>
+            </div>
+            <div class="stage-bar">
+              <span class="stage-status"><span class="status-dot" aria-hidden="true"></span><span data-id-text="Tidak dimuat di halaman ini — multiplayer butuh server Node/WebSocket" data-en-text="Not loaded on this page — multiplayer needs a Node/WebSocket server" data-ja-text="このページでは読み込まれません — マルチプレイにはNode/WebSocketサーバーが必要です">Not loaded on this page — multiplayer needs a Node/WebSocket server</span></span>
+              <a class="btn btn-ghost btn-small" target="_blank" rel="noopener" data-wa="kampung" href="https://wa.me/6285123395842?text=Hi%20Himitsu%2C%20I%20saw%20Kampung%20Mati%20in%20your%20portfolio%20and%20would%20like%20to%20share%20feedback."><svg class="icon icon-sm icon-chat icon-wa" aria-hidden="true"><use href="#icon-whatsapp"></use></svg><span data-id-text="Kirim feedback Kampung Mati via WhatsApp" data-en-text="Send Kampung Mati feedback on WhatsApp" data-ja-text="Kampung Matiの感想をWhatsAppで送る">Send Kampung Mati feedback on WhatsApp</span></a>
+            </div>
+          </div>
+          <p class="controls-line"><b>W</b> <b>A</b> <b>S</b> <b>D</b> <span data-id-text="gerak" data-en-text="move" data-ja-text="移動">move</span> · <b>Shift</b> <span data-id-text="lari" data-en-text="sprint" data-ja-text="ダッシュ">sprint</span> · <b>C</b> <span data-id-text="jongkok senyap" data-en-text="crouch quietly" data-ja-text="静かにしゃがむ">crouch quietly</span> · <b>E</b> <span data-id-text="interaksi / tolong teman" data-en-text="interact / rescue teammate" data-ja-text="操作／仲間を救助">interact / rescue teammate</span> · <b>Tab</b> <span data-id-text="tas &amp; crafting" data-en-text="bag &amp; crafting" data-ja-text="バッグ＆クラフト">bag &amp; crafting</span> · <b>M</b> <span data-id-text="peta kampung" data-en-text="village map" data-ja-text="村のマップ">village map</span> · <b>G</b> <span data-id-text="ping lokasi tim" data-en-text="team location ping" data-ja-text="チーム位置ピン">team location ping</span></p>
+          <div class="gallery" data-gallery="kampung">
+            <p class="gallery-head"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-camera"></use></svg><span data-id-text="Galeri screenshot asli — ketuk untuk memperbesar" data-en-text="Actual screenshot gallery — tap to enlarge" data-ja-text="実際のスクリーンショット集 — タップで拡大">Actual screenshot gallery — tap to enlarge</span></p>
+            <div class="gallery-grid">
+              <button type="button" class="gallery-item" data-gallery-item data-full="assets/kampung-poster.jpg"
+                      data-id-cap="Jalan Utama Sukamaju pagi hari — Pos Ronda, Bakso Mas Joko, dan HUD misi bertahan"
+                      data-en-cap="Jalan Utama Sukamaju in the morning — guard post, Bakso Mas Joko, and the survival-mission HUD"
+                      data-ja-cap="朝のJalan Utama Sukamaju — 見張り小屋、Bakso Mas Joko、生存ミッションのHUD">
+                <picture><source type="image/webp" srcset="assets/kampung-poster-640.webp" /><img src="assets/kampung-poster-640.jpg" width="640" height="360" loading="lazy" alt="" /></picture>
+                <span class="gallery-cap" data-id-text="Jalan Utama Sukamaju + HUD" data-en-text="Jalan Utama Sukamaju + HUD" data-ja-text="Jalan Utama Sukamaju＋HUD">Jalan Utama Sukamaju + HUD</span>
+              </button>
+              <button type="button" class="gallery-item" data-gallery-item data-full="assets/kampung-gallery-lobby.jpg"
+                      data-id-cap="Lobby Kampung Mati — pilih latar belakang warga: Petugas Hansip, Anak Warung, Montir Bengkel, Anak Pramuka"
+                      data-en-cap="Kampung Mati lobby — choose a resident background: night-watch officer, stall kid, workshop mechanic, scout"
+                      data-ja-cap="Kampung Matiのロビー — 住民の背景を選ぶ：夜警、屋台の子、整備工場の職人、スカウト">
+                <picture><source type="image/webp" srcset="assets/kampung-gallery-lobby-640.webp" /><img src="assets/kampung-gallery-lobby-640.jpg" width="640" height="360" loading="lazy" alt="" /></picture>
+                <span class="gallery-cap" data-id-text="Lobby — pilih latar belakang warga" data-en-text="Lobby — choose a resident background" data-ja-text="ロビー — 住民の背景を選ぶ">Lobby — choose a resident background</span>
+              </button>
+              <button type="button" class="gallery-item" data-gallery-item data-full="assets/kampung-gallery-map.jpg"
+                      data-id-cap="Peta Kampung Sukamaju — Musholla Al-Ikhlas, Rumah Pak RT, Warung Bu Sri, Bengkel Motor Jaya, sungai dan jembatan"
+                      data-en-cap="Kampung Sukamaju map — Al-Ikhlas prayer hall, Pak RT's house, Warung Bu Sri, Bengkel Motor Jaya, river and bridge"
+                      data-ja-cap="Kampung Sukamajuのマップ — Al-Ikhlas礼拝所、RT長の家、Warung Bu Sri、Bengkel Motor Jaya、川と橋">
+                <picture><source type="image/webp" srcset="assets/kampung-gallery-map-640.webp" /><img src="assets/kampung-gallery-map-640.jpg" width="640" height="360" loading="lazy" alt="" /></picture>
+                <span class="gallery-cap" data-id-text="Peta Kampung Sukamaju" data-en-text="Kampung Sukamaju map" data-ja-text="Kampung Sukamajuのマップ">Kampung Sukamaju map</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
         <div class="work-grid">
           <article class="work" id="faceless" data-reveal>
             <div class="work-head">
@@ -2117,20 +2292,26 @@
             <article class="work" id="music" data-reveal>
               <div class="work-head">
                 <span class="row-tag"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-music"></use></svg><span data-id-text="MUSIK" data-en-text="MUSIC" data-ja-text="音楽">MUSIC</span></span>
-                <h3 data-id-text="Preview track FL Studio" data-en-text="FL Studio track preview" data-ja-text="FL Studioトラックのプレビュー">FL Studio track preview</h3>
-                <span class="row-status pending" data-id-text="Menyusul" data-en-text="Coming soon" data-ja-text="近日公開">Coming soon</span>
+                <h3>SAMPLE PHONK DRIFT</h3>
+                <span class="row-status" data-id-text="Sample di SoundCloud" data-en-text="Sample on SoundCloud" data-ja-text="SoundCloudのサンプル">Sample on SoundCloud</span>
                 <button type="button" class="btn btn-ghost btn-small share-btn" data-share="music" data-id-aria="Bagikan tautan slot musik" data-en-aria="Share a link to the music slot" data-ja-aria="音楽スロットのリンクを共有" aria-label="Share a link to the music slot"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-share"></use></svg><span data-id-text="Bagikan" data-en-text="Share" data-ja-text="共有">Share</span></button>
               </div>
-              <p class="work-meta" data-id-text="FL Studio 2025 · preview track menunggu ekspor file asli" data-en-text="FL Studio 2025 · track preview waiting on the real file export" data-ja-text="FL Studio 2025 · トラックプレビューは実際のファイルの書き出し待ち">FL Studio 2025 · track preview waiting on the real file export</p>
-              <div class="waveform-wrap">
-                <div class="waveform" data-waveform role="img" data-id-aria="Motif waveform statis — belum ada audio yang bisa diputar" data-en-aria="Static waveform motif — no audio to play yet" data-ja-aria="静的な波形モチーフ — まだ再生できる音声はありません" aria-label="Static waveform motif — no audio to play yet"></div>
-                <span class="wave-label" data-id-text="Motif visual · belum bisa diputar" data-en-text="Visual motif · not playable yet" data-ja-text="視覚モチーフ · まだ再生できません">Visual motif · not playable yet</span>
+              <p class="work-meta" data-id-text="FL Studio 2025 · sample phonk drift · 2:48 · SoundCloud Ratanz" data-en-text="FL Studio 2025 · phonk drift sample · 2:48 · SoundCloud Ratanz" data-ja-text="FL Studio 2025 · フォンク・ドリフトのサンプル · 2:48 · SoundCloud Ratanz">FL Studio 2025 · phonk drift sample · 2:48 · SoundCloud Ratanz</p>
+              <div class="music-card">
+                <p class="music-title">SAMPLE PHONK DRIFT</p>
+                <p class="music-meta">Ratanz · Phonk Drift · 2:48 · SoundCloud</p>
+                <div class="music-actions">
+                  <button type="button" class="btn btn-primary btn-small" data-music-load aria-expanded="false"><svg class="icon icon-sm icon-fill icon-play" aria-hidden="true"><use href="#icon-play"></use></svg><span data-id-text="Putar di sini" data-en-text="Play here" data-ja-text="ここで再生">Play here</span></button>
+                  <a class="btn btn-ghost btn-small" href="https://on.soundcloud.com/3lUt72zHKE1oKoUg9e" target="_blank" rel="noopener"><svg class="icon icon-sm icon-ext" aria-hidden="true"><use href="#icon-external-link"></use></svg><span data-id-text="Dengarkan di SoundCloud" data-en-text="Listen on SoundCloud" data-ja-text="SoundCloudで聴く">Listen on SoundCloud</span></a>
+                </div>
+                <div class="music-embed" data-music-embed hidden></div>
               </div>
-              <p class="work-desc" data-id-text="Slot musiknya sudah disiapkan di arsip. File preview track dari FL Studio sedang diekspor dan akan dipasang di sini — belum ada audio yang diputar sebelum file aslinya siap." data-en-text="The music slot is ready in the archive. The FL Studio track preview is being exported and will live here — no audio plays until the real file is ready." data-ja-text="アーカイブ内に音楽スロットを用意しました。FL Studioのトラックプレビューを書き出し中で、ここに掲載予定です。実際のファイルが用意できるまで音声は再生されません。">The music slot is ready in the archive. The FL Studio track preview is being exported and will live here — no audio plays until the real file is ready.</p>
+              <p class="work-desc" data-id-text="Sample track phonk drift dari FL Studio, dibagikan lewat SoundCloud (akun Ratanz). Player SoundCloud baru dimuat setelah kamu menekan Putar di sini — tidak ada autoplay." data-en-text="A phonk drift track sample from FL Studio, shared via SoundCloud (Ratanz account). The SoundCloud player only loads after you press Play here — no autoplay." data-ja-text="FL Studioで作ったフォンク・ドリフトのトラックサンプル。SoundCloud（Ratanzアカウント）で公開中。SoundCloudプレーヤーは「ここで再生」を押してから読み込まれ、自動再生はありません。">A phonk drift track sample from FL Studio, shared via SoundCloud (Ratanz account). The SoundCloud player only loads after you press Play here — no autoplay.</p>
               <dl class="spec-list">
-                <div><dt data-id-text="Format" data-en-text="Format" data-ja-text="形式">Format</dt><dd data-id-text="Preview track FL Studio" data-en-text="FL Studio track preview" data-ja-text="FL Studioトラックのプレビュー">FL Studio track preview</dd></div>
-                <div><dt data-id-text="Audio" data-en-text="Audio" data-ja-text="音声">Audio</dt><dd data-id-text="Menunggu ekspor file asli" data-en-text="Waiting for the real file export" data-ja-text="実際のファイルの書き出し待ち">Waiting for the real file export</dd></div>
-                <div><dt data-id-text="Status" data-en-text="Status" data-ja-text="状態">Status</dt><dd data-id-text="Slot siap · menyusul" data-en-text="Slot ready · coming soon" data-ja-text="スロット準備完了 · 近日公開">Slot ready · coming soon</dd></div>
+                <div><dt data-id-text="Format" data-en-text="Format" data-ja-text="形式">Format</dt><dd data-id-text="Sample track FL Studio" data-en-text="FL Studio track sample" data-ja-text="FL Studioトラックのサンプル">FL Studio track sample</dd></div>
+                <div><dt data-id-text="Genre" data-en-text="Genre" data-ja-text="ジャンル">Genre</dt><dd>Phonk Drift</dd></div>
+                <div><dt data-id-text="Durasi" data-en-text="Duration" data-ja-text="長さ">Duration</dt><dd>2:48</dd></div>
+                <div><dt data-id-text="Status" data-en-text="Status" data-ja-text="状態">Status</dt><dd data-id-text="Sample live di SoundCloud" data-en-text="Sample live on SoundCloud" data-ja-text="SoundCloudで公開中">Sample live on SoundCloud</dd></div>
               </dl>
             </article>
           </div>
@@ -2148,6 +2329,7 @@
             <h3 data-id-text="Apa adanya" data-en-text="Plainly" data-ja-text="率直に言うと">Plainly</h3>
             <p class="section-lede" data-id-text="Tanpa label berlebihan. Ini yang benar-benar bisa ditanyakan ke Himitsu:" data-en-text="No inflated labels. This is what you can actually ask Himitsu about:" data-ja-text="誇張した肩書きはありません。Himitsuに実際に相談できるのは次のことです：">No inflated labels. This is what you can actually ask Himitsu about:</p>
             <ul class="plain-list">
+              <li><span class="tick">—</span><span data-id-text="Membuat landing page dan website jenis apa pun" data-en-text="Building landing pages and websites of any kind" data-ja-text="あらゆる種類のランディングページとウェブサイト制作">Building landing pages and websites of any kind</span></li>
               <li><span class="tick">—</span><span data-id-text="Membuat game dan menyusun konsep game" data-en-text="Making games and designing game concepts" data-ja-text="ゲーム制作とゲーム企画">Making games and designing game concepts</span></li>
               <li><span class="tick">—</span><span data-id-text="Membuat musik di FL Studio" data-en-text="Making music in FL Studio" data-ja-text="FL Studioでの音楽制作">Making music in FL Studio</span></li>
               <li><span class="tick">—</span><span data-id-text="Menulis naskah fiksi dan naskah game" data-en-text="Writing fiction and game scripts" data-ja-text="小説とゲーム脚本の執筆">Writing fiction and game scripts</span></li>
@@ -2159,17 +2341,66 @@
             <h3 data-id-text="Meja kerjanya" data-en-text="The workbench" data-ja-text="作業机">The workbench</h3>
             <p class="section-lede" data-id-text="Tools yang ada di meja kerja Himitsu saat ini:" data-en-text="Tools currently on Himitsu's workbench:" data-ja-text="現在Himitsuの作業机にあるツール：">Tools currently on Himitsu's workbench:</p>
             <ul class="tools">
-              <li>FL Studio 2025</li><li>Unity</li><li>Roblox Studio</li>
-              <li>Blender</li><li>GIMP</li><li>VS Code</li>
-              <li>CapCut</li><li>OBS Studio</li>
+              <li>FL Studio 2025</li><li>Unity 2022.3</li><li>Roblox Studio</li>
+              <li>Blender 3.6</li><li>GIMP</li><li>VS Code</li>
+              <li>GitHub Desktop</li><li>Canva</li><li>CapCut</li>
+              <li>OBS Studio</li><li>Audacity</li><li>TikTok LIVE Studio</li>
             </ul>
           </div>
         </div>
 
+        <div class="services" id="services" data-reveal>
+          <h3 data-id-text="Layanan — terbuka untuk komisi &amp; kolaborasi" data-en-text="Services — open for commissions &amp; collaboration" data-ja-text="サービス — 依頼・コラボレーション受付中">Services — open for commissions &amp; collaboration</h3>
+          <p class="section-lede" data-id-text="Pilih layanan yang kamu butuhkan; tombol WhatsApp-nya sudah menyiapkan pesan sesuai konteksnya." data-en-text="Pick the service you need; each WhatsApp button already prepares a message for that context." data-ja-text="必要なサービスを選んでください。各WhatsAppボタンには、その内容に合わせたメッセージが用意されています。">Pick the service you need; each WhatsApp button already prepares a message for that context.</p>
+          <ul class="service-list">
+            <li>
+              <span class="service-main"><svg class="icon" aria-hidden="true"><use href="#icon-globe"></use></svg><span>
+                <span class="service-name" data-id-text="Landing page &amp; website" data-en-text="Landing pages &amp; websites" data-ja-text="ランディングページ＆ウェブサイト">Landing pages &amp; websites</span>
+                <span class="service-desc" data-id-text="Pembuatan landing page dan website jenis apa pun — portofolio, profil usaha, halaman produk, dan lainnya." data-en-text="Landing pages and websites of any kind — portfolios, business profiles, product pages, and more." data-ja-text="あらゆる種類のランディングページとウェブサイト——ポートフォリオ、事業紹介、製品ページなど。">Landing pages and websites of any kind — portfolios, business profiles, product pages, and more.</span>
+              </span></span>
+              <a class="btn btn-ghost btn-small" target="_blank" rel="noopener" data-wa="svc-web" href="https://wa.me/6285123395842?text=Hi%20Himitsu%2C%20I%20would%20like%20to%20commission%20a%20landing%20page%20%2F%20website."><svg class="icon icon-sm icon-chat icon-wa" aria-hidden="true"><use href="#icon-whatsapp"></use></svg><span data-id-text="Komisi website via WhatsApp" data-en-text="Commission a website on WhatsApp" data-ja-text="ウェブサイト制作をWhatsAppで依頼">Commission a website on WhatsApp</span></a>
+            </li>
+            <li>
+              <span class="service-main"><svg class="icon" aria-hidden="true"><use href="#icon-gamepad-2"></use></svg><span>
+                <span class="service-name" data-id-text="Game &amp; konsep game" data-en-text="Games &amp; game concepts" data-ja-text="ゲーム＆ゲーム企画">Games &amp; game concepts</span>
+                <span class="service-desc" data-id-text="Komisi dan kolaborasi game: konsep, prototipe playable, dan playtest — seperti tiga game di arsip ini." data-en-text="Game commissions and collaboration: concepts, playable prototypes, and playtests — like the three games in this archive." data-ja-text="ゲームの依頼とコラボレーション：企画、プレイ可能なプロトタイプ、プレイテスト——このアーカイブの3本のゲームのように。">Game commissions and collaboration: concepts, playable prototypes, and playtests — like the three games in this archive.</span>
+              </span></span>
+              <a class="btn btn-ghost btn-small" target="_blank" rel="noopener" data-wa="svc-game" href="https://wa.me/6285123395842?text=Hi%20Himitsu%2C%20I%20would%20like%20to%20discuss%20a%20game%20commission%20or%20collaboration."><svg class="icon icon-sm icon-chat icon-wa" aria-hidden="true"><use href="#icon-whatsapp"></use></svg><span data-id-text="Komisi game via WhatsApp" data-en-text="Commission a game on WhatsApp" data-ja-text="ゲーム制作をWhatsAppで依頼">Commission a game on WhatsApp</span></a>
+            </li>
+            <li>
+              <span class="service-main"><svg class="icon" aria-hidden="true"><use href="#icon-music"></use></svg><span>
+                <span class="service-name" data-id-text="Musik" data-en-text="Music" data-ja-text="音楽">Music</span>
+                <span class="service-desc" data-id-text="Komisi dan kolaborasi musik dari FL Studio — dengarkan sample SAMPLE PHONK DRIFT di arsip." data-en-text="Music commissions and collaboration from FL Studio — hear the SAMPLE PHONK DRIFT sample in the archive." data-ja-text="FL Studioによる音楽の依頼とコラボレーション——アーカイブのSAMPLE PHONK DRIFTをお聴きください。">Music commissions and collaboration from FL Studio — hear the SAMPLE PHONK DRIFT sample in the archive.</span>
+              </span></span>
+              <a class="btn btn-ghost btn-small" target="_blank" rel="noopener" data-wa="svc-music" href="https://wa.me/6285123395842?text=Hi%20Himitsu%2C%20I%20would%20like%20to%20discuss%20a%20music%20commission%20or%20collaboration."><svg class="icon icon-sm icon-chat icon-wa" aria-hidden="true"><use href="#icon-whatsapp"></use></svg><span data-id-text="Komisi musik via WhatsApp" data-en-text="Commission music on WhatsApp" data-ja-text="音楽制作をWhatsAppで依頼">Commission music on WhatsApp</span></a>
+            </li>
+            <li>
+              <span class="service-main"><svg class="icon" aria-hidden="true"><use href="#icon-file-text"></use></svg><span>
+                <span class="service-name" data-id-text="Naskah fiksi &amp; game" data-en-text="Fiction &amp; game scripts" data-ja-text="小説＆ゲーム脚本">Fiction &amp; game scripts</span>
+                <span class="service-desc" data-id-text="Komisi dan kolaborasi penulisan naskah fiksi dan naskah game, termasuk konsep video faceless." data-en-text="Fiction and game script commissions and collaboration, including faceless video concepts." data-ja-text="小説とゲーム脚本の依頼とコラボレーション。フェイスレス動画の企画も含みます。">Fiction and game script commissions and collaboration, including faceless video concepts.</span>
+              </span></span>
+              <a class="btn btn-ghost btn-small" target="_blank" rel="noopener" data-wa="svc-script" href="https://wa.me/6285123395842?text=Hi%20Himitsu%2C%20I%20would%20like%20to%20discuss%20a%20script%20commission%20or%20collaboration."><svg class="icon icon-sm icon-chat icon-wa" aria-hidden="true"><use href="#icon-whatsapp"></use></svg><span data-id-text="Komisi naskah via WhatsApp" data-en-text="Commission a script on WhatsApp" data-ja-text="脚本執筆をWhatsAppで依頼">Commission a script on WhatsApp</span></a>
+            </li>
+            <li>
+              <span class="service-main"><svg class="icon" aria-hidden="true"><use href="#icon-wrench"></use></svg><span>
+                <span class="service-name" data-id-text="Perbaikan perangkat — Dwi Komputer" data-en-text="Device repair — Dwi Komputer" data-ja-text="デバイス修理 — Dwi Komputer">Device repair — Dwi Komputer</span>
+                <span class="service-desc" data-id-text="Servis komputer, laptop, dan smartphone di Tangerang Selatan. Buka tiap hari 09.00–21.00." data-en-text="Computer, laptop, and smartphone service in South Tangerang. Open daily 09.00–21.00." data-ja-text="南タンゲランでのパ⁠ソ⁠コ⁠ン、ノ⁠ー⁠ト⁠パ⁠ソ⁠コ⁠ン、ス⁠マ⁠ー⁠ト⁠フ⁠ォ⁠ンの修理。毎日09.00–21.00営業。">Computer, laptop, and smartphone service in South Tangerang. Open daily 09.00–21.00.</span>
+              </span></span>
+              <a class="btn btn-ghost btn-small" target="_blank" rel="noopener" data-wa="repair" href="https://wa.me/6285123395842?text=Hi%20Himitsu%2C%20I%20would%20like%20to%20ask%20about%20device%20repair."><svg class="icon icon-sm icon-chat icon-wa" aria-hidden="true"><use href="#icon-whatsapp"></use></svg><span data-id-text="Tanya perbaikan via WhatsApp" data-en-text="Ask about repair on WhatsApp" data-ja-text="修理についてWhatsAppで相談">Ask about repair on WhatsApp</span></a>
+            </li>
+          </ul>
+        </div>
+
         <section class="repair-strip" id="repair" data-reveal>
           <div>
-            <h3><svg class="icon" aria-hidden="true"><use href="#icon-wrench"></use></svg><span data-id-text="Juga: perbaikan perangkat" data-en-text="Also: device repair" data-ja-text="あわせて：デバイス修理">Also: device repair</span></h3>
-            <p data-id-text="Di luar karya kreatif, Himitsu juga memperbaiki komputer, laptop, dan HP sebagai layanan lokal terpisah. Detailnya bisa ditanyakan langsung." data-en-text="Beyond the creative work, Himitsu also repairs computers, laptops, and phones as a separate local service. Details are available on request." data-ja-text="創作活動のほかに、Himitsuは地域向けの別サービスとしてパ⁠ソ⁠コ⁠ン、ノ⁠ー⁠ト⁠パ⁠ソ⁠コ⁠ン、ス⁠マ⁠ー⁠ト⁠フ⁠ォ⁠ンの修理も行っています。詳しくはお問い合わせください。">Beyond the creative work, Himitsu also repairs computers, laptops, and phones as a separate local service. Details are available on request.</p>
+            <h3><svg class="icon" aria-hidden="true"><use href="#icon-wrench"></use></svg><span data-id-text="Perbaikan perangkat — Dwi Komputer" data-en-text="Device repair — Dwi Komputer" data-ja-text="デバイス修理 — Dwi Komputer">Device repair — Dwi Komputer</span></h3>
+            <p data-id-text="Di luar karya kreatif, Himitsu menjalankan Dwi Komputer: servis komputer, laptop, dan smartphone di Tangerang Selatan, Banten." data-en-text="Beyond the creative work, Himitsu runs Dwi Komputer: computer, laptop, and smartphone service in South Tangerang, Banten." data-ja-text="創作活動のほかに、HimitsuはDwi Komputerを運営しています。バンテン州南タンゲランでパ⁠ソ⁠コ⁠ン、ノ⁠ー⁠ト⁠パ⁠ソ⁠コ⁠ン、ス⁠マ⁠ー⁠ト⁠フ⁠ォ⁠ンの修理を行っています。">Beyond the creative work, Himitsu runs Dwi Komputer: computer, laptop, and smartphone service in South Tangerang, Banten.</p>
+            <div class="repair-facts">
+              <span><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-star"></use></svg><span data-id-text="5.0 · 26 ulasan Google" data-en-text="5.0 · 26 Google reviews" data-ja-text="5.0 · Googleレビュー26件">5.0 · 26 Google reviews</span></span>
+              <span><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-clock"></use></svg><span data-id-text="Buka tiap hari 09.00–21.00" data-en-text="Open daily 09.00–21.00" data-ja-text="毎日09.00–21.00営業">Open daily 09.00–21.00</span></span>
+              <span><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-map-pin"></use></svg><span data-id-text="Tangerang Selatan, Banten" data-en-text="South Tangerang, Banten" data-ja-text="バンテン州南タンゲラン">South Tangerang, Banten</span></span>
+              <span><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-phone"></use></svg><span>0851-2339-5842</span></span>
+            </div>
           </div>
           <a class="btn" target="_blank" rel="noopener" data-wa="repair" href="https://wa.me/6285123395842?text=Hi%20Himitsu%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20ask%20about%20your%20work."><svg class="icon icon-sm icon-chat icon-wa" aria-hidden="true"><use href="#icon-whatsapp"></use></svg><span data-id-text="Chat WhatsApp" data-en-text="Chat on WhatsApp" data-ja-text="WhatsAppでチャット">Chat on WhatsApp</span></a>
         </section>
@@ -2373,6 +2604,46 @@
             labelEn: "Send Restaurant Playtest feedback on WhatsApp",
             labelId: "Kirim feedback Restaurant Playtest via WhatsApp",
             labelJa: "Restaurant Playtestの感想をWhatsAppで送る"
+          },
+          kampung: {
+            en: "Hi Himitsu, I saw Kampung Mati (co-op PvE FPS survival) in your portfolio and would like to share feedback / ask about playing it.",
+            id: "Halo Himitsu, saya melihat Kampung Mati (FPS co-op PvE survival) di portofolio Anda dan ingin mengirim feedback / bertanya soal cara mainnya.",
+            ja: "こんにちは、Himitsuさん。ポートフォリオで『Kampung Mati』（協力PvE FPSサバイバル）を拝見しました。感想を送りたい／遊び方を聞きたいです。",
+            labelEn: "Send Kampung Mati feedback on WhatsApp",
+            labelId: "Kirim feedback Kampung Mati via WhatsApp",
+            labelJa: "Kampung Matiの感想をWhatsAppで送る"
+          },
+          "svc-web": {
+            en: "Hi Himitsu, I would like to commission a landing page / website. Here is what I need: ",
+            id: "Halo Himitsu, saya ingin memesan pembuatan landing page / website. Kebutuhan saya: ",
+            ja: "こんにちは、Himitsuさん。ランディングページ／ウェブサイト制作を依頼したいです。希望内容：",
+            labelEn: "Commission a landing page / website on WhatsApp",
+            labelId: "Komisi landing page / website via WhatsApp",
+            labelJa: "ランディングページ／ウェブサイト制作をWhatsAppで依頼"
+          },
+          "svc-game": {
+            en: "Hi Himitsu, I would like to discuss a game commission or collaboration. My idea: ",
+            id: "Halo Himitsu, saya ingin membahas komisi atau kolaborasi game. Ide saya: ",
+            ja: "こんにちは、Himitsuさん。ゲームの依頼／コラボレーションについて相談したいです。アイデア：",
+            labelEn: "Discuss a game commission or collaboration on WhatsApp",
+            labelId: "Bahas komisi atau kolaborasi game via WhatsApp",
+            labelJa: "ゲームの依頼／コラボレーションをWhatsAppで相談"
+          },
+          "svc-music": {
+            en: "Hi Himitsu, I heard SAMPLE PHONK DRIFT and would like to discuss a music commission or collaboration.",
+            id: "Halo Himitsu, saya sudah mendengar SAMPLE PHONK DRIFT dan ingin membahas komisi atau kolaborasi musik.",
+            ja: "こんにちは、Himitsuさん。SAMPLE PHONK DRIFTを聴きました。音楽の依頼／コラボレーションについて相談したいです。",
+            labelEn: "Discuss a music commission or collaboration on WhatsApp",
+            labelId: "Bahas komisi atau kolaborasi musik via WhatsApp",
+            labelJa: "音楽の依頼／コラボレーションをWhatsAppで相談"
+          },
+          "svc-script": {
+            en: "Hi Himitsu, I would like to discuss a fiction / game script commission or collaboration (faceless video concepts included).",
+            id: "Halo Himitsu, saya ingin membahas komisi atau kolaborasi naskah fiksi / game (termasuk konsep video faceless).",
+            ja: "こんにちは、Himitsuさん。小説／ゲーム脚本の依頼／コラボレーションについて相談したいです（フェイスレス動画の企画も含みます）。",
+            labelEn: "Discuss a script commission or collaboration on WhatsApp",
+            labelId: "Bahas komisi atau kolaborasi naskah via WhatsApp",
+            labelJa: "脚本の依頼／コラボレーションをWhatsAppで相談"
           }
         };
         var META = {
@@ -2519,7 +2790,8 @@
         /* ---------- Ticker judul karya ---------- */
         var tickerItems = [
           "FADED WITHIN: ROOM 13", "秘密", "RESTAURANT PLAYTEST", "秘密",
-          "KOSONG ENAM BULAN — PART 1", "秘密", "NASKAH REVISI V2", "秘密",
+          "KAMPUNG MATI", "秘密", "KOSONG ENAM BULAN — PART 1", "秘密",
+          "NASKAH REVISI V2", "秘密", "SAMPLE PHONK DRIFT", "秘密",
           "FL STUDIO", "秘密", "DAY 0 · KAMAR 13", "秘密", "ゲーム · 音楽 · 物語", "秘密"
         ];
         var track = document.getElementById("ticker-track");
@@ -2681,7 +2953,7 @@
           return { id: id, el: document.getElementById(id),
                    link: document.querySelector('[data-nav="' + id + '"]') };
         });
-        var indexSpy = ["room13", "restaurant", "faceless", "script", "music"].map(function (id) {
+        var indexSpy = ["room13", "restaurant", "kampung", "faceless", "script", "music"].map(function (id) {
           return { id: id, el: document.getElementById(id),
                    link: document.querySelector('[data-index="' + id + '"]') };
         });
@@ -3532,6 +3804,84 @@
             if (event.target === secretDialog) secretDialog.close();
           });
         }
+
+        /* ---------- Aksen ASCII poster Kampung Mati ----------
+           Dibangkitkan dari screenshot aslinya sendiri (luminansi ->
+           karakter), hanya tampil saat hover/fokus poster. Bukan
+           latar, tidak menyentuh dot-kanji hero. Reduced-motion:
+           lapisan disembunyikan CSS dan tidak dibangkitkan. */
+        (function () {
+          var wrap = document.querySelector("[data-ascii-poster]");
+          if (!wrap || motionReduced()) return;
+          var layer = wrap.querySelector("[data-ascii-layer]");
+          var img = wrap.querySelector("img.poster-img");
+          if (!layer || !img) return;
+          var built = false;
+          function buildAscii() {
+            if (built) return;
+            built = true;
+            var cols = 150, rows = 46;
+            var canvas = document.createElement("canvas");
+            canvas.width = cols; canvas.height = rows;
+            var ctx = canvas.getContext("2d");
+            if (!ctx) return;
+            var probe = new Image();
+            probe.onload = function () {
+              try {
+                ctx.drawImage(probe, 0, 0, cols, rows);
+                var data = ctx.getImageData(0, 0, cols, rows).data;
+                var chars = " .:-=+*#%@";
+                var lines = [];
+                for (var y = 0; y < rows; y++) {
+                  var line = "";
+                  for (var x = 0; x < cols; x++) {
+                    var i = (y * cols + x) * 4;
+                    var lum = (data[i] * 0.2126 + data[i + 1] * 0.7152 + data[i + 2] * 0.0722) / 255;
+                    line += chars[Math.min(chars.length - 1, Math.floor(lum * chars.length))];
+                  }
+                  lines.push(line);
+                }
+                layer.textContent = lines.join("\n");
+              } catch (e) { /* poster tetap tampil apa adanya */ }
+            };
+            probe.src = "assets/kampung-poster-640.jpg";
+          }
+          wrap.addEventListener("pointerenter", buildAscii);
+          wrap.addEventListener("focus", buildAscii);
+          if ("IntersectionObserver" in window) {
+            var asciiIO = new IntersectionObserver(function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) { buildAscii(); asciiIO.disconnect(); }
+              });
+            }, { rootMargin: "240px" });
+            asciiIO.observe(wrap);
+          }
+        })();
+
+        /* ---------- Player SoundCloud: lazy, tanpa autoplay ----------
+           Iframe baru dibuat setelah tombol ditekan; tautan eksternal
+           selalu tersedia sebagai jalur dengar utama. */
+        (function () {
+          var btn = document.querySelector("[data-music-load]");
+          var box = document.querySelector("[data-music-embed]");
+          if (!btn || !box) return;
+          btn.addEventListener("click", function () {
+            if (!box.hidden) { box.hidden = true; btn.setAttribute("aria-expanded", "false"); return; }
+            if (!box.querySelector("iframe")) {
+              var frame = document.createElement("iframe");
+              frame.title = "SoundCloud player — SAMPLE PHONK DRIFT by Ratanz";
+              frame.loading = "lazy";
+              frame.allow = "autoplay";
+              frame.src = "https://w.soundcloud.com/player/?url=" +
+                encodeURIComponent("https://on.soundcloud.com/3lUt72zHKE1oKoUg9e") +
+                "&color=%23000000&auto_play=false&hide_related=true&show_comments=false" +
+                "&show_user=true&show_reposts=false&show_teaser=false&visual=false";
+              box.appendChild(frame);
+            }
+            box.hidden = false;
+            btn.setAttribute("aria-expanded", "true");
+          });
+        })();
 
         var yearNode = document.querySelector("[data-year]");
         if (yearNode) yearNode.textContent = String(new Date().getFullYear());
