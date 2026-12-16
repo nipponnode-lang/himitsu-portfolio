@@ -1416,19 +1416,140 @@
       }
       .repair-facts span { display: inline-flex; align-items: center; gap: var(--space-2); white-space: nowrap; }
 
-      /* ---------- Kartu musik SoundCloud ---------- */
+      /* ---------- Player musik buatan sendiri (B/W, ASCII wave) ---------- */
+      #music { min-width: 0; }
       .music-card {
+        min-width: 0;
         border: 1.5px solid var(--ink); border-radius: var(--radius-md); background: var(--paper);
         box-shadow: 5px 5px 0 var(--ink); padding: var(--space-5); margin-bottom: var(--space-4);
         transition: transform var(--dur-slow) var(--ease-out), box-shadow var(--dur-slow) var(--ease-out);
       }
       .music-card:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--ink); }
-      .music-title { font-family: "Archivo", "Noto Sans JP", sans-serif; font-weight: 800; letter-spacing: -0.015em; font-size: 1.3rem; margin: 0 0 2px; }
-      .music-meta { font-family: "IBM Plex Mono", "Noto Sans JP", monospace; font-size: 0.82rem; color: var(--ink-2); margin: 0 0 var(--space-4); }
-      .music-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
-      .music-embed { margin-top: var(--space-4); border: 1.5px solid var(--ink); border-radius: var(--radius-md); overflow: hidden; background: #000; }
-      .music-embed iframe { display: block; width: 100%; height: 166px; border: 0; filter: grayscale(1) contrast(1.05); }
-      .music-embed[hidden] { display: none; }
+      .music-head {
+        display: flex; align-items: flex-start; justify-content: space-between;
+        gap: var(--space-3) var(--space-5); margin-bottom: var(--space-4);
+      }
+      .music-title { font-family: "Archivo", "Noto Sans JP", sans-serif; font-weight: 800; letter-spacing: -0.015em; font-size: 1.3rem; line-height: 1.15; margin: 0 0 2px; }
+      .music-meta { font-family: "IBM Plex Mono", "Noto Sans JP", monospace; font-size: 0.82rem; color: var(--ink-2); margin: 0; }
+      .music-state {
+        flex: 0 0 auto; display: inline-flex; align-items: center; gap: var(--space-2);
+        min-height: 32px; padding: 0 var(--space-3);
+        border: 1.5px solid var(--line-strong); border-radius: 999px;
+        font-family: "IBM Plex Mono", "Noto Sans JP", monospace; font-size: 0.78rem; font-weight: 500;
+        white-space: nowrap;
+      }
+      .music-state-dot {
+        width: 8px; height: 8px; border-radius: 999px; flex: 0 0 auto;
+        border: 1.5px solid var(--ink); background: transparent;
+        transition: background-color var(--dur) var(--ease);
+      }
+      .music-card[data-state="playing"] .music-state { border-color: var(--ink); }
+      .music-card[data-state="playing"] .music-state-dot { background: var(--ink); animation: pulseDot 1.6s var(--ease) infinite; }
+      .music-card[data-state="loading"] .music-state-dot { border-top-color: transparent; animation: spin 0.8s linear infinite; }
+      /* Panel ASCII: hitam pekat di kedua tema, tinggi tetap 11 baris
+         monospace — layout tidak pernah bergeser saat wave hidup.
+         Kolom renggang (letter-spacing lebar) supaya siluet waveform
+         terbaca seperti gambar tangan, bukan blok padat. */
+      .music-viz {
+        border: 1.5px solid var(--ink); border-radius: var(--radius-md);
+        background: #000; color: #fff; overflow: hidden;
+        padding: var(--space-4); min-width: 0;
+      }
+      .music-ascii {
+        margin: 0 auto; width: fit-content; max-width: 100%; min-width: 0;
+        height: calc(11 * 1.08em); overflow: hidden;
+        font-family: "IBM Plex Mono", monospace; font-size: 13px; line-height: 1.08;
+        letter-spacing: 0.42em; white-space: pre; user-select: none;
+        opacity: 0.62; transition: opacity var(--dur-slow) var(--ease);
+      }
+      .music-card[data-state="playing"] .music-ascii { opacity: 1; }
+      .music-controls {
+        display: flex; align-items: center; flex-wrap: wrap;
+        gap: var(--space-2) var(--space-4); margin-top: var(--space-4);
+      }
+      .music-play {
+        position: relative; flex: 0 0 auto; width: 56px; height: 56px;
+        display: inline-flex; align-items: center; justify-content: center;
+        border: 1.5px solid var(--ink); border-radius: 999px;
+        background: var(--ink); color: var(--paper);
+        transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease),
+          transform var(--dur-fast) var(--ease), box-shadow var(--dur) var(--ease);
+      }
+      .music-play:hover, .music-play:focus-visible {
+        background: var(--paper); color: var(--ink);
+        transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--ink);
+      }
+      .music-play:active { transform: scale(0.95); box-shadow: 0 0 0 var(--ink); }
+      .music-play .icon { position: absolute; width: 24px; height: 24px; transition: opacity var(--dur) var(--ease), transform var(--dur-slow) var(--ease-out); }
+      .music-play .icon-play { opacity: 1; transform: scale(1); margin-left: 3px; }
+      .music-play .icon-pause { opacity: 0; transform: scale(0.6) rotate(-40deg); }
+      .music-card[data-state="playing"] .music-play .icon-play,
+      .music-card[data-state="loading"] .music-play .icon-play { opacity: 0; transform: scale(0.6) rotate(40deg); }
+      .music-card[data-state="playing"] .music-play .icon-pause,
+      .music-card[data-state="loading"] .music-play .icon-pause { opacity: 1; transform: scale(1) rotate(0); }
+      .music-seek-wrap { flex: 1 1 220px; min-width: 0; display: flex; align-items: center; gap: var(--space-3); }
+      .music-time {
+        flex: 0 0 auto;
+        font-family: "IBM Plex Mono", monospace; font-size: 0.84rem; font-weight: 500;
+        font-variant-numeric: tabular-nums; white-space: nowrap; min-width: 86px; text-align: center;
+      }
+      .music-volume { flex: 0 0 auto; display: flex; align-items: center; gap: var(--space-1); }
+      .music-mute {
+        position: relative; width: var(--control-h-sm); height: var(--control-h-sm); flex: 0 0 auto;
+        display: inline-flex; align-items: center; justify-content: center;
+        border: 1.5px solid var(--line-strong); border-radius: 999px;
+        transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease),
+          border-color var(--dur) var(--ease), transform var(--dur-fast) var(--ease);
+      }
+      .music-mute:hover, .music-mute:focus-visible { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+      .music-mute:active { transform: scale(0.94); }
+      .music-mute .icon { position: absolute; transition: opacity var(--dur) var(--ease), transform var(--dur-slow) var(--ease-out); }
+      .music-mute .icon-vol-on { opacity: 1; transform: scale(1); }
+      .music-mute .icon-vol-off { opacity: 0; transform: scale(0.6) rotate(-40deg); }
+      .music-card[data-muted="true"] .music-mute .icon-vol-on { opacity: 0; transform: scale(0.6) rotate(40deg); }
+      .music-card[data-muted="true"] .music-mute .icon-vol-off { opacity: 1; transform: scale(1) rotate(0); }
+      /* Slider B/W: rel 6px, isian mengikuti --fill, thumb lingkaran
+         berbingkai. Tinggi sentuh 44px, rel tetap ramping di tengah. */
+      .music-range {
+        -webkit-appearance: none; appearance: none;
+        height: var(--control-h-sm); margin: 0; background: transparent; cursor: pointer;
+        --fill: 0%;
+      }
+      .music-seek { flex: 1 1 auto; min-width: 0; width: 100%; }
+      .music-vol-range { width: 104px; flex: 0 0 auto; }
+      .music-range::-webkit-slider-runnable-track {
+        height: 6px; border-radius: 999px;
+        background: linear-gradient(to right, var(--ink) var(--fill), var(--paper-3) var(--fill));
+      }
+      .music-range::-webkit-slider-thumb {
+        -webkit-appearance: none; appearance: none;
+        width: 20px; height: 20px; margin-top: -7px; border-radius: 999px;
+        background: var(--paper); border: 2.5px solid var(--ink);
+        transition: transform var(--dur-fast) var(--ease), background-color var(--dur) var(--ease);
+      }
+      .music-range:hover::-webkit-slider-thumb,
+      .music-range:focus-visible::-webkit-slider-thumb { transform: scale(1.18); background: var(--ink); }
+      .music-range:active::-webkit-slider-thumb { transform: scale(1.05); }
+      .music-range::-moz-range-track { height: 6px; border-radius: 999px; background: var(--paper-3); }
+      .music-range::-moz-range-progress { height: 6px; border-radius: 999px; background: var(--ink); }
+      .music-range::-moz-range-thumb {
+        width: 15px; height: 15px; border-radius: 999px;
+        background: var(--paper); border: 2.5px solid var(--ink);
+        transition: transform var(--dur-fast) var(--ease), background-color var(--dur) var(--ease);
+      }
+      .music-range:hover::-moz-range-thumb,
+      .music-range:focus-visible::-moz-range-thumb { transform: scale(1.18); background: var(--ink); }
+      .music-source {
+        display: inline-flex; align-items: center; gap: var(--space-1);
+        margin-top: var(--space-3); min-height: 32px;
+        font-family: "IBM Plex Mono", "Noto Sans JP", monospace; font-size: 0.78rem;
+        color: var(--ink-2); text-decoration: none;
+        border-bottom: 1.5px solid transparent;
+        transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+      }
+      .music-source:hover, .music-source:focus-visible { color: var(--ink); border-bottom-color: var(--ink); }
+      .music-source .icon { width: 13px; height: 13px; }
+      .music-source:hover .icon, .music-source:focus-visible .icon { transform: translate(2px, -2px); }
 
       .share-btn { margin-left: var(--space-2); }
       .work-head .share-btn { flex: 0 0 auto; }
@@ -1536,8 +1657,8 @@
       @media (max-width: 980px) {
         .hero-inner { grid-template-columns: 1fr; padding-block: var(--space-10) var(--space-10); }
         .sheet { max-width: 560px; }
-        .work-grid { grid-template-columns: 1fr; }
-        .split { grid-template-columns: 1fr; }
+        .work-grid { grid-template-columns: minmax(0, 1fr); }
+        .split { grid-template-columns: minmax(0, 1fr); }
       }
       /* Header mobile/tablet: dua baris presisi.
          Baris 1: logo Himitsu 秘密 (kiri) + tombol hamburger (kanan).
@@ -1704,7 +1825,16 @@
       }
       @media (max-width: 640px) {
         .service-list .btn { flex: 1 1 100%; }
-        .music-actions .btn { flex: 1 1 100%; }
+        .music-card { padding: var(--space-4); }
+        .music-head { flex-direction: column; gap: var(--space-3); }
+        .music-state { align-self: flex-start; }
+        .music-ascii { font-size: 11px; letter-spacing: 0.42em; }
+        .music-viz { padding: var(--space-3); }
+        .music-controls { gap: var(--space-2) var(--space-3); }
+        .music-seek-wrap { flex: 1 1 calc(100% - 68px); gap: var(--space-2); }
+        .music-time { min-width: 0; font-size: 0.8rem; }
+        .music-volume { flex: 1 1 100%; justify-content: flex-end; }
+        .music-vol-range { width: 128px; }
         .kampung-poster .poster-chips { top: var(--space-3); left: var(--space-3); }
         .kampung-poster .ascii-hint { display: none; }
         .open-badge { font-size: 0.8rem; }
@@ -1773,7 +1903,7 @@
         html.js .section-head .rule, html.js .section-head.armed .rule { transform: scaleX(1) !important; }
         .hero::before, .hero::after, .hero-kanji, .hero-glyph { display: none !important; }
         .stage, .sheet, .playtest-route, .gallery-item, .music-card, .open-badge { box-shadow: none !important; }
-        .ascii-layer, .ascii-hint, .music-embed { display: none !important; }
+        .ascii-layer, .ascii-hint, .music-viz, .music-controls, .music-source { display: none !important; }
         .work, .section { break-inside: avoid-page; }
         body { padding-bottom: 0; }
       }
@@ -1796,6 +1926,9 @@
       <symbol id="icon-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></symbol>
       <symbol id="icon-gamepad-2" viewBox="0 0 24 24"><line x1="6" x2="10" y1="11" y2="11"></line><line x1="8" x2="8" y1="9" y2="13"></line><line x1="15" x2="15.01" y1="12" y2="12"></line><line x1="18" x2="18.01" y1="10" y2="10"></line><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"></path></symbol>
       <symbol id="icon-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></symbol>
+      <symbol id="icon-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></symbol>
+      <symbol id="icon-volume-2" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5Z"></path><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></symbol>
+      <symbol id="icon-volume-x" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5Z"></path><line x1="22" x2="16" y1="9" y2="15"></line><line x1="16" x2="22" y1="9" y2="15"></line></symbol>
       <symbol id="icon-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></symbol>
       <symbol id="icon-clapperboard" viewBox="0 0 24 24"><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"></path><path d="m6.2 5.3 3.1 3.9"></path><path d="m12.4 3.4 3.1 4"></path><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"></path></symbol>
       <symbol id="icon-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></symbol>
@@ -1943,7 +2076,7 @@
             <li data-id-text="Room 13 — prototipe Day 0 playable di halaman ini" data-en-text="Room 13 — Day 0 prototype playable on this page" data-ja-text="Room 13 — このページで遊べるDay 0プロトタイプ">Room 13 — Day 0 prototype playable on this page</li>
             <li data-id-text="Restaurant Playtest — terbuka untuk feedback" data-en-text="Restaurant Playtest — open for feedback" data-ja-text="Restaurant Playtest — 感想募集中">Restaurant Playtest — open for feedback</li>
             <li data-id-text="Kampung Mati — co-op PvE FPS survival, karya ketiga di arsip" data-en-text="Kampung Mati — co-op PvE FPS survival, third work in the archive" data-ja-text="Kampung Mati — 協力PvE FPSサバイバル、アーカイブ3作目">Kampung Mati — co-op PvE FPS survival, third work in the archive</li>
-            <li data-id-text="Sample musik SAMPLE PHONK DRIFT — dengarkan lewat SoundCloud" data-en-text="Music sample SAMPLE PHONK DRIFT — listen via SoundCloud" data-ja-text="音楽サンプル SAMPLE PHONK DRIFT — SoundCloudで試聴">Music sample SAMPLE PHONK DRIFT — listen via SoundCloud</li>
+            <li data-id-text="Sample musik SAMPLE PHONK DRIFT — putar langsung di halaman ini" data-en-text="Music sample SAMPLE PHONK DRIFT — play it right on this page" data-ja-text="音楽サンプル SAMPLE PHONK DRIFT — このページでそのまま再生">Music sample SAMPLE PHONK DRIFT — play it right on this page</li>
           </ul>
         </div>
       </div>
@@ -2293,25 +2426,62 @@
               <div class="work-head">
                 <span class="row-tag"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-music"></use></svg><span data-id-text="MUSIK" data-en-text="MUSIC" data-ja-text="音楽">MUSIC</span></span>
                 <h3>SAMPLE PHONK DRIFT</h3>
-                <span class="row-status" data-id-text="Sample di SoundCloud" data-en-text="Sample on SoundCloud" data-ja-text="SoundCloudのサンプル">Sample on SoundCloud</span>
-                <button type="button" class="btn btn-ghost btn-small share-btn" data-share="music" data-id-aria="Bagikan tautan slot musik" data-en-aria="Share a link to the music slot" data-ja-aria="音楽スロットのリンクを共有" aria-label="Share a link to the music slot"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-share"></use></svg><span data-id-text="Bagikan" data-en-text="Share" data-ja-text="共有">Share</span></button>
+                <span class="row-status" data-id-text="Bisa diputar di sini" data-en-text="Playable here" data-ja-text="ここで再生可能">Playable here</span>
+                <button type="button" class="btn btn-ghost btn-small share-btn" data-share="music" data-id-aria="Bagikan tautan SAMPLE PHONK DRIFT" data-en-aria="Share a link to SAMPLE PHONK DRIFT" data-ja-aria="SAMPLE PHONK DRIFTのリンクを共有" aria-label="Share a link to SAMPLE PHONK DRIFT"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-share"></use></svg><span data-id-text="Bagikan" data-en-text="Share" data-ja-text="共有">Share</span></button>
               </div>
-              <p class="work-meta" data-id-text="FL Studio 2025 · sample phonk drift · 2:48 · SoundCloud Ratanz" data-en-text="FL Studio 2025 · phonk drift sample · 2:48 · SoundCloud Ratanz" data-ja-text="FL Studio 2025 · フォンク・ドリフトのサンプル · 2:48 · SoundCloud Ratanz">FL Studio 2025 · phonk drift sample · 2:48 · SoundCloud Ratanz</p>
-              <div class="music-card">
-                <p class="music-title">SAMPLE PHONK DRIFT</p>
-                <p class="music-meta">Ratanz · Phonk Drift · 2:48 · SoundCloud</p>
-                <div class="music-actions">
-                  <button type="button" class="btn btn-primary btn-small" data-music-load aria-expanded="false"><svg class="icon icon-sm icon-fill icon-play" aria-hidden="true"><use href="#icon-play"></use></svg><span data-id-text="Putar di sini" data-en-text="Play here" data-ja-text="ここで再生">Play here</span></button>
-                  <a class="btn btn-ghost btn-small" href="https://on.soundcloud.com/3lUt72zHKE1oKoUg9e" target="_blank" rel="noopener"><svg class="icon icon-sm icon-ext" aria-hidden="true"><use href="#icon-external-link"></use></svg><span data-id-text="Dengarkan di SoundCloud" data-en-text="Listen on SoundCloud" data-ja-text="SoundCloudで聴く">Listen on SoundCloud</span></a>
+              <p class="work-meta" data-id-text="FL Studio 2025 · sample phonk drift · 2:48 · Ratanz" data-en-text="FL Studio 2025 · phonk drift sample · 2:48 · Ratanz" data-ja-text="FL Studio 2025 · フォンク・ドリフトのサンプル · 2:48 · Ratanz">FL Studio 2025 · phonk drift sample · 2:48 · Ratanz</p>
+              <div class="music-card" data-music-player data-state="idle" data-muted="false">
+                <div class="music-head">
+                  <div>
+                    <p class="music-title">SAMPLE PHONK DRIFT</p>
+                    <p class="music-meta">Ratanz · Phonk Drift · 2:48</p>
+                  </div>
+                  <span class="music-state"><span class="music-state-dot" aria-hidden="true"></span><span data-music-state data-id-text="Siap" data-en-text="Ready" data-ja-text="準備完了">Ready</span></span>
                 </div>
-                <div class="music-embed" data-music-embed hidden></div>
+                <div class="music-viz">
+                  <pre class="music-ascii" data-music-ascii aria-hidden="true">          .. .. .
+      "  '"" "" "
+ . ''";.":;;.;;';.' " .
+ : ::;!:;!??:??:?:;';":.  .   ".    '.   .
+.;"!!?*;!?**;**!*;!:!;;:'":..";:.'.'::'"'".
+:?;*?*#?*###?##?#?*!*!?;:;;::;?;:::;!;:;:;:"
+.;"!!?*;!?**;**!*;!:!;;:'":..";:.'.'::'"'".
+ : ::;!:;!??:??:?:;';":.  .   ".    '.   .
+ . ''";.":;;.;;';.' " .
+      "  '"" "" "
+          .. .. .</pre>
+                </div>
+                <div class="music-controls">
+                  <button type="button" class="music-play" data-music-play aria-pressed="false"
+                    data-id-aria="Putar SAMPLE PHONK DRIFT" data-en-aria="Play SAMPLE PHONK DRIFT" data-ja-aria="SAMPLE PHONK DRIFTを再生"
+                    aria-label="Play SAMPLE PHONK DRIFT">
+                    <svg class="icon icon-fill icon-play" aria-hidden="true"><use href="#icon-play"></use></svg>
+                    <svg class="icon icon-fill icon-pause" aria-hidden="true"><use href="#icon-pause"></use></svg>
+                  </button>
+                  <div class="music-seek-wrap">
+                    <input type="range" class="music-range music-seek" data-music-seek min="0" max="168.86" step="0.1" value="0"
+                      data-id-aria="Posisi lagu" data-en-aria="Track position" data-ja-aria="再生位置" aria-label="Track position" />
+                    <span class="music-time" data-music-time>0:00 / 2:48</span>
+                  </div>
+                  <div class="music-volume">
+                    <button type="button" class="music-mute" data-music-mute aria-pressed="false"
+                      data-id-aria="Bisukan" data-en-aria="Mute" data-ja-aria="ミュート" aria-label="Mute">
+                      <svg class="icon icon-vol-on" aria-hidden="true"><use href="#icon-volume-2"></use></svg>
+                      <svg class="icon icon-vol-off" aria-hidden="true"><use href="#icon-volume-x"></use></svg>
+                    </button>
+                    <input type="range" class="music-range music-vol-range" data-music-volume min="0" max="100" step="1" value="90"
+                      data-id-aria="Volume" data-en-aria="Volume" data-ja-aria="音量" aria-label="Volume" />
+                  </div>
+                </div>
+                <a class="music-source" href="https://on.soundcloud.com/3lUt72zHKE1oKoUg9e" target="_blank" rel="noopener"><span data-id-text="Sumber: SoundCloud" data-en-text="Source: SoundCloud" data-ja-text="出典：SoundCloud">Source: SoundCloud</span><svg class="icon icon-ext" aria-hidden="true"><use href="#icon-external-link"></use></svg></a>
+                <audio data-music-audio preload="none" src="assets/sample-phonk-drift.mp3"></audio>
               </div>
-              <p class="work-desc" data-id-text="Sample track phonk drift dari FL Studio, dibagikan lewat SoundCloud (akun Ratanz). Player SoundCloud baru dimuat setelah kamu menekan Putar di sini — tidak ada autoplay." data-en-text="A phonk drift track sample from FL Studio, shared via SoundCloud (Ratanz account). The SoundCloud player only loads after you press Play here — no autoplay." data-ja-text="FL Studioで作ったフォンク・ドリフトのトラックサンプル。SoundCloud（Ratanzアカウント）で公開中。SoundCloudプレーヤーは「ここで再生」を押してから読み込まれ、自動再生はありません。">A phonk drift track sample from FL Studio, shared via SoundCloud (Ratanz account). The SoundCloud player only loads after you press Play here — no autoplay.</p>
+              <p class="work-desc" data-id-text="Sample phonk drift dari FL Studio (Ratanz), di-master khusus untuk halaman ini dengan vokal, treble, dan bass yang seimbang. Diputar langsung dari web ini — tanpa autoplay — dan gelombang ASCII-nya bergerak mengikuti musiknya." data-en-text="A phonk drift sample from FL Studio (Ratanz), mastered for this page with the vocal, treble, and bass balanced. It plays right here on the site — no autoplay — and the ASCII wave moves with the music." data-ja-text="FL Studioで作ったフォンク・ドリフトのサンプル（Ratanz）。ボーカル、高音、低音のバランスを整え、このページ用にマスタリングしました。自動再生はなく、このサイト上でそのまま再生でき、ASCIIの波が音楽に合わせて動きます。">A phonk drift sample from FL Studio (Ratanz), mastered for this page with the vocal, treble, and bass balanced. It plays right here on the site — no autoplay — and the ASCII wave moves with the music.</p>
               <dl class="spec-list">
-                <div><dt data-id-text="Format" data-en-text="Format" data-ja-text="形式">Format</dt><dd data-id-text="Sample track FL Studio" data-en-text="FL Studio track sample" data-ja-text="FL Studioトラックのサンプル">FL Studio track sample</dd></div>
+                <div><dt data-id-text="Format" data-en-text="Format" data-ja-text="形式">Format</dt><dd data-id-text="Sample track FL Studio · MP3 320" data-en-text="FL Studio track sample · MP3 320" data-ja-text="FL Studioトラックのサンプル · MP3 320">FL Studio track sample · MP3 320</dd></div>
                 <div><dt data-id-text="Genre" data-en-text="Genre" data-ja-text="ジャンル">Genre</dt><dd>Phonk Drift</dd></div>
                 <div><dt data-id-text="Durasi" data-en-text="Duration" data-ja-text="長さ">Duration</dt><dd>2:48</dd></div>
-                <div><dt data-id-text="Status" data-en-text="Status" data-ja-text="状態">Status</dt><dd data-id-text="Sample live di SoundCloud" data-en-text="Sample live on SoundCloud" data-ja-text="SoundCloudで公開中">Sample live on SoundCloud</dd></div>
+                <div><dt data-id-text="Status" data-en-text="Status" data-ja-text="状態">Status</dt><dd data-id-text="Bisa diputar di sini" data-en-text="Playable here" data-ja-text="ここで再生可能">Playable here</dd></div>
               </dl>
             </article>
           </div>
@@ -3695,7 +3865,7 @@
           restaurant: "Restaurant Playtest — Himitsu 秘密",
           faceless: "Kosong Enam Bulan — Part 1 — Himitsu 秘密",
           script: "Faded Within: Room 13 — Script v2 — Himitsu 秘密",
-          music: "FL Studio track preview — Himitsu 秘密"
+          music: "SAMPLE PHONK DRIFT — Himitsu 秘密"
         };
         document.querySelectorAll("[data-share]").forEach(function (btn) {
           btn.addEventListener("click", function () {
@@ -3858,29 +4028,427 @@
           }
         })();
 
-        /* ---------- Player SoundCloud: lazy, tanpa autoplay ----------
-           Iframe baru dibuat setelah tombol ditekan; tautan eksternal
-           selalu tersedia sebagai jalur dengar utama. */
+        /* ---------- Player musik buatan sendiri + wave ASCII ----------
+           Audio lokal (preload="none": baru dimuat saat Play ditekan),
+           diputar langsung dari web ini. Wave ASCII digambar dari
+           AnalyserNode (frekuensi asli lagu) sebagai siluet waveform
+           renggang: 11 baris monospace tinggi tetap, kolom berjarak,
+           siluet dicerminkan dari garis tengah (bass di kiri, ujung
+           meruncing) dan karakter bertingkat . ' " : ; ! ? * # dari
+           amplitudo kecil ke besar. Animasi rAF penuh (~60fps) dengan
+           interpolasi lerp antar-frame. Reduced-motion: wave statis,
+           tanpa rAF. Volume lewat GainNode agar slider bekerja juga
+           di iOS. */
         (function () {
-          var btn = document.querySelector("[data-music-load]");
-          var box = document.querySelector("[data-music-embed]");
-          if (!btn || !box) return;
-          btn.addEventListener("click", function () {
-            if (!box.hidden) { box.hidden = true; btn.setAttribute("aria-expanded", "false"); return; }
-            if (!box.querySelector("iframe")) {
-              var frame = document.createElement("iframe");
-              frame.title = "SoundCloud player — SAMPLE PHONK DRIFT by Ratanz";
-              frame.loading = "lazy";
-              frame.allow = "autoplay";
-              frame.src = "https://w.soundcloud.com/player/?url=" +
-                encodeURIComponent("https://on.soundcloud.com/3lUt72zHKE1oKoUg9e") +
-                "&color=%23000000&auto_play=false&hide_related=true&show_comments=false" +
-                "&show_user=true&show_reposts=false&show_teaser=false&visual=false";
-              box.appendChild(frame);
+          var card = document.querySelector("[data-music-player]");
+          if (!card) return;
+          var audio = card.querySelector("[data-music-audio]");
+          var playBtn = card.querySelector("[data-music-play]");
+          var seek = card.querySelector("[data-music-seek]");
+          var timeLabel = card.querySelector("[data-music-time]");
+          var stateLabel = card.querySelector("[data-music-state]");
+          var muteBtn = card.querySelector("[data-music-mute]");
+          var volRange = card.querySelector("[data-music-volume]");
+          var ascii = card.querySelector("[data-music-ascii]");
+          var viz = card.querySelector(".music-viz");
+          var DURATION_FALLBACK = 168.86;
+          var ROWS = 11;
+          /* Ramp karakter dari kecil/renggang ke besar/padat: ujung
+             siluet memakai . ' " dan inti amplitudo besar memakai #,
+             jadi besar-kecilnya gelombang kelihatan dari karakternya. */
+          var RAMP = [".", "'", '"', ":", ";", "!", "?", "*", "#"];
+          var RAMP_TH = [0.07, 0.14, 0.21, 0.32, 0.45, 0.58, 0.71, 0.85];
+          var cols = 44;
+          var levels = [];
+          var targets = [];
+          var peakLevel = 0.4;
+          var agcGain = 1;
+          var rafId = null;
+          var lastFrame = 0;
+          var lastProgress = 0;
+          var seeking = false;
+          var pendingSeek = null;
+          var loadStarted = false;
+          var volume = 0.9;
+          var muted = false;
+          var audioCtx = null;
+          var analyser = null;
+          var gainNode = null;
+          var freqData = null;
+
+          function duration() {
+            return (audio.duration && isFinite(audio.duration)) ? audio.duration : DURATION_FALLBACK;
+          }
+          function fmt(sec) {
+            sec = Math.max(0, Math.floor(sec || 0));
+            var m = Math.floor(sec / 60);
+            var r = sec % 60;
+            return m + ":" + (r < 10 ? "0" : "") + r;
+          }
+          function setDynText(node, idText, enText, jaText) {
+            node.setAttribute("data-id-text", idText);
+            node.setAttribute("data-en-text", enText);
+            node.setAttribute("data-ja-text", jaText);
+            node.textContent = currentLang === "ja" ? jaText : currentLang === "en" ? enText : idText;
+          }
+          function setDynAria(node, idText, enText, jaText) {
+            node.setAttribute("data-id-aria", idText);
+            node.setAttribute("data-en-aria", enText);
+            node.setAttribute("data-ja-aria", jaText);
+            node.setAttribute("aria-label", currentLang === "ja" ? jaText : currentLang === "en" ? enText : idText);
+          }
+          function setState(state) {
+            card.setAttribute("data-state", state);
+            if (state === "playing") {
+              setDynText(stateLabel, "Diputar", "Playing", "再生中");
+              setDynAria(playBtn, "Jeda SAMPLE PHONK DRIFT", "Pause SAMPLE PHONK DRIFT", "SAMPLE PHONK DRIFTを一時停止");
+              playBtn.setAttribute("aria-pressed", "true");
+            } else if (state === "loading") {
+              setDynText(stateLabel, "Memuat…", "Loading…", "読み込み中…");
+              setDynAria(playBtn, "Jeda SAMPLE PHONK DRIFT", "Pause SAMPLE PHONK DRIFT", "SAMPLE PHONK DRIFTを一時停止");
+              playBtn.setAttribute("aria-pressed", "true");
+            } else if (state === "error") {
+              setDynText(stateLabel, "Gagal memuat", "Couldn't load", "読み込めません");
+              setDynAria(playBtn, "Putar SAMPLE PHONK DRIFT", "Play SAMPLE PHONK DRIFT", "SAMPLE PHONK DRIFTを再生");
+              playBtn.setAttribute("aria-pressed", "false");
+            } else if (audio.currentTime > 0.05 && !audio.ended) {
+              setDynText(stateLabel, "Dijeda", "Paused", "一時停止");
+              setDynAria(playBtn, "Putar SAMPLE PHONK DRIFT", "Play SAMPLE PHONK DRIFT", "SAMPLE PHONK DRIFTを再生");
+              playBtn.setAttribute("aria-pressed", "false");
+            } else {
+              setDynText(stateLabel, "Siap", "Ready", "準備完了");
+              setDynAria(playBtn, "Putar SAMPLE PHONK DRIFT", "Play SAMPLE PHONK DRIFT", "SAMPLE PHONK DRIFTを再生");
+              playBtn.setAttribute("aria-pressed", "false");
             }
-            box.hidden = false;
-            btn.setAttribute("aria-expanded", "true");
+          }
+
+          /* ----- Wave ASCII ----- */
+          function measureCols() {
+            var style = window.getComputedStyle(ascii);
+            var fontSize = parseFloat(style.fontSize) || 12;
+            var charW = fontSize * 0.6;
+            try {
+              var canvas = measureCols.canvas || (measureCols.canvas = document.createElement("canvas"));
+              var ctx2d = canvas.getContext("2d");
+              ctx2d.font = style.fontWeight + " " + fontSize + "px " + style.fontFamily;
+              var w = ctx2d.measureText("MMMMMMMMMM").width / 10;
+              if (w > 0) charW = w;
+            } catch (e) {}
+            /* Pitch kolom = lebar karakter + letter-spacing: kolom
+               sengaja renggang, jauh lebih sedikit dari lebar panel
+               dalam karakter, supaya banyak ruang kosongnya. */
+            var spacing = parseFloat(style.letterSpacing) || 0;
+            var pitch = charW + spacing;
+            var pad = parseFloat(window.getComputedStyle(viz).paddingLeft) || 16;
+            var inner = viz.clientWidth - pad * 2;
+            var next = Math.max(14, Math.min(56, Math.floor((inner + spacing) / pitch)));
+            if (next !== cols) {
+              /* Resample level lama ke jumlah kolom baru agar wave
+                 tidak runtuh saat panel berubah ukuran di tengah lagu. */
+              var old = levels, oldCols = cols;
+              cols = next;
+              levels = []; targets = [];
+              for (var i = 0; i < cols; i++) {
+                var src = oldCols > 1 ? Math.round(i * (oldCols - 1) / Math.max(1, cols - 1)) : 0;
+                levels.push(old[src] || 0);
+                targets.push(old[src] || 0);
+              }
+            }
+          }
+          function glyphFor(depth) {
+            for (var i = 0; i < RAMP_TH.length; i++) {
+              if (depth < RAMP_TH[i]) return RAMP[i];
+            }
+            return RAMP[RAMP.length - 1];
+          }
+          function drawWave(values) {
+            var half = (ROWS - 1) / 2;
+            var lines = [];
+            for (var r = 0; r < ROWS; r++) {
+              var d = Math.abs(r - half) / half;
+              var line = "";
+              for (var i = 0; i < cols; i++) {
+                var v = values[i] || 0;
+                /* Siluet dicerminkan dari garis tengah; karakter
+                   dipilih dari kedalaman sel di dalam siluet, jadi
+                   ujungnya kecil (. ' ") dan intinya besar (#). */
+                line += d <= v ? glyphFor(v - d) : " ";
+              }
+              lines.push(line);
+            }
+            ascii.textContent = lines.join("\n");
+          }
+          function envelope(x) {
+            /* Siluet waveform gambar tangan: naik cepat dari ujung
+               kiri yang runcing, puncak di kiri-tengah (bass), lalu
+               menurun meruncing ke ujung kanan (treble). */
+            var rise = 0.35 + 0.65 * Math.min(1, x / 0.1);
+            return rise * (0.32 + 0.68 * Math.exp(-Math.pow((x - 0.18) * 1.9, 2)));
+          }
+          function staticValues() {
+            var values = [];
+            for (var i = 0; i < cols; i++) {
+              var x = cols > 1 ? i / (cols - 1) : 0;
+              var h = Math.sin(i * 12.9898) * 43758.5453;
+              h -= Math.floor(h);
+              var spike = 0.25 + 0.75 * Math.pow(h, 1.25);
+              var v = 0.05 + 0.95 * envelope(x) * spike +
+                      0.28 * Math.exp(-Math.pow((x - 0.2) * 4.2, 2));
+              values.push(Math.max(0.05, Math.min(1, v)));
+            }
+            return values;
+          }
+          function drawStatic() { measureCols(); drawWave(staticValues()); }
+          function liveTargets() {
+            analyser.getByteFrequencyData(freqData);
+            var nyquist = audioCtx.sampleRate / 2;
+            var binHz = nyquist / freqData.length;
+            var raw = [];
+            for (var i = 0; i < cols; i++) {
+              /* Spektrum kiri ke kanan: bass 30Hz di kiri memompa
+                 puncak siluet, treble 9kHz di kanan meruncing. */
+              var x = cols > 1 ? i / (cols - 1) : 0;
+              var fLow = 30 * Math.pow(9000 / 30, i / cols);
+              var fHigh = 30 * Math.pow(9000 / 30, (i + 1) / cols);
+              var bLow = Math.max(1, Math.floor(fLow / binHz));
+              var bHigh = Math.min(freqData.length - 1, Math.max(bLow, Math.ceil(fHigh / binHz)));
+              var peak = 0;
+              for (var b = bLow; b <= bHigh; b++) if (freqData[b] > peak) peak = freqData[b];
+              var v = peak / 255;
+              /* Kompensasi tilt spektrum secukupnya (bass tidak
+                 dihukum), kurva curam agar band yang tidak dominan
+                 turun jelas, lalu envelope meruncingkan ujung supaya
+                 siluetnya seperti waveform gambar tangan — bukan
+                 persegi penuh saat lagu sedang keras-kerasnya. */
+              v *= Math.min(1.7, Math.max(1, Math.pow(fLow / 90, 0.18)));
+              v = Math.pow(Math.min(1, v), 1.35) * 1.1;
+              v *= envelope(x);
+              raw.push(v);
+            }
+            /* Haluskan antar-kolom tetangga seperlunya: spike tetap
+               jagged seperti gambar, tapi tidak jitter per frame. */
+            for (var k = 0; k < cols; k++) {
+              var left = raw[Math.max(0, k - 1)];
+              var right = raw[Math.min(cols - 1, k + 1)];
+              targets[k] = raw[k] * 0.6 + (left + right) * 0.2;
+            }
+          }
+          function vizLoop(now) {
+            rafId = null;
+            if (audio.paused || audio.ended) return;
+            if (motionReduced() || document.hidden || !analyser) { drawStatic(); return; }
+            /* rAF penuh tanpa throttle (~60fps): level di-lerp ke
+               target tiap frame, attack cepat mengikuti beat dan
+               release lebih lambat supaya jatuhnya halus. Koefisien
+               dari dt asli, jadi tetap mulus di layar 120Hz juga. */
+            var dtMs = lastFrame ? Math.min(50, now - lastFrame) : 16.7;
+            lastFrame = now;
+            measureCols();
+            liveTargets();
+            /* AGC halus: intro pelan diangkat, drop keras ditahan,
+               supaya siluet selalu terbaca tanpa saturasi persegi.
+               Gain bergerak lambat (tau 450ms) agar tidak memompa. */
+            var framePeak = 0;
+            for (var p = 0; p < cols; p++) if (targets[p] > framePeak) framePeak = targets[p];
+            peakLevel = Math.max(framePeak, peakLevel * Math.exp(-dtMs / 2600));
+            var wantGain = Math.max(0.85, Math.min(2.4, 0.92 / Math.max(0.25, peakLevel)));
+            agcGain += (wantGain - agcGain) * (1 - Math.exp(-dtMs / 450));
+            for (var s = 0; s < cols; s++) {
+              targets[s] = Math.max(0.045, Math.min(1, targets[s] * agcGain));
+            }
+            var kAttack = 1 - Math.exp(-dtMs / 32);
+            var kRelease = 1 - Math.exp(-dtMs / 150);
+            for (var i = 0; i < cols; i++) {
+              var cur = levels[i] || 0;
+              var goal = targets[i] || 0;
+              levels[i] = cur + (goal - cur) * (goal > cur ? kAttack : kRelease);
+            }
+            drawWave(levels);
+            if (now - lastProgress >= 120) {
+              lastProgress = now;
+              syncProgress();
+            }
+            rafId = window.requestAnimationFrame(vizLoop);
+          }
+          function startViz() {
+            if (rafId !== null || motionReduced() || !analyser) { if (motionReduced()) drawStatic(); return; }
+            lastFrame = 0;
+            rafId = window.requestAnimationFrame(vizLoop);
+          }
+          function stopViz(freeze) {
+            if (rafId !== null) { window.cancelAnimationFrame(rafId); rafId = null; }
+            if (!freeze) drawStatic();
+          }
+
+          /* ----- Progress / seek / volume ----- */
+          function syncProgress() {
+            var dur = duration();
+            var cur = seeking ? parseFloat(seek.value) : audio.currentTime;
+            if (!seeking) seek.value = String(Math.min(cur, dur));
+            seek.max = String(dur);
+            seek.style.setProperty("--fill", (dur > 0 ? (cur / dur) * 100 : 0) + "%");
+            timeLabel.textContent = fmt(cur) + " / " + fmt(dur);
+            seek.setAttribute("aria-valuetext", fmt(cur) + " / " + fmt(dur));
+          }
+          function applyVolume() {
+            var effective = muted ? 0 : volume;
+            if (gainNode) gainNode.gain.value = effective;
+            else { try { audio.volume = effective; } catch (e) {} }
+            volRange.value = String(Math.round(volume * 100));
+            volRange.style.setProperty("--fill", (volume * 100) + "%");
+            volRange.setAttribute("aria-valuetext", Math.round(volume * 100) + "%");
+            card.setAttribute("data-muted", muted ? "true" : "false");
+            muteBtn.setAttribute("aria-pressed", muted ? "true" : "false");
+            if (muted) setDynAria(muteBtn, "Nyalakan suara", "Unmute", "ミュート解除");
+            else setDynAria(muteBtn, "Bisukan", "Mute", "ミュート");
+          }
+
+          /* ----- Web Audio graph (dibuat saat gestur Play pertama) ----- */
+          function ensureGraph() {
+            if (audioCtx) {
+              if (audioCtx.state === "suspended") audioCtx.resume();
+              return;
+            }
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            try {
+              audioCtx = new AC();
+              var source = audioCtx.createMediaElementSource(audio);
+              analyser = audioCtx.createAnalyser();
+              analyser.fftSize = 2048;
+              /* Smoothing analyser rendah: kehalusan datang dari lerp
+                 per-frame di vizLoop, beat tetap responsif. */
+              analyser.smoothingTimeConstant = 0.55;
+              /* Headroom lebar: mastering phonk sangat keras, tanpa
+                 ini semua band mentok 255 dan wave jadi persegi. */
+              analyser.minDecibels = -90;
+              analyser.maxDecibels = -24;
+              gainNode = audioCtx.createGain();
+              source.connect(analyser);
+              analyser.connect(gainNode);
+              gainNode.connect(audioCtx.destination);
+              freqData = new Uint8Array(analyser.frequencyBinCount);
+              applyVolume();
+              if (audioCtx.state === "suspended") audioCtx.resume();
+            } catch (e) {
+              audioCtx = null; analyser = null; gainNode = null;
+            }
+          }
+
+          function play() {
+            stopOtherMedia("music");
+            ensureGraph();
+            loadStarted = true;
+            setState("loading");
+            var promise = audio.play();
+            if (promise && promise.catch) {
+              promise.catch(function (err) {
+                if (err && err.name === "AbortError") return;
+                setState(audio.currentTime > 0.05 ? "paused" : "idle");
+              });
+            }
+          }
+          playBtn.addEventListener("click", function () {
+            if (audio.paused || audio.ended) {
+              if (audio.ended) audio.currentTime = 0;
+              play();
+            } else {
+              audio.pause();
+            }
           });
+          audio.addEventListener("playing", function () { setState("playing"); startViz(); });
+          audio.addEventListener("waiting", function () { if (!audio.paused) setState("loading"); });
+          audio.addEventListener("pause", function () {
+            if (!audio.ended) { setState("paused"); stopViz(true); syncProgress(); }
+          });
+          audio.addEventListener("ended", function () {
+            stopViz(false);
+            setState("idle");
+            syncProgress();
+          });
+          audio.addEventListener("loadedmetadata", function () {
+            if (pendingSeek !== null) {
+              audio.currentTime = Math.min(pendingSeek, duration());
+              pendingSeek = null;
+            }
+            syncProgress();
+            if (audio.paused) setState("idle");
+          });
+          audio.addEventListener("timeupdate", function () {
+            syncProgress();
+            if (!audio.paused && !motionReduced() && analyser && rafId === null && !document.hidden) startViz();
+          });
+          audio.addEventListener("error", function () {
+            stopViz(false);
+            setState("error");
+            showToast(currentLang === "ja" ? "音楽を読み込めませんでした"
+              : currentLang === "en" ? "The track couldn't load"
+              : "Lagunya gagal dimuat");
+          }, true);
+          document.addEventListener("visibilitychange", function () {
+            if (!document.hidden && !audio.paused) startViz();
+          });
+
+          seek.addEventListener("input", function () { seeking = true; syncProgress(); });
+          seek.addEventListener("change", function () {
+            var target = parseFloat(seek.value) || 0;
+            seeking = false;
+            if (audio.readyState >= 1) {
+              audio.currentTime = Math.min(target, duration());
+            } else {
+              pendingSeek = target;
+              if (!loadStarted) { loadStarted = true; audio.load(); }
+            }
+            if (audio.paused) setState("paused");
+            syncProgress();
+          });
+          volRange.addEventListener("input", function () {
+            volume = (parseFloat(volRange.value) || 0) / 100;
+            muted = volume === 0;
+            applyVolume();
+          });
+          muteBtn.addEventListener("click", function () {
+            muted = !muted;
+            if (!muted && volume === 0) volume = 0.9;
+            applyVolume();
+          });
+
+          /* Satu media aktif: game/video berhenti saat musik diputar,
+             musik berhenti saat media lain diputar. */
+          mediaStops.push(function (exceptId) {
+            if (exceptId !== "music" && !audio.paused) audio.pause();
+          });
+
+          if ("mediaSession" in navigator && window.MediaMetadata) {
+            try {
+              navigator.mediaSession.metadata = new MediaMetadata({
+                title: "SAMPLE PHONK DRIFT",
+                artist: "Ratanz",
+                album: "Himitsu 秘密"
+              });
+              navigator.mediaSession.setActionHandler("play", play);
+              navigator.mediaSession.setActionHandler("pause", function () { audio.pause(); });
+              navigator.mediaSession.setActionHandler("seekto", function (details) {
+                if (details && typeof details.seekTime === "number") audio.currentTime = details.seekTime;
+              });
+            } catch (e) {}
+          }
+
+          var resizeTimer = null;
+          window.addEventListener("resize", function () {
+            window.clearTimeout(resizeTimer);
+            resizeTimer = window.setTimeout(function () {
+              if (audio.paused || motionReduced() || !analyser) drawStatic();
+              else measureCols();
+            }, 120);
+          });
+          if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(function () { if (audio.paused) drawStatic(); });
+          }
+          drawStatic();
+          applyVolume();
+          syncProgress();
+          setState("idle");
         })();
 
         var yearNode = document.querySelector("[data-year]");
