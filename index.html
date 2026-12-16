@@ -145,7 +145,10 @@
         --hl-shine: #a8a8a8;
       }
       * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
+      /* Gutter scrollbar selalu dipesan: layout desktop tidak bergeser
+         selebar scrollbar saat intro mengunci scroll lalu melepasnya
+         (juga saat dialog modal membuka/menutup). */
+      html { scroll-behavior: smooth; scrollbar-gutter: stable; }
       body {
         margin: 0;
         background: var(--paper);
@@ -302,9 +305,13 @@
       .lang-toggle button {
         position: relative; z-index: 1; min-width: 44px; min-height: 44px; padding: 0 var(--space-3);
         border-radius: 999px; font-family: "IBM Plex Mono", "Noto Sans JP", monospace; font-size: 0.85rem; font-weight: 500;
-        transition: color var(--dur) var(--ease), transform var(--dur-fast) var(--ease);
+        transition: color var(--dur) var(--ease), background-color var(--dur-slow) var(--ease-out),
+          transform var(--dur-fast) var(--ease);
       }
-      .lang-toggle button[aria-pressed="true"] { color: var(--paper); }
+      /* Latar ink pada tombol aktif itu sendiri (kotaknya persis sama
+         dengan thumb yang meluncur di bawahnya): kontras teks aktif
+         terukur 21:1 dari elemennya, bukan hanya dari thumb saudara. */
+      .lang-toggle button[aria-pressed="true"] { color: var(--paper); background: var(--ink); }
       .lang-toggle button:active { transform: scale(0.94); }
       .theme-toggle {
         position: relative; width: var(--control-h-sm); height: var(--control-h-sm);
@@ -694,6 +701,10 @@
       .foot-top:hover, .foot-top:focus-visible { background: var(--ink); color: var(--paper); border-color: var(--ink); }
       .foot-top:hover .icon { transform: translateY(-3px); }
       .foot-top:active { transform: scale(0.96); }
+      /* Tombol putar ulang intro: bahasa gerak yang sama dengan
+         "Kembali ke atas", ikonnya berputar balik saat hover/fokus. */
+      .foot-replay:hover .icon, .foot-replay:focus-visible .icon { transform: rotate(-50deg); }
+      #top:focus { outline: none; }
 
       /* ---------- Reveal & transisi bahasa/tema ---------- */
       html.js [data-reveal].armed { opacity: 0; transform: translateY(24px); }
@@ -1026,10 +1037,14 @@
          Preloader intro (latar dot+kanji hanya di hero)
          ============================================================ */
       #preloader { display: none; }
-      html.preloading #preloader {
+      /* .done tetap ditampilkan selama tirai terbelah (620ms) walau
+         kelas preloading sudah dilepas agar entrance hero mulai tepat
+         saat tirai membuka; JS melepas .done setelah tirai selesai. */
+      html.preloading #preloader, #preloader.done {
         display: block; position: fixed; inset: 0; z-index: 200; cursor: pointer;
-        animation: preFailsafe 500ms var(--ease) 3200ms forwards;
       }
+      html.preloading #preloader { animation: preFailsafe 500ms var(--ease) 3200ms forwards; }
+      #preloader.done { pointer-events: none; cursor: default; }
       @keyframes preFailsafe { to { opacity: 0; visibility: hidden; } }
       .pre-panel {
         position: absolute; left: 0; right: 0; height: 50.5%;
@@ -1106,7 +1121,9 @@
         bottom: calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
         font-family: "IBM Plex Mono", "Noto Sans JP", monospace; font-size: 0.78rem;
         letter-spacing: 0.04em; color: var(--ink-2);
-        animation: heroRise 640ms var(--ease-out) 1000ms backwards;
+        /* Muncul di 400ms: jendela baca+ketuk ±1,2 dtk sebelum tirai
+           terbelah di 1,6 dtk (sebelumnya baru muncul di 1,0 dtk). */
+        animation: heroRise 640ms var(--ease-out) 400ms backwards;
         transition: opacity 260ms var(--ease);
       }
       #preloader.done .pre-skip { opacity: 0; }
@@ -1196,7 +1213,11 @@
       .gallery-item:hover, .gallery-item:focus-visible { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
       .gallery-item:active { transform: scale(0.98); }
       .gallery-item img {
-        display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover;
+        /* height: auto wajib: tanpa itu atribut height pada <img>
+           menjadi tinggi tetap dan aspect-ratio diabaikan, sehingga
+           screenshot landscape ter-crop portrait (terukur rasio tampil
+           0,51–1,02, hanya 26–57% lebar gambar yang terlihat). */
+        display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover;
         filter: grayscale(1) contrast(1.05);
         transition: filter 480ms var(--ease), transform 640ms var(--ease-out);
       }
@@ -1523,7 +1544,7 @@
       @media print {
         .site-header, .ticker, #preloader, #progress, .archive-index,
         .toast, .game-reminder, .skip-link, dialog.hmt-dialog,
-        .orient-hint, .load-overlay { display: none !important; }
+        .orient-hint, .load-overlay, .foot-replay { display: none !important; }
         *, *::before, *::after {
           animation: none !important; transition: none !important;
         }
@@ -1630,7 +1651,7 @@
       </div>
     </header>
 
-    <main id="top">
+    <main id="top" tabindex="-1">
       <section class="hero">
         <span class="hero-kanji" aria-hidden="true">秘密</span>
         <span class="hero-glyph hero-glyph-a" aria-hidden="true">作品</span>
@@ -2038,6 +2059,7 @@
       <span class="spacer"></span>
       <span class="mono" data-foot-lang>Reading in English</span>
       <span>© <span data-year>2026</span> Himitsu</span>
+      <button type="button" class="foot-top foot-replay" data-replay-intro><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-rotate-ccw"></use></svg><span data-id-text="Putar intro lagi" data-en-text="Replay intro" data-ja-text="イントロをもう一度">Replay intro</span></button>
       <a class="foot-top" href="#top"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-arrow-up"></use></svg><span data-id-text="Kembali ke atas" data-en-text="Back to top" data-ja-text="トップへ戻る">Back to top</span></a>
     </footer>
 
@@ -3116,11 +3138,44 @@
           brandLink.addEventListener("focus", decodeKanji);
         }
 
-        /* ---------- Preloader intro: decode 秘密, tirai terbelah ---------- */
-        (function runIntro() {
+        /* ---------- Preloader intro: decode 秘密, tirai terbelah ----------
+           Aturan tetap: intro otomatis sekali per sesi (kelas preloading
+           dari skrip head; refresh di tab yang sama tidak mengulang).
+           Tombol footer memutarnya lagi hanya atas permintaan, tanpa
+           mengubah aturan itu. Node preloader tidak dibuang — disembunyikan
+           dan di-clone segar tiap putar ulang agar animasinya mulai dari
+           awal persis seperti intro pertama. */
+        var introPlaying = false;
+        function playIntro(isReplay) {
           var pre = document.getElementById("preloader");
-          if (!pre) return;
-          if (!introActive) { pre.remove(); return; }
+          if (!pre || introPlaying) return;
+          if (isReplay) {
+            var clone = pre.cloneNode(true);
+            clone.classList.remove("done");
+            var cloneKanji = clone.querySelector(".pre-kanji");
+            if (cloneKanji) { cloneKanji.textContent = "秘密"; cloneKanji.classList.remove("decoding"); }
+            pre.replaceWith(clone);
+            pre = clone;
+            if (headline) headline.classList.remove("entered");
+          }
+          introPlaying = true;
+          var startedAt = Date.now();
+          document.documentElement.classList.add("preloading");
+          if (isReplay) {
+            /* Kembali ke atas di balik tirai, dalam frame yang sama
+               sebelum tirai terlukis, jadi tidak ada lompatan terlihat. */
+            var rootEl = document.documentElement;
+            var prevScrollBehavior = rootEl.style.scrollBehavior;
+            rootEl.style.scrollBehavior = "auto";
+            window.scrollTo(0, 0);
+            /* Pulihkan setelah dua frame: memulihkan di frame yang sama
+               membuat browser mengubah lompatan ini jadi scroll halus. */
+            window.requestAnimationFrame(function () {
+              window.requestAnimationFrame(function () {
+                rootEl.style.scrollBehavior = prevScrollBehavior;
+              });
+            });
+          }
           var preKanji = pre.querySelector(".pre-kanji");
           var finished = false;
           var decodeTick = null;
@@ -3129,7 +3184,9 @@
             var pool = "秘密作品技能修理";
             var target = "秘密";
             var frame = 0;
-            var totalFrames = 22;
+            /* 14 frame x 50ms: 秘密 final mengunci di ±700ms, terbaca
+               ±900ms sebelum tirai terbelah di 1,6 dtk. */
+            var totalFrames = 14;
             preKanji.classList.add("decoding");
             decodeTick = window.setInterval(function () {
               frame++;
@@ -3145,34 +3202,51 @@
                 preKanji.textContent = target;
                 preKanji.classList.remove("decoding");
               }
-            }, 54);
+            }, 50);
           }
           function finishIntro() {
             if (finished) return;
             finished = true;
+            introPlaying = false;
             if (decodeTick) { window.clearInterval(decodeTick); decodeTick = null; }
             if (preKanji) { preKanji.textContent = "秘密"; preKanji.classList.remove("decoding"); }
             try { window.sessionStorage.setItem("himitsu:intro", "1"); } catch (e) {}
             pre.classList.add("done");
             document.documentElement.classList.remove("preloading");
             document.body.style.overflow = "";
-            window.setTimeout(function () { pre.remove(); }, 700);
+            if (isReplay) {
+              if (headline) {
+                window.setTimeout(function () { headline.classList.add("entered"); }, motionReduced() ? 60 : 1350);
+              }
+              if (main) main.focus({ preventScroll: true });
+            }
+            /* Tirai selesai terbelah (620ms): sembunyikan lagi, node
+               tetap tinggal untuk putar ulang berikutnya. */
+            window.setTimeout(function () { pre.classList.remove("done"); }, 700);
           }
           pre.addEventListener("pointerdown", finishIntro);
           document.addEventListener("keydown", function onKey(event) {
+            if (finished) { document.removeEventListener("keydown", onKey); return; }
+            /* Abaikan tombol yang sama yang baru saja menekan
+               "Putar intro lagi" (Enter/Space) agar tidak langsung skip. */
+            if (Date.now() - startedAt < 300) return;
             if (event.key === "Escape" || event.key === "Enter" || event.key === " ") {
               document.removeEventListener("keydown", onKey);
               finishIntro();
             }
           });
-          /* Tirai terbelah di 1,6 dtk; hero terbuka penuh ±2,2 dtk. */
+          /* Tirai terbelah di 1,6 dtk; terbuka penuh ±2,2 dtk. */
           window.setTimeout(finishIntro, 1600);
           window.setTimeout(function () {
+            if (!finished) finishIntro();
             document.body.style.overflow = "";
             document.documentElement.classList.remove("preloading");
-            if (pre.parentNode) pre.remove();
+            pre.classList.remove("done");
           }, 3400);
-        })();
+        }
+        if (introActive) playIntro(false);
+        var replayBtn = document.querySelector("[data-replay-intro]");
+        if (replayBtn) replayBtn.addEventListener("click", function () { playIntro(true); });
 
         /* ---------- Toast ---------- */
         var toast = document.getElementById("toast");
