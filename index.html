@@ -674,10 +674,11 @@
       .foot-top:active { transform: scale(0.96); }
 
       /* ---------- Reveal & transisi bahasa/tema ---------- */
-      html.js [data-reveal] { transform: translateY(18px); }
+      html.js [data-reveal] { opacity: 0; transform: translateY(24px); }
       html.js [data-reveal].in {
+        opacity: 1;
         transform: translateY(0);
-        transition: transform 560ms var(--ease-out);
+        transition: opacity 640ms var(--ease-out), transform 640ms var(--ease-out);
         transition-delay: var(--reveal-delay, 0ms);
       }
       html.js .section-head .rule { transform: scaleX(0); transition: transform 720ms var(--ease-out) 120ms; }
@@ -832,18 +833,22 @@
         100% { background-position: -25% 0; filter: invert(0); }
       }
 
-      /* ---------- 2) Reveal scroll tiap section ---------- */
-      html.js [data-reveal] { transform: translateY(26px) scale(0.99); }
+      /* ---------- 2) Reveal scroll tiap section: transparan, naik + scale ----------
+         Failsafe JS memaksa tampil elemen yang sudah masuk viewport, jadi
+         tidak ada konten/kontrol yang tertinggal tak terlihat. */
+      html.js [data-reveal] { opacity: 0; transform: translateY(30px) scale(0.985); }
       html.js [data-reveal].in {
+        opacity: 1;
         transform: translateY(0) scale(1);
-        transition: transform 640ms var(--ease-out);
+        transition: opacity 720ms var(--ease-out), transform 720ms var(--ease-out);
         transition-delay: var(--reveal-delay, 0ms);
       }
-      html.js .work[data-reveal] { transform: translateY(34px) scale(0.988); }
+      html.js .work[data-reveal] { transform: translateY(42px) scale(0.982); }
       html.js .work[data-reveal].in { transform: translateY(0) scale(1); }
       .section-head h2, .section-head .kanji-tag { transition: transform 720ms var(--ease-out), opacity 720ms var(--ease-out); }
-      html.js .section-head:not(.in) h2 { transform: translateX(-26px); }
-      html.js .section-head:not(.in) .kanji-tag { transform: translateY(10px) rotate(-8deg) scale(0.7); }
+      html.js .section-head:not(.in) h2 { opacity: 0; transform: translateX(-30px); }
+      html.js .section-head:not(.in) .kanji-tag { opacity: 0; transform: translateY(10px) rotate(-8deg) scale(0.7); }
+      html.js .archive-index:not(.in) a { opacity: 0; }
       .section-head.in .kanji-tag { animation: kanjiTagPop 700ms var(--ease-out) 260ms backwards; }
       @keyframes kanjiTagPop {
         0% { transform: translateY(10px) rotate(-8deg) scale(0.7); }
@@ -1000,7 +1005,7 @@
       #preloader { display: none; }
       html.preloading #preloader {
         display: block; position: fixed; inset: 0; z-index: 200; cursor: pointer;
-        animation: preFailsafe 500ms var(--ease) 2400ms forwards;
+        animation: preFailsafe 500ms var(--ease) 3200ms forwards;
       }
       @keyframes preFailsafe { to { opacity: 0; visibility: hidden; } }
       .pre-panel {
@@ -1024,18 +1029,18 @@
       .pre-kanji {
         font-family: "Noto Sans JP", sans-serif; font-weight: 700;
         font-size: clamp(56px, 12vw, 92px); line-height: 1; letter-spacing: 0.06em;
-        min-width: 2.2em; animation: preKanjiIn 620ms var(--ease-out) backwards;
+        min-width: 2.2em; animation: preKanjiIn 700ms var(--ease-out) backwards;
       }
       .pre-kanji.decoding { animation: decodeFlicker 90ms steps(1, end) infinite; }
       @keyframes preKanjiIn { from { opacity: 0; transform: translateY(18px) scale(0.94); } to { opacity: 1; transform: translateY(0) scale(1); } }
       .pre-name {
         font-family: "Archivo", "Noto Sans JP", sans-serif; font-weight: 800;
         font-size: clamp(1.5rem, 5vw, 2.2rem); letter-spacing: -0.01em; line-height: 1.1;
-        animation: heroRise 640ms var(--ease-out) 300ms backwards;
+        animation: heroRise 680ms var(--ease-out) 440ms backwards;
       }
       .pre-sub {
         font-family: "IBM Plex Mono", "Noto Sans JP", monospace; font-size: 0.84rem; color: var(--ink-2);
-        animation: heroRise 640ms var(--ease-out) 440ms backwards;
+        animation: heroRise 680ms var(--ease-out) 680ms backwards;
       }
       .pre-bar {
         width: min(240px, 56vw); height: 3px; margin-top: var(--space-3);
@@ -1043,7 +1048,7 @@
       }
       .pre-bar span {
         display: block; height: 100%; background: var(--ink); border-radius: inherit;
-        transform-origin: 0 50%; animation: preBar 980ms var(--ease-out) forwards;
+        transform-origin: 0 50%; animation: preBar 1520ms var(--ease-out) forwards;
       }
       @keyframes preBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
       /* Entrance hero menunggu tirai terangkat */
@@ -1296,6 +1301,7 @@
         html.js [data-reveal] { opacity: 1 !important; transform: none; }
         html.js .section-head .rule { transform: scaleX(1); }
         html.js .section-head:not(.in) h2, html.js .section-head:not(.in) .kanji-tag { opacity: 1; transform: none; }
+        html.js .archive-index:not(.in) a { opacity: 1; }
         .ticker-track { animation: none; }
       }
       /* Toggle manual "kurangi animasi" di header */
@@ -1308,6 +1314,7 @@
       :root[data-motion="reduce"] .section-head .rule { transform: scaleX(1); }
       :root[data-motion="reduce"] .section-head:not(.in) h2,
       :root[data-motion="reduce"] .section-head:not(.in) .kanji-tag { opacity: 1; transform: none; }
+      :root[data-motion="reduce"] .archive-index:not(.in) a { opacity: 1; }
       :root[data-motion="reduce"] .ticker-track { animation: none; }
       :root[data-motion="reduce"] .hero::before, :root[data-motion="reduce"] .hero::after,
       :root[data-motion="reduce"] .hero-kanji, :root[data-motion="reduce"] .hero-glyph { animation: none; }
@@ -1854,7 +1861,7 @@
         var langAttr = document.documentElement.getAttribute("data-lang");
         var currentLang = (langAttr === "en" || langAttr === "ja") ? langAttr : "id";
         var introActive = document.documentElement.classList.contains("preloading");
-        var introDelay = introActive ? 1000 : 0;
+        var introDelay = introActive ? 1550 : 0;
 
         function store(key, value) {
           try { window.localStorage.setItem(key, value); } catch (e) {}
@@ -2095,9 +2102,20 @@
           });
         });
 
-        /* ---------- Reveal hemat (IntersectionObserver) ---------- */
+        /* ---------- Reveal scroll dramatis (IntersectionObserver) ---------- */
         var revealEls = document.querySelectorAll("[data-reveal], .archive-index");
         function revealAll() { revealEls.forEach(function (el) { el.classList.add("in"); }); }
+        /* Failsafe: paksa tampil apa pun yang sudah masuk viewport, supaya
+           tidak ada konten/kontrol tak terlihat bila IO gagal — tanpa
+           membunuh animasi elemen yang masih di bawah layar. */
+        function revealInView() {
+          var vh = window.innerHeight || document.documentElement.clientHeight;
+          revealEls.forEach(function (el) {
+            if (el.classList.contains("in")) return;
+            var r = el.getBoundingClientRect();
+            if (r.top < vh * 1.12 && r.bottom > -80) el.classList.add("in");
+          });
+        }
         if ("IntersectionObserver" in window && !reduceMotion) {
           var revealIO = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
@@ -2108,9 +2126,30 @@
             });
           }, { threshold: 0.01, rootMargin: "0px 0px 12% 0px" });
           revealEls.forEach(function (el) { revealIO.observe(el); });
-          /* Failsafe: apa pun yang terjadi, tidak ada konten/kontrol yang
-             tertinggal tak terlihat (IO gagal, screenshot full-page, lompat hash). */
-          window.setTimeout(revealAll, 2500);
+          window.setTimeout(revealInView, 2500);
+          var safetyTimer = window.setInterval(function () {
+            revealInView();
+            var pending = false;
+            revealEls.forEach(function (el) { if (!el.classList.contains("in")) pending = true; });
+            if (!pending) window.clearInterval(safetyTimer);
+          }, 2000);
+          var revealTicking = false;
+          window.addEventListener("scroll", function () {
+            if (revealTicking) return;
+            revealTicking = true;
+            window.requestAnimationFrame(function () { revealInView(); revealTicking = false; });
+          }, { passive: true });
+          /* Tab keyboard ke kontrol di section tersembunyi: tampilkan dulu. */
+          document.addEventListener("focusin", function (event) {
+            var node = event.target;
+            while (node && node !== document.body) {
+              if (node.hasAttribute && (node.hasAttribute("data-reveal") ||
+                  (node.classList && node.classList.contains("archive-index")))) {
+                node.classList.add("in");
+              }
+              node = node.parentElement;
+            }
+          });
         } else {
           revealAll();
         }
@@ -2609,14 +2648,15 @@
           if (!introActive) { pre.remove(); return; }
           var preKanji = pre.querySelector(".pre-kanji");
           var finished = false;
+          var decodeTick = null;
           document.body.style.overflow = "hidden";
           if (preKanji && !motionReduced()) {
             var pool = "秘密作品技能修理";
             var target = "秘密";
             var frame = 0;
-            var totalFrames = 15;
+            var totalFrames = 22;
             preKanji.classList.add("decoding");
-            var decodeTick = window.setInterval(function () {
+            decodeTick = window.setInterval(function () {
               frame++;
               var out = "";
               for (var i = 0; i < target.length; i++) {
@@ -2626,14 +2666,17 @@
               preKanji.textContent = out;
               if (frame >= totalFrames) {
                 window.clearInterval(decodeTick);
+                decodeTick = null;
                 preKanji.textContent = target;
                 preKanji.classList.remove("decoding");
               }
-            }, 46);
+            }, 54);
           }
           function finishIntro() {
             if (finished) return;
             finished = true;
+            if (decodeTick) { window.clearInterval(decodeTick); decodeTick = null; }
+            if (preKanji) { preKanji.textContent = "秘密"; preKanji.classList.remove("decoding"); }
             try { window.sessionStorage.setItem("himitsu:intro", "1"); } catch (e) {}
             pre.classList.add("done");
             document.documentElement.classList.remove("preloading");
@@ -2647,12 +2690,13 @@
               finishIntro();
             }
           });
-          window.setTimeout(finishIntro, 1050);
+          /* Tirai terbelah di 1,6 dtk; hero terbuka penuh ±2,2 dtk. */
+          window.setTimeout(finishIntro, 1600);
           window.setTimeout(function () {
             document.body.style.overflow = "";
             document.documentElement.classList.remove("preloading");
             if (pre.parentNode) pre.remove();
-          }, 2600);
+          }, 3400);
         })();
 
         /* ---------- Toast ---------- */
