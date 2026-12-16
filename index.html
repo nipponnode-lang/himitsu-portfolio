@@ -9,6 +9,7 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Himitsu 秘密" />
+    <meta name="apple-mobile-web-app-status-bar-style" id="status-bar-meta" content="default" />
     <link rel="canonical" href="https://himitsu-portfolio.pages.dev/" />
     <link rel="alternate" hreflang="id" href="https://himitsu-portfolio.pages.dev/?lang=id" />
     <link rel="alternate" hreflang="en" href="https://himitsu-portfolio.pages.dev/?lang=en" />
@@ -83,6 +84,8 @@
         root.style.colorScheme = theme;
         var themeMeta = document.getElementById("theme-color-meta");
         if (themeMeta) themeMeta.setAttribute("content", theme === "dark" ? "#000000" : "#ffffff");
+        var statusMeta = document.getElementById("status-bar-meta");
+        if (statusMeta) statusMeta.setAttribute("content", theme === "dark" ? "black-translucent" : "default");
       })();
     </script>
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
@@ -92,6 +95,8 @@
     <title>Himitsu 秘密 — Games, Music &amp; Stories</title>
     <link rel="preload" href="assets/fonts/ibm-plex-sans-var.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/noto-sans-jp-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/ibm-plex-mono-400.woff2" as="font/woff2" crossorigin />
     <style>
       @font-face { font-family: "Archivo"; font-style: normal; font-weight: 700 800; font-display: swap; src: url("assets/fonts/archivo-var.woff2") format("woff2"); }
       @font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("assets/fonts/ibm-plex-sans-var.woff2") format("woff2"); }
@@ -120,7 +125,9 @@
         --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
         --dur-fast: 180ms; --dur: 220ms; --dur-slow: 320ms;
         --wrap: 1180px;
-        --header-h: 71px;
+        --safe-top: env(safe-area-inset-top, 0px);
+        --header-h: calc(71px + var(--safe-top));
+        --hl-shine: #6e6e6e;
         --index-h: 68px;
       }
       :root[data-theme="dark"] {
@@ -135,6 +142,7 @@
         --dot: rgba(255, 255, 255, 0.2);
         --header-bg: rgba(0, 0, 0, 0.88);
         --shadow: 8px 8px 0 #fff;
+        --hl-shine: #a8a8a8;
       }
       * { box-sizing: border-box; }
       html { scroll-behavior: smooth; }
@@ -228,6 +236,9 @@
       /* ---------- Header ---------- */
       .site-header {
         position: sticky; top: 0; z-index: 80;
+        /* Mode PWA standalone: header mengisi area aman atas (notch),
+           --header-h sudah termasuk --safe-top di semua breakpoint. */
+        padding-top: var(--safe-top);
         background: var(--header-bg);
         -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
         border-bottom: 1.5px solid var(--line);
@@ -323,7 +334,7 @@
         position: absolute; right: -0.12em; top: -0.24em; z-index: 0;
         font-family: "Noto Sans JP", sans-serif; font-weight: 700;
         font-size: clamp(190px, 30vw, 380px); line-height: 1; letter-spacing: -0.08em;
-        color: transparent; -webkit-text-stroke: 1.5px var(--line); opacity: 0.62;
+        color: var(--ink); -webkit-text-fill-color: transparent; -webkit-text-stroke: 1.5px var(--line); opacity: 0.62;
         pointer-events: none; user-select: none;
       }
       .hero-inner {
@@ -749,7 +760,7 @@
       .hero-glyph {
         position: absolute; z-index: 0; pointer-events: none; user-select: none;
         font-family: "Noto Sans JP", sans-serif; font-weight: 700; line-height: 1;
-        color: transparent; -webkit-text-stroke: 1.2px var(--line);
+        color: var(--ink); -webkit-text-fill-color: transparent; -webkit-text-stroke: 1.2px var(--line);
         will-change: transform, opacity;
       }
       .hero-glyph-a {
@@ -758,7 +769,7 @@
         animation: glyphFloatA 13s ease-in-out infinite alternate;
       }
       .hero-glyph-b {
-        right: 6%; bottom: -0.32em; font-size: clamp(64px, 9vw, 118px); letter-spacing: -0.06em; opacity: 0.42;
+        right: 6%; bottom: -0.32em; font-size: clamp(64px, 9vw, 118px); letter-spacing: -0.06em; opacity: 0.5;
         transform: translate3d(calc(var(--mx) * -12px), calc(var(--my) * 14px + var(--hero-scroll) * 0.1), 0);
         animation: glyphFloatB 10s ease-in-out infinite alternate;
       }
@@ -801,7 +812,7 @@
 
       /* ---------- Blitz headline: kilat + glitch halus B/W ---------- */
       h1 .hl {
-        background-image: linear-gradient(105deg, var(--ink) 0%, var(--ink) 42%, #6e6e6e 50%, var(--ink) 58%, var(--ink) 100%);
+        background-image: linear-gradient(105deg, var(--ink) 0%, var(--ink) 42%, var(--hl-shine) 50%, var(--ink) 58%, var(--ink) 100%);
         background-size: 230% 100%; background-position: 115% 0;
       }
       @keyframes hlShine {
@@ -973,8 +984,8 @@
       .waveform span { transform-origin: 50% 50%; }
       /* Waveform diam: motif statis sampai file audio asli terpasang. */
       @media (max-width: 640px) {
-        .hero-glyph-a { font-size: 76px; bottom: 1%; opacity: 0.38; }
-        .hero-glyph-b { font-size: 58px; right: 2%; opacity: 0.32; }
+        .hero-glyph-a { font-size: 76px; bottom: 1%; opacity: 0.45; }
+        .hero-glyph-b { font-size: 58px; right: 2%; opacity: 0.42; }
         .stage:hover, .stage:focus-within { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--ink); }
       }
 
@@ -1031,7 +1042,14 @@
          menabrak blok teks yang terpusat di resolusi berapa pun.
          Tepi panel baru diberi garis+bayangan saat tirai terbelah. */
       .pre-panel-top { top: 0; }
-      .pre-panel-bottom { bottom: 0; }
+      /* Pola dot panel bawah digeser -49,5% tinggi viewport (posisi tepi
+         atasnya) supaya fasenya segaris persis dengan panel atas di
+         sambungan tengah — tanpa garis sambungan. */
+      .pre-panel-bottom {
+        bottom: 0;
+        background-position: 0 calc(-49.5vh);
+        background-position: 0 calc(-49.5dvh);
+      }
       #preloader.done .pre-panel-top { box-shadow: 0 1.5px 0 var(--ink), 0 20px 36px rgba(128, 128, 128, 0.35); }
       #preloader.done .pre-panel-bottom { box-shadow: 0 -1.5px 0 var(--ink), 0 -20px 36px rgba(128, 128, 128, 0.35); }
       #preloader.done .pre-panel-top { transform: translateY(-101%); }
@@ -1039,13 +1057,19 @@
       .pre-inner {
         position: absolute; inset: 0; z-index: 1;
         display: flex; flex-direction: column; align-items: center; justify-content: center;
-        gap: var(--space-3); text-align: center; padding: var(--space-6);
+        gap: var(--space-3); text-align: center;
+        padding-inline: var(--space-6);
+        padding-top: calc(var(--space-6) + env(safe-area-inset-top, 0px));
+        padding-bottom: calc(var(--space-6) + env(safe-area-inset-bottom, 0px));
         transition: opacity 260ms var(--ease), transform 420ms var(--ease-out);
       }
       #preloader.done .pre-inner { opacity: 0; transform: translateY(-14px); }
       .pre-kanji {
         font-family: "Noto Sans JP", sans-serif; font-weight: 700;
         font-size: clamp(56px, 12vw, 92px); line-height: 1; letter-spacing: 0.06em;
+        /* Kompensasi letter-spacing ekor: blok kanji tepat di tengah
+           (margin kiri 0,06em menggeser visual +0,03em). */
+        margin-left: 0.06em;
         min-width: 2.2em; animation: preKanjiIn 700ms var(--ease-out) backwards;
       }
       .pre-kanji.decoding { animation: decodeFlicker 90ms steps(1, end) infinite; }
@@ -1053,6 +1077,9 @@
       .pre-name {
         font-family: "Archivo", "Noto Sans JP", sans-serif; font-weight: 800;
         font-size: clamp(1.5rem, 5vw, 2.2rem); letter-spacing: -0.01em; line-height: 1.1;
+        /* Kompensasi half-leading: kotak teks = kotak em, jadi jarak
+           flex-gap 12px terbaca setara di semua sisi garis. */
+        margin-block: -0.05em;
         animation: heroRise 680ms var(--ease-out) 440ms backwards;
       }
       /* Garis pembatas intro: elemen nyata di antara nama dan penjelasan,
@@ -1066,9 +1093,23 @@
       @keyframes preRuleIn { from { transform: scaleX(0); opacity: 0; } to { transform: scaleX(1); opacity: 1; } }
       .pre-sub {
         font-family: "IBM Plex Mono", "Noto Sans JP", monospace; font-size: 0.84rem; color: var(--ink-2);
+        /* line-height dikunci eksplisit: sama persis di ID/EN/JP
+           (tanpa ini JP mewarisi 1,75 dari body). Margin negatif
+           sebesar half-leading membuat jarak visual garis→deskripsi
+           dan deskripsi→bar sama-sama 12px. */
+        line-height: 1.5; margin-block: -0.25em;
         max-width: 36ch; text-wrap: balance;
         animation: heroRise 680ms var(--ease-out) 680ms backwards;
       }
+      .pre-skip {
+        position: absolute; left: 0; right: 0; z-index: 1; text-align: center;
+        bottom: calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
+        font-family: "IBM Plex Mono", "Noto Sans JP", monospace; font-size: 0.78rem;
+        letter-spacing: 0.04em; color: var(--ink-2);
+        animation: heroRise 640ms var(--ease-out) 1000ms backwards;
+        transition: opacity 260ms var(--ease);
+      }
+      #preloader.done .pre-skip { opacity: 0; }
       /* Layar pendek (landscape HP): blok intro dikecilkan proporsional
          supaya tidak pernah menyentuh tepi atas/bawah. */
       @media (max-height: 520px) {
@@ -1076,15 +1117,19 @@
         .pre-kanji { font-size: clamp(38px, 9vh, 56px); }
         .pre-name { font-size: 1.3rem; }
         .pre-sub { font-size: 0.8rem; }
-        .pre-bar { margin-top: var(--space-1); }
       }
+      /* Tanpa margin ekstra: jarak deskripsi→bar = flex-gap 12px,
+         sama persis dengan garis→deskripsi. */
       .pre-bar {
-        width: min(240px, 56vw); height: 3px; margin-top: var(--space-3);
+        width: min(240px, 56vw); height: 3px;
         background: var(--paper-3); border-radius: 999px; overflow: hidden;
       }
       .pre-bar span {
         display: block; height: 100%; background: var(--ink); border-radius: inherit;
-        transform-origin: 0 50%; animation: preBar 1520ms var(--ease-out) forwards;
+        transform-origin: 0 50%;
+        /* Mulai bersama masuknya deskripsi (680ms), penuh di 1520ms,
+           tirai terbelah 1600ms — teks selalu mendahului progres. */
+        animation: preBar 840ms var(--ease-out) 680ms both;
       }
       @keyframes preBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
       /* Entrance hero menunggu tirai terangkat */
@@ -1244,6 +1289,7 @@
       .load-kanji {
         font-family: "Noto Sans JP", sans-serif; font-weight: 700;
         font-size: clamp(40px, 8vw, 64px); line-height: 1; letter-spacing: 0.06em;
+        margin-left: 0.06em;
       }
       .load-label { font-weight: 600; margin: 0; }
       .load-bar {
@@ -1290,11 +1336,12 @@
          Garis pembatas, lalu baris 2: Arsip · Kemampuan · Perbaikan · WA.
          Semua toggle (bahasa/animasi/tema) masuk panel hamburger.
          Tinggi header tetap (tanpa shrink saat scroll) agar layout tidak
-         bergeser: 8 + 44 + 8 + 1 + 3 + 44 + 4 = 112px = --header-h.
+         bergeser: 8 + 44 + 8 + 1 + 3 + 44 + 4 + border 1,5 = 113,5px
+         = --header-h (ditambah --safe-top di mode standalone).
          Jarak 8px di kedua sisi garis pembatas dan 4px di sekeliling
          tombol WhatsApp, jadi tidak ada elemen yang menyentuh garis. */
       @media (max-width: 1020px) {
-        :root { --header-h: 112px; --index-h: 64px; }
+        :root { --header-h: calc(113.5px + var(--safe-top)); --index-h: 64px; }
         .header-inner {
           --pad-l: max(var(--space-4), env(safe-area-inset-left, 0px));
           --pad-r: max(var(--space-4), env(safe-area-inset-right, 0px));
@@ -1428,7 +1475,7 @@
       /* Header landscape ponsel: satu baris ringkas (logo · nav · menu),
          tidak lagi makan ~29% tinggi layar. */
       @media (max-width: 1020px) and (max-height: 500px) and (orientation: landscape) {
-        :root { --header-h: 57px; --index-h: 60px; }
+        :root { --header-h: calc(57.5px + var(--safe-top)); --index-h: 60px; }
         .header-inner {
           grid-template-columns: auto 1fr auto; align-items: center;
           padding-block: 6px;
@@ -1535,6 +1582,7 @@
         <div class="pre-sub" data-id-text="Membuka arsip rahasia" data-en-text="Opening the secret archive" data-ja-text="秘密のアーカイブを開いています">Opening the secret archive</div>
         <div class="pre-bar"><span></span></div>
       </div>
+      <div class="pre-skip" data-id-text="Ketuk untuk lewati" data-en-text="Tap to skip" data-ja-text="タップでスキップ">Tap to skip</div>
     </div>
 
     <header class="site-header" id="site-header">
@@ -2075,6 +2123,8 @@
           document.documentElement.style.colorScheme = theme;
           var themeMeta = document.getElementById("theme-color-meta");
           if (themeMeta) themeMeta.setAttribute("content", theme === "dark" ? "#000000" : "#ffffff");
+          var statusMeta = document.getElementById("status-bar-meta");
+          if (statusMeta) statusMeta.setAttribute("content", theme === "dark" ? "black-translucent" : "default");
           if (persist) { themeChosen = true; store("himitsu:theme", theme); }
           syncThemeToggle();
         }
@@ -2880,10 +2930,13 @@
         /* ---------- Petunjuk orientasi Room 13 ---------- */
         var orientHint = document.querySelector("[data-orient-hint]");
         if (orientHint) {
+          /* Penutupan diingat: tidak muncul lagi setelah reload. */
+          if (stored("himitsu:orient-hint") === "dismissed") orientHint.hidden = true;
           var orientClose = orientHint.querySelector("[data-orient-close]");
           if (orientClose) {
             orientClose.addEventListener("click", function () {
               orientHint.hidden = true;
+              store("himitsu:orient-hint", "dismissed");
             });
           }
         }
@@ -2950,8 +3003,9 @@
           headline.classList.add("blitzing");
           window.setTimeout(function () { headline.classList.remove("blitzing"); }, 520);
         }
+        /* Screenshot-proof penuh: TIDAK ada blitz otomatis setelah intro.
+           Blitz hanya saat hover pointer halus dan ganti bahasa. */
         if (headline && finePointer) headline.addEventListener("pointerenter", blitz);
-        window.setTimeout(blitz, 1900 + introDelay);
         document.querySelectorAll("[data-lang]").forEach(function (b) {
           b.addEventListener("click", function () { window.setTimeout(blitz, 220); });
         });
