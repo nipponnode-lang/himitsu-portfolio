@@ -1,0 +1,1564 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Himitsu 秘密 — playable game prototypes, music, scripts, and faceless video from one quiet workbench in Indonesia." />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Himitsu 秘密 — Games, Music &amp; Stories" />
+    <meta property="og:description" content="Playable game prototypes, music, scripts, and faceless video from one quiet workbench in Indonesia." />
+    <meta property="og:image" content="assets/og-room13.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Faded Within: Room 13 — black-and-white screenshot of the Kos Putri Melati gate, Himitsu 秘密" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Himitsu 秘密 — Games, Music &amp; Stories" />
+    <meta name="twitter:description" content="Playable game prototypes, music, scripts, and faceless video from one quiet workbench in Indonesia." />
+    <meta name="twitter:image" content="assets/og-room13.jpg" />
+    <script>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add("js");
+        var storedLang = null, storedTheme = null;
+        try {
+          storedLang = window.localStorage.getItem("himitsu:lang");
+          storedTheme = window.localStorage.getItem("himitsu:theme");
+        } catch (e) {}
+        var lang = storedLang;
+        if (lang !== "id" && lang !== "en") {
+          var nav = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+          lang = /^en\b/i.test(nav) ? "en" : "id";
+        }
+        root.setAttribute("lang", lang);
+        root.setAttribute("data-lang", lang);
+        var theme = storedTheme;
+        if (theme !== "dark" && theme !== "light") {
+          theme = "light";
+          try {
+            if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) theme = "dark";
+          } catch (e) {}
+        }
+        root.setAttribute("data-theme", theme);
+        root.style.colorScheme = theme;
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png" />
+    <title>Himitsu 秘密 — Games, Music &amp; Stories</title>
+    <link rel="preload" href="assets/fonts/ibm-plex-sans-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      @font-face { font-family: "Archivo"; font-style: normal; font-weight: 700 800; font-display: swap; src: url("assets/fonts/archivo-var.woff2") format("woff2"); }
+      @font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("assets/fonts/ibm-plex-sans-var.woff2") format("woff2"); }
+      @font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("assets/fonts/ibm-plex-mono-400.woff2") format("woff2"); }
+      @font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("assets/fonts/ibm-plex-mono-500.woff2") format("woff2"); }
+      @font-face { font-family: "Noto Sans JP"; font-style: normal; font-weight: 500 700; font-display: swap; src: url("assets/fonts/noto-sans-jp-kanji.woff2") format("woff2"); unicode-range: U+4F5C, U+54C1, U+5BC6, U+6280, U+79D8, U+80FD; }
+      :root {
+        color-scheme: light;
+        --paper: #fff;
+        --paper-2: rgba(0, 0, 0, 0.045);
+        --paper-3: rgba(0, 0, 0, 0.09);
+        --ink: #000;
+        --ink-2: rgba(0, 0, 0, 0.68);
+        --line: rgba(0, 0, 0, 0.2);
+        --line-strong: rgba(0, 0, 0, 0.52);
+        --dot: rgba(0, 0, 0, 0.16);
+        --header-bg: rgba(255, 255, 255, 0.88);
+        --shadow: 8px 8px 0 #000;
+        --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+        --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px;
+        --space-12: 48px; --space-14: 56px; --space-16: 64px;
+        --radius-sm: 4px; --radius-md: 8px; --radius-lg: 12px;
+        --control-h: 48px; --control-h-sm: 44px;
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+        --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+        --dur-fast: 180ms; --dur: 220ms; --dur-slow: 320ms;
+        --wrap: 1180px;
+        --header-h: 71px;
+        --index-h: 68px;
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --paper: #000;
+        --paper-2: rgba(255, 255, 255, 0.07);
+        --paper-3: rgba(255, 255, 255, 0.13);
+        --ink: #fff;
+        --ink-2: rgba(255, 255, 255, 0.72);
+        --line: rgba(255, 255, 255, 0.26);
+        --line-strong: rgba(255, 255, 255, 0.56);
+        --dot: rgba(255, 255, 255, 0.2);
+        --header-bg: rgba(0, 0, 0, 0.88);
+        --shadow: 8px 8px 0 #fff;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+        overflow-x: clip;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        -webkit-tap-highlight-color: transparent;
+      }
+      ::selection { background: var(--ink); color: var(--paper); }
+      ::-webkit-scrollbar { width: 10px; height: 10px; }
+      ::-webkit-scrollbar-track { background: var(--paper); }
+      ::-webkit-scrollbar-thumb { background: var(--ink); border: 2px solid var(--paper); border-radius: 999px; }
+      button { font: inherit; cursor: pointer; color: inherit; background: none; border: 0; }
+      a { color: inherit; }
+      :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: var(--radius-sm); }
+      .kanji { font-family: "Noto Sans JP", sans-serif; }
+      .mono { font-family: "IBM Plex Mono", monospace; }
+      .wrap { max-width: var(--wrap); margin: 0 auto; padding-inline: var(--space-6); }
+      .skip-link {
+        position: fixed; top: -64px; left: var(--space-4); z-index: 100;
+        background: var(--ink); color: var(--paper); padding: var(--space-3) var(--space-4);
+        border-radius: var(--radius-md); font-weight: 600; text-decoration: none;
+        transition: top var(--dur) var(--ease);
+      }
+      .skip-link:focus { top: var(--space-4); }
+      #progress {
+        position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 90;
+        background: var(--ink); transform: scaleX(0); transform-origin: 0 50%;
+        pointer-events: none;
+      }
+
+      /* ---------- Ikon (Lucide, satu gaya) ---------- */
+      .icon-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+      .icon {
+        width: 20px; height: 20px; flex: 0 0 auto;
+        fill: none; stroke: currentColor; stroke-width: 2;
+        stroke-linecap: round; stroke-linejoin: round; vertical-align: -4px;
+        transition: transform var(--dur) var(--ease);
+      }
+      .icon-sm { width: 16px; height: 16px; }
+      .icon-fill { fill: currentColor; }
+
+      /* ---------- Tombol: satu bahasa gerak ---------- */
+      .btn, .play-btn {
+        position: relative; isolation: isolate; overflow: hidden;
+        display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+        min-height: var(--control-h); padding: 0 var(--space-5);
+        border: 1.5px solid var(--ink); border-radius: var(--radius-md);
+        font-weight: 600; font-size: 0.98rem; line-height: 1.2; text-decoration: none;
+        white-space: nowrap;
+        transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease),
+          transform var(--dur-fast) var(--ease), box-shadow var(--dur) var(--ease), opacity var(--dur) var(--ease);
+      }
+      .btn::before, .play-btn::before {
+        content: ""; position: absolute; inset: 0; z-index: -1;
+        transform: scaleX(0); transform-origin: 0 50%;
+        transition: transform var(--dur-slow) var(--ease-out);
+      }
+      .btn:hover::before, .btn:focus-visible::before,
+      .play-btn:hover::before, .play-btn:focus-visible::before { transform: scaleX(1); }
+      .btn:active, .play-btn:active { transform: scale(0.97); }
+      .btn[disabled], .play-btn[disabled] { opacity: 0.42; cursor: not-allowed; pointer-events: none; }
+      .btn-primary { background: var(--ink); color: var(--paper); }
+      .btn-primary::before { background: var(--paper); }
+      .btn-primary:hover, .btn-primary:focus-visible { color: var(--ink); box-shadow: 4px 4px 0 var(--ink); transform: translate(-2px, -2px); }
+      .btn-primary:active { transform: translate(0, 0) scale(0.97); box-shadow: 0 0 0 var(--ink); }
+      .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+      .btn-ghost::before { background: var(--ink); }
+      .btn-ghost:hover, .btn-ghost:focus-visible { color: var(--paper); border-color: var(--ink); }
+      .btn-small { min-height: var(--control-h-sm); padding-inline: var(--space-4); font-size: 0.92rem; }
+      .btn:hover .icon-arrow, .btn:focus-visible .icon-arrow { transform: translateX(3px); }
+      .btn:hover .icon-ext, .btn:focus-visible .icon-ext { transform: translate(2px, -2px); }
+      .btn:hover .icon-reload, .btn:focus-visible .icon-reload { transform: rotate(-50deg); }
+      .btn:hover .icon-close, .btn:focus-visible .icon-close { transform: rotate(90deg); }
+      .btn:hover .icon-max, .btn:focus-visible .icon-max { transform: scale(1.14); }
+      .btn:hover .icon-chat, .btn:focus-visible .icon-chat { transform: rotate(-8deg) scale(1.1); }
+      .btn:hover .icon-play, .play-btn:hover .icon-play { transform: scale(1.18); }
+
+      /* ---------- Header ---------- */
+      .site-header {
+        position: sticky; top: 0; z-index: 80;
+        background: var(--header-bg);
+        -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+        border-bottom: 1.5px solid var(--line);
+        transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+      }
+      .site-header.scrolled { border-bottom-color: var(--ink); box-shadow: 0 1px 0 var(--ink); }
+      .header-inner {
+        max-width: var(--wrap); margin: 0 auto; padding: var(--space-2) var(--space-6);
+        min-height: 64px;
+        display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--space-2) var(--space-5);
+        transition: padding var(--dur) var(--ease);
+      }
+      .brand {
+        font-family: "Archivo", sans-serif; font-weight: 800; font-size: 1.22rem;
+        letter-spacing: -0.01em; text-decoration: none; white-space: nowrap;
+        display: inline-flex; align-items: center; gap: var(--space-2);
+        min-height: var(--control-h-sm);
+      }
+      .brand .kanji { font-size: 0.98rem; font-weight: 700; }
+      .brand:hover .kanji { display: inline-block; transform: translateY(-2px); }
+      .brand .kanji { transition: transform var(--dur) var(--ease); }
+      .site-nav {
+        display: flex; justify-content: center; gap: var(--space-1);
+        transition: max-height var(--dur-slow) var(--ease-out), opacity var(--dur) var(--ease),
+          margin var(--dur-slow) var(--ease-out), visibility var(--dur);
+      }
+      .site-nav a {
+        position: relative; display: inline-flex; align-items: center;
+        min-height: var(--control-h-sm); padding: 0 var(--space-3);
+        font-weight: 600; font-size: 0.95rem; text-decoration: none; border-radius: var(--radius-md);
+        transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+      }
+      .site-nav a::after {
+        content: ""; position: absolute; left: var(--space-3); right: var(--space-3); bottom: 6px; height: 2px;
+        background: currentColor; transform: scaleX(0); transform-origin: 0 50%;
+        transition: transform var(--dur-slow) var(--ease-out);
+      }
+      .site-nav a:hover::after, .site-nav a:focus-visible::after, .site-nav a.active::after { transform: scaleX(1); }
+      .site-nav a:hover { background: var(--paper-3); }
+      .site-nav a:active { transform: scale(0.97); }
+      .header-controls { display: flex; align-items: center; gap: var(--space-2); }
+      .lang-toggle {
+        position: relative; display: inline-flex; align-items: center;
+        border: 1.5px solid var(--line-strong); border-radius: 999px; padding: 3px;
+      }
+      .lang-thumb {
+        position: absolute; top: 3px; bottom: 3px; left: 0; width: var(--thumb-w, 44px);
+        background: var(--ink); border-radius: 999px;
+        transform: translateX(var(--thumb-x, 3px));
+        transition: transform var(--dur-slow) var(--ease-out), width var(--dur-slow) var(--ease-out);
+      }
+      .lang-toggle button {
+        position: relative; z-index: 1; min-width: 44px; min-height: 44px; padding: 0 var(--space-3);
+        border-radius: 999px; font-family: "IBM Plex Mono", monospace; font-size: 0.85rem; font-weight: 500;
+        transition: color var(--dur) var(--ease), transform var(--dur-fast) var(--ease);
+      }
+      .lang-toggle button[aria-pressed="true"] { color: var(--paper); }
+      .lang-toggle button:active { transform: scale(0.94); }
+      .theme-toggle {
+        position: relative; width: var(--control-h-sm); height: var(--control-h-sm);
+        display: inline-flex; align-items: center; justify-content: center;
+        border: 1.5px solid var(--line-strong); border-radius: 999px; overflow: hidden;
+        transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease),
+          border-color var(--dur) var(--ease), transform var(--dur-fast) var(--ease);
+      }
+      .theme-toggle:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+      .theme-toggle:active { transform: scale(0.94); }
+      .theme-toggle .icon { position: absolute; transition: opacity var(--dur) var(--ease), transform var(--dur-slow) var(--ease-out); }
+      .theme-toggle .icon-sun { opacity: 0; transform: rotate(-50deg) scale(0.6); }
+      .theme-toggle .icon-moon { opacity: 1; transform: rotate(0) scale(1); }
+      :root[data-theme="dark"] .theme-toggle .icon-sun { opacity: 1; transform: rotate(0) scale(1); }
+      :root[data-theme="dark"] .theme-toggle .icon-moon { opacity: 0; transform: rotate(50deg) scale(0.6); }
+
+      /* ---------- Hero ---------- */
+      .hero { position: relative; overflow: clip; border-bottom: 1.5px solid var(--ink); }
+      .hero::before {
+        content: ""; position: absolute; inset: 0; pointer-events: none;
+        background-image: radial-gradient(circle, var(--dot) 1.2px, transparent 1.7px);
+        background-size: 20px 20px;
+        -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 78%);
+        mask-image: linear-gradient(to bottom, #000 0%, transparent 78%);
+      }
+      .hero-kanji {
+        position: absolute; right: -0.12em; top: -0.24em; z-index: 0;
+        font-family: "Noto Sans JP", sans-serif; font-weight: 700;
+        font-size: clamp(190px, 30vw, 380px); line-height: 1; letter-spacing: -0.08em;
+        color: transparent; -webkit-text-stroke: 1.5px var(--line); opacity: 0.62;
+        pointer-events: none; user-select: none;
+      }
+      .hero-inner {
+        position: relative; z-index: 1;
+        display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+        gap: var(--space-10) var(--space-12); align-items: center;
+        padding-block: var(--space-14) var(--space-12);
+      }
+      .spec-line {
+        display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center;
+        font-family: "IBM Plex Mono", monospace; font-size: 0.85rem; color: var(--ink-2);
+        margin: 0 0 var(--space-5);
+      }
+      .spec-line .dot { opacity: 0.55; }
+      h1 {
+        font-family: "Archivo", sans-serif; font-weight: 800;
+        font-size: clamp(2.35rem, 5.6vw, 4.1rem); line-height: 1.04; letter-spacing: -0.022em;
+        margin: 0 0 var(--space-5); text-wrap: balance;
+      }
+      h1 .hl {
+        background: var(--ink); color: var(--paper);
+        padding: 0 0.14em; box-decoration-break: clone; -webkit-box-decoration-break: clone;
+      }
+      .lede { font-size: 1.13rem; line-height: 1.6; color: var(--ink-2); max-width: 56ch; margin: 0 0 var(--space-8); }
+      .hero-ctas { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+      .sheet {
+        background: var(--paper); border: 1.5px solid var(--ink); border-radius: var(--radius-lg);
+        box-shadow: var(--shadow); padding: var(--space-5);
+        transition: transform var(--dur-slow) var(--ease-out), box-shadow var(--dur-slow) var(--ease-out);
+      }
+      .sheet:hover { transform: translate(-3px, -3px); box-shadow: 12px 12px 0 var(--ink); }
+      .sheet-head {
+        display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3);
+        font-family: "IBM Plex Mono", monospace; font-size: 0.82rem; margin-bottom: var(--space-4);
+      }
+      .sheet-title { font-weight: 500; }
+      .sheet-id { color: var(--ink-2); white-space: nowrap; }
+      .hero-poster { margin: 0 0 var(--space-4); }
+      .hero-poster .img-frame { overflow: hidden; border-radius: var(--radius-md); border: 1.5px solid var(--ink); }
+      .hero-poster img {
+        display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover;
+        filter: grayscale(1) contrast(1.06);
+        transition: filter 480ms var(--ease), transform 640ms var(--ease-out);
+      }
+      .sheet:hover .hero-poster img, .sheet:focus-within .hero-poster img { filter: grayscale(0) contrast(1); transform: scale(1.035); }
+      .hero-poster figcaption { font-family: "IBM Plex Mono", monospace; font-size: 0.78rem; color: var(--ink-2); padding-top: var(--space-2); }
+      .spec-rows { margin: 0; }
+      .spec-row {
+        display: grid; grid-template-columns: 118px 1fr; gap: var(--space-3);
+        padding: var(--space-2) 0; border-top: 1px solid var(--line); font-size: 0.94rem;
+      }
+      .spec-row dt { font-family: "IBM Plex Mono", monospace; font-size: 0.8rem; color: var(--ink-2); padding-top: 2px; }
+      .spec-row dd { margin: 0; font-weight: 500; }
+
+      /* ---------- Ticker ---------- */
+      .ticker { border-bottom: 1.5px solid var(--ink); overflow: hidden; background: var(--ink); color: var(--paper); }
+      .ticker-track {
+        display: flex; width: max-content; padding: var(--space-2) 0;
+        font-family: "IBM Plex Mono", monospace; font-size: 0.84rem; letter-spacing: 0.04em;
+        animation: tickerMove 30s linear infinite;
+      }
+      .ticker:hover .ticker-track { animation-play-state: paused; }
+      .ticker-track span { padding-inline: var(--space-5); white-space: nowrap; }
+      @keyframes tickerMove { to { transform: translateX(-50%); } }
+
+      /* ---------- Seksi & arsip ---------- */
+      main { display: block; }
+      .section { padding-block: var(--space-14) var(--space-6); scroll-margin-top: calc(var(--header-h) + 8px); }
+      .section-head { display: flex; align-items: center; gap: var(--space-5); margin-bottom: var(--space-4); }
+      .section-head h2 {
+        font-family: "Archivo", sans-serif; font-weight: 800; letter-spacing: -0.02em;
+        font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.08; margin: 0; white-space: nowrap;
+      }
+      .section-head .rule { flex: 1; height: 1.5px; background: var(--ink); transform-origin: 0 50%; }
+      .section-head .kanji-tag { font-family: "Noto Sans JP", sans-serif; font-weight: 700; font-size: 1.05rem; }
+      .section-lede { color: var(--ink-2); max-width: 72ch; margin: 0 0 var(--space-6); font-size: 1.04rem; }
+      .archive-index {
+        position: sticky; top: var(--header-h); z-index: 60;
+        display: flex; flex-wrap: wrap; gap: var(--space-2);
+        padding: var(--space-3) 0; margin-bottom: var(--space-2);
+        background: var(--header-bg); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+      }
+      .archive-index a {
+        display: inline-flex; align-items: center; gap: var(--space-2); flex: 0 0 auto;
+        min-height: var(--control-h-sm); padding: 0 var(--space-4);
+        border: 1.5px solid var(--line-strong); border-radius: 999px;
+        font-weight: 600; font-size: 0.9rem; text-decoration: none;
+        transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease),
+          border-color var(--dur) var(--ease), transform var(--dur-fast) var(--ease);
+      }
+      .archive-index a:hover, .archive-index a:focus-visible { background: var(--ink); color: var(--paper); border-color: var(--ink); transform: translateY(-2px); }
+      .archive-index a:active { transform: scale(0.96); }
+      .archive-index a.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+      .work { padding-block: var(--space-10); border-top: 1.5px solid var(--line); scroll-margin-top: calc(var(--header-h) + var(--index-h) + 8px); }
+      .work:first-of-type { border-top: 0; padding-top: var(--space-6); }
+      .work-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); margin-bottom: var(--space-3); }
+      .row-tag {
+        display: inline-flex; align-items: center; gap: var(--space-2);
+        font-family: "IBM Plex Mono", monospace; font-size: 0.8rem; font-weight: 500;
+        border: 1.5px solid var(--ink); border-radius: var(--radius-sm); padding: 5px var(--space-2);
+      }
+      .work-head h3 {
+        font-family: "Archivo", sans-serif; font-weight: 800; letter-spacing: -0.018em;
+        font-size: clamp(1.55rem, 3.4vw, 2.15rem); line-height: 1.12; margin: 0;
+      }
+      .row-status {
+        margin-left: auto; font-family: "IBM Plex Mono", monospace; font-size: 0.8rem;
+        border: 1.5px solid var(--line-strong); border-radius: 999px; padding: 6px var(--space-3);
+        display: inline-flex; align-items: center; gap: var(--space-2); white-space: nowrap;
+      }
+      .row-status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); flex: 0 0 auto; }
+      .row-status.pending::before { background: transparent; border: 1.5px solid var(--ink); width: 5px; height: 5px; }
+      .work-desc { color: var(--ink-2); max-width: 78ch; margin: 0 0 var(--space-3); font-size: 1.02rem; }
+      .work-role { font-family: "IBM Plex Mono", monospace; font-size: 0.86rem; margin: 0 0 var(--space-4); }
+      .cw {
+        display: flex; gap: var(--space-3); align-items: flex-start;
+        border: 1.5px dashed var(--line-strong); border-radius: var(--radius-md);
+        background: var(--paper-2); padding: var(--space-3) var(--space-4);
+        margin: 0 0 var(--space-5); max-width: 78ch; font-size: 0.95rem;
+      }
+      .cw .icon { margin-top: 1px; }
+
+      /* ---------- Bingkai game ---------- */
+      .stage {
+        border: 1.5px solid var(--ink); border-radius: var(--radius-lg); overflow: hidden;
+        background: #000; box-shadow: 6px 6px 0 var(--ink);
+        transition: box-shadow var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
+      }
+      .stage:hover { box-shadow: 10px 10px 0 var(--ink); }
+      .stage:fullscreen { border: 0; border-radius: 0; box-shadow: none; display: flex; flex-direction: column; background: #000; }
+      .stage:fullscreen .stage-screen { flex: 1; height: auto; aspect-ratio: auto; }
+      .stage-screen { position: relative; aspect-ratio: 16 / 9; max-height: 720px; background: #000; }
+      .stage-screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #000; }
+      .stage-poster[hidden] { display: none; }
+      .stage-poster {
+        position: absolute; inset: 0; display: flex; flex-direction: column;
+        justify-content: flex-end; align-items: flex-start;
+        padding: var(--space-8); color: #fff;
+      }
+      .stage-poster img.poster-img {
+        position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+        filter: grayscale(1) contrast(1.06);
+        transition: filter 520ms var(--ease), transform 720ms var(--ease-out);
+      }
+      .stage:hover .stage-poster img.poster-img,
+      .stage:focus-within .stage-poster img.poster-img { filter: grayscale(0) contrast(1); transform: scale(1.03); }
+      .poster-shade {
+        position: absolute; inset: 0; pointer-events: none;
+        background: linear-gradient(to top, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.62) 42%, rgba(0,0,0,0.14) 74%, rgba(0,0,0,0.04) 100%);
+      }
+      .stage-poster > * { position: relative; }
+      .stage-poster picture { position: absolute; inset: 0; }
+      .hero-poster picture { display: block; }
+      @media (min-width: 641px) {
+        .stage[data-game="restaurant"] .stage-poster { padding-left: 104px; }
+      }
+      .poster-chip {
+        align-self: flex-start; margin-bottom: var(--space-3);
+        display: inline-flex; align-items: center; gap: var(--space-2);
+        background: #fff; color: #000; border: 1.5px solid #000; border-radius: 999px;
+        font-family: "IBM Plex Mono", monospace; font-size: 0.76rem; font-weight: 500;
+        padding: 6px var(--space-3); box-shadow: 3px 3px 0 #000;
+      }
+      .poster-kicker { font-family: "IBM Plex Mono", monospace; font-size: 0.82rem; letter-spacing: 0.06em; margin: 0 0 var(--space-2); text-shadow: 0 1px 8px rgba(0,0,0,0.9); }
+      .poster-title {
+        font-family: "Archivo", sans-serif; font-weight: 800; letter-spacing: -0.02em;
+        font-size: clamp(1.7rem, 4.4vw, 2.9rem); line-height: 1.04; margin: 0 0 var(--space-2);
+        overflow-wrap: break-word; text-shadow: 0 2px 14px rgba(0,0,0,0.85);
+      }
+      .poster-sub { margin: 0 0 var(--space-5); color: rgba(255,255,255,0.92); max-width: 54ch; text-shadow: 0 1px 10px rgba(0,0,0,0.9); }
+      .play-btn { background: #fff; color: #000; border-color: #fff; min-height: 56px; padding-inline: var(--space-6); font-size: 1.04rem; box-shadow: 5px 5px 0 #000; }
+      .play-btn::before { background: #000; }
+      .play-btn:hover, .play-btn:focus-visible { color: #fff; box-shadow: 8px 8px 0 #000; transform: translate(-2px, -2px); }
+      .play-btn:active { transform: translate(0, 0) scale(0.97); box-shadow: 2px 2px 0 #000; }
+      .play-btn:focus-visible { outline-color: #fff; box-shadow: 8px 8px 0 #000, 0 0 0 6px #000; }
+      .stage-bar {
+        display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2);
+        padding: var(--space-3); background: var(--paper); border-top: 1.5px solid var(--ink);
+      }
+      .stage-bar .btn[hidden] { display: none; }
+      .stage-status {
+        display: inline-flex; align-items: center; gap: var(--space-2);
+        font-family: "IBM Plex Mono", monospace; font-size: 0.84rem; color: var(--ink-2);
+        margin-right: auto; padding-inline: var(--space-2); min-height: var(--control-h-sm);
+      }
+      .status-dot { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--ink); flex: 0 0 auto; }
+      .stage[data-state="loading"] .status-dot { border-top-color: transparent; animation: spin 0.8s linear infinite; }
+      .stage[data-state="ready"] .status-dot, .stage[data-state="running"] .status-dot { background: var(--ink); animation: pulseDot 1.6s var(--ease) infinite; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      @keyframes pulseDot { 0%, 100% { box-shadow: 0 0 0 0 var(--paper-3); } 50% { box-shadow: 0 0 0 6px var(--paper-3); } }
+      .controls-line { color: var(--ink-2); font-size: 0.94rem; margin: var(--space-4) 0 0; line-height: 2; }
+      .controls-line b {
+        font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 0.82rem; color: var(--ink);
+        border: 1.5px solid var(--line-strong); border-bottom-width: 3px; border-radius: var(--radius-sm);
+        padding: 2px 7px; background: var(--paper-2); white-space: nowrap;
+      }
+
+      .spec-list {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: var(--space-3) var(--space-5); margin: 0 0 var(--space-5);
+        padding-top: var(--space-3); border-top: 1px solid var(--line);
+      }
+      .spec-list div { min-width: 0; }
+      .spec-list dt {
+        font-family: "IBM Plex Mono", monospace; font-size: 0.74rem; font-weight: 500;
+        letter-spacing: 0.06em; color: var(--ink-2); margin-bottom: 2px;
+      }
+      .spec-list dd { margin: 0; font-size: 0.94rem; font-weight: 500; line-height: 1.45; }
+      .wa-feedback { margin-top: var(--space-4); white-space: normal; text-align: center; padding-block: var(--space-2); }
+      .visually-hidden {
+        position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+        overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+      }
+      @keyframes playPulse {
+        0% { box-shadow: 5px 5px 0 #000, 0 0 0 0 rgba(255,255,255,0.95); }
+        100% { box-shadow: 5px 5px 0 #000, 0 0 0 18px rgba(255,255,255,0); }
+      }
+      .play-btn.pulse { animation: playPulse 0.8s var(--ease-out) 2; }
+
+      /* ---------- Grid karya lain ---------- */
+      .work-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 var(--space-12); }
+      .video-frame { max-width: 340px; margin-inline: auto; width: 100%; }
+      .video-frame video {
+        display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #000;
+        border: 1.5px solid var(--ink); border-radius: var(--radius-lg); box-shadow: 6px 6px 0 var(--ink);
+        filter: grayscale(1) contrast(1.05);
+        transition: filter 480ms var(--ease), box-shadow var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
+      }
+      .video-frame video:hover, .video-frame video:focus-visible, .video-frame video.is-playing { filter: grayscale(0) contrast(1); }
+      .video-frame:hover video { box-shadow: 10px 10px 0 var(--ink); transform: translate(-2px, -2px); }
+      .video-meta { font-family: "IBM Plex Mono", monospace; font-size: 0.8rem; color: var(--ink-2); text-align: center; margin: var(--space-3) 0 0; }
+      .transcript { max-width: 340px; margin: var(--space-3) auto 0; width: 100%; }
+      .transcript summary {
+        display: flex; align-items: center; justify-content: center; gap: var(--space-2);
+        min-height: var(--control-h-sm); padding: 0 var(--space-4); cursor: pointer;
+        border: 1.5px solid var(--line-strong); border-radius: 999px;
+        font-weight: 600; font-size: 0.92rem; list-style: none;
+        transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease),
+          border-color var(--dur) var(--ease), transform var(--dur-fast) var(--ease);
+      }
+      .transcript summary::-webkit-details-marker { display: none; }
+      .transcript summary:hover, .transcript summary:focus-visible { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+      .transcript summary:active { transform: scale(0.97); }
+      .transcript summary .icon { transition: transform var(--dur) var(--ease); }
+      .transcript[open] summary .icon { transform: rotate(180deg); }
+      .transcript-body {
+        border: 1.5px solid var(--line); border-radius: var(--radius-md);
+        background: var(--paper-2); padding: var(--space-4); margin-top: var(--space-3);
+        font-size: 0.94rem; line-height: 1.65; color: var(--ink-2);
+      }
+      .transcript-body p { margin: 0 0 var(--space-3); }
+      .transcript-body p:last-child { margin-bottom: 0; }
+      .script-sheet {
+        position: relative; overflow: hidden;
+        border: 1.5px solid var(--ink); border-radius: var(--radius-sm);
+        background:
+          linear-gradient(to right, transparent 0, transparent 44px, var(--line) 44px, var(--line) 45.5px, transparent 45.5px),
+          repeating-linear-gradient(to bottom, transparent 0, transparent 27px, var(--paper-3) 27px, var(--paper-3) 28px),
+          var(--paper);
+        box-shadow: 5px 5px 0 var(--ink);
+        padding: var(--space-5) var(--space-5) var(--space-5) 60px; margin-bottom: var(--space-5);
+        transition: transform var(--dur-slow) var(--ease-out), box-shadow var(--dur-slow) var(--ease-out);
+      }
+      .script-sheet:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--ink); }
+      .script-sheet .sheet-id { display: block; font-family: "IBM Plex Mono", monospace; font-size: 0.8rem; color: var(--ink-2); margin-bottom: var(--space-3); }
+      .script-sheet p { margin: 0 0 var(--space-3); font-size: 1.05rem; line-height: 28px; }
+      .redact-lines { display: grid; gap: 12px; margin: var(--space-4) 0 var(--space-2); }
+      .redact-lines span { display: block; height: 16px; background: var(--ink); border-radius: 2px; }
+      .redact-lines span:nth-child(1) { width: 92%; }
+      .redact-lines span:nth-child(2) { width: 78%; }
+      .redact-lines span:nth-child(3) { width: 86%; }
+      .redact-lines span:nth-child(4) { width: 54%; }
+      .script-stamp {
+        position: absolute; right: var(--space-4); bottom: var(--space-4);
+        font-family: "IBM Plex Mono", monospace; font-size: 0.74rem; font-weight: 500;
+        letter-spacing: 0.08em; border: 2px solid var(--ink); border-radius: var(--radius-sm);
+        padding: 4px var(--space-2); transform: rotate(-6deg); background: var(--paper);
+      }
+      .script-page {
+        display: block; margin-top: var(--space-4);
+        font-family: "IBM Plex Mono", monospace; font-size: 0.76rem; color: var(--ink-2);
+      }
+      .waveform-wrap { position: relative; margin-bottom: var(--space-4); }
+      .waveform {
+        display: flex; align-items: center; gap: 3px; height: 96px;
+        border: 1.5px solid var(--line-strong); border-radius: var(--radius-md);
+        background: var(--paper-2); padding: var(--space-4); overflow: hidden;
+      }
+      .waveform span {
+        flex: 1 1 0; min-width: 2px; background: var(--ink); border-radius: 999px; opacity: 0.72;
+      }
+      .waveform span.hot { opacity: 0.3; }
+      .wave-label {
+        position: absolute; top: var(--space-2); right: var(--space-2);
+        font-family: "IBM Plex Mono", monospace; font-size: 0.72rem; font-weight: 500;
+        background: var(--paper); color: var(--ink); border: 1.5px solid var(--ink);
+        border-radius: 999px; padding: 3px var(--space-2);
+      }
+
+      /* ---------- Kemampuan & meja kerja ---------- */
+      .split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-10) var(--space-12); }
+      .split h3, .repair-strip h3 {
+        font-family: "Archivo", sans-serif; font-weight: 800; letter-spacing: -0.018em;
+        font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.12; margin: 0 0 var(--space-3);
+      }
+      .plain-list { list-style: none; margin: var(--space-5) 0 0; padding: 0; }
+      .plain-list li {
+        display: flex; gap: var(--space-3); align-items: baseline;
+        padding: var(--space-3) var(--space-2); border-top: 1px solid var(--line);
+        font-size: 1.02rem; font-weight: 500;
+        transition: padding-left var(--dur) var(--ease), background-color var(--dur) var(--ease);
+      }
+      .plain-list li:last-child { border-bottom: 1px solid var(--line); }
+      .plain-list li:hover { padding-left: var(--space-4); background: var(--paper-2); }
+      .plain-list .tick { font-family: "IBM Plex Mono", monospace; }
+      .tools { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-5); padding: 0; list-style: none; }
+      .tools li {
+        border: 1.5px solid var(--line-strong); border-radius: 999px;
+        padding: var(--space-2) var(--space-4); font-weight: 600; font-size: 0.94rem;
+        min-height: var(--control-h-sm); display: inline-flex; align-items: center;
+        transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease),
+          border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
+      }
+      .tools li:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); transform: translateY(-3px); }
+
+      /* ---------- Repair & footer ---------- */
+      .repair-strip {
+        margin-block: var(--space-12);
+        background: var(--ink); color: var(--paper);
+        border: 1.5px solid var(--ink); border-radius: var(--radius-lg);
+        padding: var(--space-8);
+        display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5) var(--space-8);
+        scroll-margin-top: calc(var(--header-h) + 16px);
+      }
+      .repair-strip > div { flex: 1 1 420px; min-width: 0; }
+      .repair-strip h3 { display: flex; align-items: center; gap: var(--space-3); }
+      .repair-strip p { margin: 0; color: var(--paper); opacity: 0.82; max-width: 62ch; }
+      .repair-strip .btn { background: var(--paper); color: var(--ink); border-color: var(--paper); flex: 0 0 auto; }
+      .repair-strip .btn::before { background: var(--ink); }
+      .repair-strip .btn:hover, .repair-strip .btn:focus-visible { color: var(--paper); box-shadow: 4px 4px 0 var(--paper); }
+      .repair-strip :focus-visible { outline-color: var(--paper); }
+      .site-footer {
+        border-top: 1.5px solid var(--ink); padding-block: var(--space-6) var(--space-10);
+        display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-6);
+        font-size: 0.94rem; color: var(--ink-2);
+      }
+      .foot-brand { font-family: "Archivo", sans-serif; font-weight: 800; color: var(--ink); font-size: 1.05rem; }
+      .site-footer .spacer { flex: 1; }
+      .foot-top {
+        display: inline-flex; align-items: center; gap: var(--space-2);
+        min-height: var(--control-h-sm); padding: 0 var(--space-4);
+        border: 1.5px solid var(--line-strong); border-radius: 999px;
+        font-weight: 600; text-decoration: none; color: var(--ink);
+        transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease),
+          border-color var(--dur) var(--ease), transform var(--dur-fast) var(--ease);
+      }
+      .foot-top:hover, .foot-top:focus-visible { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+      .foot-top:hover .icon { transform: translateY(-3px); }
+      .foot-top:active { transform: scale(0.96); }
+
+      /* ---------- Reveal & transisi bahasa/tema ---------- */
+      html.js [data-reveal] { transform: translateY(18px); }
+      html.js [data-reveal].in {
+        transform: translateY(0);
+        transition: transform 560ms var(--ease-out);
+        transition-delay: var(--reveal-delay, 0ms);
+      }
+      html.js .section-head .rule { transform: scaleX(0); transition: transform 720ms var(--ease-out) 120ms; }
+      html.js .section-head.in .rule { transform: scaleX(1); }
+      main.lang-switching { opacity: 0.25; transform: translateY(4px); }
+      main { transition: opacity 160ms var(--ease), transform 160ms var(--ease); }
+      :root[data-theme-ready="true"] body,
+      :root[data-theme-ready="true"] .site-header,
+      :root[data-theme-ready="true"] .sheet,
+      :root[data-theme-ready="true"] .stage-bar,
+      :root[data-theme-ready="true"] .cw,
+      :root[data-theme-ready="true"] .script-sheet,
+      :root[data-theme-ready="true"] .waveform,
+      :root[data-theme-ready="true"] .repair-strip,
+      :root[data-theme-ready="true"] .archive-index {
+        transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease);
+      }
+
+      /* ---------- Responsif ---------- */
+      @media (max-width: 980px) {
+        .hero-inner { grid-template-columns: 1fr; padding-block: var(--space-10) var(--space-10); }
+        .sheet { max-width: 560px; }
+        .work-grid { grid-template-columns: 1fr; }
+        .split { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 860px) {
+        :root { --header-h: 67px; --index-h: 64px; }
+        .header-inner {
+          grid-template-columns: auto 1fr auto; padding-inline: var(--space-4);
+          row-gap: 0; min-height: 0; padding-block: var(--space-2) 0;
+        }
+        .brand { grid-column: 1; grid-row: 1; }
+        .header-controls { grid-column: 3; grid-row: 1; }
+        .site-nav {
+          grid-column: 1 / -1; grid-row: 2; justify-content: flex-start;
+          border-top: 1px solid var(--line); margin-top: var(--space-2);
+          max-height: 56px; overflow: hidden;
+        }
+        .site-nav a { padding-inline: var(--space-3); }
+        .site-header.scrolled .header-inner { padding-block: 6px; }
+        .site-header.scrolled .site-nav {
+          max-height: 0; opacity: 0; visibility: hidden; margin-top: 0; border-top-color: transparent;
+        }
+        .archive-index {
+          flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain;
+          -webkit-overflow-scrolling: touch; scrollbar-width: none;
+          margin-inline: calc(-1 * var(--space-6)); padding-inline: var(--space-6);
+          padding-block: 10px; scroll-padding-inline: var(--space-6);
+        }
+        .archive-index::-webkit-scrollbar { display: none; }
+      }
+      @media (max-width: 640px) {
+        .wrap { padding-inline: var(--space-4); }
+        .archive-index {
+          margin-inline: calc(-1 * var(--space-4)); padding-inline: var(--space-4);
+          scroll-padding-inline: var(--space-4);
+        }
+        .script-sheet { padding: var(--space-4) var(--space-4) var(--space-4) 52px; }
+        .wa-feedback { width: 100%; }
+        .hero-inner { padding-block: var(--space-8) var(--space-8); gap: var(--space-8); }
+        .lede { font-size: 1.05rem; }
+        .hero-ctas .btn { flex: 1 1 100%; }
+        .sheet { padding: var(--space-4); box-shadow: 6px 6px 0 var(--ink); }
+        .spec-row { grid-template-columns: 104px 1fr; }
+        .section { padding-block: var(--space-10) var(--space-4); }
+        .section-head h2 { white-space: normal; }
+        .work { padding-block: var(--space-8); }
+        .row-status { margin-left: 0; }
+        .stage { box-shadow: 4px 4px 0 var(--ink); }
+        .stage:hover { box-shadow: 6px 6px 0 var(--ink); }
+        .stage[data-game="room13"] .stage-screen { aspect-ratio: auto; height: clamp(540px, 80svh, 700px); max-height: none; }
+        .stage[data-game="restaurant"] .stage-screen { aspect-ratio: auto; height: clamp(500px, 78svh, 680px); max-height: none; }
+        .stage-poster { padding: var(--space-5); }
+        .poster-title { font-size: clamp(1.55rem, 8vw, 2.1rem); }
+        .poster-sub { font-size: 0.96rem; margin-bottom: var(--space-4); }
+        .play-btn { width: 100%; }
+        .stage-bar .btn { flex: 1 1 calc(50% - var(--space-2)); padding-inline: var(--space-2); font-size: 0.9rem; white-space: normal; text-align: center; line-height: 1.2; padding-block: 6px; }
+        .stage-status { flex: 1 1 100%; margin-right: 0; }
+        .repair-strip { padding: var(--space-6) var(--space-5); }
+        .repair-strip .btn { width: 100%; }
+        .wa-text { display: none; }
+        .header-controls .btn-small { padding-inline: 0; width: var(--control-h-sm); }
+        .brand { font-size: 1.08rem; }
+      }
+      @media (max-width: 380px) {
+        .header-inner { padding-inline: var(--space-3); gap: var(--space-2); }
+        .header-controls { gap: 6px; }
+        .lang-toggle button { padding-inline: var(--space-2); }
+        .site-nav a { padding-inline: var(--space-2); font-size: 0.9rem; }
+        .archive-index a { padding-inline: var(--space-3); font-size: 0.86rem; }
+        .poster-chip { font-size: 0.7rem; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+        html.js [data-reveal] { transform: none; }
+        html.js .section-head .rule { transform: scaleX(1); }
+        .ticker-track { animation: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <svg class="icon-sprite" aria-hidden="true" focusable="false">
+      <symbol id="icon-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"></polygon></symbol>
+      <symbol id="icon-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></symbol>
+      <symbol id="icon-maximize" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3"></path><path d="M21 8V5a2 2 0 0 0-2-2h-3"></path><path d="M3 16v3a2 2 0 0 0 2 2h3"></path><path d="M16 21h3a2 2 0 0 0 2-2v-3"></path></symbol>
+      <symbol id="icon-x" viewBox="0 0 24 24"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></symbol>
+      <symbol id="icon-external-link" viewBox="0 0 24 24"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></symbol>
+      <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></symbol>
+      <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></symbol>
+      <symbol id="icon-message-circle" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></symbol>
+      <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></symbol>
+      <symbol id="icon-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></symbol>
+      <symbol id="icon-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></symbol>
+      <symbol id="icon-gamepad-2" viewBox="0 0 24 24"><line x1="6" x2="10" y1="11" y2="11"></line><line x1="8" x2="8" y1="9" y2="13"></line><line x1="15" x2="15.01" y1="12" y2="12"></line><line x1="18" x2="18.01" y1="10" y2="10"></line><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"></path></symbol>
+      <symbol id="icon-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></symbol>
+      <symbol id="icon-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></symbol>
+      <symbol id="icon-clapperboard" viewBox="0 0 24 24"><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"></path><path d="m6.2 5.3 3.1 3.9"></path><path d="m12.4 3.4 3.1 4"></path><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"></path></symbol>
+      <symbol id="icon-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></symbol>
+      <symbol id="icon-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></symbol>
+      <symbol id="icon-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></symbol>
+    </svg>
+
+    <a class="skip-link" href="#archive" data-id-text="Lompat ke arsip karya" data-en-text="Skip to the work archive">Skip to the work archive</a>
+    <div id="progress" aria-hidden="true"></div>
+
+    <header class="site-header" id="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#top" aria-label="Himitsu — home">Himitsu <span class="kanji">秘密</span></a>
+        <nav class="site-nav" data-id-aria="Navigasi utama" data-en-aria="Main navigation" aria-label="Main navigation">
+          <a href="#archive" data-nav="archive" data-id-text="Arsip karya" data-en-text="Archive">Archive</a>
+          <a href="#abilities" data-nav="abilities" data-id-text="Kemampuan" data-en-text="What I do">What I do</a>
+          <a href="#repair" data-nav="repair" data-id-text="Perbaikan" data-en-text="Repair">Repair</a>
+        </nav>
+        <div class="header-controls">
+          <div class="lang-toggle" role="group" aria-label="Bahasa / Language">
+            <span class="lang-thumb" aria-hidden="true"></span>
+            <button type="button" data-lang="id" aria-pressed="false">ID</button>
+            <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          </div>
+          <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode" title="Dark mode">
+            <svg class="icon icon-moon" aria-hidden="true"><use href="#icon-moon"></use></svg>
+            <svg class="icon icon-sun" aria-hidden="true"><use href="#icon-sun"></use></svg>
+          </button>
+          <a class="btn btn-primary btn-small" target="_blank" rel="noopener" data-wa="general" aria-label="Chat on WhatsApp"
+             href="https://wa.me/6285123395842?text=Hi%20Himitsu%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20ask%20about%20your%20work.">
+            <svg class="icon icon-sm icon-chat" aria-hidden="true"><use href="#icon-message-circle"></use></svg><span class="wa-text" data-id-text="Chat WhatsApp" data-en-text="Chat on WhatsApp">Chat on WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <span class="hero-kanji" aria-hidden="true">秘密</span>
+        <div class="wrap hero-inner">
+          <div data-reveal>
+            <p class="spec-line">
+              <span>Game</span><span class="dot">·</span>
+              <span data-id-text="Musik" data-en-text="Music">Music</span><span class="dot">·</span>
+              <span data-id-text="Cerita" data-en-text="Story">Story</span><span class="dot">·</span>
+              <span>ID / EN</span>
+            </p>
+            <h1><span data-id-text="Himitsu memperbaiki perangkat —" data-en-text="Himitsu fixes devices —">Himitsu fixes devices —</span>
+              <span class="hl" data-id-text="dan menciptakan dunia di dalamnya." data-en-text="and builds worlds inside them.">and builds worlds inside them.</span></h1>
+            <p class="lede" data-id-text="Prototipe game horor yang bisa langsung dimainkan di halaman ini, playtest simulasi restoran, video faceless, dan naskah di baliknya — dibuat dari satu meja kerja yang tenang di Indonesia." data-en-text="A playable horror game prototype right on this page, a restaurant-management playtest, a faceless video, and the script behind them — made from one quiet workbench in Indonesia.">A playable horror game prototype right on this page, a restaurant-management playtest, a faceless video, and the script behind them — made from one quiet workbench in Indonesia.</p>
+            <div class="hero-ctas">
+              <a class="btn btn-primary" href="#room13" data-hero-play><svg class="icon icon-sm icon-fill icon-play" aria-hidden="true"><use href="#icon-play"></use></svg><span data-id-text="Mainkan prototipenya" data-en-text="Play the prototype">Play the prototype</span></a>
+              <a class="btn btn-ghost" href="#abilities"><span data-id-text="Apa yang bisa kubuat" data-en-text="What I can make">What I can make</span><svg class="icon icon-sm icon-arrow" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+            </div>
+          </div>
+
+          <aside class="sheet" data-reveal style="--reveal-delay:120ms" data-id-aria="Lembar arsip" data-en-aria="Archive sheet" aria-label="Archive sheet">
+            <div class="sheet-head">
+              <span class="sheet-title" data-id-text="Arsip rahasia" data-en-text="Secret archive">Secret archive</span>
+              <span class="sheet-id">HMT-秘密</span>
+            </div>
+            <figure class="hero-poster">
+              <div class="img-frame">
+                <picture>
+                  <source type="image/webp" srcset="assets/room13-hero-640.webp 640w, assets/room13-hero.webp 990w" sizes="(max-width: 980px) 100vw, 480px" />
+                  <img src="assets/room13-hero.jpg" srcset="assets/room13-hero-640.jpg 640w, assets/room13-hero.jpg 990w" sizes="(max-width: 980px) 100vw, 480px" width="990" height="660" fetchpriority="high"
+                       data-id-alt="Screenshot asli game Faded Within: Room 13 — gerbang Kos Putri Melati saat senja, Pak Sularso di pos jaga"
+                       data-en-alt="Actual screenshot from Faded Within: Room 13 — the Kos Putri Melati gate at dusk, Pak Sularso at the guard post"
+                       alt="Actual screenshot from Faded Within: Room 13 — the Kos Putri Melati gate at dusk, Pak Sularso at the guard post" />
+                </picture>
+              </div>
+              <figcaption data-id-text="Faded Within: Room 13 — screenshot asli prototipe Day 0" data-en-text="Faded Within: Room 13 — actual Day 0 prototype screenshot">Faded Within: Room 13 — actual Day 0 prototype screenshot</figcaption>
+            </figure>
+            <dl class="spec-rows">
+              <div class="spec-row">
+                <dt data-id-text="Media" data-en-text="Media">Media</dt>
+                <dd data-id-text="Game, musik, naskah, video faceless" data-en-text="Games, music, scripts, faceless video">Games, music, scripts, faceless video</dd>
+              </div>
+              <div class="spec-row">
+                <dt data-id-text="Bahasa" data-en-text="Languages">Languages</dt>
+                <dd class="mono">Bahasa Indonesia · English</dd>
+              </div>
+              <div class="spec-row">
+                <dt data-id-text="Di halaman ini" data-en-text="On this page">On this page</dt>
+                <dd data-id-text="2 game playable · 1 video faceless · naskah v2" data-en-text="2 playable games · 1 faceless video · script v2">2 playable games · 1 faceless video · script v2</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </section>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track" id="ticker-track"></div>
+      </div>
+
+      <section class="section wrap" id="archive">
+        <div class="section-head" data-reveal>
+          <h2 data-id-text="Arsip karya" data-en-text="Work archive">Work archive</h2>
+          <span class="rule" aria-hidden="true"></span>
+          <span class="kanji-tag" aria-hidden="true">作品</span>
+        </div>
+        <p class="section-lede" data-reveal data-id-text="Karya aslinya: dua prototipe game yang bisa dimainkan langsung di bingkai di bawah, contoh video faceless, dan naskah di balik Room 13. Poster tiap game adalah screenshot asli dari gamenya. Game baru dimuat setelah kamu menekan tombol main, jadi halaman tetap ringan." data-en-text="The real work: two game prototypes playable right inside the frames below, a faceless video sample, and the script behind Room 13. Each game poster is an actual screenshot from that game. Games only load after you press play, so the page stays light.">The real work: two game prototypes playable right inside the frames below, a faceless video sample, and the script behind Room 13. Each game poster is an actual screenshot from that game. Games only load after you press play, so the page stays light.</p>
+
+        <nav class="archive-index" data-id-aria="Indeks arsip karya" data-en-aria="Work archive index" aria-label="Work archive index">
+          <a href="#room13" data-index="room13"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-gamepad-2"></use></svg>Faded Within: Room 13</a>
+          <a href="#restaurant" data-index="restaurant"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-gamepad-2"></use></svg>Restaurant Playtest</a>
+          <a href="#faceless" data-index="faceless"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-clapperboard"></use></svg><span data-id-text="Video faceless" data-en-text="Faceless video">Faceless video</span></a>
+          <a href="#script" data-index="script"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-file-text"></use></svg><span data-id-text="Naskah" data-en-text="Script">Script</span></a>
+          <a href="#music" data-index="music"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-music"></use></svg><span data-id-text="Musik" data-en-text="Music">Music</span></a>
+        </nav>
+
+        <article class="work" id="room13" data-reveal>
+          <div class="work-head">
+            <span class="row-tag"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-gamepad-2"></use></svg><span>GAME · HTML5</span></span>
+            <h3>Faded Within: Room 13</h3>
+            <span class="row-status" data-id-text="Prototipe playable · Day 0" data-en-text="Playable prototype · Day 0">Playable prototype · Day 0</span>
+          </div>
+          <p class="work-desc" data-id-text="Horor psikologis kriminal tanpa supranatural. Sisca, mahasiswi keperawatan penerima beasiswa dari Jakarta, merantau dan terpaksa tinggal di Kamar 13 — kamar kos putri yang kosong enam bulan. Di Day 0 ini kamu menemaninya pindah: temui penjaga kos, lihat kamarnya di lantai dua, mampir ke warung seberang, lalu masak mie instan untuk malam pertama." data-en-text="A psychological crime horror with nothing supernatural. Sisca, a scholarship nursing student from Jakarta, moves away from home and has to take Room 13 — a room in a girls' boarding house that sat empty for six months. In this Day 0 you move in with her: meet the caretaker, see her second-floor room, stop by the stall across the street, then cook instant noodles for the first night.">A psychological crime horror with nothing supernatural. Sisca, a scholarship nursing student from Jakarta, moves away from home and has to take Room 13 — a room in a girls' boarding house that sat empty for six months. In this Day 0 you move in with her: meet the caretaker, see her second-floor room, stop by the stall across the street, then cook instant noodles for the first night.</p>
+          <p class="work-role" data-id-text="Peran Himitsu: konsep, naskah &amp; prototipe" data-en-text="Himitsu's role: concept, script &amp; prototype">Himitsu's role: concept, script &amp; prototype</p>
+          <p class="cw"><svg class="icon" aria-hidden="true"><use href="#icon-triangle-alert"></use></svg><span><strong data-id-text="Peringatan konten:" data-en-text="Content warning:">Content warning:</strong> <span data-id-text="tema teror, penguntitan, dan kekerasan (tanpa adegan eksplisit). Mainkan hanya kalau kamu nyaman." data-en-text="themes of terror, stalking, and violence (nothing explicit). Play only if you are comfortable with that.">themes of terror, stalking, and violence (nothing explicit). Play only if you are comfortable with that.</span></span></p>
+
+            <dl class="spec-list">
+              <div><dt data-id-text="Platform" data-en-text="Platform">Platform</dt><dd data-id-text="Browser (HTML5) · desktop &amp; HP" data-en-text="Browser (HTML5) · desktop &amp; phone">Browser (HTML5) · desktop &amp; phone</dd></div>
+              <div><dt data-id-text="Bahasa" data-en-text="Language">Language</dt><dd data-id-text="Indonesia (dialog &amp; objektif)" data-en-text="Indonesian (dialogue &amp; objectives)">Indonesian (dialogue &amp; objectives)</dd></div>
+              <div><dt data-id-text="Kontrol" data-en-text="Controls">Controls</dt><dd data-id-text="WASD + mouse · joystick sentuh" data-en-text="WASD + mouse · touch joystick">WASD + mouse · touch joystick</dd></div>
+              <div><dt data-id-text="Status" data-en-text="Status">Status</dt><dd data-id-text="Prototipe Day 0 playable" data-en-text="Playable Day 0 prototype">Playable Day 0 prototype</dd></div>
+            </dl>
+          <div class="stage" data-stage data-game="room13" data-state="idle" data-src="assets/room13-playable.html" data-bytes="1628764" data-title="Faded Within: Room 13 — Prototipe Playable Day 0">
+            <div class="stage-screen">
+              <div class="stage-poster" data-poster>
+                <picture>
+                  <source type="image/webp" srcset="assets/room13-poster-640.webp 640w, assets/room13-poster-960.webp 960w, assets/room13-poster.webp 1600w" sizes="(max-width: 1180px) 100vw, 1132px" />
+                  <img class="poster-img" src="assets/room13-poster.jpg" srcset="assets/room13-poster-640.jpg 640w, assets/room13-poster-960.jpg 960w, assets/room13-poster.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1132px" width="1600" height="900" loading="lazy"
+                       data-id-alt="Screenshot asli gameplay Faded Within: Room 13 Day 0 — Sisca tiba di gerbang Kos Putri Melati, objektif menemui Pak Sularso di pos jaga"
+                       data-en-alt="Actual gameplay screenshot from Faded Within: Room 13 Day 0 — Sisca arrives at the Kos Putri Melati gate, objective to meet Pak Sularso at the guard post"
+                       alt="Actual gameplay screenshot from Faded Within: Room 13 Day 0 — Sisca arrives at the Kos Putri Melati gate, objective to meet Pak Sularso at the guard post" />
+                </picture>
+                <div class="poster-shade"></div>
+                <span class="poster-chip"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-camera"></use></svg><span data-id-text="Screenshot asli dari game" data-en-text="Actual in-game screenshot">Actual in-game screenshot</span></span>
+                <p class="poster-kicker" data-id-text="DAY 0 · PINDAH KE KAMAR 13" data-en-text="DAY 0 · MOVING INTO ROOM 13">DAY 0 · MOVING INTO ROOM 13</p>
+                <p class="poster-title">Faded Within: Room 13</p>
+                <p class="poster-sub" data-id-text="Prototipe playable langsung di browser. Klik layar game untuk mengunci mouse, Esc untuk melepas." data-en-text="A playable prototype right in your browser. Click the game screen to lock the mouse, Esc to release it.">A playable prototype right in your browser. Click the game screen to lock the mouse, Esc to release it.</p>
+                <button type="button" class="play-btn" data-play><svg class="icon icon-fill icon-play" aria-hidden="true"><use href="#icon-play"></use></svg><span data-id-text="Mainkan di sini" data-en-text="Play it here">Play it here</span></button>
+              </div>
+            </div>
+            <div class="stage-bar">
+              <span class="stage-status"><span class="status-dot" aria-hidden="true"></span><span data-status data-id-text="Belum dimuat — tekan Mainkan" data-en-text="Not loaded yet — press Play">Not loaded yet — press Play</span></span>
+              <span class="visually-hidden" data-live role="status" aria-live="polite" aria-atomic="true"></span>
+              <button type="button" class="btn btn-ghost btn-small" data-reload hidden><svg class="icon icon-sm icon-reload" aria-hidden="true"><use href="#icon-rotate-ccw"></use></svg><span data-id-text="Muat ulang" data-en-text="Reload">Reload</span></button>
+              <button type="button" class="btn btn-ghost btn-small" data-fullscreen><svg class="icon icon-sm icon-max" aria-hidden="true"><use href="#icon-maximize"></use></svg><span data-id-text="Layar penuh" data-en-text="Fullscreen">Fullscreen</span></button>
+              <a class="btn btn-ghost btn-small" href="assets/room13-playable.html" target="_blank" rel="noopener"><svg class="icon icon-sm icon-ext" aria-hidden="true"><use href="#icon-external-link"></use></svg><span data-id-text="Buka halaman penuh" data-en-text="Open full page">Open full page</span></a>
+              <button type="button" class="btn btn-ghost btn-small" data-close hidden><svg class="icon icon-sm icon-close" aria-hidden="true"><use href="#icon-x"></use></svg><span data-id-text="Tutup game" data-en-text="Close game">Close game</span></button>
+            </div>
+          </div>
+          <p class="controls-line"><b>W</b> <b>A</b> <b>S</b> <b>D</b> <span data-id-text="jalan" data-en-text="move">move</span> · <b>Shift</b> <span data-id-text="jalan cepat" data-en-text="walk faster">walk faster</span> · <b>Mouse</b> <span data-id-text="kamera (klik untuk mengunci, Esc lepas)" data-en-text="camera (click to lock, Esc to release)">camera (click to lock, Esc to release)</span> · <b>E</b> <span data-id-text="interaksi / lanjut dialog" data-en-text="interact / advance dialogue">interact / advance dialogue</span><br /><span data-id-text="Di HP: joystick kiri untuk jalan, geser sisi kanan layar untuk kamera, tombol E untuk interaksi." data-en-text="On a phone: left joystick to move, swipe the right side for the camera, E button to interact.">On a phone: left joystick to move, swipe the right side for the camera, E button to interact.</span></p>
+          <a class="btn btn-ghost btn-small wa-feedback" target="_blank" rel="noopener" data-wa="room13" href="https://wa.me/6285123395842?text=Hi%20Himitsu%2C%20I%20played%20the%20Faded%20Within%3A%20Room%2013%20Day%200%20prototype%20and%20would%20like%20to%20share%20playtest%20feedback."><svg class="icon icon-sm icon-chat" aria-hidden="true"><use href="#icon-message-circle"></use></svg><span data-id-text="Kirim feedback playtest Faded Within via WhatsApp" data-en-text="Send Faded Within playtest feedback on WhatsApp">Send Faded Within playtest feedback on WhatsApp</span></a>
+        </article>
+
+        <article class="work" id="restaurant" data-reveal>
+          <div class="work-head">
+            <span class="row-tag"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-gamepad-2"></use></svg><span>GAME · HTML5</span></span>
+            <h3>Restaurant Playtest</h3>
+            <span class="row-status">Playtest</span>
+          </div>
+          <p class="work-desc" data-id-text="Simulasi pengelolaan restoran berbahasa Indonesia: terima pesanan, antar makanan, bersihkan meja, jaga kesabaran tamu, dan naikkan level, uang, serta popularitas restorannya hari demi hari — diselingi kuis masakan Indonesia dari dapur." data-en-text="An Indonesian-language restaurant-management simulation: take orders, serve dishes, clear tables, keep guests patient, and grow the restaurant's level, money, and popularity day by day — with Indonesian cooking quizzes from the kitchen in between.">An Indonesian-language restaurant-management simulation: take orders, serve dishes, clear tables, keep guests patient, and grow the restaurant's level, money, and popularity day by day — with Indonesian cooking quizzes from the kitchen in between.</p>
+          <p class="work-role" data-id-text="Peran Himitsu: konsep &amp; prototipe playtest" data-en-text="Himitsu's role: concept &amp; playtest prototype">Himitsu's role: concept &amp; playtest prototype</p>
+
+            <dl class="spec-list">
+              <div><dt data-id-text="Platform" data-en-text="Platform">Platform</dt><dd data-id-text="Browser (HTML5) · desktop &amp; HP" data-en-text="Browser (HTML5) · desktop &amp; phone">Browser (HTML5) · desktop &amp; phone</dd></div>
+              <div><dt data-id-text="Bahasa" data-en-text="Language">Language</dt><dd data-id-text="Indonesia" data-en-text="Indonesian">Indonesian</dd></div>
+              <div><dt data-id-text="Kontrol" data-en-text="Controls">Controls</dt><dd data-id-text="Klik / ketuk" data-en-text="Click / tap">Click / tap</dd></div>
+              <div><dt data-id-text="Status" data-en-text="Status">Status</dt><dd data-id-text="Prototipe playtest" data-en-text="Playtest prototype">Playtest prototype</dd></div>
+            </dl>
+          <div class="stage" data-stage data-game="restaurant" data-state="idle" data-src="assets/restaurant-playtest.html" data-bytes="1402311" data-title="Restaurant Playtest">
+            <div class="stage-screen">
+              <div class="stage-poster" data-poster>
+                <picture>
+                  <source type="image/webp" srcset="assets/restaurant-poster-640.webp 640w, assets/restaurant-poster-960.webp 960w, assets/restaurant-poster.webp 1600w" sizes="(max-width: 1180px) 100vw, 1132px" />
+                  <img class="poster-img" src="assets/restaurant-poster.jpg" srcset="assets/restaurant-poster-640.jpg 640w, assets/restaurant-poster-960.jpg 960w, assets/restaurant-poster.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1132px" width="1600" height="900" loading="lazy"
+                       data-id-alt="Screenshot asli gameplay Restaurant Playtest — Warung Kuro dari atas: meja dan kursi, pelayan Sari, koki Bima di dapur, HUD level, uang, dan popularitas"
+                       data-en-alt="Actual gameplay screenshot from Restaurant Playtest — Warung Kuro from above: tables and chairs, server Sari, cook Bima in the kitchen, level, money, and popularity HUD"
+                       alt="Actual gameplay screenshot from Restaurant Playtest — Warung Kuro from above: tables and chairs, server Sari, cook Bima in the kitchen, level, money, and popularity HUD" />
+                </picture>
+                <div class="poster-shade"></div>
+                <span class="poster-chip"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-camera"></use></svg><span data-id-text="Screenshot asli dari game" data-en-text="Actual in-game screenshot">Actual in-game screenshot</span></span>
+                <p class="poster-kicker" data-id-text="SIMULASI RESTORAN · BAHASA INDONESIA" data-en-text="RESTAURANT SIMULATION · IN INDONESIAN">RESTAURANT SIMULATION · IN INDONESIAN</p>
+                <p class="poster-title">Restaurant Playtest</p>
+                <p class="poster-sub" data-id-text="Kelola Warung Kuro: pesanan, dapur, meja, kesabaran tamu — dan kuis masakan Indonesia di sela-selanya." data-en-text="Run Warung Kuro: orders, kitchen, tables, guest patience — and Indonesian cooking quizzes in between.">Run Warung Kuro: orders, kitchen, tables, guest patience — and Indonesian cooking quizzes in between.</p>
+                <button type="button" class="play-btn" data-play><svg class="icon icon-fill icon-play" aria-hidden="true"><use href="#icon-play"></use></svg><span data-id-text="Mainkan di sini" data-en-text="Play it here">Play it here</span></button>
+              </div>
+            </div>
+            <div class="stage-bar">
+              <span class="stage-status"><span class="status-dot" aria-hidden="true"></span><span data-status data-id-text="Belum dimuat — tekan Mainkan" data-en-text="Not loaded yet — press Play">Not loaded yet — press Play</span></span>
+              <span class="visually-hidden" data-live role="status" aria-live="polite" aria-atomic="true"></span>
+              <button type="button" class="btn btn-ghost btn-small" data-reload hidden><svg class="icon icon-sm icon-reload" aria-hidden="true"><use href="#icon-rotate-ccw"></use></svg><span data-id-text="Muat ulang" data-en-text="Reload">Reload</span></button>
+              <button type="button" class="btn btn-ghost btn-small" data-fullscreen><svg class="icon icon-sm icon-max" aria-hidden="true"><use href="#icon-maximize"></use></svg><span data-id-text="Layar penuh" data-en-text="Fullscreen">Fullscreen</span></button>
+              <a class="btn btn-ghost btn-small" href="assets/restaurant-playtest.html" target="_blank" rel="noopener"><svg class="icon icon-sm icon-ext" aria-hidden="true"><use href="#icon-external-link"></use></svg><span data-id-text="Buka halaman penuh" data-en-text="Open full page">Open full page</span></a>
+              <button type="button" class="btn btn-ghost btn-small" data-close hidden><svg class="icon icon-sm icon-close" aria-hidden="true"><use href="#icon-x"></use></svg><span data-id-text="Tutup game" data-en-text="Close game">Close game</span></button>
+            </div>
+          </div>
+          <p class="controls-line" data-id-text="Dimainkan dengan klik/ketuk: pesanan, dapur, dan meja diatur langsung dari layar game." data-en-text="Played by clicking/tapping: orders, kitchen, and tables are managed right on the game screen.">Played by clicking/tapping: orders, kitchen, and tables are managed right on the game screen.</p>
+          <a class="btn btn-ghost btn-small wa-feedback" target="_blank" rel="noopener" data-wa="restaurant" href="https://wa.me/6285123395842?text=Hi%20Himitsu%2C%20I%20tried%20the%20Restaurant%20Playtest%20and%20would%20like%20to%20share%20playtest%20feedback."><svg class="icon icon-sm icon-chat" aria-hidden="true"><use href="#icon-message-circle"></use></svg><span data-id-text="Kirim feedback Restaurant Playtest via WhatsApp" data-en-text="Send Restaurant Playtest feedback on WhatsApp">Send Restaurant Playtest feedback on WhatsApp</span></a>
+        </article>
+
+        <div class="work-grid">
+          <article class="work" id="faceless" data-reveal>
+            <div class="work-head">
+              <span class="row-tag"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-clapperboard"></use></svg><span>FACELESS</span></span>
+              <h3 data-id-text="Kosong Enam Bulan — Part 1" data-en-text="Empty for Six Months — Part 1">Empty for Six Months — Part 1</h3>
+            </div>
+            <p class="work-desc" data-id-text="Contoh faceless content vertikal dari dunia Room 13: Sisca tiba di Kamar 13, peraturan gerbang jam 21.00, dan aturan satu nomor dari warung seberang. Ditutup ajakan ke Part 2." data-en-text="A vertical faceless-content sample from the Room 13 world: Sisca arrives at Room 13, the 21.00 gate rule, and the one-number rule from the stall across the street. It closes with a hook into Part 2.">A vertical faceless-content sample from the Room 13 world: Sisca arrives at Room 13, the 21.00 gate rule, and the one-number rule from the stall across the street. It closes with a hook into Part 2.</p>
+            <p class="cw"><svg class="icon" aria-hidden="true"><use href="#icon-triangle-alert"></use></svg><span><strong data-id-text="Peringatan konten:" data-en-text="Content warning:">Content warning:</strong> <span data-id-text="tema teror dan penguntitan, tanpa adegan eksplisit." data-en-text="themes of terror and stalking, nothing explicit.">themes of terror and stalking, nothing explicit.</span></span></p>
+            <dl class="spec-list">
+              <div><dt data-id-text="Format" data-en-text="Format">Format</dt><dd data-id-text="Video vertikal 9:16 · 0:57" data-en-text="Vertical video 9:16 · 0:57">Vertical video 9:16 · 0:57</dd></div>
+              <div><dt data-id-text="Bahasa" data-en-text="Language">Language</dt><dd data-id-text="Narasi Indonesia · caption ID/EN" data-en-text="Indonesian narration · ID/EN captions">Indonesian narration · ID/EN captions</dd></div>
+              <div><dt data-id-text="Status" data-en-text="Status">Status</dt><dd data-id-text="Part 1 · contoh faceless" data-en-text="Part 1 · faceless sample">Part 1 · faceless sample</dd></div>
+            </dl>
+            <div class="video-frame">
+              <video controls preload="none" playsinline poster="assets/room13-part1-poster.jpg"
+                     data-id-aria="Video faceless Kosong Enam Bulan — Room 13 Part 1"
+                     data-en-aria="Faceless video Empty for Six Months — Room 13 Part 1"
+                     aria-label="Faceless video Empty for Six Months — Room 13 Part 1">
+                <source src="assets/room13-part1.mp4" type="video/mp4" />
+                <track kind="captions" src="assets/room13-part1.id.vtt" srclang="id" label="Bahasa Indonesia" />
+                <track kind="captions" src="assets/room13-part1.en.vtt" srclang="en" label="English" />
+              </video>
+              <p class="video-meta">ROOM 13 · PART 1 · 0:57 · 9:16</p>
+              <details class="transcript">
+                <summary><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-file-text"></use></svg><span data-id-text="Transkrip narasi" data-en-text="Narration transcript">Narration transcript</span><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-chevron-down"></use></svg></summary>
+                <div class="transcript-body">
+                  <p data-id-text="Kamar ini kosong enam bulan. Malam ini, aku yang menempatinya. Namaku Sisca. Delapan belas jam dari Jakarta demi beasiswa perawat. Kos dekat kampus terlalu mahal. Uangku tidak cukup untuk memilih. Pak Sularso cuma berpesan satu hal: gerbang dikunci jam sembilan." data-en-text="This room sat empty for six months. Tonight, I'm the one moving in. My name is Sisca. Eighteen hours from Jakarta for a nursing scholarship. Boarding houses near campus are too expensive. I don't have enough money to be picky. Pak Sularso left me just one message: the gate is locked at nine.">This room sat empty for six months. Tonight, I'm the one moving in. My name is Sisca. Eighteen hours from Jakarta for a nursing scholarship. Boarding houses near campus are too expensive. I don't have enough money to be picky. Pak Sularso left me just one message: the gate is locked at nine.</p>
+                  <p data-id-text="Di warung, Pak Harjo memberiku nomornya. Pesanan hanya dari nomor ini. Bukan yang lain. Pulang, lampu lorong berkedip sekali. Aku tidak mengomentarinya. Saat aku makan, motor berhenti di depan gerbang. Mesinnya mati. Lama. Lalu pergi. Besok hari pertama kuliah. Aku kira ini awal yang baik." data-en-text="At the stall, Pak Harjo gave me his number. Orders only from this number. No other. Coming home, the corridor light flickered once. I didn't comment on it. While I was eating, a motorcycle stopped in front of the gate. Its engine died. A long time. Then it left. Tomorrow is my first day of classes. I thought this was a good beginning.">At the stall, Pak Harjo gave me his number. Orders only from this number. No other. Coming home, the corridor light flickered once. I didn't comment on it. While I was eating, a motorcycle stopped in front of the gate. Its engine died. A long time. Then it left. Tomorrow is my first day of classes. I thought this was a good beginning.</p>
+                  <p data-id-text="Transkrip dari caption bawaan video; caption ID/EN juga tersedia lewat tombol CC pada pemutar." data-en-text="Transcript from the video's burned-in captions; ID/EN captions are also available via the player's CC button.">Transcript from the video's burned-in captions; ID/EN captions are also available via the player's CC button.</p>
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <div>
+            <article class="work" id="script" data-reveal>
+              <div class="work-head">
+                <span class="row-tag"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-file-text"></use></svg><span data-id-text="NASKAH" data-en-text="SCRIPT">SCRIPT</span></span>
+                <h3 data-id-text="Faded Within: Room 13 — Naskah v2" data-en-text="Faded Within: Room 13 — Script v2">Faded Within: Room 13 — Script v2</h3>
+                <span class="row-status" data-id-text="Naskah fondasi resmi" data-en-text="Official foundation script">Official foundation script</span>
+              </div>
+              <div class="script-sheet">
+                <span class="sheet-id">HMT-秘密 / NASKAH REVISI V2</span>
+                <p data-id-text="Sisca, mahasiswi keperawatan penerima beasiswa dari Jakarta, merantau dan terpaksa tinggal di Kamar 13 — kamar kos putri yang kosong enam bulan. Horor psikologis kriminal tentang teror dan kewaspadaan: ancamannya manusia, bukan supranatural." data-en-text="Sisca, a scholarship nursing student from Jakarta, moves away from home and has to live in Room 13 — a boarding-house room that sat empty for six months. A psychological crime horror about terror and vigilance: the threat is human, not supernatural.">Sisca, a scholarship nursing student from Jakarta, moves away from home and has to live in Room 13 — a boarding-house room that sat empty for six months. A psychological crime horror about terror and vigilance: the threat is human, not supernatural.</p>
+                <div class="redact-lines" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                <span class="script-page" data-id-text="HMT-秘密 · lembar premis publik · hlm. 01" data-en-text="HMT-秘密 · public premise sheet · p. 01">HMT-秘密 · public premise sheet · p. 01</span>
+                <span class="script-stamp" data-id-text="TANPA SPOILER" data-en-text="SPOILER-FREE">SPOILER-FREE</span>
+              </div>
+              <p class="work-desc" data-id-text="Episode 1 dirancang 90–120 menit, target Unity low poly/retro yang ringan di laptop. Naskah utuhnya tetap di arsip rahasia — yang tampil di sini hanya premis publiknya, tanpa spoiler." data-en-text="Episode 1 is designed for 90–120 minutes, targeting low-poly/retro Unity that runs lightly on a laptop. The full script stays in the secret archive — only its public premise is shown here, spoiler-free.">Episode 1 is designed for 90–120 minutes, targeting low-poly/retro Unity that runs lightly on a laptop. The full script stays in the secret archive — only its public premise is shown here, spoiler-free.</p>
+              <p class="work-role" data-id-text="Peran Himitsu: penulis naskah" data-en-text="Himitsu's role: scriptwriter">Himitsu's role: scriptwriter</p>
+              <dl class="spec-list">
+                <div><dt data-id-text="Format" data-en-text="Format">Format</dt><dd data-id-text="Naskah fondasi v2" data-en-text="Foundation script v2">Foundation script v2</dd></div>
+                <div><dt data-id-text="Bahasa" data-en-text="Language">Language</dt><dd data-id-text="Indonesia" data-en-text="Indonesian">Indonesian</dd></div>
+                <div><dt data-id-text="Target" data-en-text="Target">Target</dt><dd data-id-text="Episode 1 · 90–120 mnt · Unity low-poly/retro" data-en-text="Episode 1 · 90–120 min · low-poly/retro Unity">Episode 1 · 90–120 min · low-poly/retro Unity</dd></div>
+                <div><dt data-id-text="Status" data-en-text="Status">Status</dt><dd data-id-text="Premis publik · naskah penuh di arsip" data-en-text="Public premise · full script in the archive">Public premise · full script in the archive</dd></div>
+              </dl>
+            </article>
+
+            <article class="work" id="music" data-reveal>
+              <div class="work-head">
+                <span class="row-tag"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-music"></use></svg><span data-id-text="MUSIK" data-en-text="MUSIC">MUSIC</span></span>
+                <h3 data-id-text="Preview track FL Studio" data-en-text="FL Studio track preview">FL Studio track preview</h3>
+                <span class="row-status pending" data-id-text="Menyusul" data-en-text="Coming soon">Coming soon</span>
+              </div>
+              <div class="waveform-wrap">
+                <div class="waveform" data-waveform role="img" data-id-aria="Motif waveform statis — belum ada audio yang bisa diputar" data-en-aria="Static waveform motif — no audio to play yet" aria-label="Static waveform motif — no audio to play yet"></div>
+                <span class="wave-label" data-id-text="Motif visual · belum bisa diputar" data-en-text="Visual motif · not playable yet">Visual motif · not playable yet</span>
+              </div>
+              <p class="work-desc" data-id-text="Slot musiknya sudah disiapkan di arsip. File preview track dari FL Studio sedang diekspor dan akan dipasang di sini — belum ada audio yang diputar sebelum file aslinya siap." data-en-text="The music slot is ready in the archive. The FL Studio track preview is being exported and will live here — no audio plays until the real file is ready.">The music slot is ready in the archive. The FL Studio track preview is being exported and will live here — no audio plays until the real file is ready.</p>
+              <dl class="spec-list">
+                <div><dt data-id-text="Format" data-en-text="Format">Format</dt><dd data-id-text="Preview track FL Studio" data-en-text="FL Studio track preview">FL Studio track preview</dd></div>
+                <div><dt data-id-text="Audio" data-en-text="Audio">Audio</dt><dd data-id-text="Menunggu ekspor file asli" data-en-text="Waiting for the real file export">Waiting for the real file export</dd></div>
+                <div><dt data-id-text="Status" data-en-text="Status">Status</dt><dd data-id-text="Slot siap · menyusul" data-en-text="Slot ready · coming soon">Slot ready · coming soon</dd></div>
+              </dl>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section wrap" id="abilities">
+        <div class="section-head" data-reveal>
+          <h2 data-id-text="Kemampuan" data-en-text="What I do">What I do</h2>
+          <span class="rule" aria-hidden="true"></span>
+          <span class="kanji-tag" aria-hidden="true">技能</span>
+        </div>
+        <div class="split">
+          <div data-reveal>
+            <h3 data-id-text="Apa adanya" data-en-text="Plainly">Plainly</h3>
+            <p class="section-lede" data-id-text="Tanpa label berlebihan. Ini yang benar-benar bisa ditanyakan ke Himitsu:" data-en-text="No inflated labels. This is what you can actually ask Himitsu about:">No inflated labels. This is what you can actually ask Himitsu about:</p>
+            <ul class="plain-list">
+              <li><span class="tick">—</span><span data-id-text="Membuat game dan menyusun konsep game" data-en-text="Making games and designing game concepts">Making games and designing game concepts</span></li>
+              <li><span class="tick">—</span><span data-id-text="Membuat musik di FL Studio" data-en-text="Making music in FL Studio">Making music in FL Studio</span></li>
+              <li><span class="tick">—</span><span data-id-text="Menulis naskah fiksi dan naskah game" data-en-text="Writing fiction and game scripts">Writing fiction and game scripts</span></li>
+              <li><span class="tick">—</span><span data-id-text="Menyusun konsep video faceless content" data-en-text="Designing faceless video content concepts">Designing faceless video content concepts</span></li>
+              <li><span class="tick">—</span><span data-id-text="Memahami logika pemrograman; sedang belajar menulis kode dari awal" data-en-text="Understands programming logic; still learning to write code from scratch">Understands programming logic; still learning to write code from scratch</span></li>
+            </ul>
+          </div>
+          <div data-reveal style="--reveal-delay:120ms">
+            <h3 data-id-text="Meja kerjanya" data-en-text="The workbench">The workbench</h3>
+            <p class="section-lede" data-id-text="Tools yang ada di meja kerja Himitsu saat ini:" data-en-text="Tools currently on Himitsu's workbench:">Tools currently on Himitsu's workbench:</p>
+            <ul class="tools">
+              <li>FL Studio 2025</li><li>Unity</li><li>Roblox Studio</li>
+              <li>Blender</li><li>GIMP</li><li>VS Code</li>
+              <li>CapCut</li><li>OBS Studio</li>
+            </ul>
+          </div>
+        </div>
+
+        <section class="repair-strip" id="repair" data-reveal>
+          <div>
+            <h3><svg class="icon" aria-hidden="true"><use href="#icon-wrench"></use></svg><span data-id-text="Juga: perbaikan perangkat" data-en-text="Also: device repair">Also: device repair</span></h3>
+            <p data-id-text="Di luar karya kreatif, Himitsu juga memperbaiki komputer, laptop, dan HP sebagai layanan lokal terpisah. Detailnya bisa ditanyakan langsung." data-en-text="Beyond the creative work, Himitsu also repairs computers, laptops, and phones as a separate local service. Details are available on request.">Beyond the creative work, Himitsu also repairs computers, laptops, and phones as a separate local service. Details are available on request.</p>
+          </div>
+          <a class="btn" target="_blank" rel="noopener" data-wa="repair" href="https://wa.me/6285123395842?text=Hi%20Himitsu%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20ask%20about%20your%20work."><svg class="icon icon-sm icon-chat" aria-hidden="true"><use href="#icon-message-circle"></use></svg><span data-id-text="Chat WhatsApp" data-en-text="Chat on WhatsApp">Chat on WhatsApp</span></a>
+        </section>
+      </section>
+    </main>
+
+    <footer class="site-footer wrap">
+      <span class="foot-brand">Himitsu <span class="kanji">秘密</span></span>
+      <span data-id-text="Game · Musik · Cerita" data-en-text="Games · Music · Stories">Games · Music · Stories</span>
+      <span class="spacer"></span>
+      <span class="mono" data-foot-lang>Active language: English</span>
+      <span>© <span data-year>2026</span> Himitsu</span>
+      <a class="foot-top" href="#top"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-arrow-up"></use></svg><span data-id-text="Kembali ke atas" data-en-text="Back to top">Back to top</span></a>
+    </footer>
+
+    <script>
+      (function () {
+        var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var main = document.querySelector("main");
+        var currentLang = document.documentElement.getAttribute("data-lang") === "en" ? "en" : "id";
+
+        function store(key, value) {
+          try { window.localStorage.setItem(key, value); } catch (e) {}
+        }
+        function stored(key) {
+          try { return window.localStorage.getItem(key); } catch (e) { return null; }
+        }
+
+        /* ---------- Tema: tersimpan > sistem, toggle disimpan ---------- */
+        var themeToggle = document.querySelector("[data-theme-toggle]");
+        var themeChosen = stored("himitsu:theme") === "dark" || stored("himitsu:theme") === "light";
+        function currentTheme() {
+          return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+        }
+        function syncThemeToggle() {
+          var dark = currentTheme() === "dark";
+          themeToggle.setAttribute("aria-pressed", dark ? "true" : "false");
+          themeToggle.setAttribute("aria-label", currentLang === "en"
+            ? (dark ? "Switch to light mode" : "Switch to dark mode")
+            : (dark ? "Aktifkan mode terang" : "Aktifkan mode gelap"));
+          themeToggle.setAttribute("title", currentLang === "en"
+            ? (dark ? "Light mode" : "Dark mode")
+            : (dark ? "Mode terang" : "Mode gelap"));
+        }
+        function setTheme(theme, persist) {
+          document.documentElement.setAttribute("data-theme", theme);
+          document.documentElement.style.colorScheme = theme;
+          if (persist) { themeChosen = true; store("himitsu:theme", theme); }
+          syncThemeToggle();
+        }
+        themeToggle.addEventListener("click", function () {
+          setTheme(currentTheme() === "dark" ? "light" : "dark", true);
+        });
+        if (window.matchMedia) {
+          var systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+          var onSystemTheme = function (event) {
+            if (!themeChosen) setTheme(event.matches ? "dark" : "light", false);
+          };
+          if (systemTheme.addEventListener) systemTheme.addEventListener("change", onSystemTheme);
+        }
+
+        /* ---------- Bahasa ID/EN + WhatsApp kontekstual ---------- */
+        var langToggle = document.querySelector(".lang-toggle");
+        function syncLangThumb() {
+          var active = langToggle.querySelector('[aria-pressed="true"]');
+          if (!active || !active.offsetWidth) return;
+          langToggle.style.setProperty("--thumb-x", active.offsetLeft + "px");
+          langToggle.style.setProperty("--thumb-w", active.offsetWidth + "px");
+        }
+        window.addEventListener("resize", syncLangThumb);
+
+        var WA_MESSAGES = {
+          general: {
+            en: "Hi Himitsu, I saw your portfolio and would like to ask about your work.",
+            id: "Halo Himitsu, saya melihat portofolio Anda dan ingin bertanya soal karya atau layanan Anda.",
+            labelEn: "Chat on WhatsApp", labelId: "Chat WhatsApp"
+          },
+          repair: {
+            en: "Hi Himitsu, I would like to ask about device repair (computer, laptop, or phone). Could you share the details?",
+            id: "Halo Himitsu, saya ingin bertanya soal perbaikan perangkat (komputer, laptop, atau HP). Boleh info detailnya?",
+            labelEn: "Chat on WhatsApp about device repair", labelId: "Chat WhatsApp soal perbaikan perangkat"
+          },
+          room13: {
+            en: "Hi Himitsu, I played the Faded Within: Room 13 Day 0 prototype and would like to share playtest feedback.",
+            id: "Halo Himitsu, saya sudah memainkan prototipe Faded Within: Room 13 Day 0 dan ingin mengirim feedback playtest.",
+            labelEn: "Send Faded Within playtest feedback on WhatsApp",
+            labelId: "Kirim feedback playtest Faded Within via WhatsApp"
+          },
+          restaurant: {
+            en: "Hi Himitsu, I tried the Restaurant Playtest and would like to share playtest feedback.",
+            id: "Halo Himitsu, saya sudah mencoba Restaurant Playtest dan ingin mengirim feedback playtest.",
+            labelEn: "Send Restaurant Playtest feedback on WhatsApp",
+            labelId: "Kirim feedback Restaurant Playtest via WhatsApp"
+          }
+        };
+        var META = {
+          en: {
+            title: "Himitsu 秘密 — Games, Music & Stories",
+            desc: "Himitsu 秘密 — playable game prototypes, music, scripts, and faceless video from one quiet workbench in Indonesia.",
+            footLang: "Active language: English"
+          },
+          id: {
+            title: "Himitsu 秘密 — Game, Musik & Cerita",
+            desc: "Himitsu 秘密 — prototipe game yang bisa dimainkan, musik, naskah, dan video faceless dari satu meja kerja yang tenang di Indonesia.",
+            footLang: "Bahasa aktif: Indonesia"
+          }
+        };
+        function setMeta(selector, attr, value) {
+          var node = document.querySelector(selector);
+          if (node) node.setAttribute(attr, value);
+        }
+        function syncVideoTracks() {
+          document.querySelectorAll(".video-frame video").forEach(function (video) {
+            var tracks = video.textTracks;
+            var anyShowing = false;
+            for (var i = 0; i < tracks.length; i++) {
+              if (tracks[i].mode === "showing") anyShowing = true;
+            }
+            if (!anyShowing) return;
+            for (var j = 0; j < tracks.length; j++) {
+              tracks[j].mode = tracks[j].language === currentLang ? "showing" : "disabled";
+            }
+          });
+        }
+
+        function setLang(lang, animate, persist) {
+          currentLang = lang;
+          document.documentElement.setAttribute("lang", lang);
+          document.documentElement.setAttribute("data-lang", lang);
+          if (persist) store("himitsu:lang", lang);
+          if (animate && !reduceMotion) {
+            main.classList.add("lang-switching");
+            window.setTimeout(function () { main.classList.remove("lang-switching"); }, 170);
+          }
+          document.querySelectorAll("[data-id-text]").forEach(function (node) {
+            var text = lang === "en" ? node.getAttribute("data-en-text") : node.getAttribute("data-id-text");
+            if (text !== null) node.textContent = text;
+          });
+          document.querySelectorAll("[data-id-alt]").forEach(function (node) {
+            var alt = lang === "en" ? node.getAttribute("data-en-alt") : node.getAttribute("data-id-alt");
+            if (alt !== null) node.setAttribute("alt", alt);
+          });
+          document.querySelectorAll("[data-id-aria]").forEach(function (node) {
+            var label = lang === "en" ? node.getAttribute("data-en-aria") : node.getAttribute("data-id-aria");
+            if (label !== null) node.setAttribute("aria-label", label);
+          });
+          document.querySelectorAll("[data-wa]").forEach(function (a) {
+            var msg = WA_MESSAGES[a.getAttribute("data-wa")] || WA_MESSAGES.general;
+            a.href = "https://wa.me/6285123395842?text=" + encodeURIComponent(msg[lang]);
+            a.setAttribute("aria-label", lang === "en" ? msg.labelEn : msg.labelId);
+          });
+          document.querySelectorAll("[data-lang]").forEach(function (b) {
+            b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
+          });
+          document.title = META[lang].title;
+          setMeta('meta[name="description"]', "content", META[lang].desc);
+          setMeta('meta[property="og:title"]', "content", META[lang].title);
+          setMeta('meta[property="og:description"]', "content", META[lang].desc);
+          setMeta('meta[name="twitter:title"]', "content", META[lang].title);
+          setMeta('meta[name="twitter:description"]', "content", META[lang].desc);
+          var footLang = document.querySelector("[data-foot-lang]");
+          if (footLang) footLang.textContent = META[lang].footLang;
+          syncVideoTracks();
+          syncLangThumb();
+          window.requestAnimationFrame(syncLangThumb);
+          syncThemeToggle();
+        }
+        document.querySelectorAll("[data-lang]").forEach(function (b) {
+          b.addEventListener("click", function () { setLang(b.getAttribute("data-lang"), true, true); });
+        });
+
+        /* ---------- Ticker judul karya ---------- */
+        var tickerItems = [
+          "FADED WITHIN: ROOM 13", "秘密", "RESTAURANT PLAYTEST", "秘密",
+          "KOSONG ENAM BULAN — PART 1", "秘密", "NASKAH REVISI V2", "秘密",
+          "FL STUDIO", "秘密", "DAY 0 · KAMAR 13", "秘密"
+        ];
+        var track = document.getElementById("ticker-track");
+        [0, 1].forEach(function () {
+          tickerItems.forEach(function (item) {
+            var span = document.createElement("span");
+            span.textContent = item;
+            track.appendChild(span);
+          });
+        });
+
+        /* ---------- Reveal hemat (IntersectionObserver) ---------- */
+        var revealEls = document.querySelectorAll("[data-reveal]");
+        if ("IntersectionObserver" in window && !reduceMotion) {
+          var revealIO = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("in");
+                revealIO.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.1, rootMargin: "0px 0px -6% 0px" });
+          revealEls.forEach(function (el) { revealIO.observe(el); });
+        } else {
+          revealEls.forEach(function (el) { el.classList.add("in"); });
+        }
+
+        /* ---------- Navigasi aktif + progres baca + header menyusut ---------- */
+        var header = document.getElementById("site-header");
+        var progress = document.getElementById("progress");
+        var ticking = false;
+        function onScroll() {
+          if (ticking) return;
+          ticking = true;
+          window.requestAnimationFrame(function () {
+            var doc = document.documentElement;
+            var max = doc.scrollHeight - window.innerHeight;
+            var ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+            progress.style.transform = "scaleX(" + ratio + ")";
+            if (window.scrollY > 120) header.classList.add("scrolled");
+            else if (window.scrollY < 40) header.classList.remove("scrolled");
+            ticking = false;
+          });
+        }
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+
+        function watchActive(ids, attr) {
+          if (!("IntersectionObserver" in window)) return;
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              document.querySelectorAll("[" + attr + "]").forEach(function (a) {
+                var isActive = a.getAttribute(attr) === entry.target.id;
+                a.classList.toggle("active", isActive);
+                if (isActive && attr === "data-index" && window.innerWidth <= 860) {
+                  var bar = a.parentElement;
+                  var delta = a.getBoundingClientRect().left - bar.getBoundingClientRect().left - 16;
+                  bar.scrollTo({ left: bar.scrollLeft + delta, behavior: reduceMotion ? "auto" : "smooth" });
+                }
+              });
+            });
+          }, { rootMargin: "-38% 0px -52% 0px" });
+          ids.forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el) io.observe(el);
+          });
+        }
+        watchActive(["archive", "abilities", "repair"], "data-nav");
+        watchActive(["room13", "restaurant", "faceless", "script", "music"], "data-index");
+
+        /* ---------- Koordinasi satu media aktif ---------- */
+        var mediaStops = [];
+        function stopOtherMedia(exceptId) {
+          mediaStops.forEach(function (stop) { stop(exceptId); });
+        }
+
+        /* ---------- Bingkai game playable ----------
+           Iframe baru dibuat setelah tombol main ditekan (halaman tetap
+           ringan, scroll tidak terkunci). Game mengirim status
+           siap/berjalan lewat postMessage. */
+        document.querySelectorAll("[data-stage]").forEach(function (stage) {
+          var screen = stage.querySelector(".stage-screen");
+          var poster = stage.querySelector("[data-poster]");
+          var status = stage.querySelector("[data-status]");
+          var live = stage.querySelector("[data-live]");
+          var playBtn = stage.querySelector("[data-play]");
+          var reloadBtn = stage.querySelector("[data-reload]");
+          var closeBtn = stage.querySelector("[data-close]");
+          var gameId = stage.getAttribute("data-game");
+          var totalBytes = parseInt(stage.getAttribute("data-bytes"), 10) || 0;
+          var frame = null;
+          var readyTimer = null;
+          var gameReady = false;
+          var loadToken = 0;
+
+          function sizeLabel(lang) {
+            var mb = (totalBytes / 1000000).toFixed(1);
+            if (lang === "id") mb = mb.replace(".", ",");
+            return "±" + mb + " MB";
+          }
+          function setStatus(idText, enText, state, announce) {
+            status.setAttribute("data-id-text", idText);
+            status.setAttribute("data-en-text", enText);
+            status.textContent = currentLang === "en" ? enText : idText;
+            if (state) stage.setAttribute("data-state", state);
+            if (announce && live) {
+              var msg = currentLang === "en" ? enText : idText;
+              live.textContent = "";
+              window.requestAnimationFrame(function () { live.textContent = msg; });
+            }
+          }
+          function clearReadyTimer() {
+            if (readyTimer) { window.clearTimeout(readyTimer); readyTimer = null; }
+          }
+          window.addEventListener("message", function (event) {
+            if (!frame || event.source !== frame.contentWindow) return;
+            var data = event.data || {};
+            if (data.source !== "himitsu-game" || data.game !== gameId) return;
+            if (data.type === "ready") {
+              gameReady = true;
+              clearReadyTimer();
+              if (gameId === "room13") {
+                setStatus("Siap — tekan “Mulai Day 0” di layar game", "Ready — press “Mulai Day 0” on the game screen", "ready", true);
+              } else {
+                setStatus("Berjalan — klik/ketuk untuk mengelola restoran", "Running — click/tap to manage the restaurant", "running", true);
+              }
+            } else if (data.type === "started") {
+              gameReady = true;
+              clearReadyTimer();
+              setStatus("Day 0 berjalan — WASD/joystick untuk jalan, E untuk interaksi", "Day 0 is running — WASD/joystick to move, E to interact", "running", true);
+            } else if (data.type === "error") {
+              clearReadyTimer();
+              setStatus("Game melaporkan error — coba Muat ulang atau Buka halaman penuh", "The game reported an error — try Reload or Open full page", "idle", true);
+            }
+          });
+
+          function fetchGame(gameSrc, token, baseId, baseEn) {
+            return window.fetch(gameSrc).then(function (res) {
+              if (!res.ok) throw new Error("fetch " + res.status);
+              if (!res.body || !res.body.getReader || !totalBytes) return res.text();
+              var reader = res.body.getReader();
+              var chunks = [];
+              var loaded = 0;
+              var lastPct = -1;
+              function pump() {
+                return reader.read().then(function (result) {
+                  if (result.done) {
+                    return new Blob(chunks).text();
+                  }
+                  chunks.push(result.value);
+                  loaded += result.value.length;
+                  var pct = Math.min(99, Math.round((loaded / totalBytes) * 100));
+                  if (pct !== lastPct && token === loadToken) {
+                    lastPct = pct;
+                    setStatus(baseId + " " + pct + "% (" + sizeLabel("id") + ")",
+                              baseEn + " " + pct + "% (" + sizeLabel("en") + ")", "loading", false);
+                  }
+                  return pump();
+                });
+              }
+              return pump();
+            });
+          }
+
+          function load(options) {
+            options = options || {};
+            stopOtherMedia(gameId);
+            clearReadyTimer();
+            gameReady = false;
+            var token = ++loadToken;
+            if (frame) frame.remove();
+            frame = document.createElement("iframe");
+            var gameSrc = stage.getAttribute("data-src");
+            var thisFrame = frame;
+            var baseId = options.fullscreen ? "Memuat game untuk layar penuh…" : "Memuat game…";
+            var baseEn = options.fullscreen ? "Loading the game for fullscreen…" : "Loading the game…";
+            /* Muat lewat srcdoc: iframe sandbox tanpa allow-same-origin
+               membuat script host yang disuntikkan ke file HTML asset
+               melempar error serviceWorker sebelum game sempat jalan.
+               Kedua game mandiri (tanpa aset relatif/storage), jadi
+               srcdoc aman; bila fetch gagal, kembali ke src biasa. */
+            if (window.fetch) {
+              fetchGame(gameSrc, token, baseId, baseEn).then(function (html) {
+                if (token !== loadToken) return;
+                thisFrame.srcdoc = html;
+              }).catch(function () {
+                if (token !== loadToken) return;
+                thisFrame.src = gameSrc;
+              });
+            } else {
+              frame.src = gameSrc;
+            }
+            frame.title = stage.getAttribute("data-title");
+            frame.setAttribute("sandbox", "allow-scripts allow-pointer-lock");
+            frame.setAttribute("allow", "fullscreen; pointer-lock; autoplay; clipboard-write");
+            frame.setAttribute("allowfullscreen", "");
+            frame.setAttribute("referrerpolicy", "no-referrer");
+            frame.addEventListener("load", function () {
+              if (!gameReady) {
+                setStatus("Game termuat — menyiapkan layar judul…", "Game loaded — preparing the title screen…", "loading", false);
+              }
+              try { frame.focus({ preventScroll: true }); } catch (e) { frame.focus(); }
+            });
+            poster.hidden = true;
+            screen.appendChild(frame);
+            reloadBtn.hidden = false;
+            closeBtn.hidden = false;
+            setStatus(baseId + " (" + sizeLabel("id") + ")", baseEn + " (" + sizeLabel("en") + ")", "loading", true);
+            if (options.focusFrame) {
+              try { frame.focus({ preventScroll: true }); } catch (e) { frame.focus(); }
+            }
+            readyTimer = window.setTimeout(function () {
+              if (!gameReady) {
+                setStatus("Lama tidak merespons — coba Muat ulang atau Buka halaman penuh", "No response yet — try Reload or Open full page", "idle", true);
+              }
+            }, 20000);
+          }
+
+          function closeGame(reason) {
+            if (!frame) return;
+            var hadFocus = document.activeElement === frame;
+            clearReadyTimer();
+            loadToken++;
+            gameReady = false;
+            frame.remove();
+            frame = null;
+            poster.hidden = false;
+            reloadBtn.hidden = true;
+            closeBtn.hidden = true;
+            if (reason === "other") {
+              setStatus("Dihentikan — media lain diputar. Tekan Mainkan untuk lanjut lagi.",
+                        "Stopped — other media is playing. Press Play to continue.", "idle", true);
+              if (hadFocus) {
+                try { playBtn.focus({ preventScroll: true }); } catch (e) { playBtn.focus(); }
+              }
+            } else {
+              setStatus("Belum dimuat — tekan Mainkan", "Not loaded yet — press Play", "idle", true);
+              playBtn.focus();
+            }
+          }
+
+          playBtn.addEventListener("click", function () { load({ focusFrame: true }); });
+          reloadBtn.addEventListener("click", function () { load({ focusFrame: false }); });
+          closeBtn.addEventListener("click", function () { closeGame("manual"); });
+          stage.querySelector("[data-fullscreen]").addEventListener("click", function () {
+            function fullscreenFailed() {
+              setStatus("Layar penuh diblokir browser — gunakan Buka halaman penuh", "Fullscreen was blocked — use Open full page", frame ? stage.getAttribute("data-state") : "idle", true);
+            }
+            if (!frame) load({ focusFrame: true, fullscreen: true });
+            if (!stage.requestFullscreen) { fullscreenFailed(); return; }
+            try {
+              var req = stage.requestFullscreen();
+              if (req && req.catch) req.catch(fullscreenFailed);
+            } catch (e) { fullscreenFailed(); }
+          });
+          mediaStops.push(function (exceptId) {
+            if (exceptId !== gameId) closeGame("other");
+          });
+        });
+
+        /* ---------- Video: grayscale saat diam, berwarna saat diputar ---------- */
+        document.querySelectorAll(".video-frame video").forEach(function (video) {
+          video.addEventListener("play", function () {
+            stopOtherMedia("video");
+            video.classList.add("is-playing");
+          });
+          ["pause", "ended"].forEach(function (evt) {
+            video.addEventListener(evt, function () { video.classList.remove("is-playing"); });
+          });
+          mediaStops.push(function (exceptId) {
+            if (exceptId !== "video" && !video.paused) video.pause();
+          });
+        });
+
+        /* ---------- Highlight tombol main dari CTA hero ---------- */
+        function pulsePlayButton() {
+          var stage = document.querySelector('[data-game="room13"]');
+          if (!stage || stage.getAttribute("data-state") !== "idle") return;
+          var btn = stage.querySelector("[data-play]");
+          if (!btn || reduceMotion) return;
+          btn.classList.remove("pulse");
+          void btn.offsetWidth;
+          btn.classList.add("pulse");
+          window.setTimeout(function () { btn.classList.remove("pulse"); }, 1750);
+        }
+        var heroPlay = document.querySelector("[data-hero-play]");
+        if (heroPlay) {
+          heroPlay.addEventListener("click", function () {
+            window.setTimeout(pulsePlayButton, 750);
+          });
+        }
+        if (window.location.hash === "#room13") {
+          window.setTimeout(pulsePlayButton, 650);
+        }
+
+        /* ---------- Waveform slot musik: motif statis, bukan audio ---------- */
+        var heights = [22,38,55,42,70,88,64,46,58,80,95,72,50,34,52,76,90,66,44,60,84,98,74,48,36,56,78,62,40,54,72,46,30,44,64,52,36,26,40,58,44,28];
+        document.querySelectorAll("[data-waveform]").forEach(function (wave) {
+          heights.forEach(function (h, i) {
+            var bar = document.createElement("span");
+            bar.style.height = h + "%";
+            if (i % 9 === 4) bar.className = "hot";
+            wave.appendChild(bar);
+          });
+        });
+
+        var yearNode = document.querySelector("[data-year]");
+        if (yearNode) yearNode.textContent = String(new Date().getFullYear());
+        setLang(currentLang, false, false);
+        syncThemeToggle();
+        window.requestAnimationFrame(syncLangThumb);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncLangThumb);
+        window.requestAnimationFrame(function () {
+          document.documentElement.setAttribute("data-theme-ready", "true");
+        });
+      })();
+    </script>
+  </body>
+</html>
