@@ -650,6 +650,312 @@
         transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease);
       }
 
+
+      /* ============================================================
+         Lapisan animasi — 4 contoh + blitz headline + latar hidup
+         1) Entrance sinematik hero   2) Reveal scroll per section
+         3) Hover kartu karya         4) Tilt + glare ikut pointer
+         Semua hitam-putih, transform/opacity, pause saat tak terlihat.
+         ============================================================ */
+
+      /* ---------- Latar hero hidup: dot halftone + kanji ---------- */
+      .hero { --mx: 0; --my: 0; --hero-scroll: 0px; }
+      .hero::before {
+        inset: -72px;
+        animation: dotDrift 26s ease-in-out infinite alternate;
+        translate: calc(var(--mx) * 10px) calc(var(--my) * 8px);
+        will-change: transform;
+      }
+      .hero::after {
+        content: ""; position: absolute; inset: -96px; z-index: 0; pointer-events: none;
+        background-image: radial-gradient(circle, var(--dot) 2.4px, transparent 3.2px);
+        background-size: 56px 56px; background-position: 14px 22px;
+        -webkit-mask-image: radial-gradient(ellipse 70% 80% at 82% 8%, #000 0%, transparent 72%);
+        mask-image: radial-gradient(ellipse 70% 80% at 82% 8%, #000 0%, transparent 72%);
+        opacity: 0.55;
+        animation: dotDriftRev 34s ease-in-out infinite alternate, dotBreathe 7s ease-in-out infinite;
+        translate: calc(var(--mx) * -16px) calc(var(--my) * -12px);
+        will-change: transform, opacity;
+      }
+      @keyframes dotDrift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(40px, 28px, 0); } }
+      @keyframes dotDriftRev { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-56px, 36px, 0); } }
+      @keyframes dotBreathe { 0%, 100% { opacity: 0.38; } 50% { opacity: 0.72; } }
+      .hero-kanji {
+        transform: translate3d(calc(var(--mx) * -22px), calc(var(--my) * -14px + var(--hero-scroll) * 0.16), 0);
+        animation: kanjiFloat 11s ease-in-out infinite alternate, kanjiBreathe 8s ease-in-out infinite;
+        will-change: transform, opacity;
+      }
+      @keyframes kanjiFloat { from { translate: 0 -10px; rotate: -0.6deg; } to { translate: 0 14px; rotate: 0.6deg; } }
+      @keyframes kanjiBreathe { 0%, 100% { opacity: 0.45; } 50% { opacity: 0.78; } }
+      .hero-glyph {
+        position: absolute; z-index: 0; pointer-events: none; user-select: none;
+        font-family: "Noto Sans JP", sans-serif; font-weight: 700; line-height: 1;
+        color: transparent; -webkit-text-stroke: 1.2px var(--line);
+        will-change: transform, opacity;
+      }
+      .hero-glyph-a {
+        left: -0.18em; bottom: 4%; font-size: clamp(84px, 13vw, 168px); letter-spacing: -0.06em; opacity: 0.5;
+        transform: translate3d(calc(var(--mx) * 16px), calc(var(--my) * 10px + var(--hero-scroll) * -0.08), 0);
+        animation: glyphFloatA 13s ease-in-out infinite alternate;
+      }
+      .hero-glyph-b {
+        right: 6%; bottom: -0.32em; font-size: clamp(64px, 9vw, 118px); letter-spacing: -0.06em; opacity: 0.42;
+        transform: translate3d(calc(var(--mx) * -12px), calc(var(--my) * 14px + var(--hero-scroll) * 0.1), 0);
+        animation: glyphFloatB 10s ease-in-out infinite alternate;
+      }
+      @keyframes glyphFloatA { from { translate: 0 8px; rotate: 1deg; } to { translate: 0 -14px; rotate: -1deg; } }
+      @keyframes glyphFloatB { from { translate: 0 -8px; rotate: -1.2deg; } to { translate: 0 12px; rotate: 1.2deg; } }
+      /* Pause semua gerak latar saat hero di luar layar / tab disembunyikan */
+      html.js .hero:not(.is-live)::before, html.js .hero:not(.is-live)::after,
+      html.js .hero:not(.is-live) .hero-kanji, html.js .hero:not(.is-live) .hero-glyph,
+      html.js .hero:not(.is-live) h1 .hl,
+      body.tab-hidden .hero::before, body.tab-hidden .hero::after,
+      body.tab-hidden .hero-kanji, body.tab-hidden .hero-glyph,
+      body.tab-hidden .ticker-track, body.tab-hidden .waveform span,
+      body.tab-hidden .script-sheet::after { animation-play-state: paused; }
+
+      /* ---------- 1) Entrance sinematik hero ---------- */
+      .hero .spec-line { animation: heroRise 720ms var(--ease-out) 60ms backwards; }
+      .hero .spec-line .dot { animation: specDotPulse 2.6s ease-in-out infinite; }
+      .hero .spec-line .dot:nth-of-type(4) { animation-delay: 0.4s; }
+      .hero .spec-line .dot:nth-of-type(6) { animation-delay: 0.8s; }
+      @keyframes specDotPulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+      h1 .line-1 { position: relative; display: inline-block; max-width: 100%; animation: heroLine 860ms var(--ease-out) 160ms backwards; }
+      h1 .hl { display: inline-block; max-width: 100%; animation: heroLine 860ms var(--ease-out) 300ms backwards, hlShine 7.5s ease-in-out 1.6s infinite; }
+      @keyframes heroLine { from { opacity: 0; transform: translateY(0.55em) skewY(1.2deg); } to { opacity: 1; transform: translateY(0) skewY(0); } }
+      @keyframes heroRise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+      .hero .lede { animation: heroRise 780ms var(--ease-out) 460ms backwards; }
+      .hero .hero-ctas { animation: heroRise 780ms var(--ease-out) 580ms backwards; }
+      .hero .hero-ctas .btn { animation: ctaPop 640ms var(--ease-out) backwards; }
+      .hero .hero-ctas .btn:nth-child(1) { animation-delay: 640ms; }
+      .hero .hero-ctas .btn:nth-child(2) { animation-delay: 740ms; }
+      @keyframes ctaPop { from { opacity: 0; transform: translateY(14px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+      .sheet-head, .hero-poster, .spec-rows .spec-row { animation: heroRise 700ms var(--ease-out) backwards; }
+      .sheet-head { animation-delay: 380ms; }
+      .hero-poster { animation-delay: 480ms; }
+      .spec-rows .spec-row:nth-child(1) { animation-delay: 640ms; }
+      .spec-rows .spec-row:nth-child(2) { animation-delay: 720ms; }
+      .spec-rows .spec-row:nth-child(3) { animation-delay: 800ms; }
+      .hero-poster img { animation: posterZoom 1400ms var(--ease-out) 480ms backwards; }
+      @keyframes posterZoom { from { transform: scale(1.09); } to { transform: scale(1); } }
+      .sheet-id { animation: idBlink 3.2s ease-in-out infinite; }
+      @keyframes idBlink { 0%, 100% { opacity: 0.62; } 50% { opacity: 1; } }
+
+      /* ---------- Blitz headline: kilat + glitch halus B/W ---------- */
+      h1 .hl {
+        background-image: linear-gradient(105deg, var(--ink) 0%, var(--ink) 42%, #6e6e6e 50%, var(--ink) 58%, var(--ink) 100%);
+        background-size: 230% 100%; background-position: 115% 0;
+      }
+      @keyframes hlShine {
+        0%, 62% { background-position: 115% 0; }
+        82%, 100% { background-position: -25% 0; }
+      }
+      h1 .line-1::before, h1 .line-1::after {
+        content: attr(data-blitz); position: absolute; inset: 0;
+        opacity: 0; pointer-events: none; color: var(--ink);
+      }
+      h1.blitzing .line-1 { animation: blitzJitter 460ms steps(1, end) both; }
+      h1.blitzing .line-1::before { animation: blitzSliceA 460ms steps(1, end) both; }
+      h1.blitzing .line-1::after { animation: blitzSliceB 460ms steps(1, end) both; }
+      h1.blitzing .hl { animation: hlFlash 460ms var(--ease-out) both; }
+      @keyframes blitzJitter {
+        0%, 100% { transform: translate(0, 0) skewX(0); }
+        12% { transform: translate(-2px, 0) skewX(-1.4deg); }
+        28% { transform: translate(2px, -1px) skewX(1deg); }
+        44% { transform: translate(-1px, 1px); }
+        62% { transform: translate(1px, 0) skewX(-0.6deg); }
+        80% { transform: translate(0, 0); }
+      }
+      @keyframes blitzSliceA {
+        0%, 100% { opacity: 0; transform: translate(0, 0); clip-path: inset(0 0 100% 0); }
+        10% { opacity: 0.55; transform: translate(-4px, 0); clip-path: inset(8% 0 58% 0); }
+        30% { opacity: 0.4; transform: translate(3px, 0); clip-path: inset(52% 0 18% 0); }
+        52% { opacity: 0.5; transform: translate(-3px, 0); clip-path: inset(24% 0 44% 0); }
+        74% { opacity: 0; transform: translate(0, 0); clip-path: inset(0 0 100% 0); }
+      }
+      @keyframes blitzSliceB {
+        0%, 100% { opacity: 0; transform: translate(0, 0); clip-path: inset(100% 0 0 0); }
+        16% { opacity: 0.35; transform: translate(4px, 0); clip-path: inset(64% 0 6% 0); }
+        38% { opacity: 0.45; transform: translate(-3px, 0); clip-path: inset(14% 0 66% 0); }
+        60% { opacity: 0.3; transform: translate(2px, 0); clip-path: inset(42% 0 30% 0); }
+        82% { opacity: 0; transform: translate(0, 0); clip-path: inset(100% 0 0 0); }
+      }
+      @keyframes hlFlash {
+        0% { background-position: 115% 0; filter: invert(0); }
+        18% { filter: invert(1); }
+        34% { filter: invert(0); }
+        100% { background-position: -25% 0; filter: invert(0); }
+      }
+
+      /* ---------- 2) Reveal scroll tiap section ---------- */
+      html.js [data-reveal] { opacity: 0; transform: translateY(26px) scale(0.99); }
+      html.js [data-reveal].in {
+        opacity: 1; transform: translateY(0) scale(1);
+        transition: opacity 640ms var(--ease-out), transform 640ms var(--ease-out);
+        transition-delay: var(--reveal-delay, 0ms);
+      }
+      html.js .work[data-reveal] { transform: translateY(34px) scale(0.988); }
+      html.js .work[data-reveal].in { transform: translateY(0) scale(1); }
+      .section-head h2, .section-head .kanji-tag { transition: transform 720ms var(--ease-out), opacity 720ms var(--ease-out); }
+      html.js .section-head:not(.in) h2 { opacity: 0; transform: translateX(-26px); }
+      html.js .section-head:not(.in) .kanji-tag { opacity: 0; transform: translateY(10px) rotate(-8deg) scale(0.7); }
+      .section-head.in .kanji-tag { animation: kanjiTagPop 700ms var(--ease-out) 260ms backwards; }
+      @keyframes kanjiTagPop {
+        0% { transform: translateY(10px) rotate(-8deg) scale(0.7); }
+        60% { transform: translateY(-3px) rotate(3deg) scale(1.14); }
+        100% { transform: translateY(0) rotate(0) scale(1); }
+      }
+      /* Anak elemen ikut berjenjang saat section-nya masuk */
+      .work.in .row-tag, .work.in .row-status, .work.in .work-desc, .work.in .work-role, .work.in .cw {
+        animation: childRise 620ms var(--ease-out) backwards;
+      }
+      .work.in .row-tag { animation-delay: 80ms; }
+      .work.in .row-status { animation-delay: 160ms; }
+      .work.in .work-desc { animation-delay: 200ms; }
+      .work.in .work-role { animation-delay: 280ms; }
+      .work.in .cw { animation-delay: 340ms; }
+      @keyframes childRise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+      .work.in .spec-list div, .in .plain-list li, .in .tools li { animation: childRise 560ms var(--ease-out) backwards; }
+      .work.in .spec-list div:nth-child(2), .in .plain-list li:nth-child(2), .in .tools li:nth-child(2) { animation-delay: 70ms; }
+      .work.in .spec-list div:nth-child(3), .in .plain-list li:nth-child(3), .in .tools li:nth-child(3) { animation-delay: 140ms; }
+      .work.in .spec-list div:nth-child(4), .in .plain-list li:nth-child(4), .in .tools li:nth-child(4) { animation-delay: 210ms; }
+      .in .plain-list li:nth-child(5), .in .tools li:nth-child(5) { animation-delay: 280ms; }
+      .in .tools li:nth-child(6) { animation-delay: 340ms; }
+      .in .tools li:nth-child(7) { animation-delay: 400ms; }
+      .in .tools li:nth-child(8) { animation-delay: 460ms; }
+      .archive-index.in a { animation: pillIn 560ms var(--ease-out) backwards; }
+      .archive-index.in a:nth-child(2) { animation-delay: 70ms; }
+      .archive-index.in a:nth-child(3) { animation-delay: 140ms; }
+      .archive-index.in a:nth-child(4) { animation-delay: 210ms; }
+      .archive-index.in a:nth-child(5) { animation-delay: 280ms; }
+      @keyframes pillIn { from { opacity: 0; transform: translateY(12px) scale(0.94); } to { opacity: 1; transform: translateY(0) scale(1); } }
+      .repair-strip.in h3 .icon { animation: wrenchSwing 900ms var(--ease-out) 240ms backwards; transform-origin: 70% 30%; }
+      @keyframes wrenchSwing {
+        0% { transform: rotate(0); } 30% { transform: rotate(-22deg); }
+        55% { transform: rotate(14deg); } 78% { transform: rotate(-6deg); } 100% { transform: rotate(0); }
+      }
+
+      /* ---------- 3) Hover kartu karya lebih hidup ---------- */
+      .work h3 {
+        background-image: linear-gradient(currentColor, currentColor);
+        background-repeat: no-repeat; background-size: 0% 3px; background-position: 0 100%;
+        transition: background-size 480ms var(--ease-out);
+        padding-bottom: 3px;
+      }
+      .work:hover h3, .work:focus-within h3 { background-size: 100% 3px; }
+      .row-tag .icon { transition: transform var(--dur-slow) var(--ease-out); }
+      .work:hover .row-tag .icon { transform: rotate(-10deg) scale(1.16); }
+      .row-status::before { animation: statusPulse 2.2s ease-in-out infinite; }
+      @keyframes statusPulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.45); opacity: 0.55; } }
+      .stage:hover, .stage:focus-within { transform: translate(-4px, -4px); box-shadow: 12px 12px 0 var(--ink); }
+      .stage:hover .poster-chip, .stage:focus-within .poster-chip { animation: chipBob 1.6s ease-in-out infinite; }
+      @keyframes chipBob { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-5px) rotate(1.4deg); } }
+      .poster-title, .poster-kicker, .poster-sub { transition: transform 520ms var(--ease-out); }
+      .stage:hover .poster-title, .stage:focus-within .poster-title { transform: translateY(-4px); }
+      .stage:hover .poster-kicker, .stage:focus-within .poster-kicker { transform: translateY(-2px); }
+      .stage:hover .poster-sub, .stage:focus-within .poster-sub { transform: translateY(-2px); }
+      /* Sapuan kilat di semua tombol saat hover/fokus */
+      .btn::after, .play-btn::after {
+        content: ""; position: absolute; top: -20%; bottom: -20%; left: 0; width: 46%;
+        background: linear-gradient(105deg, transparent, rgba(255,255,255,0.42), transparent);
+        transform: translateX(-160%) skewX(-18deg); pointer-events: none;
+        transition: transform 620ms var(--ease-out);
+      }
+      .btn:hover::after, .btn:focus-visible::after,
+      .play-btn:hover::after, .play-btn:focus-visible::after { transform: translateX(320%) skewX(-18deg); }
+      .repair-strip .btn::after { background: linear-gradient(105deg, transparent, rgba(128,128,128,0.4), transparent); }
+      .video-frame { transition: transform var(--dur-slow) var(--ease-out); }
+      .video-frame:hover { transform: translateY(-4px) rotate(-0.5deg); }
+      .script-sheet::after {
+        content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 34%;
+        background: linear-gradient(100deg, transparent, var(--paper-3), transparent);
+        transform: translateX(-180%); pointer-events: none;
+      }
+      .script-sheet.is-live::after { animation: redactScan 7s ease-in-out infinite; }
+      @keyframes redactScan {
+        0%, 68% { transform: translateX(-180%); }
+        92%, 100% { transform: translateX(420%); }
+      }
+      .redact-lines span { transition: transform 420ms var(--ease-out); transform-origin: 0 50%; }
+      .script-sheet:hover .redact-lines span:nth-child(1) { transform: scaleX(0.97); }
+      .script-sheet:hover .redact-lines span:nth-child(2) { transform: scaleX(1.04); }
+      .script-sheet:hover .redact-lines span:nth-child(3) { transform: scaleX(0.96); }
+      .script-sheet:hover .redact-lines span:nth-child(4) { transform: scaleX(1.08); }
+      .script-stamp { animation: stampPulse 4.4s ease-in-out infinite; }
+      @keyframes stampPulse {
+        0%, 100% { transform: rotate(-6deg) scale(1); }
+        50% { transform: rotate(-4deg) scale(1.06); }
+      }
+      .tools li { transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease),
+        border-color var(--dur) var(--ease), transform var(--dur) var(--ease); }
+      .tools li:hover { transform: translateY(-3px) rotate(-1.2deg) scale(1.04); }
+      .plain-list li .tick { transition: transform var(--dur) var(--ease); display: inline-block; }
+      .plain-list li:hover .tick { transform: translateX(4px) scaleX(1.5); }
+      .brand .kanji { animation: brandKanji 5s ease-in-out infinite; }
+      @keyframes brandKanji { 0%, 88%, 100% { transform: translateY(0) rotate(0); } 92% { transform: translateY(-3px) rotate(-5deg); } 96% { transform: translateY(0) rotate(3deg); } }
+
+      /* ---------- 4) Pilihan Shiro: tilt + glare ikut pointer,
+             waveform hidup, scan garis redaksi (di atas) ---------- */
+      .sheet {
+        position: relative; --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 50%;
+        transform: perspective(980px) rotateX(var(--rx)) rotateY(var(--ry));
+      }
+      .sheet:hover, .sheet:focus-within {
+        transform: perspective(980px) translate(-3px, -3px) rotateX(var(--rx)) rotateY(var(--ry));
+      }
+      .sheet.tilting { transition: transform 90ms linear, box-shadow var(--dur-slow) var(--ease-out); }
+      .sheet::after {
+        content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+        background: radial-gradient(circle at var(--gx) var(--gy), rgba(128,128,128,0.2), transparent 46%);
+        opacity: 0; transition: opacity var(--dur-slow) var(--ease);
+      }
+      .sheet.tilting::after { opacity: 1; }
+      .waveform span { transform-origin: 50% 50%; }
+      .waveform-wrap.is-live .waveform span { animation: eqDance 1.15s ease-in-out infinite alternate; }
+      .waveform-wrap.is-live .waveform span:nth-child(3n) { animation-duration: 0.9s; animation-delay: 0.14s; }
+      .waveform-wrap.is-live .waveform span:nth-child(4n) { animation-duration: 1.35s; animation-delay: 0.28s; }
+      .waveform-wrap.is-live .waveform span:nth-child(5n) { animation-duration: 0.78s; animation-delay: 0.07s; }
+      .waveform-wrap.is-live .waveform span:nth-child(7n) { animation-duration: 1.55s; animation-delay: 0.42s; }
+      @keyframes eqDance { from { transform: scaleY(0.68); } to { transform: scaleY(1.1); } }
+      .wave-label { animation: idBlink 3.2s ease-in-out infinite; }
+      @media (max-width: 640px) {
+        .hero-glyph-a { font-size: 76px; bottom: 1%; opacity: 0.38; }
+        .hero-glyph-b { font-size: 58px; right: 2%; opacity: 0.32; }
+        .stage:hover, .stage:focus-within { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--ink); }
+      }
+
+
+      /* Entrance selesai: lepas animasi masuk agar blitz tidak memutarnya ulang */
+      h1.entered .line-1 { animation: none; }
+      h1.entered .hl { animation: hlShine 7.5s ease-in-out infinite; }
+      h1.entered.blitzing .line-1 { animation: blitzJitter 460ms steps(1, end) both; }
+      h1.entered.blitzing .hl { animation: hlFlash 460ms var(--ease-out) both; }
+
+      /* Logo header: decode matrix B/W pada kanji 秘密 (lebar tetap) */
+      .brand .kanji {
+        display: inline-block; width: 2em; min-width: 2em; text-align: center;
+        font-variant-numeric: tabular-nums;
+      }
+      .brand .kanji.decoding { animation: decodeFlicker 90ms steps(1, end) infinite; }
+      @keyframes decodeFlicker {
+        0%, 100% { opacity: 1; transform: translateY(0); }
+        50% { opacity: 0.55; transform: translateY(-1px); }
+      }
+
+      /* Kredit footer */
+      .foot-credit { display: inline-flex; align-items: center; gap: 0.35em; white-space: nowrap; }
+      .foot-heart {
+        display: inline-block; color: var(--ink); font-size: 0.95em; line-height: 1;
+        animation: heartBeat 1.9s ease-in-out infinite; transform-origin: 50% 60%;
+      }
+      @keyframes heartBeat {
+        0%, 100% { transform: scale(1); }
+        12% { transform: scale(1.28); }
+        24% { transform: scale(1); }
+        36% { transform: scale(1.18); }
+        52% { transform: scale(1); }
+      }
+
       /* ---------- Responsif ---------- */
       @media (max-width: 980px) {
         .hero-inner { grid-template-columns: 1fr; padding-block: var(--space-10) var(--space-10); }
@@ -790,6 +1096,8 @@
     <main id="top">
       <section class="hero">
         <span class="hero-kanji" aria-hidden="true">秘密</span>
+        <span class="hero-glyph hero-glyph-a" aria-hidden="true">作品</span>
+        <span class="hero-glyph hero-glyph-b" aria-hidden="true">技能</span>
         <div class="wrap hero-inner">
           <div data-reveal>
             <p class="spec-line">
@@ -798,7 +1106,7 @@
               <span data-id-text="Cerita" data-en-text="Story">Story</span><span class="dot">·</span>
               <span>ID / EN</span>
             </p>
-            <h1><span data-id-text="Himitsu memperbaiki perangkat —" data-en-text="Himitsu fixes devices —">Himitsu fixes devices —</span>
+            <h1 aria-label="Himitsu fixes devices — and builds worlds inside them."><span class="line-1" data-blitz="Himitsu fixes devices —" data-id-text="Himitsu memperbaiki perangkat —" data-en-text="Himitsu fixes devices —">Himitsu fixes devices —</span>
               <span class="hl" data-id-text="dan menciptakan dunia di dalamnya." data-en-text="and builds worlds inside them.">and builds worlds inside them.</span></h1>
             <p class="lede" data-id-text="Prototipe game horor yang bisa langsung dimainkan di halaman ini, playtest simulasi restoran, video faceless, dan naskah di baliknya — dibuat dari satu meja kerja yang tenang di Indonesia." data-en-text="A playable horror game prototype right on this page, a restaurant-management playtest, a faceless video, and the script behind them — made from one quiet workbench in Indonesia.">A playable horror game prototype right on this page, a restaurant-management playtest, a faceless video, and the script behind them — made from one quiet workbench in Indonesia.</p>
             <div class="hero-ctas">
@@ -1076,6 +1384,7 @@
     <footer class="site-footer wrap">
       <span class="foot-brand">Himitsu <span class="kanji">秘密</span></span>
       <span data-id-text="Game · Musik · Cerita" data-en-text="Games · Music · Stories">Games · Music · Stories</span>
+      <span class="foot-credit">Made With Shiro, Himitsu and <span class="foot-heart" aria-hidden="true">♥</span><span class="visually-hidden">&lt;3</span></span>
       <span class="spacer"></span>
       <span class="mono" data-foot-lang>Active language: English</span>
       <span>© <span data-year>2026</span> Himitsu</span>
@@ -1205,6 +1514,12 @@
             var text = lang === "en" ? node.getAttribute("data-en-text") : node.getAttribute("data-id-text");
             if (text !== null) node.textContent = text;
           });
+          var blitzLine = document.querySelector("h1 .line-1");
+          if (blitzLine) blitzLine.setAttribute("data-blitz", blitzLine.textContent);
+          var hlLine = document.querySelector("h1 .hl");
+          if (blitzLine && hlLine) {
+            blitzLine.parentElement.setAttribute("aria-label", blitzLine.textContent + " " + hlLine.textContent);
+          }
           document.querySelectorAll("[data-id-alt]").forEach(function (node) {
             var alt = lang === "en" ? node.getAttribute("data-en-alt") : node.getAttribute("data-id-alt");
             if (alt !== null) node.setAttribute("alt", alt);
@@ -1254,7 +1569,7 @@
         });
 
         /* ---------- Reveal hemat (IntersectionObserver) ---------- */
-        var revealEls = document.querySelectorAll("[data-reveal]");
+        var revealEls = document.querySelectorAll("[data-reveal], .archive-index");
         if ("IntersectionObserver" in window && !reduceMotion) {
           var revealIO = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
@@ -1271,6 +1586,7 @@
 
         /* ---------- Navigasi aktif + progres baca + header menyusut ---------- */
         var header = document.getElementById("site-header");
+        var heroEl = document.querySelector(".hero");
         var progress = document.getElementById("progress");
         var ticking = false;
         function onScroll() {
@@ -1281,6 +1597,7 @@
             var max = doc.scrollHeight - window.innerHeight;
             var ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
             progress.style.transform = "scaleX(" + ratio + ")";
+            if (heroEl) heroEl.style.setProperty("--hero-scroll", Math.min(window.scrollY, window.innerHeight) + "px");
             if (window.scrollY > 120) header.classList.add("scrolled");
             else if (window.scrollY < 40) header.classList.remove("scrolled");
             ticking = false;
@@ -1548,6 +1865,133 @@
             wave.appendChild(bar);
           });
         });
+
+
+        /* ---------- Lapisan animasi: blitz, parallax, tilt, pause ---------- */
+        var finePointer = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+        var heroVisible = true;
+        var headline = document.querySelector("h1");
+        var lastBlitz = 0;
+        function blitz() {
+          if (reduceMotion || !headline || document.hidden) return;
+          var now = Date.now();
+          if (now - lastBlitz < 1400) return;
+          lastBlitz = now;
+          headline.classList.remove("blitzing");
+          void headline.offsetWidth;
+          headline.classList.add("blitzing");
+          window.setTimeout(function () { headline.classList.remove("blitzing"); }, 520);
+        }
+        if (headline && finePointer) headline.addEventListener("pointerenter", blitz);
+        window.setTimeout(blitz, 1900);
+        window.setInterval(function () { if (heroVisible) blitz(); }, 6800);
+        document.querySelectorAll("[data-lang]").forEach(function (b) {
+          b.addEventListener("click", function () { window.setTimeout(blitz, 220); });
+        });
+
+        /* Pause saat tab disembunyikan */
+        document.addEventListener("visibilitychange", function () {
+          document.body.classList.toggle("tab-hidden", document.hidden);
+        });
+
+        /* Hidup hanya saat terlihat: hero, waveform, lembar naskah */
+        if ("IntersectionObserver" in window) {
+          var liveIO = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              entry.target.classList.toggle("is-live", entry.isIntersecting);
+              if (entry.target === heroEl) heroVisible = entry.isIntersecting;
+            });
+          }, { threshold: 0.04 });
+          [heroEl, document.querySelector(".waveform-wrap"), document.querySelector(".script-sheet")]
+            .forEach(function (el) { if (el) liveIO.observe(el); });
+        } else if (heroEl) {
+          heroEl.classList.add("is-live");
+        }
+
+        /* Parallax pointer halus (lerp via rAF, berhenti saat diam) */
+        if (heroEl && finePointer && !reduceMotion) {
+          var targetX = 0, targetY = 0, curX = 0, curY = 0, parallaxRaf = null;
+          function parallaxStep() {
+            curX += (targetX - curX) * 0.07;
+            curY += (targetY - curY) * 0.07;
+            heroEl.style.setProperty("--mx", curX.toFixed(4));
+            heroEl.style.setProperty("--my", curY.toFixed(4));
+            if (Math.abs(targetX - curX) > 0.001 || Math.abs(targetY - curY) > 0.001) {
+              parallaxRaf = window.requestAnimationFrame(parallaxStep);
+            } else { parallaxRaf = null; }
+          }
+          heroEl.addEventListener("pointermove", function (event) {
+            if (!heroVisible || document.hidden) return;
+            var rect = heroEl.getBoundingClientRect();
+            targetX = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+            targetY = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+            if (!parallaxRaf) parallaxRaf = window.requestAnimationFrame(parallaxStep);
+          }, { passive: true });
+          heroEl.addEventListener("pointerleave", function () {
+            targetX = 0; targetY = 0;
+            if (!parallaxRaf) parallaxRaf = window.requestAnimationFrame(parallaxStep);
+          });
+        }
+
+        /* Tilt 3D + glare kartu Secret archive mengikuti pointer */
+        var sheetEl = document.querySelector(".sheet");
+        if (sheetEl && finePointer && !reduceMotion) {
+          sheetEl.addEventListener("pointermove", function (event) {
+            var rect = sheetEl.getBoundingClientRect();
+            var px = (event.clientX - rect.left) / rect.width;
+            var py = (event.clientY - rect.top) / rect.height;
+            sheetEl.classList.add("tilting");
+            sheetEl.style.setProperty("--ry", ((px - 0.5) * 7).toFixed(2) + "deg");
+            sheetEl.style.setProperty("--rx", ((0.5 - py) * 7).toFixed(2) + "deg");
+            sheetEl.style.setProperty("--gx", (px * 100).toFixed(1) + "%");
+            sheetEl.style.setProperty("--gy", (py * 100).toFixed(1) + "%");
+          }, { passive: true });
+          sheetEl.addEventListener("pointerleave", function () {
+            sheetEl.classList.remove("tilting");
+            sheetEl.style.setProperty("--rx", "0deg");
+            sheetEl.style.setProperty("--ry", "0deg");
+          });
+        }
+
+
+        /* Entrance headline selesai -> kunci keadaan akhir */
+        if (headline) {
+          window.setTimeout(function () { headline.classList.add("entered"); }, reduceMotion ? 60 : 1350);
+        }
+
+        /* Decode matrix B/W: kanji logo beracak lalu mengunci jadi 秘密 */
+        var brandKanji = document.querySelector(".brand .kanji");
+        var brandLink = document.querySelector(".brand");
+        var decodeTimer = null;
+        function decodeKanji() {
+          if (reduceMotion || !brandKanji || decodeTimer || document.hidden) return;
+          var pool = "秘密作品技能";
+          var target = "秘密";
+          var frame = 0;
+          var totalFrames = 16;
+          brandKanji.classList.add("decoding");
+          decodeTimer = window.setInterval(function () {
+            frame++;
+            var out = "";
+            for (var i = 0; i < target.length; i++) {
+              var lockAt = totalFrames * (0.45 + i * 0.4);
+              out += frame >= lockAt ? target[i] : pool[Math.floor(Math.random() * pool.length)];
+            }
+            brandKanji.textContent = out;
+            if (frame >= totalFrames) {
+              window.clearInterval(decodeTimer);
+              decodeTimer = null;
+              brandKanji.textContent = target;
+              brandKanji.classList.remove("decoding");
+            }
+          }, 46);
+        }
+        if (brandLink) {
+          brandLink.addEventListener("pointerenter", decodeKanji);
+          brandLink.addEventListener("focus", decodeKanji);
+        }
+        window.setTimeout(decodeKanji, 1100);
+        window.setInterval(decodeKanji, 9500);
 
         var yearNode = document.querySelector("[data-year]");
         if (yearNode) yearNode.textContent = String(new Date().getFullYear());
