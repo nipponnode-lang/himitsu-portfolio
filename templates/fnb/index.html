@@ -27,7 +27,7 @@
 :root{
   --bg:#fffdf9; --surface:#ffffff; --surface-2:#faf3ea; --text:#211712; --muted:#6f5d52;
   --primary:#c2410c; --primary-hover:#9a3412; --primary-soft:#ffedd5; --on-primary:#ffffff;
-  --wa:#128c4b; --wa-hover:#0e7440; --border:#eadfd2;
+  --wa:#0f7f42; --wa-hover:#0c6b38; --on-wa:#ffffff; --fab-icon:#4ade80; --border:#eadfd2;
   --shadow:0 12px 32px rgba(80,40,10,.10); --shadow-sm:0 4px 14px rgba(80,40,10,.08);
   --r-sm:12px; --r-md:16px; --r-lg:24px; --header-h:64px;
   --font-head:"Plus Jakarta Sans",system-ui,sans-serif; --font-body:"Inter",system-ui,sans-serif;
@@ -36,14 +36,14 @@
   :root:not([data-theme="light"]){
     --bg:#171210; --surface:#211a16; --surface-2:#2a211b; --text:#f7efe7; --muted:#c4b0a1;
     --primary:#fb923c; --primary-hover:#fdba74; --primary-soft:#3a2415; --on-primary:#2a1503;
-    --wa:#22c55e; --wa-hover:#4ade80; --border:#3a2d24;
+    --wa:#22c55e; --wa-hover:#4ade80; --on-wa:#052e16; --fab-icon:#0e7a3e; --border:#3a2d24;
     --shadow:0 12px 32px rgba(0,0,0,.45); --shadow-sm:0 4px 14px rgba(0,0,0,.35);
   }
 }
 :root[data-theme="dark"]{
   --bg:#171210; --surface:#211a16; --surface-2:#2a211b; --text:#f7efe7; --muted:#c4b0a1;
   --primary:#fb923c; --primary-hover:#fdba74; --primary-soft:#3a2415; --on-primary:#2a1503;
-  --wa:#22c55e; --wa-hover:#4ade80; --border:#3a2d24;
+  --wa:#22c55e; --wa-hover:#4ade80; --on-wa:#052e16; --fab-icon:#0e7a3e; --border:#3a2d24;
   --shadow:0 12px 32px rgba(0,0,0,.45); --shadow-sm:0 4px 14px rgba(0,0,0,.35);
 }
 /* Warna brand alternatif (pemilih demo) */
@@ -85,7 +85,7 @@ section{padding:72px 0}
   border-radius:999px;border:1px solid transparent;font:600 16px var(--font-body);cursor:pointer;text-decoration:none;
   transition:transform .16s ease,background .16s ease,border-color .16s ease,color .16s ease}
 .btn:active{transform:scale(.98)}
-.btn-wa{background:var(--wa);color:#fff}
+.btn-wa{background:var(--wa);color:var(--on-wa)}
 .btn-wa:hover{background:var(--wa-hover);transform:translateY(-1px)}
 .btn-primary{background:var(--primary);color:var(--on-primary)}
 .btn-primary:hover{background:var(--primary-hover);transform:translateY(-1px)}
@@ -178,7 +178,7 @@ nav.main + .header-actions{margin-left:8px}
   font:700 14.5px var(--font-body);cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:all .16s ease}
 .add-btn:hover{background:var(--primary);color:var(--on-primary)}
 .add-btn:active{transform:scale(.96)}
-.add-btn.added{background:var(--wa);color:#fff}
+.add-btn.added{background:var(--wa);color:var(--on-wa)}
 .menu-note{margin-top:24px;color:var(--muted);font-size:14px;text-align:center}
 
 /* Tentang */
@@ -256,7 +256,7 @@ nav.main + .header-actions{margin-left:8px}
 .cta-band{background:var(--primary);color:var(--on-primary);border-radius:var(--r-lg);padding:56px 40px;text-align:center}
 .cta-band h2{font-size:clamp(1.75rem,4vw,2.5rem);font-weight:800;letter-spacing:-.02em;margin-bottom:14px}
 .cta-band p{opacity:.88;max-width:520px;margin:0 auto 28px}
-.cta-band .btn-wa{background:#fff;color:#0e7440}
+.cta-band .btn-wa{background:#fff;color:#0c6b38}
 .cta-band .btn-wa:hover{background:#e9f9ef}
 footer{border-top:1px solid var(--border);padding:56px 0 32px}
 .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px;margin-bottom:36px}
@@ -289,7 +289,7 @@ footer h3{font-size:15px;margin-bottom:14px}
 .demo-fab.show{display:inline-flex;animation:fabIn .28s ease both}
 @keyframes fabIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .demo-fab:hover{transform:translateY(-2px)}
-.demo-fab svg{width:19px;height:19px;color:#4ade80}
+.demo-fab svg{width:19px;height:19px;color:var(--fab-icon)}
 
 /* Sticky mobile bar */
 .sticky-bar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;gap:10px;
@@ -475,7 +475,7 @@ footer h3{font-size:15px;margin-bottom:14px}
         <p>Dapur Shiro adalah bisnis fiktif untuk demo template ini. Di versi asli, bagian ini kamu isi cerita dapurmu: mulai jualan tahun berapa, siapa yang masak, dan menu apa yang paling dicari pelanggan.</p>
         <p>Bumbunya diracik sendiri, sambal dibuat segar tiap pagi, dan lauk nggak dipanaskan berulang. Itu saja — yang penting rasanya sama setiap kamu datang.</p>
         <div class="about-points">
-          <div class="point"><strong>Bumbu racikan sendiri</strong><span>Tanpa pengawet, tanpa jalan pintas.</span></div>
+          <div class="point"><strong>Bumbu racikan sendiri</strong><span>Rempah digiling dan diracik di dapur sendiri.</span></div>
           <div class="point"><strong>Halal &amp; higienis</strong><span>Dapur bersih, bahan terpilih.</span></div>
           <div class="point"><strong>Catering acara</strong><span>Nasi boks &amp; prasmanan mulai 30 porsi.</span></div>
           <div class="point"><strong>Antar cepat</strong><span>Radius 5 km, ongkir ramah kantong.</span></div>
@@ -675,7 +675,7 @@ footer h3{font-size:15px;margin-bottom:14px}
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Dapur Shiro (fiktif) · Demo Template F&amp;B — <a class="himitsu-link" href="https://himitsu-portfolio.pages.dev/" target="_blank" rel="noopener">Himitsu</a></span>
+      <span>© <span id="year">2026</span> Dapur Shiro (fiktif) · Demo Template F&amp;B — <a class="himitsu-link" href="https://himitsu-portfolio.pages.dev/" target="_blank" rel="noopener">Himitsu</a></span>
       <span>Foto contoh dari sumber publik · Template kategori: Kuliner / F&amp;B</span>
     </div>
   </div>
@@ -711,6 +711,7 @@ footer h3{font-size:15px;margin-bottom:14px}
 <script>
 (function(){
   "use strict";
+  document.getElementById("year").textContent = new Date().getFullYear();
   /* ============ CONFIG — ganti data klien cukup di sini ============ */
   var CONFIG = {
     businessName: "Dapur Shiro",
@@ -740,7 +741,7 @@ footer h3{font-size:15px;margin-bottom:14px}
       {id:"pisang", cat:"camilan-minuman", name:"Pisang Goreng", price:15000, tag:"", img:"assets/pisang.jpg",
        desc:"Pisang goreng tepung renyah, digoreng dadakan pas kamu pesan.", alt:"Pisang goreng keemasan di tampah bambu"},
       {id:"kopi", cat:"camilan-minuman", name:"Es Kopi Susu Gula Aren", price:18000, tag:"Terlaris", img:"assets/kopi.jpg",
-       desc:"Kopi susu creamy dengan gula aren asli — teman wajib habis makan.", alt:"Es kopi susu dalam gelas"},
+       desc:"Kopi susu gula aren disajikan dingin, manisnya nggak berlebihan.", alt:"Es kopi susu dalam gelas"},
       {id:"jus", cat:"camilan-minuman", name:"Jus Alpukat Segar", price:20000, tag:"", img:"assets/jus.jpg",
        desc:"Alpukat mentega diblender kental, manisnya pas, disajikan dingin.", alt:"Jus alpukat segar dalam gelas"}
     ]
