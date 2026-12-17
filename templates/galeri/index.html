@@ -27,155 +27,244 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
 <style>
 @font-face{font-family:"Plus Jakarta Sans";src:url(assets/fonts/plus-jakarta-sans.woff2) format("woff2");font-weight:500 800;font-display:swap}
 @font-face{font-family:"Inter";src:url(assets/fonts/inter.woff2) format("woff2");font-weight:400 700;font-display:swap}
+
+/* ——— BNW murni: hitam, putih, abu netral turunan. Tanpa warna aksen. ——— */
 :root{
-  --bg:#fafafa;--surface:#ffffff;--surface-2:#f0f0f0;--ink:#111111;--text:#1a1a1a;--muted:#4d4d4d;
-  --accent:#0c6b38;--accent-hover:#0a5a2f;--accent-soft:#e2f2e7;--on-accent:#ffffff;
-  --wa:#0c6b38;--wa-hover:#0a5a2f;--on-wa:#ffffff;
-  --border:#e2e2e2;--border-strong:#c4c4c4;
-  --shadow:0 18px 44px rgba(0,0,0,.12);--shadow-sm:0 6px 20px rgba(0,0,0,.08);
-  --r-sm:12px;--r-md:18px;--r-lg:26px;--r-pill:999px;--header-h:68px;
+  --bg:#ffffff;--surface:#ffffff;--surface-2:#f4f4f4;--surface-3:#e9e9e9;
+  --ink:#0a0a0a;--text:#171717;--muted:#4a4a4a;--faint:#595959;
+  --on-ink:#ffffff;--on-ink-muted:#d4d4d4;
+  --border:#e5e5e5;--border-strong:#a3a3a3;--hairline:#d4d4d4;
+  --shadow:0 24px 48px rgba(0,0,0,.10);--shadow-sm:0 10px 28px rgba(0,0,0,.08);
+  --r-sm:10px;--r-md:16px;--r-lg:24px;--r-pill:999px;--header-h:68px;
   --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:20px;--s-6:24px;
-  --s-7:28px;--s-8:32px;--s-9:40px;--s-10:48px;--s-11:64px;--s-12:72px;
+  --s-7:28px;--s-8:32px;--s-9:40px;--s-10:48px;--s-11:64px;--s-12:80px;
   --font-head:"Plus Jakarta Sans",system-ui,sans-serif;--font-body:"Inter",system-ui,sans-serif;
+  --ease:cubic-bezier(.22,.61,.21,1);
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#0a0a0a;--surface:#161616;--surface-2:#1f1f1f;--ink:#ffffff;--text:#f2f2f2;--muted:#bdbdbd;
-    --accent:#4ade80;--accent-hover:#86efac;--accent-soft:#12291a;--on-accent:#052e16;
-    --wa:#22c55e;--wa-hover:#4ade80;--on-wa:#052e16;
-    --border:#2a2a2a;--border-strong:#454545;
-    --shadow:0 18px 44px rgba(0,0,0,.5);--shadow-sm:0 6px 20px rgba(0,0,0,.4);
+    --bg:#0a0a0a;--surface:#131313;--surface-2:#1a1a1a;--surface-3:#262626;
+    --ink:#ffffff;--text:#f5f5f5;--muted:#bdbdbd;--faint:#a3a3a3;
+    --on-ink:#0a0a0a;--on-ink-muted:#404040;
+    --border:#262626;--border-strong:#737373;--hairline:#333333;
+    --shadow:0 24px 48px rgba(0,0,0,.55);--shadow-sm:0 10px 28px rgba(0,0,0,.45);
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0a0a0a;--surface:#161616;--surface-2:#1f1f1f;--ink:#ffffff;--text:#f2f2f2;--muted:#bdbdbd;
-  --accent:#4ade80;--accent-hover:#86efac;--accent-soft:#12291a;--on-accent:#052e16;
-  --wa:#22c55e;--wa-hover:#4ade80;--on-wa:#052e16;
-  --border:#2a2a2a;--border-strong:#454545;
-  --shadow:0 18px 44px rgba(0,0,0,.5);--shadow-sm:0 6px 20px rgba(0,0,0,.4);
+  --bg:#0a0a0a;--surface:#131313;--surface-2:#1a1a1a;--surface-3:#262626;
+  --ink:#ffffff;--text:#f5f5f5;--muted:#bdbdbd;--faint:#a3a3a3;
+  --on-ink:#0a0a0a;--on-ink-muted:#404040;
+  --border:#262626;--border-strong:#737373;--hairline:#333333;
+  --shadow:0 24px 48px rgba(0,0,0,.55);--shadow-sm:0 10px 28px rgba(0,0,0,.45);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + var(--s-5))}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+::selection{background:var(--ink);color:var(--on-ink)}
 img{display:block;max-width:100%}
 a{color:inherit}
-.wrap{max-width:1160px;margin:0 auto;padding:0 var(--s-5)}
-h1,h2,h3{font-family:var(--font-head);line-height:1.18;letter-spacing:-.01em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--s-6)}
+h1,h2,h3{font-family:var(--font-head);line-height:1.12;letter-spacing:-.022em}
 section{padding:var(--s-12) 0}
-.sec-head{max-width:640px;margin-bottom:var(--s-9)}
-.sec-head h2{font-size:32px;font-weight:800;margin-bottom:var(--s-3)}
-.sec-head p{color:var(--muted)}
-.kicker{display:inline-block;font-family:var(--font-head);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:var(--s-3)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);min-height:48px;padding:0 var(--s-6);border-radius:var(--r-pill);font-family:var(--font-head);font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .18s ease,border-color .18s ease,transform .18s ease}
-.btn:active{transform:scale(.98)}
-.btn-wa{background:var(--wa);color:var(--on-wa)}
-.btn-wa:hover{background:var(--wa-hover)}
-.btn-ink{background:var(--ink);color:var(--bg)}
-.btn-ghost{background:transparent;color:var(--text);border-color:var(--border-strong)}
-.btn-ghost:hover{border-color:var(--text)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:var(--s-1)}
+.no-trans *{transition:none!important}
+
+/* Kepala section editorial: indeks + garis + judul / deskripsi */
+.sec-head{display:grid;grid-template-columns:1.15fr .85fr;gap:var(--s-6) var(--s-10);align-items:end;margin-bottom:var(--s-10)}
+.sec-index{display:flex;align-items:center;gap:var(--s-4);font-family:var(--font-head);font-weight:700;font-size:13px;letter-spacing:.14em;color:var(--faint);margin-bottom:var(--s-5)}
+.sec-index .rule{flex:0 0 48px;height:2px;background:var(--ink);transform-origin:left;transition:transform .9s var(--ease)}
+.sec-head h2{font-size:40px;font-weight:800}
+.sec-head p{color:var(--muted);font-size:16px;max-width:480px;justify-self:end}
+
+/* Tombol — hitam/putih kontras, ikon WhatsApp tetap */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);min-height:50px;padding:0 var(--s-6);border-radius:var(--r-pill);font-family:var(--font-head);font-weight:700;font-size:15px;letter-spacing:-.01em;text-decoration:none;border:1px solid var(--ink);cursor:pointer;transition:background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease),transform .25s var(--ease),box-shadow .25s var(--ease)}
+.btn:active{transform:scale(.975)}
 .btn svg{width:20px;height:20px;flex:none}
-header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.btn .arr{font-weight:700;transition:transform .25s var(--ease)}
+.btn:hover .arr{transform:translate(2px,-2px)}
+.btn-primary,.btn-wa,.btn-ink{background:var(--ink);color:var(--on-ink)}
+.btn-primary:hover,.btn-wa:hover,.btn-ink:hover{background:var(--surface-3);color:var(--ink);box-shadow:var(--shadow-sm);transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--text);border-color:var(--border-strong)}
+.btn-ghost:hover{background:var(--ink);color:var(--on-ink);border-color:var(--ink);transform:translateY(-1px)}
+.btn-invert{background:var(--on-ink);color:var(--ink);border-color:var(--on-ink)}
+.btn-invert:hover{background:transparent;color:var(--on-ink);transform:translateY(-1px)}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px) saturate(0);-webkit-backdrop-filter:blur(14px) saturate(0);border-bottom:1px solid var(--border);transition:border-color .3s var(--ease),box-shadow .3s var(--ease)}
+header.scrolled{border-bottom-color:var(--hairline);box-shadow:0 8px 32px rgba(0,0,0,.06)}
 .header-in{height:var(--header-h);display:flex;align-items:center;gap:var(--s-4)}
-.brand{display:flex;align-items:center;gap:var(--s-3);text-decoration:none;font-family:var(--font-head);font-weight:800;font-size:17px}
-.brand-mark{width:40px;height:40px;border-radius:var(--r-sm);background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:19px;font-weight:700;flex:none}
-.brand small{display:block;font-family:var(--font-body);font-weight:500;font-size:12px;color:var(--muted);line-height:1.2}
-.header-nav{margin-left:auto;display:flex;align-items:center;gap:var(--s-2)}
-.header-nav a.navlink{text-decoration:none;font-weight:600;font-size:15px;padding:var(--s-3);border-radius:var(--r-pill)}
-.header-nav a.navlink:hover{background:var(--surface-2)}
-.icon-btn{width:44px;height:44px;border-radius:var(--r-pill);border:1px solid var(--border-strong);background:transparent;color:var(--text);display:grid;place-items:center;cursor:pointer;transition:border-color .18s ease}
-.icon-btn:hover{border-color:var(--text)}
+.brand{display:flex;align-items:center;gap:var(--s-3);text-decoration:none;font-family:var(--font-head);font-weight:800;font-size:17px;letter-spacing:-.02em}
+.brand-mark{width:40px;height:40px;border-radius:var(--r-sm);background:var(--ink);color:var(--on-ink);display:grid;place-items:center;font-size:19px;font-weight:700;flex:none;transition:transform .35s var(--ease)}
+.brand:hover .brand-mark{transform:rotate(-6deg) scale(1.05)}
+.brand small{display:block;font-family:var(--font-body);font-weight:500;font-size:12px;color:var(--muted);line-height:1.25;letter-spacing:0}
+.header-nav{margin-left:auto;display:flex;align-items:center;gap:var(--s-1)}
+.header-nav a.navlink{position:relative;text-decoration:none;font-weight:600;font-size:15px;padding:var(--s-3) var(--s-3);border-radius:var(--r-pill)}
+.header-nav a.navlink::after{content:"";position:absolute;left:var(--s-3);right:var(--s-3);bottom:6px;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.header-nav a.navlink:hover::after{transform:scaleX(1)}
+.icon-btn{width:44px;height:44px;border-radius:var(--r-pill);border:1px solid var(--border-strong);background:transparent;color:var(--text);display:grid;place-items:center;cursor:pointer;transition:background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease),transform .25s var(--ease)}
+.icon-btn:hover{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.icon-btn:active{transform:scale(.94)}
 .icon-btn svg{width:20px;height:20px}
-.header-cta{min-height:44px;padding:0 var(--s-5)}
-.hero{padding:var(--s-12) 0 var(--s-11)}
+.icon-btn .icon-sun{display:none}
+.icon-btn[aria-pressed="true"] .icon-sun{display:block}
+.icon-btn[aria-pressed="true"] .icon-moon{display:none}
+.header-cta{min-height:44px;padding:0 var(--s-5);margin-left:var(--s-2)}
+
+/* Hero */
+.hero{position:relative;padding:var(--s-11) 0 var(--s-10)}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,var(--hairline) 1px,transparent 1.5px);background-size:26px 26px;opacity:.55;mask-image:linear-gradient(105deg,transparent 42%,#000 78%);-webkit-mask-image:linear-gradient(105deg,transparent 42%,#000 78%);pointer-events:none}
+.hero .wrap{position:relative}
+.hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3) var(--s-5);font-family:var(--font-head);font-weight:700;font-size:13px;letter-spacing:.14em;color:var(--faint);padding-bottom:var(--s-6);margin-bottom:var(--s-9);border-bottom:1px solid var(--hairline)}
+.hero-meta .meta-kanji{color:var(--ink);letter-spacing:.3em}
+.hero-meta .meta-dot{width:5px;height:5px;border-radius:50%;background:var(--ink);flex:none}
+.hero-meta .meta-status{margin-left:auto;display:inline-flex;align-items:center;gap:var(--s-2);color:var(--ink)}
+.hero-meta .pulse{width:8px;height:8px;border-radius:50%;background:var(--ink);flex:none;animation:pulse 2.4s var(--ease) infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ink) 35%,transparent)}55%{box-shadow:0 0 0 7px transparent}}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:var(--s-10);align-items:center}
-.hero h1{font-size:48px;font-weight:800;margin-bottom:var(--s-5)}
-.hero h1 .hl{color:var(--accent)}
-.hero p.lede{font-size:18px;color:var(--muted);max-width:520px;margin-bottom:var(--s-7)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero-copy>*{animation:rise .8s var(--ease) both}
+.hero-copy>*:nth-child(2){animation-delay:.08s}
+.hero-copy>*:nth-child(3){animation-delay:.16s}
+.hero-copy>*:nth-child(4){animation-delay:.24s}
+.hero-visual{animation:rise .9s .15s var(--ease) both}
+.hero h1{font-size:clamp(42px,5.6vw,66px);font-weight:800;line-height:1.16;margin-bottom:var(--s-6)}
+.hero h1 .hl{background:var(--ink);color:var(--on-ink);padding:0 .14em .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone;white-space:nowrap}
+.hero p.lede{font-size:18px;color:var(--muted);max-width:540px;margin-bottom:var(--s-7)}
 .hero-cta{display:flex;flex-wrap:wrap;gap:var(--s-3);margin-bottom:var(--s-7)}
 .hero-points{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-6);list-style:none;color:var(--muted);font-size:14px;font-weight:600}
-.hero-points li{display:flex;align-items:center;gap:var(--s-2)}
-.hero-points svg{width:18px;height:18px;color:var(--accent);flex:none}
-.hero-visual{position:relative}
+.hero-points li,.tpl-feats li,.price-card li{display:flex;align-items:flex-start;gap:var(--s-3)}
+.hero-points li{align-items:center}
+.check{width:20px;height:20px;flex:none;background:var(--ink);color:var(--on-ink);border-radius:50%;padding:4px}
+.tpl-feats .check,.price-card .check{margin-top:2px}
+
+/* Foto pratinjau: grayscale saat diam, berwarna saat hover/focus/sentuh */
 .hero-media{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-3)}
-.hero-media figure{position:relative;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow-sm)}
-.hero-media img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.hero-media figcaption{position:absolute;left:var(--s-3);bottom:var(--s-3);background:var(--ink);color:var(--bg);font-family:var(--font-head);font-weight:700;font-size:12px;letter-spacing:.02em;padding:var(--s-1) var(--s-3);border-radius:var(--r-pill)}
-.hero-chip{margin-top:var(--s-4);background:var(--surface);border:1px solid var(--border);border-radius:var(--r-pill);padding:var(--s-2) var(--s-4);font-family:var(--font-head);font-weight:700;font-size:13px;box-shadow:var(--shadow-sm);display:inline-flex;align-items:center;gap:var(--s-2)}
-.hero-chip .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none}
+.hero-media figure{position:relative;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--border);background:var(--surface-2);cursor:pointer}
+.hero-media img,.tpl-media img{width:100%;object-fit:cover;filter:grayscale(1) contrast(1.06);transform:scale(1.001);transition:filter .65s var(--ease),transform .9s var(--ease)}
+.hero-media img{aspect-ratio:4/3}
+.hero-media figure:hover img,.hero-media figure:focus-visible img,.hero-media figure.is-color img,
+.tpl:hover .tpl-media img,.tpl:focus-within .tpl-media img,.tpl-media.is-color img{filter:grayscale(0) contrast(1);transform:scale(1.045)}
+.hero-media figcaption{position:absolute;left:var(--s-3);bottom:var(--s-3);background:var(--ink);color:var(--on-ink);font-family:var(--font-head);font-weight:700;font-size:12px;letter-spacing:.02em;padding:var(--s-1) var(--s-3);border-radius:var(--r-pill);transition:transform .35s var(--ease)}
+.hero-media figure:hover figcaption{transform:translateY(-2px)}
+.hero-chip{margin-top:var(--s-4);background:var(--surface);border:1px solid var(--hairline);border-radius:var(--r-pill);padding:var(--s-2) var(--s-4);font-family:var(--font-head);font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:var(--s-2)}
+.hero-chip .dot{width:8px;height:8px;border-radius:50%;background:var(--ink);flex:none}
+
+/* Strip bukti — garis rambut, angka tabular */
+.proof{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--hairline);margin-top:var(--s-11)}
+.proof div{padding:var(--s-6) var(--s-5)}
+.proof div:first-child{padding-left:0}
+.proof div+div{border-left:1px solid var(--border)}
+.proof strong{display:block;font-family:var(--font-head);font-weight:800;font-size:28px;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.15}
+.proof span{color:var(--muted);font-size:14px;font-weight:500}
+
+/* Kartu template */
 .tpl-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-6)}
-.tpl{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;transition:border-color .18s ease,box-shadow .18s ease}
-.tpl:hover{border-color:var(--border-strong);box-shadow:var(--shadow-sm)}
-.tpl-media{position:relative}
-.tpl-media img{width:100%;aspect-ratio:16/10;object-fit:cover}
-.tpl-badge{position:absolute;top:var(--s-4);left:var(--s-4);background:var(--ink);color:var(--bg);font-family:var(--font-head);font-weight:700;font-size:12px;letter-spacing:.04em;padding:var(--s-1) var(--s-3);border-radius:var(--r-pill)}
-.tpl-body{padding:var(--s-6);display:flex;flex-direction:column;gap:var(--s-4);flex:1}
-.tpl-body h3{font-size:23px;font-weight:800}
+.tpl{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;transition:border-color .35s var(--ease),box-shadow .35s var(--ease),transform .35s var(--ease)}
+.tpl:hover{border-color:var(--ink);box-shadow:var(--shadow);transform:translateY(-4px)}
+.tpl-media{position:relative;overflow:hidden;background:var(--surface-2);cursor:pointer}
+.tpl-media img{aspect-ratio:16/10}
+.tpl-badge{position:absolute;top:var(--s-4);left:var(--s-4);background:var(--ink);color:var(--on-ink);font-family:var(--font-head);font-weight:700;font-size:11px;letter-spacing:.12em;padding:var(--s-1) var(--s-3);border-radius:var(--r-pill)}
+.tpl-num{position:absolute;top:var(--s-4);right:var(--s-4);background:var(--on-ink);color:var(--ink);font-family:var(--font-head);font-weight:800;font-size:12px;font-variant-numeric:tabular-nums;padding:var(--s-1) var(--s-3);border-radius:var(--r-pill)}
+.tpl-body{padding:var(--s-7);display:flex;flex-direction:column;gap:var(--s-4);flex:1}
+.tpl-body h3{font-size:26px;font-weight:800}
 .tpl-body .desc{color:var(--muted)}
-.tpl-feats{list-style:none;display:grid;gap:var(--s-2);font-size:15px}
-.tpl-feats li{display:flex;gap:var(--s-2);align-items:flex-start}
-.tpl-feats svg{width:19px;height:19px;color:var(--accent);flex:none;margin-top:2px}
-.tpl-actions{display:flex;gap:var(--s-3);margin-top:auto;padding-top:var(--s-2)}
+.tpl-feats{list-style:none;display:grid;gap:var(--s-3);font-size:15px;padding-top:var(--s-4);border-top:1px solid var(--border)}
+.tpl-actions{display:flex;gap:var(--s-3);margin-top:auto;padding-top:var(--s-4)}
 .tpl-actions .btn{flex:1;padding:0 var(--s-4)}
-.pricing{background:var(--surface);border-block:1px solid var(--border)}
-.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-6)}
-.price-card{border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--s-7);display:flex;flex-direction:column;gap:var(--s-4);background:var(--bg)}
-.price-card.featured{border:2px solid var(--ink);position:relative}
-.price-flag{position:absolute;top:-14px;left:var(--s-6);background:var(--accent);color:var(--on-accent);font-family:var(--font-head);font-weight:700;font-size:12px;padding:var(--s-1) var(--s-3);border-radius:var(--r-pill)}
+
+/* Harga */
+.pricing{background:var(--surface-2);border-block:1px solid var(--border)}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-5);align-items:stretch}
+.price-card{border:1px solid var(--hairline);border-radius:var(--r-lg);padding:var(--s-7);display:flex;flex-direction:column;gap:var(--s-4);background:var(--surface);transition:border-color .35s var(--ease),box-shadow .35s var(--ease),transform .35s var(--ease)}
+.price-card:hover{border-color:var(--ink);box-shadow:var(--shadow-sm);transform:translateY(-4px)}
+.price-card.featured{background:var(--ink);color:var(--on-ink);border-color:var(--ink);position:relative}
+.price-card.featured .for,.price-card.featured .price-amount small{color:var(--on-ink-muted)}
+.price-card.featured .check{background:var(--on-ink);color:var(--ink)}
+.price-flag{position:absolute;top:-14px;left:var(--s-6);background:var(--on-ink);color:var(--ink);border:1px solid var(--ink);font-family:var(--font-head);font-weight:800;font-size:12px;letter-spacing:.06em;padding:var(--s-1) var(--s-3);border-radius:var(--r-pill)}
 .price-card h3{font-size:20px;font-weight:800}
 .price-card .for{color:var(--muted);font-size:15px}
-.price-amount{font-family:var(--font-head);font-weight:800;font-size:26px;line-height:1.25}
-.price-amount small{display:block;font-family:var(--font-body);font-weight:500;font-size:13px;color:var(--muted)}
-.price-card ul{list-style:none;display:grid;gap:var(--s-2);font-size:15px}
-.price-card li{display:flex;gap:var(--s-2);align-items:flex-start}
-.price-card li svg{width:19px;height:19px;color:var(--accent);flex:none;margin-top:2px}
+.price-amount{font-family:var(--font-head);font-weight:800;font-size:28px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.25;padding-block:var(--s-4);border-block:1px solid var(--border)}
+.price-card.featured .price-amount{border-color:color-mix(in srgb,var(--on-ink) 28%,transparent)}
+.price-amount small{display:block;font-family:var(--font-body);font-weight:500;font-size:13px;color:var(--muted);letter-spacing:0}
+.price-card ul{list-style:none;display:grid;gap:var(--s-3);font-size:15px}
 .price-card .btn{margin-top:auto}
-.care-note{margin-top:var(--s-6);border:1px dashed var(--border-strong);border-radius:var(--r-md);padding:var(--s-5) var(--s-6);display:flex;flex-wrap:wrap;gap:var(--s-3) var(--s-6);align-items:center;justify-content:space-between}
-.care-note strong{font-family:var(--font-head)}
+.care-note{margin-top:var(--s-6);border:1px solid var(--hairline);border-radius:var(--r-md);padding:var(--s-6);display:flex;flex-wrap:wrap;gap:var(--s-4) var(--s-6);align-items:center;justify-content:space-between;background:var(--surface)}
+.care-note strong{font-family:var(--font-head);letter-spacing:-.01em}
 .care-note p{color:var(--muted);font-size:15px;max-width:640px}
 .price-disclaimer{margin-top:var(--s-4);color:var(--muted);font-size:14px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-6)}
-.step{border-top:2px solid var(--ink);padding-top:var(--s-5)}
-.step .num{font-family:var(--font-head);font-weight:800;font-size:15px;color:var(--accent);margin-bottom:var(--s-2)}
-.step h3{font-size:20px;font-weight:800;margin-bottom:var(--s-2)}
+
+/* Cara kerja */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-8)}
+.step{position:relative;padding-top:var(--s-8);border-top:1px solid var(--hairline)}
+.step::before{content:"";position:absolute;top:-1px;left:0;width:56px;height:3px;background:var(--ink);transition:width .5s var(--ease)}
+.step:hover::before{width:100%}
+.step .num{font-family:var(--font-head);font-weight:800;font-size:15px;letter-spacing:.1em;color:var(--faint);margin-bottom:var(--s-3);font-variant-numeric:tabular-nums}
+.step h3{font-size:21px;font-weight:800;margin-bottom:var(--s-3)}
 .step p{color:var(--muted)}
-.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-4) var(--s-8)}
+
+/* FAQ */
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--s-10)}
 details{border-bottom:1px solid var(--border)}
-summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:var(--s-4);padding:var(--s-5) 0;font-family:var(--font-head);font-weight:700;font-size:17px;min-height:44px}
+details:first-child{border-top:1px solid var(--border)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:var(--s-4);padding:var(--s-5) 0;font-family:var(--font-head);font-weight:700;font-size:17px;letter-spacing:-.01em;min-height:44px;transition:padding-left .3s var(--ease)}
+summary:hover{padding-left:var(--s-2)}
 summary::-webkit-details-marker{display:none}
-summary .chev{width:22px;height:22px;flex:none;transition:transform .2s ease;color:var(--muted)}
-details[open] summary .chev{transform:rotate(180deg)}
-details p{color:var(--muted);padding-bottom:var(--s-5);max-width:520px}
-.closing{background:var(--ink);color:var(--bg);border-radius:var(--r-lg);padding:var(--s-11) var(--s-8);text-align:center}
-.closing h2{font-size:34px;font-weight:800;margin-bottom:var(--s-4)}
-.closing p{opacity:.78;max-width:520px;margin:0 auto var(--s-7)}
+summary .chev{width:34px;height:34px;flex:none;border:1px solid var(--border-strong);border-radius:50%;padding:7px;transition:transform .35s var(--ease),background .25s var(--ease),color .25s var(--ease)}
+details[open] summary .chev{transform:rotate(180deg);background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+details p{color:var(--muted);padding-bottom:var(--s-5);max-width:520px;animation:rise .45s var(--ease) both}
+
+/* Penutup */
+.closing{position:relative;overflow:hidden;background:var(--ink);color:var(--on-ink);border-radius:var(--r-lg);padding:var(--s-11) var(--s-8);text-align:center}
+.closing-kanji{position:absolute;inset:auto -10px -34px auto;font-family:var(--font-head);font-weight:800;font-size:190px;line-height:1;letter-spacing:.05em;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--on-ink) 32%,transparent);pointer-events:none;user-select:none}
+.closing h2{position:relative;font-size:38px;font-weight:800;margin-bottom:var(--s-4)}
+.closing p{position:relative;color:var(--on-ink-muted);max-width:520px;margin:0 auto var(--s-7)}
+.closing .btn{position:relative}
+
 footer{border-top:1px solid var(--border);padding:var(--s-8) 0}
 .footer-in{display:flex;flex-wrap:wrap;gap:var(--s-4) var(--s-8);align-items:center;justify-content:space-between}
-.footer-in p{color:var(--muted);font-size:14px}
-.footer-links{display:flex;gap:var(--s-2);flex-wrap:wrap}
-.footer-links a{text-decoration:none;font-weight:600;font-size:15px;padding:var(--s-3);border-radius:var(--r-pill);min-height:44px;display:inline-flex;align-items:center}
-.footer-links a:hover{background:var(--surface-2)}
+.footer-in p{color:var(--muted);font-size:14px;max-width:560px}
+.footer-links{display:flex;gap:var(--s-1);flex-wrap:wrap}
+.footer-links a{text-decoration:none;font-weight:600;font-size:15px;padding:var(--s-3);border-radius:var(--r-pill);min-height:44px;display:inline-flex;align-items:center;transition:background .25s var(--ease),color .25s var(--ease)}
+.footer-links a:hover{background:var(--ink);color:var(--on-ink)}
 .sticky-bar{display:none}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+@media (max-width:1024px){
+  .hero h1{font-size:52px}
+  .sec-head h2{font-size:34px}
+}
 @media (max-width:900px){
+  section{padding:var(--s-11) 0}
   .hero-grid{grid-template-columns:1fr;gap:var(--s-9)}
-  .hero h1{font-size:38px}
+    .sec-head{grid-template-columns:1fr;gap:var(--s-4);margin-bottom:var(--s-8)}
+  .sec-head p{justify-self:start}
   .price-grid{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr;gap:var(--s-7)}
   .faq-grid{grid-template-columns:1fr}
+  .faq-grid>div:last-child details:first-child{border-top:0}
   .header-nav a.navlink{display:none}
+  .proof{grid-template-columns:1fr 1fr}
+  .proof div:nth-child(3){border-left:0}
+  .proof div:nth-child(odd){padding-left:0}
+  .proof div:nth-child(n+3){border-top:1px solid var(--border)}
 }
 @media (max-width:640px){
-  section{padding:var(--s-11) 0}
-  .hero{padding:var(--s-10) 0 var(--s-9)}
-  .hero h1{font-size:33px}
+  .wrap{padding:0 var(--s-5)}
+  .hero{padding:var(--s-9) 0 var(--s-8)}
+  .hero-meta{margin-bottom:var(--s-7)}
+  .hero-meta{font-size:12px;letter-spacing:.1em;gap:var(--s-2) var(--s-3)}
+  .hero-meta .meta-dot,.hero-meta .meta-galeri{display:none}
+  .hero-meta .meta-status{margin-left:0}
+  .hero h1{font-size:38px}
+  .hero h1 .hl{white-space:normal}
   .hero p.lede{font-size:17px}
-  .sec-head h2{font-size:27px}
+  .sec-head h2{font-size:29px}
   .tpl-grid{grid-template-columns:1fr}
   .tpl-actions{flex-direction:column}
   .closing{padding:var(--s-9) var(--s-5)}
-  .closing h2{font-size:27px}
+  .closing h2{font-size:28px}
+  .closing-kanji{font-size:120px}
   .header-cta{display:none}
-  .sticky-bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:60;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--border);padding:var(--s-3) var(--s-4);padding-bottom:calc(var(--s-3) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .sticky-bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:60;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px) saturate(0);-webkit-backdrop-filter:blur(14px) saturate(0);border-top:1px solid var(--hairline);padding:var(--s-3) var(--s-4);padding-bottom:calc(var(--s-3) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .sticky-bar .btn{width:100%}
   footer{padding-bottom:calc(var(--s-8) + 76px)}
 }
@@ -183,27 +272,29 @@ footer{border-top:1px solid var(--border);padding:var(--s-8) 0}
   .wrap{padding:0 var(--s-4)}
   .brand{font-size:16px}
   .brand small{display:none}
-  .hero h1{font-size:29px}
+  .hero h1{font-size:33px}
   .hero p.lede{font-size:16px}
-  .sec-head h2{font-size:24px}
+  .sec-head h2{font-size:26px}
   .tpl-body{padding:var(--s-5)}
   .price-card{padding:var(--s-5)}
   .closing{padding:var(--s-8) var(--s-4)}
-  .closing h2{font-size:24px}
+  .closing h2{font-size:25px}
   .btn{padding:0 var(--s-5)}
   .hero-media{gap:var(--s-2)}
   .hero-media figcaption{left:var(--s-2);bottom:var(--s-2);font-size:11px;padding:2px var(--s-2)}
+  .proof div{padding:var(--s-5) var(--s-4)}
+  .proof strong{font-size:23px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *{transition:none!important}
+  *,*::before,*::after{animation:none!important;transition:none!important}
 }
 </style>
 <noscript><style>#themeToggle{display:none}</style></noscript>
 </head>
 <body>
 
-<header>
+<header id="siteHeader">
   <div class="wrap header-in">
     <a class="brand" href="#atas" aria-label="Galeri Template Himitsu">
       <span class="brand-mark" aria-hidden="true">秘</span>
@@ -214,8 +305,9 @@ footer{border-top:1px solid var(--border);padding:var(--s-8) 0}
       <a class="navlink" href="#harga">Harga</a>
       <a class="navlink" href="#cara-kerja">Cara kerja</a>
       <a class="navlink" href="#faq">FAQ</a>
-      <button class="icon-btn" id="themeToggle" type="button" aria-label="Ganti mode gelap/terang">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Ganti mode gelap/terang" aria-pressed="false">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
       <a class="btn btn-wa header-cta" href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20aku%20mau%20tanya-tanya%20soal%20website%20bisnis." target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
@@ -226,45 +318,57 @@ footer{border-top:1px solid var(--border);padding:var(--s-8) 0}
 </header>
 
 <main id="atas">
-  <div class="wrap hero">
-    <div class="hero-grid">
-      <div>
-        <span class="kicker">秘密 · Himitsu</span>
-        <h1>Website bisnis siap pakai, <span class="hl">tinggal ganti isi</span></h1>
-        <p class="lede">Empat template yang sudah jadi dan teruji di HP: kuliner, jasa servis, company profile, dan toko katalog. Kamu pilih yang cocok, aku pasang nama, foto, harga, dan nomor WhatsApp bisnismu — lalu langsung online.</p>
-        <div class="hero-cta">
-          <a class="btn btn-wa" href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20aku%20mau%20tanya-tanya%20soal%20website%20bisnis." target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
-            Tanya lewat WhatsApp
-          </a>
-          <a class="btn btn-ghost" href="#template">Lihat 4 template</a>
+  <div class="hero">
+    <div class="wrap">
+      <p class="hero-meta">
+        <span class="meta-kanji">秘密</span><span>HIMITSU — SECRET ARCHIVE</span>
+        <span class="meta-dot" aria-hidden="true"></span><span class="meta-galeri">GALERI TEMPLATE BISNIS</span>
+        <span class="meta-status"><span class="pulse" aria-hidden="true"></span>TERBUKA UNTUK PESANAN</span>
+      </p>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1>Website bisnis siap pakai, <span class="hl">tinggal ganti isi</span></h1>
+          <p class="lede">Empat template yang sudah jadi dan teruji di HP: kuliner, jasa servis, company profile, dan toko katalog. Kamu pilih yang cocok, aku pasang nama, foto, harga, dan nomor WhatsApp bisnismu — lalu langsung online.</p>
+          <div class="hero-cta">
+            <a class="btn btn-wa" href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20aku%20mau%20tanya-tanya%20soal%20website%20bisnis." target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+              Tanya lewat WhatsApp
+            </a>
+            <a class="btn btn-ghost" href="#template">Lihat 4 template<span class="arr" aria-hidden="true">↓</span></a>
+          </div>
+          <ul class="hero-points">
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Ringan dibuka di HP</li>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Order langsung ke WhatsApp</li>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Tanpa biaya bulanan wajib</li>
+          </ul>
         </div>
-        <ul class="hero-points">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Ringan dibuka di HP</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Order langsung ke WhatsApp</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Tanpa biaya bulanan wajib</li>
-        </ul>
+        <div class="hero-visual">
+          <div class="hero-media">
+            <figure tabindex="0" aria-label="Pratinjau Dapur Shiro — sentuh atau arahkan untuk melihat warna">
+              <img src="assets/dapur-480.jpg" srcset="assets/dapur-480.jpg 480w, assets/dapur.jpg 937w" sizes="(max-width:900px) 50vw, 264px" alt="Pratinjau template Dapur Shiro untuk bisnis kuliner" fetchpriority="high">
+              <figcaption>Dapur Shiro</figcaption>
+            </figure>
+            <figure tabindex="0" aria-label="Pratinjau Servis Shiro — sentuh atau arahkan untuk melihat warna">
+              <img src="assets/servis-720.jpg" srcset="assets/servis-720.jpg 720w, assets/servis.jpg 1120w" sizes="(max-width:900px) 50vw, 264px" alt="Pratinjau template Servis Shiro untuk jasa perbaikan">
+              <figcaption>Servis Shiro</figcaption>
+            </figure>
+            <figure tabindex="0" aria-label="Pratinjau PT Shiro Karya — sentuh atau arahkan untuk melihat warna">
+              <img src="assets/karya-480.jpg" srcset="assets/karya-480.jpg 480w, assets/karya.jpg 1200w" sizes="(max-width:900px) 50vw, 264px" alt="Pratinjau template PT Shiro Karya untuk company profile">
+              <figcaption>PT Shiro Karya</figcaption>
+            </figure>
+            <figure tabindex="0" aria-label="Pratinjau Toko Shiro — sentuh atau arahkan untuk melihat warna">
+              <img src="assets/toko-480.jpg" srcset="assets/toko-480.jpg 640w, assets/toko.jpg 1080w" sizes="(max-width:900px) 50vw, 264px" alt="Pratinjau template Toko Shiro untuk toko katalog WhatsApp">
+              <figcaption>Toko Shiro</figcaption>
+            </figure>
+          </div>
+          <span class="hero-chip"><span class="dot" aria-hidden="true"></span>4 template siap dipasang</span>
+        </div>
       </div>
-      <div class="hero-visual">
-        <div class="hero-media">
-          <figure>
-            <img src="assets/dapur-480.jpg" srcset="assets/dapur-480.jpg 480w, assets/dapur.jpg 937w" sizes="(max-width:900px) 50vw, 264px" alt="Pratinjau template Dapur Shiro untuk bisnis kuliner" fetchpriority="high">
-            <figcaption>Dapur Shiro</figcaption>
-          </figure>
-          <figure>
-            <img src="assets/servis-720.jpg" srcset="assets/servis-720.jpg 720w, assets/servis.jpg 1120w" sizes="(max-width:900px) 50vw, 264px" alt="Pratinjau template Servis Shiro untuk jasa perbaikan">
-            <figcaption>Servis Shiro</figcaption>
-          </figure>
-          <figure>
-            <img src="assets/karya-480.jpg" srcset="assets/karya-480.jpg 480w, assets/karya.jpg 1200w" sizes="(max-width:900px) 50vw, 264px" alt="Pratinjau template PT Shiro Karya untuk company profile">
-            <figcaption>PT Shiro Karya</figcaption>
-          </figure>
-          <figure>
-            <img src="assets/toko-480.jpg" srcset="assets/toko-480.jpg 640w, assets/toko.jpg 1080w" sizes="(max-width:900px) 50vw, 264px" alt="Pratinjau template Toko Shiro untuk toko katalog WhatsApp">
-            <figcaption>Toko Shiro</figcaption>
-          </figure>
-        </div>
-        <span class="hero-chip"><span class="dot" aria-hidden="true"></span>4 template siap dipasang</span>
+      <div class="proof" aria-label="Ringkasan penawaran">
+        <div><strong>04</strong><span>template siap dipasang</span></div>
+        <div><strong>2–5 hari</strong><span>kerja sampai online</span></div>
+        <div><strong>Rp750rb</strong><span>harga mulai dari</span></div>
+        <div><strong>Rp0</strong><span>biaya bulanan wajib</span></div>
       </div>
     </div>
   </div>
@@ -272,8 +376,10 @@ footer{border-top:1px solid var(--border);padding:var(--s-8) 0}
   <section id="template">
     <div class="wrap">
       <div class="sec-head">
-        <span class="kicker">Pilih template</span>
-        <h2>Empat template, satu standar presisi</h2>
+        <div>
+          <p class="sec-index"><span>01</span><span class="rule" aria-hidden="true"></span><span>TEMPLATE</span></p>
+          <h2>Empat template, satu standar presisi</h2>
+        </div>
         <p>Nama dan isi di bawah ini contoh demo — klik “Lihat demo” untuk mencobanya langsung. Saat dipasang untuk bisnismu, semuanya diganti: nama usaha, foto, menu atau produk, harga, alamat, dan nomor WhatsApp kamu.</p>
       </div>
       <div class="tpl-grid">
@@ -281,19 +387,19 @@ footer{border-top:1px solid var(--border);padding:var(--s-8) 0}
         <article class="tpl">
           <div class="tpl-media">
             <img src="assets/dapur.jpg" srcset="assets/dapur-480.jpg 480w, assets/dapur.jpg 937w" sizes="(max-width:640px) 100vw, 560px" alt="Pratinjau template Dapur Shiro untuk bisnis kuliner" loading="lazy">
-            <span class="tpl-badge">KULINER / F&amp;B</span>
+            <span class="tpl-badge">KULINER / F&amp;B</span><span class="tpl-num">01</span>
           </div>
           <div class="tpl-body">
             <h3>Dapur Shiro</h3>
             <p class="desc">Untuk warung, rumah makan, kafe, dan katering. Pelanggan lihat menu, pilih, lalu pesan — pesanan masuk ke WhatsApp kamu sudah terformat rapi.</p>
             <ul class="tpl-feats">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Menu berkategori dengan foto dan harga</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Keranjang + checkout WhatsApp terformat</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Status buka/tutup mengikuti jam operasional</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Lokasi, jam buka, dan testimoni pelanggan</li>
+              <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Menu berkategori dengan foto dan harga</li>
+              <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Keranjang + checkout WhatsApp terformat</li>
+              <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Status buka/tutup mengikuti jam operasional</li>
+              <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Lokasi, jam buka, dan testimoni pelanggan</li>
             </ul>
             <div class="tpl-actions">
-              <a class="btn btn-ghost" href="https://himitsu-portfolio.pages.dev/templates/fnb/" target="_blank" rel="noopener">Lihat demo</a>
+              <a class="btn btn-ghost" href="https://himitsu-portfolio.pages.dev/templates/fnb/" target="_blank" rel="noopener">Lihat demo<span class="arr" aria-hidden="true">↗</span></a>
               <a class="btn btn-wa" href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20aku%20mau%20template%20Dapur%20Shiro%20(kuliner%20%2F%20F%26B)%20buat%20bisnisku.%20Boleh%20info%20detailnya%3F" target="_blank" rel="noopener">Mau yang ini</a>
             </div>
           </div>
@@ -302,19 +408,19 @@ footer{border-top:1px solid var(--border);padding:var(--s-8) 0}
         <article class="tpl">
           <div class="tpl-media">
             <img src="assets/servis.jpg" srcset="assets/servis-720.jpg 720w, assets/servis.jpg 1120w" sizes="(max-width:640px) 100vw, 560px" alt="Pratinjau template Servis Shiro untuk jasa perbaikan" loading="lazy">
-            <span class="tpl-badge">JASA SERVIS</span>
+            <span class="tpl-badge">JASA SERVIS</span><span class="tpl-num">02</span>
           </div>
           <div class="tpl-body">
             <h3>Servis Shiro</h3>
             <p class="desc">Untuk servis HP, laptop, dan elektronik — bisa disesuaikan untuk AC dan jasa perbaikan lain. Pelanggan cek layanan dan kisaran harga, lalu booking langsung dari halaman.</p>
             <ul class="tpl-feats">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Daftar layanan dengan kisaran harga jujur</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Form booking servis terkirim ke WhatsApp</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Garansi, proses pengerjaan, dan testimoni</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>FAQ kerusakan umum biar chat lebih singkat</li>
+              <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Daftar layanan dengan kisaran harga jujur</li>
+              <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Form booking servis terkirim ke WhatsApp</li>
+              <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Garansi, proses pengerjaan, dan testimoni</li>
+              <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>FAQ kerusakan umum biar chat lebih singkat</li>
             </ul>
             <div class="tpl-actions">
-              <a class="btn btn-ghost" href="https://himitsu-portfolio.pages.dev/templates/jasa/" target="_blank" rel="noopener">Lihat demo</a>
+              <a class="btn btn-ghost" href="https://himitsu-portfolio.pages.dev/templates/jasa/" target="_blank" rel="noopener">Lihat demo<span class="arr" aria-hidden="true">↗</span></a>
               <a class="btn btn-wa" href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20aku%20mau%20template%20Servis%20Shiro%20(jasa%20servis)%20buat%20bisnisku.%20Boleh%20info%20detailnya%3F" target="_blank" rel="noopener">Mau yang ini</a>
             </div>
           </div>
@@ -323,19 +429,19 @@ footer{border-top:1px solid var(--border);padding:var(--s-8) 0}
         <article class="tpl">
           <div class="tpl-media">
             <img src="assets/karya.jpg" srcset="assets/karya-480.jpg 480w, assets/karya.jpg 1200w" sizes="(max-width:640px) 100vw, 560px" alt="Pratinjau template PT Shiro Karya untuk company profile" loading="lazy">
-            <span class="tpl-badge">COMPANY PROFILE</span>
+            <span class="tpl-badge">COMPANY PROFILE</span><span class="tpl-num">03</span>
           </div>
           <div class="tpl-body">
             <h3>PT Shiro Karya</h3>
             <p class="desc">Untuk kontraktor, supplier, konsultan, dan perusahaan jasa B2B. Calon klien menilai kredibilitasmu dari proyek, tim, dan legalitas — semuanya tertata.</p>
             <ul class="tpl-feats">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Portofolio proyek berkategori dengan foto</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Profil perusahaan, layanan, dan tim</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Legalitas, klien, dan testimoni</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Form permintaan penawaran ke WhatsApp (email bisa ditambahkan bila perlu)</li>
+              <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Portofolio proyek berkategori dengan foto</li>
+              <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Profil perusahaan, layanan, dan tim</li>
+              <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Legalitas, klien, dan testimoni</li>
+              <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Form permintaan penawaran ke WhatsApp (email bisa ditambahkan bila perlu)</li>
             </ul>
             <div class="tpl-actions">
-              <a class="btn btn-ghost" href="https://himitsu-portfolio.pages.dev/templates/compro/" target="_blank" rel="noopener">Lihat demo</a>
+              <a class="btn btn-ghost" href="https://himitsu-portfolio.pages.dev/templates/compro/" target="_blank" rel="noopener">Lihat demo<span class="arr" aria-hidden="true">↗</span></a>
               <a class="btn btn-wa" href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20aku%20mau%20template%20PT%20Shiro%20Karya%20(company%20profile)%20buat%20perusahaanku.%20Boleh%20info%20detailnya%3F" target="_blank" rel="noopener">Mau yang ini</a>
             </div>
           </div>
@@ -344,19 +450,19 @@ footer{border-top:1px solid var(--border);padding:var(--s-8) 0}
         <article class="tpl">
           <div class="tpl-media">
             <img src="assets/toko.jpg" srcset="assets/toko-480.jpg 640w, assets/toko.jpg 1080w" sizes="(max-width:640px) 100vw, 560px" alt="Pratinjau template Toko Shiro untuk toko katalog WhatsApp" loading="lazy">
-            <span class="tpl-badge">TOKO KATALOG</span>
+            <span class="tpl-badge">TOKO KATALOG</span><span class="tpl-num">04</span>
           </div>
           <div class="tpl-body">
             <h3>Toko Shiro</h3>
             <p class="desc">Untuk toko kelontong dan sembako — bisa disesuaikan untuk fashion dan jualan online rumahan lainnya. Katalog produk dengan keranjang dan ongkir otomatis, checkout ke WhatsApp.</p>
             <ul class="tpl-feats">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Katalog berkategori, harga coret promo, badge stok</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Keranjang + hitung ongkir dan gratis ongkir otomatis</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Status buka/tutup asli mengikuti jam toko</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Checkout WhatsApp terformat, siap diproses</li>
+              <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Katalog berkategori, harga coret promo, badge stok</li>
+              <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Keranjang + hitung ongkir dan gratis ongkir otomatis</li>
+              <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Status buka/tutup asli mengikuti jam toko</li>
+              <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Checkout WhatsApp terformat, siap diproses</li>
             </ul>
             <div class="tpl-actions">
-              <a class="btn btn-ghost" href="https://himitsu-portfolio.pages.dev/templates/toko/" target="_blank" rel="noopener">Lihat demo</a>
+              <a class="btn btn-ghost" href="https://himitsu-portfolio.pages.dev/templates/toko/" target="_blank" rel="noopener">Lihat demo<span class="arr" aria-hidden="true">↗</span></a>
               <a class="btn btn-wa" href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20aku%20mau%20template%20Toko%20Shiro%20(toko%20katalog)%20buat%20tokoku.%20Boleh%20info%20detailnya%3F" target="_blank" rel="noopener">Mau yang ini</a>
             </div>
           </div>
@@ -369,8 +475,10 @@ footer{border-top:1px solid var(--border);padding:var(--s-8) 0}
   <section class="pricing" id="harga">
     <div class="wrap">
       <div class="sec-head">
-        <span class="kicker">Harga paket</span>
-        <h2>Bayar sekali, website jadi milikmu</h2>
+        <div>
+          <p class="sec-index"><span>02</span><span class="rule" aria-hidden="true"></span><span>HARGA PAKET</span></p>
+          <h2>Bayar sekali, website jadi milikmu</h2>
+        </div>
         <p>Harga di bawah kisaran mulai dari, tergantung jumlah isi dan penyesuaian. Angka pastinya disepakati di awal sebelum pengerjaan — tidak ada biaya siluman di tengah jalan.</p>
       </div>
       <div class="price-grid">
@@ -379,10 +487,10 @@ footer{border-top:1px solid var(--border);padding:var(--s-8) 0}
           <p class="for">Satu template, isi standar, online cepat. Cocok buat yang baru mulai.</p>
           <p class="price-amount">Rp750rb – 1,25jt<small>sekali bayar · harga mulai dari</small></p>
           <ul>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>1 template pilihanmu</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Nama, logo teks, warna brand, foto &amp; isi dari kamu</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Tombol &amp; checkout WhatsApp nomor kamu</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Online di alamat gratis (subdomain)</li>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>1 template pilihanmu</li>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Nama, logo teks, warna brand, foto &amp; isi dari kamu</li>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Tombol &amp; checkout WhatsApp nomor kamu</li>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Online di alamat gratis (subdomain)</li>
           </ul>
           <a class="btn btn-ghost" href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20aku%20tertarik%20paket%20Pasang%20Cepat.%20Boleh%20info%20detailnya%3F" target="_blank" rel="noopener">Ambil paket ini</a>
         </article>
@@ -392,23 +500,23 @@ footer{border-top:1px solid var(--border);padding:var(--s-8) 0}
           <p class="for">Template disesuaikan penuh dengan bisnismu, domain sendiri, siap dipromosikan.</p>
           <p class="price-amount">Rp1,5jt – 2,75jt<small>sekali bayar · harga mulai dari</small></p>
           <ul>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Semua isi Pasang Cepat</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Domain .com/.id tahun pertama termasuk</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Isi lebih banyak: menu/produk/layanan lengkap</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Terdaftar di Google &amp; siap dibagikan</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Revisi isi 2 putaran</li>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Semua isi Pasang Cepat</li>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Domain .com/.id tahun pertama termasuk</li>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Isi lebih banyak: menu/produk/layanan lengkap</li>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Terdaftar di Google &amp; siap dibagikan</li>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Revisi isi 2 putaran</li>
           </ul>
-          <a class="btn btn-ink" href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20aku%20tertarik%20paket%20Bisnis%20Premium.%20Boleh%20info%20detailnya%3F" target="_blank" rel="noopener">Ambil paket ini</a>
+          <a class="btn btn-invert" href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20aku%20tertarik%20paket%20Bisnis%20Premium.%20Boleh%20info%20detailnya%3F" target="_blank" rel="noopener">Ambil paket ini</a>
         </article>
         <article class="price-card">
           <h3>Company / Proyek</h3>
           <p class="for">Company profile dan kebutuhan khusus dengan isi proyek, tim, dan legalitas.</p>
           <p class="price-amount">Rp2,75jt – 5jt<small>sekali bayar · harga mulai dari</small></p>
           <ul>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Template company profile / penyesuaian khusus</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Portofolio proyek, tim, legalitas, klien</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Domain + email bisnis tahun pertama</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Revisi isi 3 putaran</li>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Template company profile / penyesuaian khusus</li>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Portofolio proyek, tim, legalitas, klien</li>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Domain + email bisnis tahun pertama</li>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Revisi isi 3 putaran</li>
           </ul>
           <a class="btn btn-ghost" href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20aku%20tertarik%20paket%20Company%20%2F%20Proyek.%20Boleh%20info%20detailnya%3F" target="_blank" rel="noopener">Ambil paket ini</a>
         </article>
@@ -427,22 +535,24 @@ footer{border-top:1px solid var(--border);padding:var(--s-8) 0}
   <section id="cara-kerja">
     <div class="wrap">
       <div class="sec-head">
-        <span class="kicker">Cara kerja</span>
-        <h2>Tiga langkah sampai online</h2>
+        <div>
+          <p class="sec-index"><span>03</span><span class="rule" aria-hidden="true"></span><span>CARA KERJA</span></p>
+          <h2>Tiga langkah sampai online</h2>
+        </div>
       </div>
       <div class="steps">
         <div class="step">
-          <p class="num">Langkah 1</p>
+          <p class="num">LANGKAH 01</p>
           <h3>Pilih template &amp; konsultasi</h3>
           <p>Klik “Lihat demo” dan coba sendiri template yang cocok, lalu chat WhatsApp ceritakan bisnismu. Kita sepakati isi serta harga finalnya.</p>
         </div>
         <div class="step">
-          <p class="num">Langkah 2</p>
+          <p class="num">LANGKAH 02</p>
           <h3>Kirim isi, aku yang pasang</h3>
           <p>Kamu kirim nama usaha, foto, daftar menu/produk/layanan, harga, dan alamat. Aku ganti semua isi demo jadi milik bisnismu.</p>
         </div>
         <div class="step">
-          <p class="num">Langkah 3</p>
+          <p class="num">LANGKAH 03</p>
           <h3>Cek, revisi, online</h3>
           <p>Kamu periksa hasilnya di HP. Ada yang kurang, direvisi sesuai paket. Beres — website online dan siap dibagikan ke pelanggan.</p>
         </div>
@@ -453,8 +563,10 @@ footer{border-top:1px solid var(--border);padding:var(--s-8) 0}
   <section id="faq">
     <div class="wrap">
       <div class="sec-head">
-        <span class="kicker">FAQ</span>
-        <h2>Yang sering ditanyakan</h2>
+        <div>
+          <p class="sec-index"><span>04</span><span class="rule" aria-hidden="true"></span><span>FAQ</span></p>
+          <h2>Yang sering ditanyakan</h2>
+        </div>
       </div>
       <div class="faq-grid">
         <div>
@@ -492,9 +604,10 @@ footer{border-top:1px solid var(--border);padding:var(--s-8) 0}
   <section>
     <div class="wrap">
       <div class="closing">
+        <span class="closing-kanji" aria-hidden="true">秘密</span>
         <h2>Bisnismu sudah siap tampil online?</h2>
         <p>Lihat demonya langsung dari halaman ini, lalu ceritakan kebutuhanmu lewat WhatsApp. Konsultasi gratis — keputusan tetap di tanganmu.</p>
-        <a class="btn btn-wa" href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20aku%20mau%20konsultasi%20website%20buat%20bisnisku." target="_blank" rel="noopener">
+        <a class="btn btn-invert" href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20aku%20mau%20konsultasi%20website%20buat%20bisnisku." target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
           Mulai konsultasi gratis
         </a>
@@ -521,17 +634,40 @@ footer{border-top:1px solid var(--border);padding:var(--s-8) 0}
   </a>
 </div>
 
-
 <script>
 (function(){
   document.getElementById("year").textContent = new Date().getFullYear();
   var root = document.documentElement;
-  document.getElementById("themeToggle").addEventListener("click", function(){
-    var dark = root.getAttribute("data-theme") === "dark" ||
-      (!root.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
-    var next = dark ? "light" : "dark";
+  var toggle = document.getElementById("themeToggle");
+  function isDark(){
+    var t = root.getAttribute("data-theme");
+    return t === "dark" || (!t && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  }
+  function syncToggle(){ toggle.setAttribute("aria-pressed", isDark() ? "true" : "false"); }
+  syncToggle();
+  toggle.addEventListener("click", function(){
+    var next = isDark() ? "light" : "dark";
+    root.classList.add("no-trans");
     root.setAttribute("data-theme", next);
     try{ localStorage.setItem("galeri-himitsu-theme", next); }catch(e){}
+    syncToggle();
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ root.classList.remove("no-trans"); }); });
+  });
+
+  var header = document.getElementById("siteHeader");
+  function onScroll(){ header.classList.toggle("scrolled", window.scrollY > 8); }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+
+  /* Sentuh foto pratinjau: grayscale -> berwarna (satu per satu, seperti portofolio) */
+  var media = document.querySelectorAll(".hero-media figure, .tpl-media");
+  media.forEach(function(el){
+    el.addEventListener("pointerdown", function(e){
+      if(e.pointerType === "mouse") return;
+      var was = el.classList.contains("is-color");
+      media.forEach(function(m){ m.classList.remove("is-color"); });
+      if(!was) el.classList.add("is-color");
+    });
   });
 })();
 </script>
