@@ -1364,36 +1364,14 @@
       .open-badge:hover::before, .open-badge:focus-visible::before { background: var(--paper); }
       .open-badge:active { transform: scale(0.97); box-shadow: 1px 1px 0 var(--ink); }
 
-      /* ---------- Poster Kampung Mati + aksen ASCII ---------- */
-      .kampung-poster { position: relative; aspect-ratio: 16 / 9; max-height: 720px; background: #000; overflow: hidden; container-type: inline-size; }
-      /* Poster Kampung kini juga stage-poster playable: mengisi stage-screen,
-         ASCII di antara screenshot dan shade, teks/tombol tetap di atasnya. */
+      /* ---------- Poster Kampung Mati ---------- */
+      .kampung-poster { position: relative; aspect-ratio: 16 / 9; max-height: 720px; background: #000; overflow: hidden; }
+      /* Poster Kampung juga stage-poster playable: mengisi stage-screen,
+         screenshot asli bersih, teks/tombol Play di atas shade. */
       .stage-poster.kampung-poster { position: absolute; inset: 0; aspect-ratio: auto; max-height: none; }
-      .kampung-poster .ascii-layer { z-index: 1; }
-      .kampung-poster .poster-shade { z-index: 2; }
       .kampung-poster picture, .kampung-poster img.poster-img { position: absolute; inset: 0; width: 100%; height: 100%; }
-      .kampung-poster img.poster-img { object-fit: cover; filter: grayscale(1) contrast(1.06); transition: filter 520ms var(--ease), opacity 420ms var(--ease); }
-      .kampung-poster:hover img.poster-img, .kampung-poster:focus-visible img.poster-img { filter: grayscale(0) contrast(1); }
-      .ascii-layer {
-        position: absolute; inset: 0; margin: 0; overflow: hidden; pointer-events: none;
-        background: #000; color: #fff; opacity: 0;
-        font-family: "IBM Plex Mono", monospace; font-size: 7px; font-size: 1.12cqw; line-height: 1.05; letter-spacing: 0;
-        white-space: pre; user-select: none;
-        transition: opacity 420ms var(--ease);
-      }
-      /* ASCII hanya aksen hover/fokus di poster ini — bukan latar.
-         Reduced-motion: lapisan tidak pernah tampil. */
-      .kampung-poster:hover .ascii-layer, .kampung-poster:focus-visible .ascii-layer { opacity: 1; }
-      :root[data-motion="reduce"] .ascii-layer { display: none; }
-      @media (prefers-reduced-motion: reduce) { .ascii-layer { display: none; } }
+      .kampung-poster img.poster-img { object-fit: cover; filter: grayscale(1) contrast(1.06); transition: filter 520ms var(--ease); }
       .kampung-poster .poster-chips { position: absolute; top: var(--space-4); left: var(--space-4); z-index: 3; margin: 0; }
-      .kampung-poster .ascii-hint {
-        position: absolute; right: var(--space-4); bottom: var(--space-4); z-index: 3;
-        background: #000; color: #fff; border: 1.5px solid #fff; border-radius: 999px;
-        font-family: "IBM Plex Mono", "Noto Sans JP", monospace; font-size: 0.72rem; font-weight: 500;
-        padding: 4px var(--space-3); pointer-events: none;
-      }
-      :root[data-motion="reduce"] .kampung-poster .ascii-hint { display: none; }
 
       /* ---------- Seksi layanan ---------- */
       .services { margin-top: var(--space-12); scroll-margin-top: calc(var(--header-h) + 16px); }
@@ -1788,7 +1766,7 @@
           object-fit: contain; object-position: 50% 14%;
         }
         .poster-shade { z-index: 2; }
-        .stage-poster > *:not(picture):not(.poster-shade):not(.ascii-layer) { z-index: 3; }
+        .stage-poster > *:not(picture):not(.poster-shade) { z-index: 3; }
         .poster-title { font-size: clamp(1.55rem, 8vw, 2.1rem); }
         .poster-sub { font-size: 0.96rem; margin-bottom: var(--space-4); }
         .play-btn { width: 100%; }
@@ -1837,7 +1815,6 @@
         .music-volume { flex: 1 1 100%; justify-content: flex-end; }
         .music-vol-range { width: 128px; }
         .kampung-poster .poster-chips { top: var(--space-3); left: var(--space-3); }
-        .kampung-poster .ascii-hint { display: none; }
         .open-badge { font-size: 0.8rem; }
       }
       /* Header landscape ponsel: satu baris ringkas (logo · nav · menu),
@@ -1904,7 +1881,7 @@
         html.js .section-head .rule, html.js .section-head.armed .rule { transform: scaleX(1) !important; }
         .hero::before, .hero::after, .hero-kanji, .hero-glyph { display: none !important; }
         .stage, .sheet, .playtest-route, .gallery-item, .music-card, .open-badge { box-shadow: none !important; }
-        .ascii-layer, .ascii-hint, .music-viz, .music-controls, .music-error { display: none !important; }
+        .music-viz, .music-controls, .music-error { display: none !important; }
         .work, .section { break-inside: avoid-page; }
         body { padding-bottom: 0; }
       }
@@ -2315,11 +2292,11 @@
           </dl>
           <div class="stage" data-stage data-game="kampung" data-state="idle" data-src="assets/kampung-mati-playable.html" data-bytes="987004" data-title="Kampung Mati — Playtest Single-Player">
             <div class="stage-screen">
-              <div class="stage-poster kampung-poster" data-poster tabindex="0" data-ascii-poster style="--poster-bg:url('assets/kampung-poster-640.jpg')"
-                   data-id-aria="Poster Kampung Mati — screenshot asli Jalan Utama Sukamaju. Arahkan kursor atau fokus untuk melihat versi ASCII, lalu tekan Mainkan untuk playtest single-player."
-                   data-en-aria="Kampung Mati poster — actual screenshot of Jalan Utama Sukamaju. Hover or focus to see the ASCII version, then press Play for the single-player playtest."
-                   data-ja-aria="Kampung Matiのポスター — Jalan Utama Sukamajuの実際のスクリーンショット。ホバーまたはフォーカスでASCII版が表示されます。シングルプレイのプレイテストは再生を押してください。"
-                   aria-label="Kampung Mati poster — actual screenshot of Jalan Utama Sukamaju. Hover or focus to see the ASCII version, then press Play for the single-player playtest.">
+              <div class="stage-poster kampung-poster" data-poster style="--poster-bg:url('assets/kampung-poster-640.jpg')"
+                   data-id-aria="Poster Kampung Mati — screenshot asli Jalan Utama Sukamaju. Tekan Mainkan untuk playtest single-player."
+                   data-en-aria="Kampung Mati poster — actual screenshot of Jalan Utama Sukamaju. Press Play for the single-player playtest."
+                   data-ja-aria="Kampung Matiのポスター — Jalan Utama Sukamajuの実際のスクリーンショット。シングルプレイのプレイテストは再生を押してください。"
+                   aria-label="Kampung Mati poster — actual screenshot of Jalan Utama Sukamaju. Press Play for the single-player playtest.">
                 <picture>
                   <source type="image/webp" srcset="assets/kampung-poster-640.webp 640w, assets/kampung-poster-960.webp 960w, assets/kampung-poster.webp 1600w" sizes="(max-width: 1180px) 100vw, 1132px" />
                   <img class="poster-img" src="assets/kampung-poster.jpg" srcset="assets/kampung-poster-640.jpg 640w, assets/kampung-poster-960.jpg 960w, assets/kampung-poster.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1132px" width="1600" height="900" loading="lazy"
@@ -2328,7 +2305,6 @@
                        data-ja-alt="Kampung Matiの実際のゲーム画面 — 朝のJalan Utama Sukamaju、見張り小屋、Bakso Mas Jokoの屋台、手には錆びた山刀、生存ミッションのHUD"
                        alt="Actual gameplay screenshot from Kampung Mati — Jalan Utama Sukamaju in the morning, the guard post, Bakso Mas Joko cart, a rusty machete in hand, survival-mission HUD" />
                 </picture>
-                <pre class="ascii-layer" data-ascii-layer aria-hidden="true"></pre>
                 <div class="poster-shade"></div>
                 <span class="poster-chips">
                   <span class="poster-chip"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-camera"></use></svg><span data-id-text="Screenshot asli dari game" data-en-text="Actual in-game screenshot" data-ja-text="ゲーム内の実際のスクリーンショット">Actual in-game screenshot</span></span>
@@ -2338,7 +2314,6 @@
                 <p class="poster-title">Kampung Mati</p>
                 <p class="poster-sub" data-id-text="Playtest single-player langsung di browser — pilih latar belakang warga, lalu bertahan di Sukamaju. Versi co-op penuhnya butuh server." data-en-text="A single-player playtest right in your browser — pick a resident background, then survive Sukamaju. The full co-op version needs a server." data-ja-text="ブラウザでそのまま遊べるシングルプレイのプレイテスト——住民の背景を選んで、Sukamajuで生き延びよう。協力版の完全版にはサーバーが必要です。">A single-player playtest right in your browser — pick a resident background, then survive Sukamaju. The full co-op version needs a server.</p>
                 <button type="button" class="play-btn" data-play><svg class="icon icon-fill icon-play" aria-hidden="true"><use href="#icon-play"></use></svg><span data-id-text="Mainkan di sini" data-en-text="Play it here" data-ja-text="ここでプレイ">Play it here</span></button>
-                <span class="ascii-hint" aria-hidden="true">ASCII</span>
               </div>
             </div>
             <div class="stage-bar">
@@ -4018,59 +3993,6 @@
             if (event.target === secretDialog) secretDialog.close();
           });
         }
-
-        /* ---------- Aksen ASCII poster Kampung Mati ----------
-           Dibangkitkan dari screenshot aslinya sendiri (luminansi ->
-           karakter), hanya tampil saat hover/fokus poster. Bukan
-           latar, tidak menyentuh dot-kanji hero. Reduced-motion:
-           lapisan disembunyikan CSS dan tidak dibangkitkan. */
-        (function () {
-          var wrap = document.querySelector("[data-ascii-poster]");
-          if (!wrap || motionReduced()) return;
-          var layer = wrap.querySelector("[data-ascii-layer]");
-          var img = wrap.querySelector("img.poster-img");
-          if (!layer || !img) return;
-          var built = false;
-          function buildAscii() {
-            if (built) return;
-            built = true;
-            var cols = 150, rows = 46;
-            var canvas = document.createElement("canvas");
-            canvas.width = cols; canvas.height = rows;
-            var ctx = canvas.getContext("2d");
-            if (!ctx) return;
-            var probe = new Image();
-            probe.onload = function () {
-              try {
-                ctx.drawImage(probe, 0, 0, cols, rows);
-                var data = ctx.getImageData(0, 0, cols, rows).data;
-                var chars = " .:-=+*#%@";
-                var lines = [];
-                for (var y = 0; y < rows; y++) {
-                  var line = "";
-                  for (var x = 0; x < cols; x++) {
-                    var i = (y * cols + x) * 4;
-                    var lum = (data[i] * 0.2126 + data[i + 1] * 0.7152 + data[i + 2] * 0.0722) / 255;
-                    line += chars[Math.min(chars.length - 1, Math.floor(lum * chars.length))];
-                  }
-                  lines.push(line);
-                }
-                layer.textContent = lines.join("\n");
-              } catch (e) { /* poster tetap tampil apa adanya */ }
-            };
-            probe.src = "assets/kampung-poster-640.jpg";
-          }
-          wrap.addEventListener("pointerenter", buildAscii);
-          wrap.addEventListener("focus", buildAscii);
-          if ("IntersectionObserver" in window) {
-            var asciiIO = new IntersectionObserver(function (entries) {
-              entries.forEach(function (entry) {
-                if (entry.isIntersecting) { buildAscii(); asciiIO.disconnect(); }
-              });
-            }, { rootMargin: "240px" });
-            asciiIO.observe(wrap);
-          }
-        })();
 
         /* ---------- Player musik buatan sendiri + wave ASCII ----------
            Audio lokal (preload="none": baru dimuat saat Play ditekan),
