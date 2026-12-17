@@ -1125,7 +1125,10 @@ input[type="range"] {
 /* ===== Tambahan turunan single-player ===== */
 html, body { height: 100dvh; }
 #game-canvas { height: 100dvh; touch-action: none; }
-#touch-ui { position: fixed; inset: 0; z-index: 18; pointer-events: none; }
+#touch-ui { position: fixed; inset: 0; z-index: 30; pointer-events: none; }
+.input-mode-picker { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin: 12px 0; font: 600 13px 'Segoe UI', system-ui, sans-serif; color: #e2e8f0; }
+.input-mode-picker button { min-height: 44px; padding: 10px 14px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.45); background: rgba(12,16,22,.55); color: #fff; font: inherit; cursor: pointer; }
+.input-mode-picker button.active { background: #f97316; border-color: #fdba74; color: #fff; }
 #touch-joy {
   position: absolute; left: max(18px, env(safe-area-inset-left)); bottom: max(96px, calc(env(safe-area-inset-bottom) + 84px));
   width: 128px; height: 128px; border-radius: 50%; pointer-events: auto; touch-action: none;
@@ -1151,15 +1154,37 @@ html, body { height: 100dvh; }
 .touch-btn.small { min-width: 52px; min-height: 52px; font-size: 11px; }
 body.touch-mode #pointer-hint { display: none !important; }
 body.touch-mode .hud-chat { display: none; }
+#touch-look { position: absolute; top: 0; right: 0; width: 58%; height: 100%; pointer-events: auto; touch-action: none; }
+#touch-joy, #touch-btns { z-index: 2; }
+@media (max-width: 900px), (max-height: 500px) {
+  body.touch-mode #hud { font-size: 11px; }
+  body.touch-mode .minimap-wrap { transform: scale(0.62); transform-origin: top left; }
+  body.touch-mode .quest-box, body.touch-mode .compass-wrap { display: none; }
+  body.touch-mode .hud-bottom-left-wrap { width: 150px; bottom: 8px; left: 8px; transform: scale(0.85); transform-origin: bottom left; }
+  body.touch-mode .hot-slot { width: 42px; height: 42px; }
+  body.touch-mode .squad-list { display: none; }
+  #touch-joy { width: 104px; height: 104px; bottom: max(76px, calc(env(safe-area-inset-bottom) + 66px)); }
+  #touch-btns { bottom: max(76px, calc(env(safe-area-inset-bottom) + 66px)); gap: 7px; }
+  .touch-btn { min-width: 52px; min-height: 52px; font-size: 10px; }
+  .touch-btn.big { min-width: 68px; min-height: 68px; font-size: 11px; }
+  .touch-btn.small { min-width: 44px; min-height: 44px; font-size: 9px; }
+}
 @media (max-width: 680px) {
+  .overlay { padding: 10px; }
+  .lobby-card { width: 100%; max-width: 100%; max-height: 96dvh; padding: 16px; overflow-x: hidden; }
+  .lobby-top { flex-wrap: wrap; gap: 6px; }
+  .lobby-card h1 { font-size: 25px; letter-spacing: 1.2px; }
+  .lobby-grid, .controls-grid { grid-template-columns: 1fr; }
+  .role-grid { grid-template-columns: 1fr 1fr; }
+  .form-row input, .form-row select { min-width: 0; }
   .quest-box { display: none; }
   .minimap-wrap { transform: scale(0.78); transform-origin: top left; }
   .hud-bottom-left-wrap { width: 178px; bottom: 96px; }
   .squad-list { max-width: 150px; }
   .hot-slot { width: 58px; }
   .compass-wrap { display: none; }
-  #touch-joy { width: 112px; height: 112px; bottom: max(150px, calc(env(safe-area-inset-bottom) + 138px)); }
-  #touch-btns { bottom: max(150px, calc(env(safe-area-inset-bottom) + 138px)); }
+  #touch-joy { width: 96px; height: 96px; }
+  .hud-bottom-left-wrap { width: 150px; bottom: 8px; }
 }
 
 </style>
@@ -1197,6 +1222,7 @@ body.touch-mode .hud-chat { display: none; }
         <div id="role-grid" class="role-grid"></div>
       </div>
 
+      <div class="input-mode-picker" role="group" aria-label="Pilih kontrol"><span>Kontrol:</span><button type="button" data-input-mode="touch" aria-pressed="false">📱 Mobile (joystick)</button><button type="button" data-input-mode="desktop" aria-pressed="false">🖥 Desktop (WASD + mouse)</button></div>
       <button id="btn-join" class="btn-primary">MASUK KAMPUNG SUKAMAJU</button>
 
       <div class="controls-grid">
@@ -1419,7 +1445,21 @@ body.touch-mode .hud-chat { display: none; }
     </div>
   </div>
 
-  <script>
+  
+  <!-- Kontrol sentuh (hanya tampil di perangkat sentuh saat bermain) -->
+  <div id="touch-ui" class="hidden" aria-hidden="true">
+    <div id="touch-look"></div>
+    <div id="touch-joy"><div id="touch-joy-knob"></div></div>
+    <div id="touch-btns">
+      <button type="button" id="touch-map" class="touch-btn small">PETA</button>
+      <button type="button" id="touch-bag" class="touch-btn small">TAS</button>
+      <button type="button" id="touch-heal" class="touch-btn small">BALUT</button>
+      <button type="button" id="touch-jump" class="touch-btn">LOMPAT</button>
+      <button type="button" id="touch-interact" class="touch-btn">E</button>
+      <button type="button" id="touch-attack" class="touch-btn big">SERANG</button>
+    </div>
+  </div>
+<script>
 /* Kampung Mati — turunan single-player satu berkas.
    Sumber asli (client Three.js + server Node/WebSocket + shared) digabung
    apa adanya; simulasi server berjalan lokal menggantikan WebSocket dan
@@ -8917,11 +8957,37 @@ requestAnimationFrame(animateLoop);
   /* --- Kontrol sentuh: joystick kiri, geser sisi kanan = kamera,
          tombol SERANG / E / LOMPAT / TAS / PETA. Dorong joystick
          sampai mentok = lari. Desktop tetap WASD + mouse. --- */
-  var isTouch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-  if (!isTouch) return;
+  var autoTouch = (window.matchMedia && window.matchMedia('(pointer: coarse)').matches)
+    || 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+  var savedMode = null;
+  try { savedMode = localStorage.getItem('kampung-input-mode'); } catch (e) {}
+  var inputMode = (savedMode === 'touch' || savedMode === 'desktop') ? savedMode : (autoTouch ? 'touch' : 'desktop');
   var ui = document.getElementById('touch-ui');
   if (!ui) return;
-  document.body.classList.add('touch-mode');
+  function applyMode(mode) {
+    inputMode = mode;
+    try { localStorage.setItem('kampung-input-mode', mode); } catch (e) {}
+    document.body.classList.toggle('touch-mode', mode === 'touch');
+    document.querySelectorAll('[data-input-mode]').forEach(function (b) {
+      var active = b.getAttribute('data-input-mode') === mode;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    if (mode !== 'touch') { ui.classList.add('hidden'); setMoveKeys(0, 0); }
+  }
+  document.querySelectorAll('[data-input-mode]').forEach(function (b) {
+    b.addEventListener('click', function () { applyMode(b.getAttribute('data-input-mode')); });
+  });
+  /* Lobby: ganti petunjuk keyboard jadi petunjuk sentuh. */
+  document.querySelectorAll('.controls-grid').forEach(function (grid) { grid.innerHTML =
+    '<div><span>Joystick kiri</span> Gerak (dorong mentok = lari)</div>' +
+    '<div><span>Geser layar kanan</span> Arah kamera</div>' +
+    '<div><span>SERANG</span> Aksi / serang</div>' +
+    '<div><span>E</span> Interaksi</div>' +
+    '<div><span>LOMPAT / BALUT</span> Lompat / cepat balut</div>' +
+    '<div><span>TAS / PETA</span> Tas / peta besar</div>'; });
+  var lan = document.querySelector('.lan-note');
+  if (lan) lan.textContent = 'Mode sentuh: joystick muncul setelah masuk kampung. Mainkan landscape untuk ruang gerak lebih luas.';
 
   function pressKey(code, holdMs) {
     document.dispatchEvent(new KeyboardEvent('keydown', { code: code, bubbles: true }));
@@ -8974,13 +9040,32 @@ requestAnimationFrame(animateLoop);
   joyBase.addEventListener('pointermove', joyMove);
   joyBase.addEventListener('pointerup', joyReset);
   joyBase.addEventListener('pointercancel', joyReset);
+  /* Cadangan Touch Events untuk browser mobile lama. */
+  joyBase.addEventListener('touchstart', function (e) {
+    e.preventDefault();
+    var t = e.changedTouches[0]; joyId = 't' + t.identifier;
+    var r = joyBase.getBoundingClientRect();
+    joyCx = r.left + r.width / 2; joyCy = r.top + r.height / 2;
+    joyMove({ pointerId: joyId, clientX: t.clientX, clientY: t.clientY });
+  }, { passive: false });
+  joyBase.addEventListener('touchmove', function (e) {
+    e.preventDefault();
+    for (var i = 0; i < e.changedTouches.length; i++) {
+      var t = e.changedTouches[i];
+      if ('t' + t.identifier === joyId) joyMove({ pointerId: joyId, clientX: t.clientX, clientY: t.clientY });
+    }
+  }, { passive: false });
+  joyBase.addEventListener('touchend', function (e) { e.preventDefault(); joyReset(); }, { passive: false });
+  joyBase.addEventListener('touchcancel', joyReset);
 
-  canvas.addEventListener('pointerdown', function (e) {
+  var lookZone = document.getElementById('touch-look');
+  [canvas, lookZone].forEach(function (zone) { if (!zone) return;
+  zone.addEventListener('pointerdown', function (e) {
     if (e.pointerType !== 'touch' || !joined || anyModalOpen()) return;
     if (lookId !== null) return;
     lookId = e.pointerId; lookX = e.clientX; lookY = e.clientY;
   });
-  canvas.addEventListener('pointermove', function (e) {
+  zone.addEventListener('pointermove', function (e) {
     if (e.pointerId !== lookId || !joined || anyModalOpen()) return;
     var sens = 0.0042 * mouseSensitivity;
     localPlayer.yaw -= (e.clientX - lookX) * sens;
@@ -8988,8 +9073,71 @@ requestAnimationFrame(animateLoop);
     lookX = e.clientX; lookY = e.clientY;
   });
   function lookEnd(e) { if (e.pointerId === lookId) lookId = null; }
-  canvas.addEventListener('pointerup', lookEnd);
-  canvas.addEventListener('pointercancel', lookEnd);
+  zone.addEventListener('pointerup', lookEnd);
+  zone.addEventListener('pointercancel', lookEnd);
+  /* Cadangan Touch Events untuk geser kamera (kanan layar). */
+  zone.addEventListener('touchstart', function (e) {
+    if (inputMode !== 'touch' || !joined || anyModalOpen()) return;
+    for (var i = 0; i < e.changedTouches.length; i++) {
+      var t = e.changedTouches[i];
+      if (t.clientX > window.innerWidth * 0.35 && lookId === null) {
+        lookId = 't' + t.identifier; lookX = t.clientX; lookY = t.clientY;
+      }
+    }
+  }, { passive: true });
+  zone.addEventListener('touchmove', function (e) {
+    if (inputMode !== 'touch' || !joined || anyModalOpen()) return;
+    for (var i = 0; i < e.changedTouches.length; i++) {
+      var t = e.changedTouches[i];
+      if ('t' + t.identifier === lookId) {
+        e.preventDefault();
+        var sens = 0.0042 * mouseSensitivity;
+        localPlayer.yaw -= (t.clientX - lookX) * sens;
+        localPlayer.pitch = Math.max(-1.42, Math.min(1.42, localPlayer.pitch - (t.clientY - lookY) * sens));
+        lookX = t.clientX; lookY = t.clientY;
+      }
+    }
+  }, { passive: false });
+  zone.addEventListener('touchend', function (e) {
+    for (var i = 0; i < e.changedTouches.length; i++) {
+      if ('t' + e.changedTouches[i].identifier === lookId) lookId = null;
+    }
+  });
+  zone.addEventListener('touchcancel', function () { lookId = null; });
+  });
+
+  /* Jaring pengaman: dengarkan geseran di seluruh dokumen. Sentuhan yang
+     mulai di joystick/tombol diabaikan; sisanya memutar kamera. */
+  var docLookId = null, docLookX = 0, docLookY = 0;
+  document.addEventListener('touchstart', function (e) {
+    if (inputMode !== 'touch' || !joined || anyModalOpen()) return;
+    for (var i = 0; i < e.changedTouches.length; i++) {
+      var t = e.changedTouches[i];
+      var el = document.elementFromPoint(t.clientX, t.clientY);
+      if (el && (el.closest('#touch-joy') || el.closest('.touch-btn'))) continue;
+      if (docLookId === null) { docLookId = t.identifier; docLookX = t.clientX; docLookY = t.clientY; }
+    }
+  }, { passive: true });
+  document.addEventListener('touchmove', function (e) {
+    if (inputMode !== 'touch' || !joined || anyModalOpen() || docLookId === null) return;
+    for (var i = 0; i < e.changedTouches.length; i++) {
+      var t = e.changedTouches[i];
+      if (t.identifier === docLookId) {
+        e.preventDefault();
+        var sens = 0.006 * mouseSensitivity;
+        localPlayer.yaw -= (t.clientX - docLookX) * sens;
+        localPlayer.pitch = Math.max(-1.42, Math.min(1.42, localPlayer.pitch - (t.clientY - docLookY) * sens));
+        docLookX = t.clientX; docLookY = t.clientY;
+      }
+    }
+  }, { passive: false });
+  function docLookEnd(e) {
+    for (var i = 0; i < e.changedTouches.length; i++) {
+      if (e.changedTouches[i].identifier === docLookId) docLookId = null;
+    }
+  }
+  document.addEventListener('touchend', docLookEnd);
+  document.addEventListener('touchcancel', docLookEnd);
 
   var attackTimer = null;
   function bindBtn(id, down, up) {
@@ -9012,26 +9160,14 @@ requestAnimationFrame(animateLoop);
   bindBtn('touch-map', function () { pressKey('KeyM'); });
   bindBtn('touch-heal', function () { pressKey('KeyH'); });
 
+  applyMode(inputMode);
   setInterval(function () {
-    var show = joined && !anyModalOpen();
+    var show = inputMode === 'touch' && joined && !anyModalOpen();
     ui.classList.toggle('hidden', !show);
     if (show) pointerLocked = true;
   }, 250);
 })();
 
 </script>
-
-  <!-- Kontrol sentuh (hanya tampil di perangkat sentuh saat bermain) -->
-  <div id="touch-ui" class="hidden" aria-hidden="true">
-    <div id="touch-joy"><div id="touch-joy-knob"></div></div>
-    <div id="touch-btns">
-      <button type="button" id="touch-map" class="touch-btn small">PETA</button>
-      <button type="button" id="touch-bag" class="touch-btn small">TAS</button>
-      <button type="button" id="touch-heal" class="touch-btn small">BALUT</button>
-      <button type="button" id="touch-jump" class="touch-btn">LOMPAT</button>
-      <button type="button" id="touch-interact" class="touch-btn">E</button>
-      <button type="button" id="touch-attack" class="touch-btn big">SERANG</button>
-    </div>
-  </div>
 </body>
 </html>
