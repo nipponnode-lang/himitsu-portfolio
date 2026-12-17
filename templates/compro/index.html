@@ -1,0 +1,1201 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Demo template company profile oleh Himitsu — contoh website perusahaan konstruksi dan teknik dengan layanan, proyek, tim, testimoni, FAQ, dan form enquiry WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PT Shiro Karya — Demo Template Company Profile Himitsu">
+<meta property="og:description" content="Contoh website company profile: tentang perusahaan, bidang layanan, portofolio proyek, proses kerja, tim, dan enquiry WhatsApp.">
+<meta property="og:image" content="assets/og.jpg">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PT Shiro Karya — Demo Template Company Profile Himitsu">
+<meta name="twitter:description" content="Contoh website company profile perusahaan konstruksi dan teknik dengan enquiry WhatsApp.">
+<meta name="twitter:image" content="assets/og.jpg">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<title>PT Shiro Karya — Demo Template Company Profile Himitsu</title>
+<link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+(function(){try{var t=localStorage.getItem("shiro-karya-theme"),b=localStorage.getItem("shiro-karya-brand");
+if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);
+if(b)document.documentElement.setAttribute("data-brand",b);}catch(e){}})();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"PT Shiro Karya (demo)","description":"Contoh perusahaan jasa konstruksi dan teknik untuk demo template company profile.","telephone":"+62-812-3456-7890","email":"halo@shirokarya.example","address":{"@type":"PostalAddress","streetAddress":"Jl. Kenanga Raya No. 8","addressLocality":"Jakarta Selatan","addressRegion":"DKI Jakarta","addressCountry":"ID"},"areaServed":["Jabodetabek","Karawang","Cikarang"],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Konstruksi gedung komersial"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Renovasi dan interior kantor"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Instalasi mekanikal dan elektrikal"}}]}
+</script>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url(assets/fonts/plus-jakarta-sans.woff2) format("woff2");font-weight:500 800;font-display:swap}
+@font-face{font-family:"Inter";src:url(assets/fonts/inter.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{
+  --bg:#f7f9fc;--surface:#ffffff;--surface-2:#eef3f9;--text:#172033;--muted:#526174;
+  --primary:#0f4c5c;--primary-hover:#0a3a47;--primary-soft:#d9edf2;--on-primary:#ffffff;
+  --wa:#0f7f42;--wa-hover:#0c6b38;--on-wa:#ffffff;--fab-icon:#4ade80;
+  --border:#d8e1ec;--border-strong:#b9c7d8;--danger:#b42318;--danger-soft:#fef3f2;
+  --shadow:0 18px 44px rgba(23,43,77,.12);--shadow-sm:0 6px 20px rgba(23,43,77,.08);
+  --r-sm:12px;--r-md:18px;--r-lg:26px;--r-pill:999px;--header-h:68px;
+  /* Skala spacing 4/8px — semua gap/margin/padding memakai token ini */
+  --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:20px;--s-6:24px;
+  --s-7:28px;--s-8:32px;--s-9:40px;--s-10:48px;--s-11:64px;--s-12:72px;
+  --font-head:"Plus Jakarta Sans",system-ui,sans-serif;--font-body:"Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b1120;--surface:#111a2e;--surface-2:#16233c;--text:#f2f6fc;--muted:#b7c3d4;
+    --primary:#7dd3fc;--primary-hover:#bae6fd;--primary-soft:#12303f;--on-primary:#082f49;
+    --wa:#22c55e;--wa-hover:#4ade80;--on-wa:#052e16;--fab-icon:#4ade80;
+    --border:#263650;--border-strong:#3b5173;--danger:#fda29b;--danger-soft:#3a1714;
+    --shadow:0 18px 44px rgba(0,0,0,.42);--shadow-sm:0 6px 20px rgba(0,0,0,.32);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b1120;--surface:#111a2e;--surface-2:#16233c;--text:#f2f6fc;--muted:#b7c3d4;
+  --primary:#7dd3fc;--primary-hover:#bae6fd;--primary-soft:#12303f;--on-primary:#082f49;
+  --wa:#22c55e;--wa-hover:#4ade80;--on-wa:#052e16;--fab-icon:#4ade80;
+  --border:#263650;--border-strong:#3b5173;--danger:#fda29b;--danger-soft:#3a1714;
+  --shadow:0 18px 44px rgba(0,0,0,.42);--shadow-sm:0 6px 20px rgba(0,0,0,.32);
+}
+/* Pilihan warna brand untuk demo */
+:root[data-brand="teal"]{--primary:#0f766e;--primary-hover:#115e59;--primary-soft:#ccfbf1}
+:root[data-brand="oranye"]{--primary:#c2410c;--primary-hover:#9a3412;--primary-soft:#ffedd5}
+:root[data-brand="biru"]{--primary:#1d4ed8;--primary-hover:#1e40af;--primary-soft:#dbeafe}
+:root[data-brand="ungu"]{--primary:#6d28d9;--primary-hover:#5b21b6;--primary-soft:#ede9fe}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"])[data-brand="teal"]{--primary:#2dd4bf;--primary-hover:#5eead4;--primary-soft:#123b38;--on-primary:#042f2b}
+  :root:not([data-theme="light"])[data-brand="oranye"]{--primary:#fb923c;--primary-hover:#fdba74;--primary-soft:#3a2415;--on-primary:#2a1503}
+  :root:not([data-theme="light"])[data-brand="biru"]{--primary:#60a5fa;--primary-hover:#93c5fd;--primary-soft:#16283f;--on-primary:#041c33}
+  :root:not([data-theme="light"])[data-brand="ungu"]{--primary:#a78bfa;--primary-hover:#c4b5fd;--primary-soft:#2b1d4d;--on-primary:#1e1040}
+}
+:root[data-theme="dark"][data-brand="teal"]{--primary:#2dd4bf;--primary-hover:#5eead4;--primary-soft:#123b38;--on-primary:#042f2b}
+:root[data-theme="dark"][data-brand="oranye"]{--primary:#fb923c;--primary-hover:#fdba74;--primary-soft:#3a2415;--on-primary:#2a1503}
+:root[data-theme="dark"][data-brand="biru"]{--primary:#60a5fa;--primary-hover:#93c5fd;--primary-soft:#16283f;--on-primary:#041c33}
+:root[data-theme="dark"][data-brand="ungu"]{--primary:#a78bfa;--primary-hover:#c4b5fd;--primary-soft:#2b1d4d;--on-primary:#1e1040}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + var(--s-4))}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:16px;line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden}
+html.theme-anim body,html.theme-anim header,html.theme-anim section,html.theme-anim footer,
+html.theme-anim .service,html.theme-anim .step,html.theme-anim .quote,
+html.theme-anim .faq,html.theme-anim .field input,html.theme-anim .field select,html.theme-anim .field textarea,
+html.theme-anim .tab,html.theme-anim .icon-btn,html.theme-anim .stats,html.theme-anim .mobile-nav,
+html.theme-anim .project,html.theme-anim .member,html.theme-anim .client-logo{
+  transition:background-color .22s ease,color .22s ease,border-color .22s ease}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--font-head);line-height:1.14;margin:0;letter-spacing:-.02em}
+p{margin:0}
+a{color:inherit}
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+.wrap{width:min(1160px,100% - var(--s-9));margin-inline:auto}
+section{padding:var(--s-12) 0}
+section.alt{background:var(--surface)}
+.skip{position:fixed;left:var(--s-4);top:-80px;z-index:100;background:var(--primary);color:var(--on-primary);padding:var(--s-3) var(--s-4);border-radius:var(--r-pill);font-weight:700;text-decoration:none;transition:top .18s ease}
+.skip:focus{top:var(--s-3)}
+.sec-head{max-width:680px;margin-bottom:var(--s-9)}
+.sec-head h2{font-size:clamp(1.875rem,4vw,2.5rem);font-weight:800}
+.sec-head p{color:var(--muted);margin-top:var(--s-3);font-size:17px}
+.kicker{display:inline-flex;align-items:center;gap:var(--s-2);color:var(--primary);font-weight:800;font-size:13px;
+  letter-spacing:.08em;text-transform:uppercase;margin-bottom:var(--s-4)}
+.kicker::before{content:"";width:26px;height:2px;background:var(--primary);border-radius:var(--r-pill)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);min-height:52px;padding:0 var(--s-6);
+  border-radius:var(--r-pill);border:1px solid transparent;font-weight:700;font-size:16px;cursor:pointer;text-decoration:none;
+  transition:transform .18s ease,background-color .18s ease,border-color .18s ease,color .18s ease}
+.btn svg{width:20px;height:20px;flex:none}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:scale(.98)}
+.btn-wa{background:var(--wa);color:var(--on-wa)}
+.btn-wa:hover{background:var(--wa-hover)}
+.btn-primary{background:var(--primary);color:var(--on-primary)}
+.btn-primary:hover{background:var(--primary-hover)}
+.btn-ghost{background:var(--surface);color:var(--text);border-color:var(--border-strong)}
+.btn-ghost:hover{border-color:var(--primary);color:var(--primary)}
+
+/* Header */
+header{position:sticky;top:0;z-index:60;height:var(--header-h);background:color-mix(in srgb,var(--surface) 92%,transparent);
+  backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.header-in{height:var(--header-h);display:flex;align-items:center;gap:var(--s-6)}
+.logo{display:flex;align-items:center;gap:var(--s-3);text-decoration:none;min-height:48px;margin-right:auto}
+.logo-mark{width:42px;height:42px;border-radius:var(--r-sm);background:var(--primary);color:var(--on-primary);
+  display:grid;place-items:center;flex:none;transition:background-color .18s ease,color .18s ease}
+.logo-mark svg{width:23px;height:23px}
+.logo strong{font-family:var(--font-head);font-size:19px;line-height:1.05;display:block}
+.logo small{display:block;color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.02em;margin-top:var(--s-1)}
+nav.main{display:flex;align-items:center;gap:var(--s-1)}
+nav.main a{text-decoration:none;font-weight:600;font-size:15px;padding:var(--s-3) var(--s-3);border-radius:var(--r-pill);
+  transition:background-color .18s ease,color .18s ease}
+nav.main a:hover{background:var(--surface-2);color:var(--primary)}
+.header-actions{display:flex;align-items:center;gap:var(--s-2)}
+.icon-btn{width:46px;height:46px;border-radius:var(--r-pill);border:1px solid var(--border);background:var(--surface);
+  color:var(--text);display:grid;place-items:center;cursor:pointer;transition:transform .18s ease,border-color .18s ease,color .18s ease,background-color .18s ease}
+.icon-btn:hover{border-color:var(--primary);color:var(--primary);transform:translateY(-1px)}
+.icon-btn:active{transform:scale(.96)}
+.icon-btn svg{width:20px;height:20px}
+.header-cta{min-height:46px;padding:0 var(--s-5);font-size:15px}
+.burger{display:none}
+.mobile-nav{position:fixed;inset:var(--header-h) 0 auto 0;max-width:100vw;z-index:59;background:var(--surface);
+  border-bottom:1px solid var(--border);box-shadow:var(--shadow-sm);padding:var(--s-4) var(--s-5) var(--s-5);
+  opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .2s ease,transform .2s ease}
+.mobile-nav.open{opacity:1;transform:none;pointer-events:auto}
+.mobile-nav a{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 var(--s-2);
+  text-decoration:none;font-family:var(--font-head);font-weight:700;font-size:18px;border-bottom:1px solid var(--border)}
+.mobile-nav a:last-child{border-bottom:0}
+.mobile-nav a span{color:var(--primary)}
+
+/* Hero */
+.hero{padding:var(--s-11) 0 var(--s-12);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);
+  background-size:72px 72px;mask-image:linear-gradient(to bottom,black,transparent 78%)}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:var(--s-10);align-items:center}
+.hero-grid>*{min-width:0}
+.demo-pill{display:inline-flex;align-items:center;gap:var(--s-2);background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r-pill);padding:var(--s-2) var(--s-4);font-size:14px;font-weight:700;box-shadow:var(--shadow-sm)}
+.demo-pill .dot{width:10px;height:10px;border-radius:50%;background:var(--primary);flex:none}
+
+.hero h1{font-size:clamp(2.5rem,5.6vw,4rem);font-weight:800;margin-top:var(--s-6);max-width:13ch}
+.hero h1 em{font-style:normal;color:var(--primary)}
+.hero-lede{color:var(--muted);font-size:18px;line-height:1.65;margin-top:var(--s-5);max-width:34rem}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:var(--s-3);margin-top:var(--s-7)}
+.hero-points{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-6);margin:var(--s-7) 0 0;padding:0;list-style:none;color:var(--muted);font-size:15px;font-weight:600}
+.hero-points li{display:flex;align-items:center;gap:var(--s-2)}
+.hero-points svg{width:18px;height:18px;color:var(--primary);flex:none}
+.hero-media{position:relative}
+.hero-media>img{width:100%;height:560px;object-fit:cover;border-radius:var(--r-lg);box-shadow:var(--shadow)}
+.hero-card{position:absolute;left:var(--s-5);right:var(--s-5);bottom:var(--s-5);background:color-mix(in srgb,var(--surface) 94%,transparent);
+  backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:var(--r-md);padding:var(--s-4) var(--s-5);
+  display:flex;align-items:center;gap:var(--s-4);box-shadow:var(--shadow-sm)}
+.hero-card .shield{width:48px;height:48px;border-radius:var(--r-sm);background:var(--primary-soft);color:var(--primary);
+  display:grid;place-items:center;flex:none}
+.hero-card .shield svg{width:25px;height:25px}
+.hero-card strong{font-family:var(--font-head);display:block;line-height:1.25}
+.hero-card span{color:var(--muted);font-size:14px;line-height:1.45;display:block;margin-top:var(--s-1)}
+
+/* Social proof */
+.stats-sec{padding:0 0 var(--s-11)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r-md);overflow:hidden;box-shadow:var(--shadow-sm)}
+.stat{padding:var(--s-6) var(--s-6);border-left:1px solid var(--border)}
+.stat:first-child{border-left:0}
+.stat strong{font-family:var(--font-head);font-size:32px;line-height:1;display:block;color:var(--primary)}
+.stat span{color:var(--muted);font-size:14px;display:block;margin-top:var(--s-2);line-height:1.45}
+
+/* Layanan */
+.tabs{display:inline-flex;gap:var(--s-1);background:var(--surface-2);border:1px solid var(--border);padding:var(--s-1);border-radius:var(--r-pill);margin-bottom:var(--s-7);max-width:100%}
+.tab{min-height:46px;padding:0 var(--s-6);border:0;border-radius:var(--r-pill);background:transparent;color:var(--muted);
+  font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:var(--s-2);
+  transition:background-color .18s ease,color .18s ease,transform .18s ease}
+.tab svg{width:19px;height:19px}
+.tab:hover{color:var(--primary)}
+.tab[aria-selected="true"]{background:var(--primary);color:var(--on-primary)}
+.tab:active{transform:scale(.97)}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-5)}
+.service{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);padding:var(--s-7);
+  display:flex;flex-direction:column;box-shadow:var(--shadow-sm);animation:cardIn .24s ease both;animation-delay:calc(var(--i)*55ms)}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.service-icon{width:52px;height:52px;border-radius:var(--r-sm);background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;margin-bottom:var(--s-5)}
+.service-icon svg{width:27px;height:27px}
+.service h3{font-size:21px;font-weight:800}
+.service p{color:var(--muted);font-size:15px;margin-top:var(--s-2);flex:1}
+.ask-btn{display:inline-flex;align-items:center;justify-content:center;margin-top:var(--s-6);text-decoration:none;min-height:46px;padding:0 var(--s-4);border-radius:var(--r-pill);border:1px solid var(--primary);
+  background:transparent;color:var(--primary);font-weight:800;cursor:pointer;white-space:nowrap;
+  transition:background-color .18s ease,color .18s ease,transform .18s ease}
+.ask-btn:hover{background:var(--primary);color:var(--on-primary);transform:translateY(-1px)}
+.ask-btn:active{transform:scale(.97)}
+
+/* Cara kerja + keunggulan */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--s-4)}
+.step{background:var(--bg);border:1px solid var(--border);border-radius:var(--r-md);padding:var(--s-6)}
+.step-num{font-family:var(--font-head);font-size:14px;font-weight:800;color:var(--primary);
+  background:var(--primary-soft);width:42px;height:42px;border-radius:50%;display:grid;place-items:center;margin-bottom:var(--s-5)}
+.step h3{font-size:18px;font-weight:800}
+.step p{color:var(--muted);font-size:14px;margin-top:var(--s-2)}
+.benefits{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:var(--s-5)}
+.benefit{border:1px solid var(--border);border-radius:var(--r-md);padding:var(--s-7);background:var(--bg)}
+.benefit.main{background:var(--primary);color:var(--on-primary);border-color:transparent}
+.benefit svg{width:28px;height:28px;color:var(--primary);margin-bottom:var(--s-4)}
+.benefit.main svg{color:var(--on-primary)}
+.benefit h3{font-size:19px;font-weight:800}
+.benefit p{color:var(--muted);font-size:15px;margin-top:var(--s-2)}
+.benefit.main p{color:var(--on-primary);opacity:.92}
+
+/* Booking */
+.contact-grid{display:grid;grid-template-columns:.88fr 1.12fr;gap:var(--s-10);align-items:start}
+.contact-copy{position:sticky;top:calc(var(--header-h) + var(--s-7))}
+.contact-copy h2{font-size:clamp(1.875rem,4vw,2.5rem);font-weight:800}
+.contact-copy>p{color:var(--muted);margin-top:var(--s-3);font-size:17px}
+.contact-copy img{width:100%;height:300px;object-fit:cover;border-radius:var(--r-md);margin-top:var(--s-7)}
+.enquiry-form{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--s-7);box-shadow:var(--shadow-sm)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-4)}
+.field{min-width:0}
+.field.full{grid-column:1/-1}
+.field label{display:block;font-weight:700;font-size:15px;margin-bottom:var(--s-2);padding:0}
+.field input,.field select,.field textarea{width:100%;min-height:52px;padding:var(--s-3) var(--s-4);border:1px solid var(--border-strong);
+  border-radius:var(--r-sm);background:var(--surface);color:var(--text);transition:border-color .18s ease,box-shadow .18s ease}
+.field textarea{min-height:112px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--primary);
+  box-shadow:0 0 0 3px var(--primary-soft)}
+.field [aria-invalid="true"]{border-color:var(--danger)}
+.error{color:var(--danger);font-size:14px;font-weight:600;margin-top:var(--s-2);display:none}
+.error.show{display:block}
+.preview{grid-column:1/-1;min-width:0;background:var(--surface-2);border:1px dashed var(--border-strong);
+  border-radius:var(--r-sm);padding:var(--s-4) var(--s-4)}
+.preview strong{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:var(--s-2)}
+.preview pre{margin:0;white-space:pre-wrap;overflow-wrap:break-word;font:500 14px/1.6 var(--font-body);color:var(--text)}
+.form-submit{grid-column:1/-1;width:100%}
+.form-note{grid-column:1/-1;color:var(--muted);font-size:14px;text-align:center;margin-top:calc(-1*var(--s-1))}
+
+/* Testimoni */
+figure{margin:0}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-5)}
+.quote{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);padding:var(--s-7);
+  display:flex;flex-direction:column;box-shadow:var(--shadow-sm)}
+.stars{color:var(--primary);letter-spacing:2px;font-size:17px;line-height:1}
+.quote blockquote{margin:var(--s-4) 0 0;font-size:17px;line-height:1.65;flex:1}
+.quote figcaption{margin-top:var(--s-6);padding-top:var(--s-4);border-top:1px solid var(--border)}
+.quote figcaption strong{font-family:var(--font-head);display:block}
+.quote figcaption span{color:var(--muted);font-size:14px}
+
+/* FAQ */
+.faq-list{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-4);align-items:start}
+.faq{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden}
+.faq summary{min-height:58px;padding:var(--s-4) var(--s-5);cursor:pointer;font-family:var(--font-head);
+  font-weight:700;font-size:17px;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:var(--s-4)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";width:34px;height:34px;border-radius:50%;background:var(--primary-soft);
+  color:var(--primary);display:grid;place-items:center;font-size:22px;line-height:1;flex:none;
+  transition:transform .2s ease,background-color .2s ease,color .2s ease}
+.faq[open] summary::after{transform:rotate(45deg);background:var(--primary);color:var(--on-primary)}
+.faq p{color:var(--muted);font-size:15px;padding:0 var(--s-5) var(--s-5)}
+
+/* CTA + footer + lapisan demo */
+.cta-band{background:var(--primary);color:var(--on-primary);border-radius:var(--r-lg);padding:var(--s-10);display:flex;align-items:center;justify-content:space-between;gap:var(--s-8);box-shadow:var(--shadow)}
+.cta-band h2{font-size:clamp(1.75rem,4vw,2.625rem);font-weight:800;max-width:18ch}
+.cta-band p{opacity:.92;margin-top:var(--s-3);max-width:36rem}
+.cta-band .btn{flex:none;background:var(--surface);color:var(--text)}
+.cta-band .btn:hover{background:var(--surface-2)}
+footer{background:var(--surface);border-top:1px solid var(--border);padding:var(--s-11) 0 var(--s-8)}
+@media (min-width:961px){footer{padding-bottom:calc(var(--s-12) + var(--s-9))}}
+.footer-grid{display:grid;grid-template-columns:1.3fr .7fr .8fr;gap:var(--s-9)}
+.footer-brand p{color:var(--muted);font-size:15px;margin-top:var(--s-4);max-width:24rem}
+footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
+.footer-links{list-style:none;margin:0;padding:0;display:grid;gap:var(--s-1)}
+.footer-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none;font-size:15px;
+  transition:color .18s ease}
+.footer-links a:hover{color:var(--primary)}
+.footer-contact{color:var(--muted);font-size:15px;display:grid;gap:var(--s-2)}
+.demo-note{margin-top:var(--s-10);border:1.5px dashed var(--primary);background:var(--primary-soft);
+  border-radius:var(--r-md);padding:var(--s-7)}
+.demo-note p{font-size:16px;max-width:52rem}
+.demo-note strong{color:var(--primary)}
+.demo-note a.himitsu-link{color:inherit;text-underline-offset:3px}
+.demo-row{display:flex;align-items:center;gap:var(--s-6);flex-wrap:wrap;margin-top:var(--s-5)}
+.swatches{display:flex;align-items:center;gap:var(--s-2);flex-wrap:wrap;font-weight:700;font-size:15px}
+.swatch{width:42px;height:42px;border-radius:50%;border:3px solid var(--surface);cursor:pointer;padding:0;
+  box-shadow:0 0 0 1px var(--border-strong);transition:transform .18s ease,box-shadow .18s ease}
+.swatch:hover{transform:translateY(-2px)}
+.swatch[aria-pressed="true"]{box-shadow:0 0 0 2px var(--surface),0 0 0 5px var(--primary)}
+.footer-bottom{display:flex;justify-content:space-between;gap:var(--s-4);flex-wrap:wrap;
+  border-top:1px solid var(--border);margin-top:var(--s-8);padding-top:var(--s-6);color:var(--muted);font-size:14px}
+.demo-fab{position:fixed;right:var(--s-5);bottom:calc(var(--s-5) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  z-index:55;display:inline-flex;align-items:center;gap:var(--s-2);min-height:52px;padding:0 var(--s-5);border-radius:var(--r-pill);
+  background:#172033;color:#fff;text-decoration:none;font-weight:800;font-size:15px;box-shadow:var(--shadow);
+  opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .22s ease,transform .22s ease,background-color .18s ease}
+.demo-fab.show{opacity:1;transform:none;pointer-events:auto}
+.demo-fab:hover{transform:translateY(-2px);background:#24314d}
+.demo-fab svg{width:20px;height:20px;color:var(--fab-icon)}
+.sticky-bar{display:none}
+
+/* Reveal */
+.reveal.in{animation:rise .24s ease both;animation-delay:calc(var(--d,0)*55ms)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+@media (max-width:1100px){
+  nav.main a{padding-inline:var(--s-2)}
+  .header-cta{display:none}
+  .steps{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:960px){
+  section{padding:var(--s-11) 0}
+  nav.main{display:none}
+  .burger{display:grid}
+  .hero{padding:var(--s-10) 0 var(--s-11)}
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:var(--s-9)}
+  .hero h1{max-width:13ch}
+  .hero-media>img{height:460px}
+  .stats-sec{padding-bottom:var(--s-10)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(3){border-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--border)}
+  .service-grid,.project-grid,.testi-grid{grid-template-columns:repeat(2,1fr)}
+  .benefits{grid-template-columns:1fr 1fr}
+  .benefit.main{grid-column:1/-1}
+  .contact-grid{grid-template-columns:minmax(0,1fr)}
+  .contact-copy{position:static}
+  .faq-list{grid-template-columns:minmax(0,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .footer-brand{grid-column:1/-1}
+  .demo-fab{display:none}
+  .cta-band{flex-direction:column;align-items:flex-start;padding:var(--s-9)}
+}
+@media (max-width:640px){
+  section{padding:var(--s-10) 0}
+  .wrap{width:calc(100% - var(--s-8))}
+  .logo small{display:none}
+  .logo strong{font-size:18px}
+  .hero{padding:var(--s-8) 0 var(--s-10)}
+  .hero h1{font-size:clamp(2.25rem,11vw,3rem)}
+  .hero-lede{font-size:17px}
+  .hero-ctas{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-2)}
+  .hero-ctas .btn{padding-inline:var(--s-4);font-size:16px;white-space:nowrap;min-width:0;width:100%}
+  .hero-media>img{height:390px;border-radius:var(--r-lg)}
+  .hero-card{left:var(--s-4);right:var(--s-4);bottom:var(--s-4);padding:var(--s-4)}
+  .hero-card .shield{width:44px;height:44px}
+  .stat{padding:var(--s-5) var(--s-4)}
+  .stat strong{font-size:26px}
+  .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;border-radius:var(--r-md)}
+  .tab{padding:0 var(--s-1);font-size:14px;min-width:0;border-radius:calc(var(--r-md) - var(--s-1))}
+  .service-grid,.project-grid,.testi-grid,.benefits,.benefits-row2,.steps{grid-template-columns:minmax(0,1fr)}
+  .service,.step,.benefit,.quote,.enquiry-form{padding:var(--s-6)}
+  .form-grid{grid-template-columns:minmax(0,1fr)}
+  .cta-band{padding:var(--s-8) var(--s-6);border-radius:var(--r-lg)}
+  .cta-band .btn{width:100%}
+  .contact-actions .btn{flex:1 1 100%}
+  .footer-grid{grid-template-columns:minmax(0,1fr);gap:var(--s-7)}
+  .demo-note{padding:var(--s-6)}
+  .demo-row .btn{width:100%}
+  .sticky-bar{position:fixed;left:0;right:0;bottom:0;z-index:58;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-2);padding:var(--s-2) var(--s-4) calc(var(--s-2) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(14px);
+    border-top:1px solid var(--border)}
+  .sticky-bar .btn{min-height:52px;padding:0 var(--s-3);font-size:15px;white-space:nowrap;min-width:0}
+  body{padding-bottom:calc(var(--s-12) + var(--s-2) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+@media (max-width:380px){
+  .hero-ctas{grid-template-columns:minmax(0,1fr)}
+  .tab{font-size:14px;gap:var(--s-1)}
+  }
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+
+/* Tentang, proyek, tim, klien, kontak — komponen company profile */
+.stats-note{color:var(--muted);font-size:13px;margin-top:var(--s-3)}
+.about-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:var(--s-10);align-items:center}
+.about-grid>*{min-width:0}
+.about-media img{width:100%;height:480px;object-fit:cover;border-radius:var(--r-lg);box-shadow:var(--shadow)}
+.about-copy h2{font-size:clamp(1.875rem,4vw,2.5rem);font-weight:800}
+.about-copy>p{color:var(--muted);margin-top:var(--s-4);font-size:17px}
+.about-list{list-style:none;margin:var(--s-6) 0 0;padding:0;display:grid;gap:var(--s-3)}
+.about-list li{display:flex;gap:var(--s-3);align-items:flex-start;font-size:15px}
+.about-list svg{width:20px;height:20px;color:var(--primary);flex:none;margin-top:var(--s-1)}
+.about-list strong{font-family:var(--font-head)}
+.legal-chips{display:flex;flex-wrap:wrap;gap:var(--s-2);margin:var(--s-6) 0 0;padding:0;list-style:none}
+.legal-chips li{background:var(--primary-soft);color:var(--primary);border-radius:var(--r-pill);padding:var(--s-2) var(--s-4);font-weight:700;font-size:14px}
+.service ul{list-style:none;margin:var(--s-4) 0 0;padding:0;display:grid;gap:var(--s-2);color:var(--muted);font-size:14px;font-weight:600}
+.service ul li{display:flex;gap:var(--s-2);align-items:center}
+.service ul svg{width:16px;height:16px;color:var(--primary);flex:none}
+.benefits-row2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-5);margin-top:var(--s-5)}
+.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-5)}
+.project{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;
+  box-shadow:var(--shadow-sm);display:flex;flex-direction:column;animation:cardIn .24s ease both;animation-delay:calc(var(--i)*55ms)}
+.project-media{position:relative}
+.project-media img{width:100%;height:220px;object-fit:cover}
+.project-cat{position:absolute;left:var(--s-4);bottom:var(--s-4);background:rgba(8,15,30,.82);color:#fff;
+  border-radius:var(--r-pill);padding:var(--s-2) var(--s-3);font-size:13px;font-weight:700;backdrop-filter:blur(8px)}
+.project-body{padding:var(--s-6);display:flex;flex-direction:column;flex:1}
+.project-body h3{font-size:20px;font-weight:800}
+.project-body p{color:var(--muted);font-size:15px;margin-top:var(--s-2);flex:1}
+.project-meta{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-4);margin-top:var(--s-4);padding-top:var(--s-4);
+  border-top:1px solid var(--border);color:var(--muted);font-size:14px;font-weight:600}
+.project-meta span{display:inline-flex;align-items:center;gap:var(--s-2)}
+.project-meta svg{width:16px;height:16px;color:var(--primary)}
+.project-note{color:var(--muted);font-size:14px;margin-top:var(--s-5)}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-5)}
+.member{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;box-shadow:var(--shadow-sm)}
+.member img{width:100%;height:260px;object-fit:cover;object-position:top}
+.member-body{padding:var(--s-5) var(--s-6) var(--s-6)}
+.member-body h3{font-size:18px;font-weight:800}
+.member-body .role{color:var(--primary);font-weight:700;font-size:14px;display:block;margin-top:var(--s-1)}
+.member-body p{color:var(--muted);font-size:14px;margin-top:var(--s-2)}
+.clients{margin-top:var(--s-11)}
+.clients h3{font-size:20px;font-weight:800;text-align:center}
+.clients>p{color:var(--muted);font-size:14px;text-align:center;margin-top:var(--s-2)}
+.client-row{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-4);margin-top:var(--s-6)}
+.client-logo{border:1px solid var(--border);border-radius:var(--r-md);background:var(--bg);min-height:84px;
+  display:grid;place-items:center;padding:var(--s-4);text-align:center}
+.client-logo span{font-family:var(--font-head);font-weight:800;font-size:16px;letter-spacing:.04em;color:var(--muted)}
+.contact-rows{display:grid;gap:var(--s-4);margin-top:var(--s-7)}
+.contact-row{display:flex;gap:var(--s-3);align-items:flex-start}
+.contact-row svg{width:22px;height:22px;color:var(--primary);flex:none;margin-top:var(--s-1)}
+.contact-row strong{font-family:var(--font-head);display:block}
+.contact-row span{color:var(--muted);font-size:15px;display:block}
+.contact-actions{display:flex;flex-wrap:wrap;gap:var(--s-3);margin-top:var(--s-7)}
+@media (max-width:960px){
+  .about-grid{grid-template-columns:minmax(0,1fr);gap:var(--s-8)}
+  .about-media img{height:380px}
+  .team-grid{grid-template-columns:repeat(2,1fr)}
+  .client-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .about-media img{height:300px}
+  .team-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-4)}
+  .member img{height:200px}
+  .member-body{padding:var(--s-4)}
+}
+@media (max-width:380px){
+  .team-grid{grid-template-columns:minmax(0,1fr)}
+  .member img{height:280px}
+  .client-row{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#layanan">Lewati ke layanan</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35ZM12.04 2C6.56 2 2.1 6.45 2.1 11.93c0 1.75.46 3.47 1.33 4.98L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.47 0 9.93-4.45 9.93-9.93C21.98 6.45 17.52 2 12.04 2Z"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h3a1 1 0 0 1 1 1v11"/><path d="M2 21h20"/><path d="M8 7h2M8 11h2M8 15h2M12 7h0M12 11h0M12 15h0"/></g></symbol>
+  <symbol id="i-hardhat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17v-2a8 8 0 0 1 5-7.4V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2.6a8 8 0 0 1 5 7.4v2"/><path d="M2 20h20"/></g></symbol>
+  <symbol id="i-paint" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="14" height="6" rx="1"/><path d="M17 6h3v5h-8v3"/><rect x="10" y="14" width="4" height="7" rx="1"/></g></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></symbol>
+  <symbol id="i-steel" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21 12 3l9 18"/><path d="M7.5 12h9M5.5 16.5h13"/></g></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7Z"/></g></symbol>
+  <symbol id="i-ruler" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17 17 3l4 4L7 21l-4-4Z"/><path d="m8 16 1.5 1.5M11 13l1.5 1.5M14 10l1.5 1.5"/></g></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 5.8v5.4c0 4.5 2.9 7.7 7 9.3 4.1-1.6 7-4.8 7-9.3V5.8L12 3Z"/><path d="m9 11.8 2 2 4-4.3"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.5 5 5 10-11"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></g></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></g></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></g></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l5 5v15H6Z"/><path d="M14 2v5h5M9 13h6M9 17h6"/></g></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><path d="M16 5a3.5 3.5 0 0 1 0 6.6M18.5 15.4c1.6.7 2.7 2.2 3 4.6"/></g></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="m6 6 12 12M18 6 6 18"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap header-in">
+    <a class="logo" href="#beranda" aria-label="PT Shiro Karya — kembali ke atas">
+      <span class="logo-mark"><svg aria-hidden="true"><use href="#i-building"/></svg></span>
+      <span><strong>Shiro Karya</strong><small>PT · Konstruksi &amp; Teknik</small></span>
+    </a>
+    <nav class="main" aria-label="Navigasi utama">
+      <a href="#tentang">Tentang</a>
+      <a href="#layanan">Layanan</a>
+      <a href="#proyek">Proyek</a>
+      <a href="#tim">Tim</a>
+      <a href="#faq">FAQ</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Ganti ke mode gelap">
+        <svg aria-hidden="true"><use id="themeIcon" href="#i-moon"/></svg>
+      </button>
+      <a class="btn btn-wa header-cta" href="https://wa.me/6281234567890" target="_blank" rel="noopener"
+         data-wa="Halo PT Shiro Karya, saya mau konsultasi soal kebutuhan proyek perusahaan kami."><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+      <button class="icon-btn burger" id="burgerBtn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mobileNav">
+        <svg aria-hidden="true"><use id="burgerIcon" href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<nav class="mobile-nav" id="mobileNav" aria-label="Navigasi seluler" aria-hidden="true">
+  <a href="#tentang">Tentang <span>→</span></a>
+  <a href="#layanan">Layanan <span>→</span></a>
+  <a href="#proyek">Proyek <span>→</span></a>
+  <a href="#tim">Tim <span>→</span></a>
+  <a href="#faq">FAQ <span>→</span></a>
+  <a href="#kontak">Kontak <span>→</span></a>
+</nav>
+
+<main id="beranda">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="demo-pill"><span class="dot"></span>Demo template — perusahaan contoh</span>
+        <h1>Bangunan selesai <em>tepat waktu</em>, progresnya bisa kamu pantau.</h1>
+        <p class="hero-lede">PT Shiro Karya mengerjakan konstruksi, renovasi, dan instalasi teknik untuk gedung kantor, gudang, dan pabrik. RAB dibuka di awal, laporan foto dikirim tiap minggu, dan satu penanggung jawab lapangan mendampingi proyekmu sampai serah terima.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-wa" href="https://wa.me/6281234567890" target="_blank" rel="noopener"
+             data-wa="Halo PT Shiro Karya, saya mau konsultasi soal kebutuhan proyek perusahaan kami."><svg aria-hidden="true"><use href="#i-wa"/></svg>Konsultasi via WhatsApp</a>
+          <a class="btn btn-ghost" href="#proyek">Lihat proyek</a>
+        </div>
+        <ul class="hero-points">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>RAB transparan per item</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Laporan progres mingguan</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Garansi pemeliharaan 12 bulan</li>
+        </ul>
+      </div>
+      <div class="hero-media">
+        <img src="assets/hero.jpg" srcset="assets/hero-480.jpg 480w, assets/hero.jpg 1600w"
+             sizes="(max-width:960px) 100vw, 560px" width="1600" height="1200" fetchpriority="high"
+             alt="Tim engineer berhelm dan rompi keselamatan meninjau dokumen proyek bersama">
+        <div class="hero-card">
+          <span class="shield"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>
+          <span>
+            <strong>Satu tim inti, bukan borongan lepas</strong>
+            <span>Engineer, pengawas, dan teknisi yang sama dari survei sampai garansi berakhir.</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Statistik kepercayaan (contoh) -->
+  <div class="stats-sec">
+    <div class="wrap">
+      <div class="stats reveal">
+        <div class="stat"><strong>12 tahun</strong><span>beroperasi melayani klien korporat dan industri</span></div>
+        <div class="stat"><strong>86 proyek</strong><span>gedung, gudang, dan fasilitas produksi selesai</span></div>
+        <div class="stat"><strong>40+ klien</strong><span>perusahaan logistik, retail, dan manufaktur</span></div>
+        <div class="stat"><strong>98%</strong><span>proyek serah terima sesuai jadwal kontrak</span></div>
+      </div>
+      <p class="stats-note">Angka di atas contoh untuk demo. Di website aslimu, tampilkan angka perusahaanmu yang sebenarnya.</p>
+    </div>
+  </div>
+
+  <!-- Tentang -->
+  <section class="alt" id="tentang">
+    <div class="wrap about-grid">
+      <div class="about-media reveal">
+        <img src="assets/about.jpg" srcset="assets/about-480.jpg 480w, assets/about.jpg 1200w"
+             sizes="(max-width:960px) 100vw, 520px" width="1200" height="800" loading="lazy"
+             alt="Tim proyek membahas gambar kerja di atas meja rapat">
+      </div>
+      <div class="about-copy reveal">
+        <span class="kicker">Tentang perusahaan</span>
+        <h2>Kontraktor menengah yang rapi di kertas, rapi di lapangan.</h2>
+        <p>Shiro Karya berdiri sebagai perusahaan jasa konstruksi dan teknik untuk kebutuhan bisnis: bangun baru skala menengah, renovasi kantor dan gudang, sampai instalasi mekanikal-elektrikal. Kami sengaja membatasi jumlah proyek berjalan supaya setiap lokasi benar-benar diawasi, bukan sekadar dititipkan ke mandor.</p>
+        <p>Buat kamu, artinya sederhana: jadwal yang masuk akal sejak awal, biaya yang bisa ditelusuri per item, dan kabar progres tanpa harus kamu kejar.</p>
+        <ul class="about-list">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Wilayah kerja</strong> — Jabodetabek, Karawang, dan Cikarang; di luar itu dibicarakan per proyek.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Skala proyek</strong> — nilai pekerjaan mulai Rp250 juta sampai Rp25 miliar.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Cara bayar</strong> — termin mengikuti progres terverifikasi, bukan tanggal semata.</span></li>
+        </ul>
+        <ul class="legal-chips" aria-label="Legalitas contoh">
+          <li>NIB aktif (contoh)</li>
+          <li>NPWP perusahaan (contoh)</li>
+          <li>SBU konstruksi (contoh)</li>
+          <li>PKP (contoh)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Layanan -->
+  <section id="layanan">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Bidang layanan</span>
+        <h2>Enam bidang yang kami kerjakan sendiri.</h2>
+        <p>Setiap bidang ditangani tim inti kami. Kalau kebutuhanmu di luar daftar ini, tanya saja — kami jawab jujur bisa atau tidak, bukan asal sanggup.</p>
+      </div>
+      <div class="service-grid" id="serviceGrid"></div>
+    </div>
+  </section>
+
+  <!-- Keunggulan -->
+  <section class="alt" id="keunggulan">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Kenapa klien kembali untuk proyek berikutnya</h2>
+        <p>Bukan karena slogan. Karena hal-hal membosankan ini kami kerjakan konsisten.</p>
+      </div>
+      <div class="benefits">
+        <article class="benefit main reveal">
+          <svg aria-hidden="true"><use href="#i-doc"/></svg>
+          <h3>RAB terbuka, tidak ada biaya siluman</h3>
+          <p>Setiap item pekerjaan, volume, dan harga satuan tertulis sebelum kontrak. Pekerjaan tambah hanya jalan setelah kamu setujui tertulis — tidak ada tagihan kejutan di akhir proyek.</p>
+        </article>
+        <article class="benefit reveal">
+          <svg aria-hidden="true"><use href="#i-clock"/></svg>
+          <h3>Laporan tiap Jumat</h3>
+          <p>Foto progres, persentase penyelesaian, dan kendala lapangan dikirim ke grup WhatsApp proyek setiap minggu.</p>
+        </article>
+        <article class="benefit reveal">
+          <svg aria-hidden="true"><use href="#i-users"/></svg>
+          <h3>Tim inti tetap</h3>
+          <p>Engineer dan pengawas karyawan sendiri, bukan borongan yang berganti orang di tengah jalan.</p>
+        </article>
+      </div>
+      <div class="benefits-row2">
+        <article class="benefit reveal">
+          <svg aria-hidden="true"><use href="#i-hardhat"/></svg>
+          <h3>Keselamatan kerja bukan formalitas</h3>
+          <p>APD lengkap, toolbox meeting harian, dan area kerja dibatasi rapi — penting terutama saat renovasi di gedung yang tetap beroperasi.</p>
+        </article>
+        <article class="benefit reveal">
+          <svg aria-hidden="true"><use href="#i-shield"/></svg>
+          <h3>Garansi pemeliharaan 12 bulan</h3>
+          <p>Keretakan, kebocoran, atau instalasi bermasalah dalam masa garansi kami perbaiki tanpa biaya, dengan jadwal kunjungan yang jelas.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proyek -->
+  <section id="proyek">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Portofolio proyek</span>
+        <h2>Pekerjaan yang sudah serah terima.</h2>
+        <p>Contoh portofolio untuk demo — nama proyek, lokasi, dan durasi di bawah ini fiktif. Di versi asli, bagian ini diisi proyek perusahaanmu.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Kategori proyek">
+        <button class="tab" role="tab" id="tab-semua" data-cat="semua" aria-selected="true" aria-controls="projectGrid">Semua</button>
+        <button class="tab" role="tab" id="tab-konstruksi" data-cat="konstruksi" aria-selected="false" aria-controls="projectGrid" tabindex="-1">Konstruksi</button>
+        <button class="tab" role="tab" id="tab-interior" data-cat="interior" aria-selected="false" aria-controls="projectGrid" tabindex="-1">Interior</button>
+        <button class="tab" role="tab" id="tab-mep" data-cat="mep" aria-selected="false" aria-controls="projectGrid" tabindex="-1">MEP</button>
+      </div>
+      <div class="project-grid" id="projectGrid" role="tabpanel" aria-labelledby="tab-semua"></div>
+      <p class="project-note">Foto contoh pada demo ini memakai gambar bebas lisensi dari Pexels. Pada website aslimu, bagian ini diisi foto proyek sendiri.</p>
+    </div>
+  </section>
+
+  <!-- Proses kerja -->
+  <section class="alt" id="proses">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Dari survei sampai serah terima, lima tahap</h2>
+        <p>Kamu tahu sedang berada di tahap mana, dan apa yang terjadi berikutnya.</p>
+      </div>
+      <div class="steps">
+        <article class="step reveal"><span class="step-num">1</span><h3>Survei &amp; konsultasi</h3><p>Kami datang melihat lokasi, mendengar kebutuhanmu, dan mengukur kondisi eksisting. Gratis untuk wilayah kerja kami.</p></article>
+        <article class="step reveal"><span class="step-num">2</span><h3>RAB &amp; jadwal</h3><p>Kamu menerima rincian biaya per item dan jadwal mingguan. Di tahap ini kamu bebas membandingkan dengan penawaran lain.</p></article>
+        <article class="step reveal"><span class="step-num">3</span><h3>Kontrak &amp; mobilisasi</h3><p>Lingkup, termin pembayaran, dan denda keterlambatan tertulis. Material dan tim masuk lokasi sesuai jadwal.</p></article>
+        <article class="step reveal"><span class="step-num">4</span><h3>Pelaksanaan</h3><p>Pekerjaan berjalan dengan pengawas di lokasi dan laporan foto tiap Jumat. Perubahan lingkup selalu lewat persetujuan tertulis.</p></article>
+        <article class="step reveal"><span class="step-num">5</span><h3>Serah terima &amp; garansi</h3><p>Pemeriksaan bersama, daftar perbaikan kecil diselesaikan, lalu masa garansi pemeliharaan 12 bulan dimulai.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tim + logo klien -->
+  <section id="tim">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Tim kami</span>
+        <h2>Orang-orang yang akan kamu temui.</h2>
+        <p>Nama dan foto di bawah contoh untuk demo. Di versi asli, tampilkan tim perusahaanmu yang sebenarnya.</p>
+      </div>
+      <div class="team-grid">
+        <article class="member reveal">
+          <img src="assets/team-1.jpg" srcset="assets/team-1-400.jpg 400w, assets/team-1.jpg 800w" sizes="(max-width:640px) 50vw, 270px" width="800" height="1200" loading="lazy" alt="Foto contoh direktur utama">
+          <div class="member-body"><h3>Andra Wijaya</h3><span class="role">Direktur Utama</span><p>18 tahun di konstruksi komersial; menandatangani sendiri setiap kontrak dan ikut rapat progres proyek besar.</p></div>
+        </article>
+        <article class="member reveal">
+          <img src="assets/team-2.jpg" srcset="assets/team-2-400.jpg 400w, assets/team-2.jpg 800w" sizes="(max-width:640px) 50vw, 270px" width="800" height="533" loading="lazy" alt="Foto contoh manajer proyek">
+          <div class="member-body"><h3>Sari Maheswari</h3><span class="role">Manajer Proyek</span><p>Mengatur jadwal dan laporan mingguan. Orang yang mengabarimu sebelum kamu sempat bertanya.</p></div>
+        </article>
+        <article class="member reveal">
+          <img src="assets/team-3.jpg" srcset="assets/team-3-400.jpg 400w, assets/team-3.jpg 800w" sizes="(max-width:640px) 50vw, 270px" width="800" height="1200" loading="lazy" alt="Foto contoh kepala engineer">
+          <div class="member-body"><h3>Rizky Pratama</h3><span class="role">Kepala Engineer</span><p>Struktur dan MEP. Memeriksa gambar kerja dan perhitungan sebelum satu pun material dipesan.</p></div>
+        </article>
+        <article class="member reveal">
+          <img src="assets/team-4.jpg" srcset="assets/team-4-400.jpg 400w, assets/team-4.jpg 800w" sizes="(max-width:640px) 50vw, 270px" width="800" height="1200" loading="lazy" alt="Foto contoh kepala keuangan dan administrasi proyek">
+          <div class="member-body"><h3>Dewi Anggraini</h3><span class="role">Keuangan &amp; Administrasi</span><p>Termin, invoice, dan dokumen tender rapi dari awal — bagian yang sering disepelekan kontraktor lain.</p></div>
+        </article>
+      </div>
+      <div class="clients reveal">
+        <h3>Dipercaya perusahaan di berbagai industri</h3>
+        <p>Nama klien di bawah contoh untuk demo, bukan klien sungguhan.</p>
+        <div class="client-row">
+          <div class="client-logo"><span>ARUNIKA LOGISTIK</span></div>
+          <div class="client-logo"><span>Bumi Retail Group</span></div>
+          <div class="client-logo"><span>NUSAPACK INDUSTRI</span></div>
+          <div class="client-logo"><span>Hotel Candra Kirana</span></div>
+          <div class="client-logo"><span>SEKOLAH TUNAS BANGSA</span></div>
+          <div class="client-logo"><span>Prima Food</span></div>
+          <div class="client-logo"><span>TRANSWIRA CARGO</span></div>
+          <div class="client-logo"><span>Klinik Sehat Bersama</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimoni -->
+  <section class="alt" id="testimoni">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Kata klien setelah serah terima</h2>
+        <p>Nama dan cerita di bawah contoh untuk demo. Di versi asli, tampilkan testimoni klienmu yang sebenarnya.</p>
+      </div>
+      <div class="testi-grid">
+        <figure class="quote reveal">
+          <span class="stars" aria-label="Bintang 5 dari 5">★★★★★</span>
+          <blockquote>“Gudang kami selesai dua minggu lebih awal dari jadwal, dan RAB-nya tidak berubah sampai akhir. Laporan foto tiap Jumat membuat direksi tenang tanpa harus turun ke lokasi.”</blockquote>
+          <figcaption><strong>Bambang Sutrisno</strong><span>Manajer Operasional, perusahaan logistik (contoh)</span></figcaption>
+        </figure>
+        <figure class="quote reveal">
+          <span class="stars" aria-label="Bintang 5 dari 5">★★★★★</span>
+          <blockquote>“Renovasi kantor berjalan sementara kami tetap bekerja di lantai yang sama. Area kerja dibatasi rapi, berisiknya diatur di luar jam rapat penting.”</blockquote>
+          <figcaption><strong>Larasati Putri</strong><span>HR &amp; GA Manager, perusahaan retail (contoh)</span></figcaption>
+        </figure>
+        <figure class="quote reveal">
+          <span class="stars" aria-label="Bintang 5 dari 5">★★★★★</span>
+          <blockquote>“Upgrade panel listrik pabrik dikerjakan saat libur panjang sesuai janji. Senin pagi produksi jalan normal, tidak ada drama mati listrik.”</blockquote>
+          <figcaption><strong>Hendra Gunawan</strong><span>Kepala Teknik, pabrik kemasan (contoh)</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Pertanyaan yang sering diajukan</h2>
+        <p>Belum terjawab di sini? Tanya langsung lewat WhatsApp, dibalas di jam kerja.</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq reveal"><summary>Berapa nilai proyek minimum yang diterima?</summary><p>Umumnya mulai Rp250 juta untuk pekerjaan konstruksi dan renovasi. Untuk perawatan gedung dan pekerjaan MEP, kami menerima kontrak tahunan dengan nilai lebih kecil. Di bawah itu, kami biasanya merekomendasikan rekanan yang lebih cocok daripada memaksakan diri.</p></details>
+        <details class="faq reveal"><summary>Apakah survei dan RAB berbayar?</summary><p>Survei dan penyusunan RAB awal gratis untuk wilayah Jabodetabek, Karawang, dan Cikarang. Kamu menerima rincian per item dan bebas membandingkannya. Biaya hanya muncul bila kamu meminta gambar desain detail sebelum kontrak.</p></details>
+        <details class="faq reveal"><summary>Bagaimana sistem pembayarannya?</summary><p>Termin mengikuti progres yang terverifikasi bersama: uang muka mobilisasi, lalu pembayaran per capaian pekerjaan, dan pelunasan setelah serah terima. Persentase tiap termin tertulis di kontrak sebelum pekerjaan dimulai.</p></details>
+        <details class="faq reveal"><summary>Bisa renovasi saat gedung tetap beroperasi?</summary><p>Bisa, dan itu pekerjaan rutin kami. Area kerja dibatasi, pekerjaan berisik dijadwalkan di luar jam sibuk, dan jalur evakuasi tetap terbuka. Rencana pengaturannya kami sampaikan sebelum mulai.</p></details>
+        <details class="faq reveal"><summary>Apa saja yang termasuk garansi 12 bulan?</summary><p>Keretakan struktur ringan, kebocoran atap dan kamar mandi, serta gangguan instalasi listrik dan plumbing hasil pekerjaan kami. Kerusakan karena pemakaian di luar peruntukan atau modifikasi pihak lain tidak termasuk — batasnya tertulis jelas di kontrak.</p></details>
+        <details class="faq reveal"><summary>Apakah bisa ikut tender perusahaan kami?</summary><p>Bisa. Dokumen legalitas, portofolio, dan referensi proyek kami siapkan dalam format yang diminta panitia tender. Kirim undangannya lewat email atau WhatsApp, kami balas dengan kelengkapan administrasinya.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kontak + form enquiry -->
+  <section class="alt" id="kontak">
+    <div class="wrap contact-grid">
+      <div class="contact-copy reveal">
+        <span class="kicker">Kontak</span>
+        <h2>Ceritakan kebutuhan proyekmu.</h2>
+        <p>Isi form di samping, pesannya tersusun rapi dan terkirim ke WhatsApp kami. Atau hubungi langsung lewat tombol di bawah — alamat dan nomor di sini contoh untuk demo.</p>
+        <div class="contact-rows">
+          <div class="contact-row">
+            <svg aria-hidden="true"><use href="#i-pin"/></svg>
+            <span><strong>Kantor (contoh alamat demo)</strong><span>Jl. Kenanga Raya No. 8, Jakarta Selatan</span></span>
+          </div>
+          <div class="contact-row">
+            <svg aria-hidden="true"><use href="#i-clock"/></svg>
+            <span><strong>Jam kerja</strong><span>Senin–Jumat 08.00–17.00 · Sabtu 08.00–13.00 WIB</span></span>
+          </div>
+          <div class="contact-row">
+            <svg aria-hidden="true"><use href="#i-mail"/></svg>
+            <span><strong>Email</strong><span>halo@shirokarya.example</span></span>
+          </div>
+        </div>
+        <div class="contact-actions">
+          <a class="btn btn-wa" href="https://wa.me/6281234567890" target="_blank" rel="noopener"
+             data-wa="Halo PT Shiro Karya, saya mau konsultasi soal kebutuhan proyek perusahaan kami."><svg aria-hidden="true"><use href="#i-wa"/></svg>Chat WhatsApp</a>
+          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Jl.+Kenanga+Raya+Jakarta+Selatan" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Buka di Google Maps</a>
+        </div>
+      </div>
+      <form class="enquiry-form reveal" id="enquiryForm" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="custName">Nama kamu</label>
+            <input id="custName" name="name" type="text" autocomplete="name" placeholder="cth. Nadia">
+            <p class="error" id="errName">Isi nama kamu dulu ya.</p>
+          </div>
+          <div class="field">
+            <label for="company">Perusahaan</label>
+            <input id="company" name="company" type="text" autocomplete="organization" placeholder="cth. PT Arunika Logistik">
+            <p class="error" id="errCompany">Isi nama perusahaanmu dulu ya.</p>
+          </div>
+          <div class="field">
+            <label for="serviceSelect">Kebutuhan</label>
+            <select id="serviceSelect" name="service"></select>
+          </div>
+          <div class="field">
+            <label for="budgetSelect">Estimasi anggaran</label>
+            <select id="budgetSelect" name="budget">
+              <option>Belum tahu, minta arahan</option>
+              <option>Rp250 juta – Rp1 miliar</option>
+              <option>Rp1 – 5 miliar</option>
+              <option>Rp5 – 25 miliar</option>
+              <option>Di atas Rp25 miliar</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="location">Lokasi proyek</label>
+            <input id="location" name="location" type="text" placeholder="cth. Kawasan industri Cikarang">
+            <p class="error" id="errLocation">Isi lokasi proyeknya dulu ya.</p>
+          </div>
+          <div class="field full">
+            <label for="message">Ceritakan kebutuhanmu</label>
+            <textarea id="message" name="message" placeholder="cth. Renovasi gudang 1.200 m², ganti atap dan tambah loading dock. Target selesai sebelum peak season."></textarea>
+            <p class="error" id="errMessage">Ceritakan sedikit kebutuhanmu dulu ya.</p>
+          </div>
+          <div class="preview" aria-live="polite">
+            <strong>Pratinjau pesan WhatsApp</strong>
+            <pre id="messagePreview"></pre>
+          </div>
+          <button class="btn btn-wa form-submit" type="submit"><svg aria-hidden="true"><use href="#i-wa"/></svg>Kirim enquiry via WhatsApp</button>
+          <p class="form-note">Tombol ini membuka WhatsApp dengan pesan yang sudah tersusun. Kamu masih bisa mengubahnya sebelum terkirim.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- CTA penutup -->
+  <section>
+    <div class="wrap">
+      <div class="cta-band reveal">
+        <div>
+          <h2>Punya rencana bangun atau renovasi tahun ini?</h2>
+          <p>Mulai dari survei dan RAB gratis. Kamu dapat angka yang jelas dulu, keputusan belakangan.</p>
+        </div>
+        <a class="btn" href="#kontak">Kirim enquiry</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="#beranda" aria-label="PT Shiro Karya — kembali ke atas">
+          <span class="logo-mark"><svg aria-hidden="true"><use href="#i-building"/></svg></span>
+          <span><strong>Shiro Karya</strong><small>PT · Konstruksi &amp; Teknik</small></span>
+        </a>
+        <p>Contoh website company profile untuk perusahaan konstruksi dan teknik. Nama perusahaan, angka, proyek, tim, klien, dan testimoni di halaman ini fiktif untuk keperluan demo.</p>
+      </div>
+      <div>
+        <h3>Jelajahi</h3>
+        <ul class="footer-links">
+          <li><a href="#tentang">Tentang perusahaan</a></li>
+          <li><a href="#layanan">Bidang layanan</a></li>
+          <li><a href="#proyek">Portofolio proyek</a></li>
+          <li><a href="#tim">Tim kami</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Kontak contoh</h3>
+        <div class="footer-contact">
+          <span>Jl. Kenanga Raya No. 8, Jakarta Selatan</span>
+          <span>Senin–Jumat 08.00–17.00 WIB</span>
+          <span>halo@shirokarya.example</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo-note">
+      <p><strong>Ini demo template oleh <a class="himitsu-link" href="https://himitsu-portfolio.pages.dev/" target="_blank" rel="noopener">Himitsu</a>.</strong>
+      Perusahaan di atas fiktif — yang dijual adalah websitenya. Versi untuk perusahaanmu akan diisi nama, layanan, proyek, dan nomor WhatsApp aslimu, lalu dipasang sampai siap dibagikan ke calon klien dan panitia tender.</p>
+      <div class="demo-row">
+        <a class="btn btn-wa" href="https://wa.me/6285123395842" target="_blank" rel="noopener"
+           data-himitsu="Halo Himitsu, saya lihat demo template company profile (PT Shiro Karya) dan mau website seperti itu untuk perusahaan saya. Boleh info harga dan prosesnya?"><svg aria-hidden="true"><use href="#i-wa"/></svg>Mau website seperti ini? Chat Himitsu</a>
+        <div class="swatches" role="group" aria-label="Coba warna brand">
+          <span>Coba warna brand:</span>
+          <button class="swatch" type="button" data-brand="" style="background:#0f4c5c" aria-label="Biru tua" aria-pressed="true"></button>
+          <button class="swatch" type="button" data-brand="biru" style="background:#1d4ed8" aria-label="Biru" aria-pressed="false"></button>
+          <button class="swatch" type="button" data-brand="teal" style="background:#0f766e" aria-label="Teal" aria-pressed="false"></button>
+          <button class="swatch" type="button" data-brand="oranye" style="background:#c2410c" aria-label="Oranye" aria-pressed="false"></button>
+          <button class="swatch" type="button" data-brand="ungu" style="background:#6d28d9" aria-label="Ungu" aria-pressed="false"></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> PT Shiro Karya — perusahaan fiktif untuk demo template.</span>
+      <span>Foto contoh dari Pexels · Dibuat oleh <a href="https://himitsu-portfolio.pages.dev/" target="_blank" rel="noopener">Himitsu</a></span>
+    </div>
+  </div>
+</footer>
+
+<a class="demo-fab" id="demoFab" href="https://wa.me/6285123395842" target="_blank" rel="noopener"
+   data-himitsu="Halo Himitsu, saya lihat demo template company profile (PT Shiro Karya) dan mau website seperti itu untuk perusahaan saya. Boleh info harga dan prosesnya?"><svg aria-hidden="true"><use href="#i-wa"/></svg>Mau website seperti ini?</a>
+
+<div class="sticky-bar">
+  <a class="btn btn-wa" href="https://wa.me/6281234567890" target="_blank" rel="noopener"
+     data-wa="Halo PT Shiro Karya, saya mau konsultasi soal kebutuhan proyek perusahaan kami."><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+  <a class="btn btn-primary" href="#kontak">Kirim enquiry</a>
+</div>
+<script>
+(function(){
+  "use strict";
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  /* ============ CONFIG — ganti data klien cukup di sini ============ */
+  var CONFIG = {
+    businessName: "PT Shiro Karya",
+    waNumber: "6281234567890",        /* nomor WhatsApp perusahaan (contoh demo) */
+    himitsuWa: "6285123395842",       /* nomor bisnis Himitsu untuk CTA demo */
+    services: [
+      {id:"konstruksi",icon:"i-building",name:"Konstruksi gedung komersial",
+       desc:"Bangun baru kantor, gudang, dan fasilitas produksi skala menengah, dari fondasi sampai finishing dan serah terima kunci.",
+       points:["Struktur beton & baja","Serah terima bertahap"]},
+      {id:"renovasi",icon:"i-paint",name:"Renovasi & interior kantor",
+       desc:"Peremajaan ruang kerja, lobi, dan area publik — termasuk pengerjaan saat gedung tetap beroperasi, dengan area kerja terbatas rapi.",
+       points:["Fit-out ruang kerja","Pekerjaan malam bila perlu"]},
+      {id:"mep",icon:"i-bolt",name:"Mekanikal & elektrikal (MEP)",
+       desc:"Instalasi listrik, panel distribusi, plumbing, dan tata udara untuk gedung dan pabrik, lengkap dengan pengujian dan dokumen as-built.",
+       points:["Panel & distribusi daya","Plumbing & HVAC"]},
+      {id:"baja",icon:"i-steel",name:"Struktur baja & atap",
+       desc:"Rangka baja untuk gudang dan kanopi skala besar, penggantian atap, serta perbaikan kebocoran dengan garansi tertulis.",
+       points:["Gudang bentang lebar","Ganti atap tanpa bongkar total"]},
+      {id:"perawatan",icon:"i-wrench",name:"Perawatan gedung",
+       desc:"Kontrak pemeliharaan berkala: inspeksi, perbaikan kecil, dan respons darurat untuk kebocoran atau gangguan instalasi.",
+       points:["Inspeksi terjadwal","Respons darurat 1×24 jam"]},
+      {id:"konsultasi",icon:"i-ruler",name:"Konsultasi & penyusunan RAB",
+       desc:"Perhitungan kebutuhan dan estimasi biaya sebelum kamu memutuskan membangun — berguna untuk pengajuan anggaran dan perbandingan penawaran.",
+       points:["Estimasi per item","Jadwal pelaksanaan awal"]}
+    ],
+    projects: [
+      {cat:"konstruksi",catLabel:"Konstruksi",img:"proj-gudang",name:"Gudang logistik 4.800 m²",
+       desc:"Bangun baru gudang distribusi dengan rangka baja bentang lebar, loading dock, dan kantor operasional dua lantai.",
+       location:"Cikarang (contoh)",year:"2025",duration:"7 bulan"},
+      {cat:"interior",catLabel:"Interior",img:"proj-kantor",name:"Fit-out kantor pusat 3 lantai",
+       desc:"Renovasi ruang kerja terbuka, ruang rapat kaca, dan area pantry untuk 180 karyawan, dikerjakan bertahap per lantai.",
+       location:"Jakarta Selatan (contoh)",year:"2025",duration:"4 bulan"},
+      {cat:"mep",catLabel:"MEP",img:"proj-pabrik",name:"Instalasi utilitas area produksi",
+       desc:"Penataan ulang jalur listrik dan udara tekan di area produksi pabrik kemasan tanpa menghentikan lini yang berjalan.",
+       location:"Karawang (contoh)",year:"2024",duration:"3 bulan"},
+      {cat:"konstruksi",catLabel:"Konstruksi",img:"proj-gedung",name:"Gedung perkantoran 6 lantai",
+       desc:"Struktur, fasad kaca, dan finishing gedung perkantoran sewa, termasuk basement parkir dan genset cadangan.",
+       location:"Tangerang (contoh)",year:"2024",duration:"14 bulan"},
+      {cat:"mep",catLabel:"MEP",img:"proj-panel",name:"Upgrade panel listrik pabrik",
+       desc:"Penggantian panel distribusi utama dan penyeimbangan beban, dikerjakan saat libur panjang agar produksi tidak terganggu.",
+       location:"Bekasi (contoh)",year:"2025",duration:"5 hari"},
+      {cat:"interior",catLabel:"Interior",img:"proj-renovasi",name:"Renovasi ruang kerja & lobi",
+       desc:"Pengecatan ulang, penggantian plafon dan pencahayaan, serta penataan lobi penerimaan tamu di gedung yang tetap beroperasi.",
+       location:"Jakarta Timur (contoh)",year:"2023",duration:"6 minggu"}
+    ]
+  };
+
+  var waLink = function(number, text){
+    return "https://wa.me/" + number + "?text=" + encodeURIComponent(text);
+  };
+
+  /* Tautan WhatsApp perusahaan dan CTA Himitsu */
+  document.querySelectorAll("[data-wa]").forEach(function(a){
+    a.href = waLink(CONFIG.waNumber, a.getAttribute("data-wa"));
+  });
+  document.querySelectorAll("[data-himitsu]").forEach(function(a){
+    a.href = waLink(CONFIG.himitsuWa, a.getAttribute("data-himitsu"));
+  });
+
+  /* Layanan */
+  var serviceGrid = document.getElementById("serviceGrid");
+  serviceGrid.innerHTML = CONFIG.services.map(function(s){
+    var msg = "Halo " + CONFIG.businessName + ", saya mau tanya layanan " + s.name + " untuk perusahaan kami.";
+    return '<article class="service reveal">'
+      + '<span class="service-icon"><svg aria-hidden="true"><use href="#'+s.icon+'"/></svg></span>'
+      + '<h3>'+s.name+'</h3><p>'+s.desc+'</p>'
+      + '<ul>' + s.points.map(function(p){
+          return '<li><svg aria-hidden="true"><use href="#i-check"/></svg>'+p+'</li>';
+        }).join("") + '</ul>'
+      + '<a class="ask-btn" href="'+waLink(CONFIG.waNumber,msg)+'" target="_blank" rel="noopener">Tanya layanan ini</a>'
+      + '</article>';
+  }).join("");
+
+  /* Proyek + tab kategori */
+  var grid = document.getElementById("projectGrid");
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  function renderProjects(cat){
+    var list = CONFIG.projects.filter(function(p){ return cat === "semua" || p.cat === cat; });
+    grid.innerHTML = list.map(function(p,i){
+      return '<article class="project" style="--i:'+i+'">'
+        + '<div class="project-media"><img src="assets/'+p.img+'.jpg" srcset="assets/'+p.img+'-480.jpg 480w, assets/'+p.img+'.jpg 1200w"'
+        + ' sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" width="1200" height="800" loading="lazy"'
+        + ' alt="Foto contoh proyek '+p.name+'">'
+        + '<span class="project-cat">'+p.catLabel+'</span></div>'
+        + '<div class="project-body"><h3>'+p.name+'</h3><p>'+p.desc+'</p>'
+        + '<div class="project-meta">'
+        + '<span><svg aria-hidden="true"><use href="#i-pin"/></svg>'+p.location+'</span>'
+        + '<span><svg aria-hidden="true"><use href="#i-clock"/></svg>'+p.year+' · '+p.duration+'</span>'
+        + '</div></div></article>';
+    }).join("");
+  }
+  function selectTab(tab, focus){
+    tabs.forEach(function(t){
+      var active = t === tab;
+      t.setAttribute("aria-selected", active ? "true" : "false");
+      t.tabIndex = active ? 0 : -1;
+    });
+    grid.setAttribute("aria-labelledby", tab.id);
+    renderProjects(tab.getAttribute("data-cat"));
+    if(focus) tab.focus();
+  }
+  tabs.forEach(function(tab, idx){
+    tab.addEventListener("click", function(){ selectTab(tab, false); });
+    tab.addEventListener("keydown", function(e){
+      var next = null;
+      if(e.key === "ArrowRight") next = tabs[(idx + 1) % tabs.length];
+      if(e.key === "ArrowLeft") next = tabs[(idx - 1 + tabs.length) % tabs.length];
+      if(e.key === "Home") next = tabs[0];
+      if(e.key === "End") next = tabs[tabs.length - 1];
+      if(next){ e.preventDefault(); selectTab(next, true); }
+    });
+  });
+  renderProjects("semua");
+
+  /* Pilihan kebutuhan pada form enquiry */
+  var serviceSelect = document.getElementById("serviceSelect");
+  CONFIG.services.forEach(function(s){
+    var opt = document.createElement("option");
+    opt.value = s.name;
+    opt.textContent = s.name;
+    serviceSelect.appendChild(opt);
+  });
+  var otherOpt = document.createElement("option");
+  otherOpt.value = "Lainnya / belum tahu";
+  otherOpt.textContent = "Lainnya / belum tahu";
+  serviceSelect.appendChild(otherOpt);
+
+  /* Form enquiry -> pesan WhatsApp terformat */
+  var form = document.getElementById("enquiryForm");
+  var fields = {
+    name: document.getElementById("custName"),
+    company: document.getElementById("company"),
+    location: document.getElementById("location"),
+    message: document.getElementById("message")
+  };
+  var errors = {
+    name: document.getElementById("errName"),
+    company: document.getElementById("errCompany"),
+    location: document.getElementById("errLocation"),
+    message: document.getElementById("errMessage")
+  };
+  var budgetSelect = document.getElementById("budgetSelect");
+  var preview = document.getElementById("messagePreview");
+  function enquiryMessage(){
+    return [
+      "Halo " + CONFIG.businessName + ", saya mau mengajukan enquiry proyek.",
+      "",
+      "Nama: " + (fields.name.value.trim() || "…"),
+      "Perusahaan: " + (fields.company.value.trim() || "…"),
+      "Kebutuhan: " + serviceSelect.value,
+      "Lokasi proyek: " + (fields.location.value.trim() || "…"),
+      "Estimasi anggaran: " + budgetSelect.value,
+      "Detail: " + (fields.message.value.trim() || "…"),
+      "",
+      "Mohon info jadwal survei dan langkah berikutnya. Terima kasih."
+    ].join("\n");
+  }
+  function updatePreview(){ preview.textContent = enquiryMessage(); }
+  function validateField(key){
+    var ok = fields[key].value.trim().length > 0;
+    fields[key].setAttribute("aria-invalid", ok ? "false" : "true");
+    errors[key].classList.toggle("show", !ok);
+    return ok;
+  }
+  Object.keys(fields).forEach(function(key){
+    fields[key].addEventListener("input", function(){
+      if(errors[key].classList.contains("show")) validateField(key);
+      updatePreview();
+    });
+    fields[key].addEventListener("blur", function(){
+      if(fields[key].value.trim()) validateField(key);
+    });
+  });
+  serviceSelect.addEventListener("change", updatePreview);
+  budgetSelect.addEventListener("change", updatePreview);
+  updatePreview();
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var results = Object.keys(fields).map(validateField);
+    var firstBad = Object.keys(fields).filter(function(k,i){ return !results[i]; })[0];
+    if(firstBad){ fields[firstBad].focus(); return; }
+    window.open(waLink(CONFIG.waNumber, enquiryMessage()), "_blank", "noopener");
+  });
+
+  /* Tema gelap/terang tersimpan */
+  var root = document.documentElement;
+  var themeBtn = document.getElementById("themeBtn");
+  var themeIcon = document.getElementById("themeIcon");
+  function isDark(){
+    var t = root.getAttribute("data-theme");
+    if(t) return t === "dark";
+    return window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function syncThemeIcon(){
+    themeIcon.setAttribute("href", isDark() ? "#i-sun" : "#i-moon");
+    themeBtn.setAttribute("aria-label", isDark() ? "Ganti ke mode terang" : "Ganti ke mode gelap");
+  }
+  syncThemeIcon();
+  themeBtn.addEventListener("click", function(){
+    var next = isDark() ? "light" : "dark";
+    root.classList.add("theme-anim");
+    root.setAttribute("data-theme", next);
+    try{ window.localStorage.setItem("shiro-karya-theme", next); }catch(e){}
+    syncThemeIcon();
+    window.setTimeout(function(){ root.classList.remove("theme-anim"); }, 280);
+  });
+
+  /* Pemilih warna brand (demo) */
+  var swatches = Array.prototype.slice.call(document.querySelectorAll(".swatch"));
+  function syncSwatches(){
+    var cur = root.getAttribute("data-brand") || "";
+    swatches.forEach(function(s){
+      s.setAttribute("aria-pressed", s.getAttribute("data-brand") === cur ? "true" : "false");
+    });
+  }
+  syncSwatches();
+  swatches.forEach(function(s){
+    s.addEventListener("click", function(){
+      var brand = s.getAttribute("data-brand");
+      root.classList.add("theme-anim");
+      if(brand) root.setAttribute("data-brand", brand); else root.removeAttribute("data-brand");
+      try{ window.localStorage.setItem("shiro-karya-brand", brand); }catch(e){}
+      syncSwatches();
+      window.setTimeout(function(){ root.classList.remove("theme-anim"); }, 280);
+    });
+  });
+
+  /* Menu seluler */
+  var burger = document.getElementById("burgerBtn");
+  var burgerIcon = document.getElementById("burgerIcon");
+  var mobileNav = document.getElementById("mobileNav");
+  function setNav(open){
+    mobileNav.classList.toggle("open", open);
+    mobileNav.setAttribute("aria-hidden", open ? "false" : "true");
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+    burger.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
+    burgerIcon.setAttribute("href", open ? "#i-close" : "#i-menu");
+    mobileNav.querySelectorAll("a").forEach(function(a){ a.tabIndex = open ? 0 : -1; });
+  }
+  setNav(false);
+  burger.addEventListener("click", function(){
+    setNav(!mobileNav.classList.contains("open"));
+  });
+  mobileNav.querySelectorAll("a").forEach(function(a){
+    a.addEventListener("click", function(){ setNav(false); });
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && mobileNav.classList.contains("open")){
+      setNav(false); burger.focus();
+    }
+  });
+
+  /* Balon demo muncul setelah scroll melewati hero */
+  var fab = document.getElementById("demoFab");
+  function syncFab(){
+    fab.classList.toggle("show", window.scrollY > 560);
+  }
+  window.addEventListener("scroll", syncFab, {passive:true});
+  syncFab();
+
+  /* Reveal sekali jalan, hormati reduced-motion */
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var revealEls = document.querySelectorAll(".reveal");
+  if(reduceMotion || !("IntersectionObserver" in window)){
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:.12});
+    revealEls.forEach(function(el, i){
+      el.style.setProperty("--d", i % 3);
+      io.observe(el);
+    });
+  }
+})();
+</script>
+</body>
+</html>
