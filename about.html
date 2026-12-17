@@ -64,12 +64,17 @@
         root.style.colorScheme = theme;
         var themeMeta = document.getElementById("theme-color-meta");
         if (themeMeta) themeMeta.setAttribute("content", theme === "dark" ? "#000000" : "#ffffff");
+        /* Splash PWA mengikuti tema: manifest gelap dipilih sebelum
+           tautan manifest ter-parse (ditulis tepat sesudah skrip ini
+           lewat atribut data pada <html> yang dibaca skrip utama
+           sebelum instalasi; theme-color di atas sudah benar). */
+        root.setAttribute("data-manifest-theme", theme);
       })();
     </script>
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png" />
-    <link rel="manifest" href="assets/manifest.webmanifest" />
+    <link rel="manifest" id="manifest-link" href="assets/manifest.webmanifest" />
     <title>About Himitsu 秘密</title>
     <link rel="preload" href="assets/fonts/ibm-plex-sans-var.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin />
@@ -992,6 +997,11 @@
             ? (dark ? "Light mode" : "Dark mode")
             : (dark ? "Mode terang" : "Mode gelap"));
         }
+        function syncManifest(theme) {
+          var link = document.getElementById("manifest-link");
+          if (link) link.setAttribute("href", theme === "dark"
+            ? "assets/manifest-dark.webmanifest" : "assets/manifest.webmanifest");
+        }
         function setTheme(theme, persist) {
           var root = document.documentElement;
           root.classList.add("theme-switching");
@@ -999,6 +1009,7 @@
             window.requestAnimationFrame(function () { root.classList.remove("theme-switching"); });
           });
           root.setAttribute("data-theme", theme);
+          syncManifest(theme);
           root.style.colorScheme = theme;
           var themeMeta = document.getElementById("theme-color-meta");
           if (themeMeta) themeMeta.setAttribute("content", theme === "dark" ? "#000000" : "#ffffff");
@@ -1008,6 +1019,8 @@
         themeToggle.addEventListener("click", function () {
           setTheme(currentTheme() === "dark" ? "light" : "dark", true);
         });
+        /* Splash PWA sesuai tema awal (manifest gelap/terang). */
+        syncManifest(currentTheme());
         if (window.matchMedia) {
           var systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
           var onSystemTheme = function (event) {
