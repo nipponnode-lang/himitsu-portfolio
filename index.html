@@ -1460,6 +1460,14 @@
         display: inline-flex; align-items: center; gap: var(--space-2); white-space: nowrap;
       }
       .now-label::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }
+
+      .brand-strip { text-align: center; padding: var(--space-8) var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-lg); margin-top: var(--space-6); }
+      .brand-strip .bs-eyebrow { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: 0.22em; color: var(--ink-2); margin: 0 0 var(--space-4); }
+      .brand-strip .bs-brand { display: inline-block; color: var(--ink); text-decoration: none; font-size: clamp(28px, 6vw, 40px); font-weight: 800; letter-spacing: -0.02em; border: 1px solid var(--line-strong); border-radius: 999px; padding: 10px 28px; transition: transform var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+      .brand-strip .bs-brand:hover, .brand-strip .bs-brand:focus-visible { transform: translateY(-2px); border-color: var(--ink); }
+      .brand-strip .bs-sub { color: var(--ink-2); font-size: 14px; margin: var(--space-4) 0 4px; }
+      .brand-strip .bs-link { font-size: 13px; margin: 0; }
+      .brand-strip .bs-link a { color: var(--ink-2); }
       .now-strip ul { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5); list-style: none; margin: 0; padding: 0; color: var(--ink-2); flex: 1 1 auto; }
       .now-strip li::before { content: "— "; font-family: "IBM Plex Mono", monospace; }
       /* Tanpa tanggal: strip Now tidak basi oleh kalender. */
@@ -2422,6 +2430,16 @@
           <ul>
             <li data-id-text="Terbuka untuk komisi &amp; kolaborasi — landing page, game, musik, naskah, dan perbaikan perangkat (termasuk remote)" data-en-text="Open for commissions &amp; collaboration — landing pages, games, music, scripts, and device repair (incl. remote)" data-ja-text="依頼・コラボレーション受付中——ランディングページ、ゲーム、音楽、脚本、デバイス修理（リモート対応）">Open for commissions &amp; collaboration — landing pages, games, music, scripts, and device repair (incl. remote)</li>
           </ul>
+        </div>
+      </div>
+
+
+      <div class="wrap">
+        <div class="brand-strip" data-reveal>
+          <p class="bs-eyebrow" data-id-text="SUDAH DIPAKAI BISNIS NYATA · 秘密" data-en-text="ALREADY USED BY A REAL BUSINESS · 秘密" data-ja-text="実際のビジネスで使用中 · 秘密">ALREADY USED BY A REAL BUSINESS · 秘密</p>
+          <a class="bs-brand" href="https://sewn.my.id/" target="_blank" rel="noopener">violette. ↗</a>
+          <p class="bs-sub" data-id-text="Jahit kebaya &amp; gaun" data-en-text="Kebaya &amp; gown tailoring" data-ja-text="ケバヤ＆ドレス仕立て">Kebaya &amp; gown tailoring</p>
+          <p class="bs-link"><a href="https://sewn.my.id/" target="_blank" rel="noopener">sewn.my.id</a></p>
         </div>
       </div>
 
