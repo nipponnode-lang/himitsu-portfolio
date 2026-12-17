@@ -263,8 +263,31 @@ footer{border-top:1px solid var(--line);padding-top:64px;overflow:hidden}
 .footer-col a{display:flex;align-items:center;text-decoration:none;font-size:15px;font-weight:500;color:var(--text);padding:6px 0;min-height:44px;transition:color .2s var(--ease),padding-left .25s var(--ease)}
 .footer-col a:hover{color:var(--ink);padding-left:5px}
 .footer-meta{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;color:var(--gray);font-size:14px;padding-bottom:8px}
-.wordmark{font-family:var(--font-head);font-weight:700;font-size:clamp(84px,17.5vw,252px);line-height:.82;letter-spacing:-.045em;text-align:center;color:var(--ink);transform:translateY(.16em);user-select:none;white-space:nowrap}
+.wordmark{position:relative;font-family:var(--font-head);font-weight:700;font-size:clamp(84px,17.5vw,252px);line-height:.82;letter-spacing:-.045em;text-align:center;color:var(--ink);transform:translateY(.16em);user-select:none;white-space:nowrap}
 .wordmark .tone{color:var(--surface-2)}
+/* Transformasi wordmark: HIMITSU ⇄ SECRET ARCHIVE, loop lambat per huruf.
+   Lapisan B absolut & diskalakan JS (--wm-scale) selebar lapisan A persis,
+   baseline sama (origin 100% ≈ baseline font ini) — tanpa layout shift. */
+.wordmark .wm{white-space:nowrap;letter-spacing:0}
+.wordmark .wm-a{display:inline-block}
+.wordmark .wm-b{position:absolute;left:50%;top:0;transform:translateX(-50%) scale(var(--wm-scale,.504));transform-origin:50% 100%}
+.wordmark .wm>span{display:inline-block;margin-right:-.045em}
+.wordmark .wm-b>span{opacity:0}
+.wordmark.wm-live .wm-a>span{animation:wmOut 12s var(--ease) infinite both;animation-delay:calc(var(--i,0)*65ms)}
+.wordmark.wm-live .wm-b>span{animation:wmIn 12s var(--ease) infinite both;animation-delay:calc(var(--i,0)*65ms)}
+.wordmark.wm-paused .wm>span{animation-play-state:paused}
+@keyframes wmOut{
+  0%,34%{opacity:1;transform:none;filter:none}
+  46%{opacity:0;transform:translateY(-.1em);filter:blur(10px)}
+  47%,84%{opacity:0;transform:translateY(.1em);filter:blur(10px)}
+  96%,100%{opacity:1;transform:none;filter:none}
+}
+@keyframes wmIn{
+  0%,34%{opacity:0;transform:translateY(.16em);filter:blur(10px)}
+  46%,84%{opacity:1;transform:none;filter:none}
+  96%{opacity:0;transform:translateY(-.16em);filter:blur(10px)}
+  97%,100%{opacity:0;transform:translateY(.16em);filter:blur(10px)}
+}
 .sticky-bar{display:none}
 
 @media (max-width:1024px){
@@ -825,7 +848,7 @@ html[data-theme="dark"] .mobile-menu{background:rgba(12,12,17,.97)}
       <span>© <span id="year">2026</span> Himitsu 秘密 — Galeri template website bisnis.</span>
       <span>秘密 Secret Archive</span>
     </div>
-    <div class="wordmark" aria-hidden="true">HIMITSU<span class="tone">.</span></div>
+    <div class="wordmark" aria-hidden="true"><span class="wm wm-a"><span style="--i:0">H</span><span style="--i:1">I</span><span style="--i:2">M</span><span style="--i:3">I</span><span style="--i:4">T</span><span style="--i:5">S</span><span style="--i:6">U</span><span class="tone" style="--i:7">.</span></span><span class="wm wm-b"><span style="--i:0">S</span><span style="--i:1">E</span><span style="--i:2">C</span><span style="--i:3">R</span><span style="--i:4">E</span><span style="--i:5">T</span><span style="--i:6">&nbsp;</span><span style="--i:7">A</span><span style="--i:8">R</span><span style="--i:9">C</span><span style="--i:10">H</span><span style="--i:11">I</span><span style="--i:12">V</span><span style="--i:13">E</span></span></div>
   </div>
 </footer>
 
@@ -1034,6 +1057,50 @@ html[data-theme="dark"] .mobile-menu{background:rgba(12,12,17,.97)}
     document.querySelectorAll(".aurora").forEach(function(el){ auroraIO.observe(el); });
   } else {
     document.querySelectorAll(".aurora").forEach(function(el){ el.classList.add("in-view"); });
+  }
+
+  /* Wordmark footer HIMITSU ⇄ SECRET ARCHIVE: skala lapisan B diukur agar
+     selebar HIMITSU persis; animasi mulai setelah footer terlihat sesaat,
+     berhenti saat di luar layar, dan tidak jalan sama sekali bila reduced. */
+  var wordmark = document.querySelector(".wordmark");
+  if (wordmark) {
+    var wmA = wordmark.querySelector(".wm-a");
+    var wmB = wordmark.querySelector(".wm-b");
+    function fitWordmark(){
+      if (!wmA || !wmB) return;
+      wmB.style.transform = "none";
+      var aw = wmA.getBoundingClientRect().width;
+      var bw = wmB.getBoundingClientRect().width;
+      wmB.style.transform = "";
+      if (aw > 0 && bw > 0) wordmark.style.setProperty("--wm-scale", (aw / bw).toFixed(4));
+    }
+    fitWordmark();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitWordmark);
+    var wmResizeTimer;
+    window.addEventListener("resize", function(){
+      clearTimeout(wmResizeTimer);
+      wmResizeTimer = setTimeout(fitWordmark, 160);
+    });
+    if (!reduced && "IntersectionObserver" in window) {
+      var wmTimer = null;
+      new IntersectionObserver(function(entries){
+        var en = entries[0];
+        wordmark.classList.toggle("wm-paused", !en.isIntersecting);
+        if (en.isIntersecting) {
+          if (!wordmark.classList.contains("wm-live") && !wmTimer) {
+            wmTimer = setTimeout(function(){
+              wmTimer = null;
+              wordmark.classList.add("wm-live");
+            }, 1600);
+          }
+        } else if (wmTimer) {
+          clearTimeout(wmTimer);
+          wmTimer = null;
+        }
+      }, { threshold: 0.25 }).observe(wordmark);
+    } else if (!reduced) {
+      wordmark.classList.add("wm-live");
+    }
   }
 
   var ticking = false;
