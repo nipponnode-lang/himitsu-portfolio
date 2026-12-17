@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Galeri demo template website bisnis oleh Himitsu — F&B, jasa servis, company profile, dan toko katalog WhatsApp. Tinggal ganti isi, langsung online.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Galeri Template Himitsu — Website Bisnis Siap Pakai">
+<meta property="og:description" content="Empat template website bisnis siap pakai: kuliner, jasa servis, company profile, toko katalog. Dipasang dan disesuaikan untuk bisnismu.">
+<meta property="og:image" content="assets/dapur.jpg">
+<meta property="og:locale" content="id_ID">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111111'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='700'%3E%E7%A7%98%3C/text%3E%3C/svg%3E">
+<title>Galeri Template Himitsu — Website Bisnis Siap Pakai</title>
+<link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+(function(){try{var t=localStorage.getItem("galeri-himitsu-theme");
+if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();
+</script>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url(assets/fonts/plus-jakarta-sans.woff2) format("woff2");font-weight:500 800;font-display:swap}
+@font-face{font-family:"Inter";src:url(assets/fonts/inter.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{
+  --bg:#fafafa;--surface:#ffffff;--surface-2:#f0f0f0;--ink:#111111;--text:#1a1a1a;--muted:#4d4d4d;
+  --accent:#0c6b38;--accent-hover:#0a5a2f;--accent-soft:#e2f2e7;--on-accent:#ffffff;
+  --wa:#0c6b38;--wa-hover:#0a5a2f;--on-wa:#ffffff;
+  --border:#e2e2e2;--border-strong:#c4c4c4;
+  --shadow:0 18px 44px rgba(0,0,0,.12);--shadow-sm:0 6px 20px rgba(0,0,0,.08);
+  --r-sm:12px;--r-md:18px;--r-lg:26px;--r-pill:999px;--header-h:68px;
+  --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:20px;--s-6:24px;
+  --s-7:28px;--s-8:32px;--s-9:40px;--s-10:48px;--s-11:64px;--s-12:72px;
+  --font-head:"Plus Jakarta Sans",system-ui,sans-serif;--font-body:"Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0a0a0a;--surface:#161616;--surface-2:#1f1f1f;--ink:#ffffff;--text:#f2f2f2;--muted:#bdbdbd;
+    --accent:#4ade80;--accent-hover:#86efac;--accent-soft:#12291a;--on-accent:#052e16;
+    --wa:#22c55e;--wa-hover:#4ade80;--on-wa:#052e16;
+    --border:#2a2a2a;--border-strong:#454545;
+    --shadow:0 18px 44px rgba(0,0,0,.5);--shadow-sm:0 6px 20px rgba(0,0,0,.4);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0a0a0a;--surface:#161616;--surface-2:#1f1f1f;--ink:#ffffff;--text:#f2f2f2;--muted:#bdbdbd;
+  --accent:#4ade80;--accent-hover:#86efac;--accent-soft:#12291a;--on-accent:#052e16;
+  --wa:#22c55e;--wa-hover:#4ade80;--on-wa:#052e16;
+  --border:#2a2a2a;--border-strong:#454545;
+  --shadow:0 18px 44px rgba(0,0,0,.5);--shadow-sm:0 6px 20px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 var(--s-5)}
+h1,h2,h3{font-family:var(--font-head);line-height:1.18;letter-spacing:-.01em}
+section{padding:var(--s-12) 0}
+.sec-head{max-width:640px;margin-bottom:var(--s-9)}
+.sec-head h2{font-size:32px;font-weight:800;margin-bottom:var(--s-3)}
+.sec-head p{color:var(--muted)}
+.kicker{display:inline-block;font-family:var(--font-head);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:var(--s-3)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);min-height:48px;padding:0 var(--s-6);border-radius:var(--r-pill);font-family:var(--font-head);font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.btn:active{transform:scale(.98)}
+.btn-wa{background:var(--wa);color:var(--on-wa)}
+.btn-wa:hover{background:var(--wa-hover)}
+.btn-ink{background:var(--ink);color:var(--bg)}
+.btn-ghost{background:transparent;color:var(--text);border-color:var(--border-strong)}
+.btn-ghost:hover{border-color:var(--text)}
+.btn svg{width:20px;height:20px;flex:none}
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.header-in{height:var(--header-h);display:flex;align-items:center;gap:var(--s-4)}
+.brand{display:flex;align-items:center;gap:var(--s-3);text-decoration:none;font-family:var(--font-head);font-weight:800;font-size:17px}
+.brand-mark{width:40px;height:40px;border-radius:var(--r-sm);background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:19px;font-weight:700;flex:none}
+.brand small{display:block;font-family:var(--font-body);font-weight:500;font-size:12px;color:var(--muted);line-height:1.2}
+.header-nav{margin-left:auto;display:flex;align-items:center;gap:var(--s-2)}
+.header-nav a.navlink{text-decoration:none;font-weight:600;font-size:15px;padding:var(--s-3);border-radius:var(--r-pill)}
+.header-nav a.navlink:hover{background:var(--surface-2)}
+.icon-btn{width:44px;height:44px;border-radius:var(--r-pill);border:1px solid var(--border-strong);background:transparent;color:var(--text);display:grid;place-items:center;cursor:pointer;transition:border-color .18s ease}
+.icon-btn:hover{border-color:var(--text)}
+.icon-btn svg{width:20px;height:20px}
+.header-cta{min-height:44px;padding:0 var(--s-5)}
+.hero{padding:var(--s-12) 0 var(--s-11)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:var(--s-10);align-items:center}
+.hero h1{font-size:48px;font-weight:800;margin-bottom:var(--s-5)}
+.hero h1 .hl{color:var(--accent)}
+.hero p.lede{font-size:18px;color:var(--muted);max-width:520px;margin-bottom:var(--s-7)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:var(--s-3);margin-bottom:var(--s-7)}
+.hero-points{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-6);list-style:none;color:var(--muted);font-size:14px;font-weight:600}
+.hero-points li{display:flex;align-items:center;gap:var(--s-2)}
+.hero-points svg{width:18px;height:18px;color:var(--accent);flex:none}
+.hero-visual{position:relative}
+.hero-visual .frame{border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow)}
+.hero-visual .frame img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.hero-chip{position:absolute;left:var(--s-4);bottom:var(--s-4);background:var(--surface);border:1px solid var(--border);border-radius:var(--r-pill);padding:var(--s-2) var(--s-4);font-family:var(--font-head);font-weight:700;font-size:13px;box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:var(--s-2)}
+.hero-chip .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none}
+.tpl-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-6)}
+.tpl{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;transition:border-color .18s ease,box-shadow .18s ease}
+.tpl:hover{border-color:var(--border-strong);box-shadow:var(--shadow-sm)}
+.tpl-media{position:relative}
+.tpl-media img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.tpl-badge{position:absolute;top:var(--s-4);left:var(--s-4);background:var(--ink);color:var(--bg);font-family:var(--font-head);font-weight:700;font-size:12px;letter-spacing:.04em;padding:var(--s-1) var(--s-3);border-radius:var(--r-pill)}
+.tpl-body{padding:var(--s-6);display:flex;flex-direction:column;gap:var(--s-4);flex:1}
+.tpl-body h3{font-size:23px;font-weight:800}
+.tpl-body .desc{color:var(--muted)}
+.tpl-feats{list-style:none;display:grid;gap:var(--s-2);font-size:15px}
+.tpl-feats li{display:flex;gap:var(--s-2);align-items:flex-start}
+.tpl-feats svg{width:19px;height:19px;color:var(--accent);flex:none;margin-top:2px}
+.tpl-actions{display:flex;gap:var(--s-3);margin-top:auto;padding-top:var(--s-2)}
+.tpl-actions .btn{flex:1;padding:0 var(--s-4)}
+.pricing{background:var(--surface);border-block:1px solid var(--border)}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-6)}
+.price-card{border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--s-7);display:flex;flex-direction:column;gap:var(--s-4);background:var(--bg)}
+.price-card.featured{border:2px solid var(--ink);position:relative}
+.price-flag{position:absolute;top:-14px;left:var(--s-6);background:var(--accent);color:var(--on-accent);font-family:var(--font-head);font-weight:700;font-size:12px;padding:var(--s-1) var(--s-3);border-radius:var(--r-pill)}
+.price-card h3{font-size:20px;font-weight:800}
+.price-card .for{color:var(--muted);font-size:15px}
+.price-amount{font-family:var(--font-head);font-weight:800;font-size:26px;line-height:1.25}
+.price-amount small{display:block;font-family:var(--font-body);font-weight:500;font-size:13px;color:var(--muted)}
+.price-card ul{list-style:none;display:grid;gap:var(--s-2);font-size:15px}
+.price-card li{display:flex;gap:var(--s-2);align-items:flex-start}
+.price-card li svg{width:19px;height:19px;color:var(--accent);flex:none;margin-top:2px}
+.price-card .btn{margin-top:auto}
+.care-note{margin-top:var(--s-6);border:1px dashed var(--border-strong);border-radius:var(--r-md);padding:var(--s-5) var(--s-6);display:flex;flex-wrap:wrap;gap:var(--s-3) var(--s-6);align-items:center;justify-content:space-between}
+.care-note strong{font-family:var(--font-head)}
+.care-note p{color:var(--muted);font-size:15px;max-width:640px}
+.price-disclaimer{margin-top:var(--s-4);color:var(--muted);font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-6)}
+.step{border-top:2px solid var(--ink);padding-top:var(--s-5)}
+.step .num{font-family:var(--font-head);font-weight:800;font-size:15px;color:var(--accent);margin-bottom:var(--s-2)}
+.step h3{font-size:20px;font-weight:800;margin-bottom:var(--s-2)}
+.step p{color:var(--muted)}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-4) var(--s-8)}
+details{border-bottom:1px solid var(--border)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:var(--s-4);padding:var(--s-5) 0;font-family:var(--font-head);font-weight:700;font-size:17px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary .chev{width:22px;height:22px;flex:none;transition:transform .2s ease;color:var(--muted)}
+details[open] summary .chev{transform:rotate(180deg)}
+details p{color:var(--muted);padding-bottom:var(--s-5);max-width:520px}
+.closing{background:var(--ink);color:var(--bg);border-radius:var(--r-lg);padding:var(--s-11) var(--s-8);text-align:center}
+.closing h2{font-size:34px;font-weight:800;margin-bottom:var(--s-4)}
+.closing p{opacity:.78;max-width:520px;margin:0 auto var(--s-7)}
+footer{border-top:1px solid var(--border);padding:var(--s-8) 0 calc(var(--s-8) + 76px)}
+.footer-in{display:flex;flex-wrap:wrap;gap:var(--s-4) var(--s-8);align-items:center;justify-content:space-between}
+.footer-in p{color:var(--muted);font-size:14px}
+.footer-links{display:flex;gap:var(--s-2);flex-wrap:wrap}
+.footer-links a{text-decoration:none;font-weight:600;font-size:15px;padding:var(--s-3);border-radius:var(--r-pill);min-height:44px;display:inline-flex;align-items:center}
+.footer-links a:hover{background:var(--surface-2)}
+.sticky-bar{display:none}
+dialog{border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);color:var(--text);padding:var(--s-8);max-width:420px;width:calc(100% - 40px);margin:auto;box-shadow:var(--shadow)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog h3{font-size:22px;font-weight:800;margin-bottom:var(--s-3)}
+dialog p{color:var(--muted);margin-bottom:var(--s-6)}
+.dialog-actions{display:flex;gap:var(--s-3);flex-wrap:wrap}
+.dialog-actions .btn{flex:1;padding:0 var(--s-4)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:var(--s-9)}
+  .hero h1{font-size:38px}
+  .price-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;gap:var(--s-7)}
+  .faq-grid{grid-template-columns:1fr}
+  .header-nav a.navlink{display:none}
+}
+@media (max-width:640px){
+  section{padding:var(--s-11) 0}
+  .hero{padding:var(--s-10) 0 var(--s-9)}
+  .hero h1{font-size:33px}
+  .hero p.lede{font-size:17px}
+  .sec-head h2{font-size:27px}
+  .tpl-grid{grid-template-columns:1fr}
+  .tpl-actions{flex-direction:column}
+  .closing{padding:var(--s-9) var(--s-5)}
+  .closing h2{font-size:27px}
+  .header-cta{display:none}
+  .sticky-bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:60;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--border);padding:var(--s-3) var(--s-4);padding-bottom:calc(var(--s-3) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .sticky-bar .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-in">
+    <a class="brand" href="#atas" aria-label="Galeri Template Himitsu">
+      <span class="brand-mark" aria-hidden="true">秘</span>
+      <span>Himitsu<small>Galeri template bisnis</small></span>
+    </a>
+    <nav class="header-nav" aria-label="Navigasi utama">
+      <a class="navlink" href="#template">Template</a>
+      <a class="navlink" href="#harga">Harga</a>
+      <a class="navlink" href="#cara-kerja">Cara kerja</a>
+      <a class="navlink" href="#faq">FAQ</a>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Ganti mode gelap/terang">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+      <a class="btn btn-wa header-cta" href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20aku%20mau%20tanya-tanya%20soal%20website%20bisnis." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+        Chat WhatsApp
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="atas">
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <span class="kicker">秘密 · Himitsu</span>
+        <h1>Website bisnis siap pakai, <span class="hl">tinggal ganti isi</span></h1>
+        <p class="lede">Empat template yang sudah jadi dan teruji di HP: kuliner, jasa servis, company profile, dan toko katalog. Kamu pilih yang cocok, aku pasang nama, foto, harga, dan nomor WhatsApp bisnismu — lalu langsung online.</p>
+        <div class="hero-cta">
+          <a class="btn btn-wa" href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20aku%20mau%20tanya-tanya%20soal%20website%20bisnis." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+            Tanya lewat WhatsApp
+          </a>
+          <a class="btn btn-ghost" href="#template">Lihat 4 template</a>
+        </div>
+        <ul class="hero-points">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Ringan dibuka di HP</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Order langsung ke WhatsApp</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Tanpa biaya bulanan wajib</li>
+        </ul>
+      </div>
+      <div class="hero-visual">
+        <div class="frame">
+          <img src="assets/dapur.jpg" srcset="assets/dapur-480.jpg 480w, assets/dapur.jpg 1200w" sizes="(max-width:900px) 100vw, 540px" alt="Pratinjau template Dapur Shiro — foto hidangan kuliner Nusantara" fetchpriority="high">
+        </div>
+        <span class="hero-chip"><span class="dot" aria-hidden="true"></span>4 template siap dipasang</span>
+      </div>
+    </div>
+  </div>
+
+  <section id="template">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Pilih template</span>
+        <h2>Empat template, satu standar presisi</h2>
+        <p>Nama dan isi di bawah ini contoh demo. Saat dipasang untuk bisnismu, semuanya diganti: nama usaha, foto, menu atau produk, harga, alamat, dan nomor WhatsApp kamu.</p>
+      </div>
+      <div class="tpl-grid">
+
+        <article class="tpl">
+          <div class="tpl-media">
+            <img src="assets/dapur.jpg" srcset="assets/dapur-480.jpg 480w, assets/dapur.jpg 1200w" sizes="(max-width:640px) 100vw, 560px" alt="Pratinjau template Dapur Shiro untuk bisnis kuliner" loading="lazy">
+            <span class="tpl-badge">KULINER / F&amp;B</span>
+          </div>
+          <div class="tpl-body">
+            <h3>Dapur Shiro</h3>
+            <p class="desc">Untuk warung, rumah makan, kafe, dan katering. Pelanggan lihat menu, pilih, lalu pesan — pesanan masuk ke WhatsApp kamu sudah terformat rapi.</p>
+            <ul class="tpl-feats">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Menu berkategori dengan foto dan harga</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Keranjang + checkout WhatsApp terformat</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Status buka/tutup mengikuti jam operasional</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Lokasi, jam buka, dan testimoni pelanggan</li>
+            </ul>
+            <div class="tpl-actions">
+              <button class="btn btn-ghost" type="button" data-demo="Dapur Shiro (kuliner / F&amp;B)">Lihat demo</button>
+              <a class="btn btn-wa" href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20aku%20mau%20template%20Dapur%20Shiro%20(kuliner%20%2F%20F%26B)%20buat%20bisnisku.%20Boleh%20info%20detailnya%3F" target="_blank" rel="noopener">Mau yang ini</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="tpl">
+          <div class="tpl-media">
+            <img src="assets/servis.jpg" srcset="assets/servis-720.jpg 720w, assets/servis.jpg 1200w" sizes="(max-width:640px) 100vw, 560px" alt="Pratinjau template Servis Shiro untuk jasa perbaikan" loading="lazy">
+            <span class="tpl-badge">JASA SERVIS</span>
+          </div>
+          <div class="tpl-body">
+            <h3>Servis Shiro</h3>
+            <p class="desc">Untuk servis HP, laptop, elektronik, AC, dan jasa perbaikan lain. Pelanggan cek layanan dan kisaran harga, lalu booking langsung dari halaman.</p>
+            <ul class="tpl-feats">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Daftar layanan dengan kisaran harga jujur</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Form booking servis terkirim ke WhatsApp</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Garansi, proses pengerjaan, dan testimoni</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>FAQ kerusakan umum biar chat lebih singkat</li>
+            </ul>
+            <div class="tpl-actions">
+              <button class="btn btn-ghost" type="button" data-demo="Servis Shiro (jasa servis)">Lihat demo</button>
+              <a class="btn btn-wa" href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20aku%20mau%20template%20Servis%20Shiro%20(jasa%20servis)%20buat%20bisnisku.%20Boleh%20info%20detailnya%3F" target="_blank" rel="noopener">Mau yang ini</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="tpl">
+          <div class="tpl-media">
+            <img src="assets/karya.jpg" srcset="assets/karya-480.jpg 480w, assets/karya.jpg 1200w" sizes="(max-width:640px) 100vw, 560px" alt="Pratinjau template PT Shiro Karya untuk company profile" loading="lazy">
+            <span class="tpl-badge">COMPANY PROFILE</span>
+          </div>
+          <div class="tpl-body">
+            <h3>PT Shiro Karya</h3>
+            <p class="desc">Untuk kontraktor, supplier, konsultan, dan perusahaan jasa B2B. Calon klien menilai kredibilitasmu dari proyek, tim, dan legalitas — semuanya tertata.</p>
+            <ul class="tpl-feats">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Portofolio proyek berkategori dengan foto</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Profil perusahaan, layanan, dan tim</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Legalitas, klien, dan testimoni</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Form permintaan penawaran ke WhatsApp/email</li>
+            </ul>
+            <div class="tpl-actions">
+              <button class="btn btn-ghost" type="button" data-demo="PT Shiro Karya (company profile)">Lihat demo</button>
+              <a class="btn btn-wa" href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20aku%20mau%20template%20PT%20Shiro%20Karya%20(company%20profile)%20buat%20perusahaanku.%20Boleh%20info%20detailnya%3F" target="_blank" rel="noopener">Mau yang ini</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="tpl">
+          <div class="tpl-media">
+            <img src="assets/toko.jpg" srcset="assets/toko-480.jpg 480w, assets/toko.jpg 1200w" sizes="(max-width:640px) 100vw, 560px" alt="Pratinjau template Toko Shiro untuk toko katalog WhatsApp" loading="lazy">
+            <span class="tpl-badge">TOKO KATALOG</span>
+          </div>
+          <div class="tpl-body">
+            <h3>Toko Shiro</h3>
+            <p class="desc">Untuk toko kelontong, sembako, fashion, dan jualan online rumahan. Katalog produk dengan keranjang dan ongkir otomatis, checkout ke WhatsApp.</p>
+            <ul class="tpl-feats">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Katalog berkategori, harga coret promo, badge stok</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Keranjang + hitung ongkir dan gratis ongkir otomatis</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Status buka/tutup asli mengikuti jam toko</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Checkout WhatsApp terformat, siap diproses</li>
+            </ul>
+            <div class="tpl-actions">
+              <button class="btn btn-ghost" type="button" data-demo="Toko Shiro (toko katalog)">Lihat demo</button>
+              <a class="btn btn-wa" href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20aku%20mau%20template%20Toko%20Shiro%20(toko%20katalog)%20buat%20tokoku.%20Boleh%20info%20detailnya%3F" target="_blank" rel="noopener">Mau yang ini</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing" id="harga">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Harga paket</span>
+        <h2>Bayar sekali, website jadi milikmu</h2>
+        <p>Harga di bawah kisaran mulai dari, tergantung jumlah isi dan penyesuaian. Angka pastinya disepakati di awal sebelum pengerjaan — tidak ada biaya siluman di tengah jalan.</p>
+      </div>
+      <div class="price-grid">
+        <article class="price-card">
+          <h3>Pasang Cepat</h3>
+          <p class="for">Satu template, isi standar, online cepat. Cocok buat yang baru mulai.</p>
+          <p class="price-amount">Rp750rb – 1,25jt<small>sekali bayar · harga mulai dari</small></p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>1 template pilihanmu</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Nama, logo teks, warna brand, foto &amp; isi dari kamu</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Tombol &amp; checkout WhatsApp nomor kamu</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Online di alamat gratis (subdomain)</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20aku%20tertarik%20paket%20Pasang%20Cepat.%20Boleh%20info%20detailnya%3F" target="_blank" rel="noopener">Ambil paket ini</a>
+        </article>
+        <article class="price-card featured">
+          <span class="price-flag">Rekomendasi</span>
+          <h3>Bisnis Premium</h3>
+          <p class="for">Template disesuaikan penuh dengan bisnismu, domain sendiri, siap dipromosikan.</p>
+          <p class="price-amount">Rp1,5jt – 2,75jt<small>sekali bayar · harga mulai dari</small></p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Semua isi Pasang Cepat</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Domain .com/.id tahun pertama termasuk</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Isi lebih banyak: menu/produk/layanan lengkap</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Terdaftar di Google &amp; siap dibagikan</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Revisi isi 2 putaran</li>
+          </ul>
+          <a class="btn btn-ink" href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20aku%20tertarik%20paket%20Bisnis%20Premium.%20Boleh%20info%20detailnya%3F" target="_blank" rel="noopener">Ambil paket ini</a>
+        </article>
+        <article class="price-card">
+          <h3>Company / Proyek</h3>
+          <p class="for">Company profile dan kebutuhan khusus dengan isi proyek, tim, dan legalitas.</p>
+          <p class="price-amount">Rp2,75jt – 5jt<small>sekali bayar · harga mulai dari</small></p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Template company profile / penyesuaian khusus</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Portofolio proyek, tim, legalitas, klien</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Domain + email bisnis tahun pertama</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Revisi isi 3 putaran</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20aku%20tertarik%20paket%20Company%20%2F%20Proyek.%20Boleh%20info%20detailnya%3F" target="_blank" rel="noopener">Ambil paket ini</a>
+        </article>
+      </div>
+      <div class="care-note">
+        <div>
+          <strong>Perawatan tahunan — Rp495rb – 900rb/tahun</strong>
+          <p>Opsional. Perpanjangan domain, ganti harga/menu/produk berkala, dan bantuan teknis kalau ada yang perlu diubah. Tanpa paket ini website tetap jalan.</p>
+        </div>
+        <a class="btn btn-ghost" href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20aku%20mau%20tanya%20soal%20perawatan%20tahunan%20website." target="_blank" rel="noopener">Tanya perawatan</a>
+      </div>
+      <p class="price-disclaimer">Harga contoh/mulai dari — penawaran final menyesuaikan kebutuhan dan disepakati tertulis sebelum mulai.</p>
+    </div>
+  </section>
+
+  <section id="cara-kerja">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Cara kerja</span>
+        <h2>Tiga langkah sampai online</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <p class="num">Langkah 1</p>
+          <h3>Pilih template &amp; konsultasi</h3>
+          <p>Chat WhatsApp, ceritakan bisnismu. Aku bukakan demo template yang cocok dan kita sepakati isi serta harga finalnya.</p>
+        </div>
+        <div class="step">
+          <p class="num">Langkah 2</p>
+          <h3>Kirim isi, aku yang pasang</h3>
+          <p>Kamu kirim nama usaha, foto, daftar menu/produk/layanan, harga, dan alamat. Aku ganti semua isi demo jadi milik bisnismu.</p>
+        </div>
+        <div class="step">
+          <p class="num">Langkah 3</p>
+          <h3>Cek, revisi, online</h3>
+          <p>Kamu periksa hasilnya di HP. Ada yang kurang, direvisi sesuai paket. Beres — website online dan siap dibagikan ke pelanggan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">FAQ</span>
+        <h2>Yang sering ditanyakan</h2>
+      </div>
+      <div class="faq-grid">
+        <div>
+          <details>
+            <summary>Apakah nama “Shiro” di template ikut terpasang?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <p>Tidak. “Shiro” hanya nama contoh demo. Website kamu memakai nama usaha, logo, foto, dan isi bisnismu sendiri.</p>
+          </details>
+          <details>
+            <summary>Berapa lama pengerjaannya?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <p>Umumnya 2–5 hari kerja setelah isi lengkap kuterima, tergantung paket dan banyaknya menu/produk. Jadwal pastinya kusampaikan sebelum mulai.</p>
+          </details>
+          <details>
+            <summary>Aku tidak punya foto bagus, bagaimana?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <p>Foto dari HP cukup, asal terang dan jelas. Aku bantu pilihkan dan rapikan. Kalau belum ada, bisa mulai dengan foto stok yang relevan lalu diganti kapan saja.</p>
+          </details>
+        </div>
+        <div>
+          <details>
+            <summary>Apakah ada biaya bulanan?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <p>Tidak ada biaya bulanan wajib. Yang tahunan hanya domain (kalau pakai domain sendiri) dan paket perawatan opsional kalau kamu mau dibantu update isi.</p>
+          </details>
+          <details>
+            <summary>Bisa ganti harga atau menu sendiri?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <p>Perubahan kecil bisa lewat paket perawatan — tinggal chat, aku yang ubahkan. Jadi kamu tidak perlu belajar teknis sama sekali.</p>
+          </details>
+          <details>
+            <summary>Bisnisku tidak cocok dengan 4 template ini?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <p>Chat saja. Banyak kebutuhan bisa dipenuhi dengan menyesuaikan salah satu template, dan untuk kebutuhan khusus ada paket Company/Proyek.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="closing">
+        <h2>Bisnismu sudah siap tampil online?</h2>
+        <p>Ceritakan kebutuhanmu lewat WhatsApp. Konsultasi dan lihat demo gratis — keputusan tetap di tanganmu.</p>
+        <a class="btn btn-wa" href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20aku%20mau%20konsultasi%20website%20buat%20bisnisku." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+          Mulai konsultasi gratis
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-in">
+    <p>© <span id="year">2026</span> Himitsu 秘密 — Galeri template website bisnis. Nama “Shiro” pada template adalah contoh demo.</p>
+    <nav class="footer-links" aria-label="Tautan footer">
+      <a href="https://himitsu-portfolio.pages.dev/" target="_blank" rel="noopener">Portofolio Himitsu</a>
+      <a href="#template">Template</a>
+      <a href="#harga">Harga</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="sticky-bar">
+  <a class="btn btn-wa" href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20aku%20mau%20tanya-tanya%20soal%20website%20bisnis." target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+    Chat WhatsApp — tanya &amp; lihat demo
+  </a>
+</div>
+
+<dialog id="demoDialog" aria-labelledby="demoTitle">
+  <h3 id="demoTitle">Demo dibuka saat konsultasi</h3>
+  <p id="demoText">Demo lengkapnya kubukakan langsung saat kita chat, biar kamu bisa coba keranjang, booking, dan checkout-nya sambil kutemani. Gratis, tanpa kewajiban beli.</p>
+  <div class="dialog-actions">
+    <button class="btn btn-ghost" type="button" id="demoClose">Nanti saja</button>
+    <a class="btn btn-wa" id="demoWa" href="https://wa.me/6285123395842" target="_blank" rel="noopener">Minta demo via WhatsApp</a>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  document.getElementById("year").textContent = new Date().getFullYear();
+  var root = document.documentElement;
+  document.getElementById("themeToggle").addEventListener("click", function(){
+    var dark = root.getAttribute("data-theme") === "dark" ||
+      (!root.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    var next = dark ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try{ localStorage.setItem("galeri-himitsu-theme", next); }catch(e){}
+  });
+  var dialog = document.getElementById("demoDialog");
+  var demoWa = document.getElementById("demoWa");
+  var demoText = document.getElementById("demoText");
+  document.querySelectorAll("[data-demo]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var name = btn.getAttribute("data-demo");
+      demoText.textContent = "Demo " + name + " kubukakan langsung saat kita chat, biar kamu bisa coba semua fiturnya sambil kutemani. Gratis, tanpa kewajiban beli.";
+      demoWa.href = "https://wa.me/6285123395842?text=" + encodeURIComponent("Halo Himitsu, aku mau lihat demo template " + name + ". Boleh dibukakan?");
+      if (typeof dialog.showModal === "function") dialog.showModal();
+      else window.open(demoWa.href, "_blank");
+    });
+  });
+  document.getElementById("demoClose").addEventListener("click", function(){ dialog.close(); });
+  dialog.addEventListener("click", function(e){ if (e.target === dialog) dialog.close(); });
+})();
+</script>
+</body>
+</html>
