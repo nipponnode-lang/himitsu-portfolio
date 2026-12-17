@@ -211,7 +211,7 @@
       .icon-sm { width: 16px; height: 16px; }
       .icon-fill { fill: currentColor; }
       .icon-wa .wa-phone { fill: currentColor; stroke: none; }
-      .wa-short, .nav-label-short { display: none; }
+      .nav-label-short { display: none; }
 
       /* ---------- Tombol: satu bahasa gerak ---------- */
       .btn, .play-btn {
@@ -304,7 +304,6 @@
       .control-row { display: contents; }
       .control-label { display: none; }
       .menu-toggle { display: none; }
-      .site-nav .nav-wa { margin-left: var(--space-2); min-height: var(--control-h-sm); }
       .lang-toggle {
         position: relative; display: inline-flex; align-items: center;
         border: 1.5px solid var(--line-strong); border-radius: 999px; padding: 3px;
@@ -422,6 +421,166 @@
       }
       .spec-row dt { font-family: "IBM Plex Mono", "Noto Sans JP", monospace; font-size: 0.8rem; color: var(--ink-2); padding-top: 2px; }
       .spec-row dd { margin: 0; font-weight: 500; }
+
+      /* ---------- Ikon WhatsApp bulat (header) ----------
+         Pengganti tombol teks "Chat on WhatsApp": lingkaran 44px berlatar
+         terbalik (ink) agar tetap terbaca sebagai aksi kontak utama di
+         antara pil bahasa dan ikon animasi. Animasi hover sama persis
+         dengan .btn-primary: sapuan latar paper dari kiri, warna teks
+         berbalik, bayangan offset, ikon miring. Di desktop hidup di
+         .header-controls; di mobile (≤1020px) versi nav yang tampil di
+         baris menu bawah garis pembatas. */
+      .wa-circle {
+        position: relative; isolation: isolate; overflow: hidden; flex: 0 0 auto;
+        width: var(--control-h-sm); height: var(--control-h-sm);
+        display: inline-flex; align-items: center; justify-content: center;
+        border: 1.5px solid var(--ink); border-radius: 999px;
+        background: var(--ink); color: var(--paper); text-decoration: none;
+        transition: color var(--dur) var(--ease), transform var(--dur-fast) var(--ease),
+          box-shadow var(--dur) var(--ease);
+      }
+      .wa-circle::before {
+        content: ""; position: absolute; inset: 0; z-index: -1;
+        background: var(--paper); transform: scaleX(0); transform-origin: 0 50%;
+        transition: transform var(--dur-slow) var(--ease-out);
+      }
+      .wa-circle:hover, .wa-circle:focus-visible {
+        color: var(--ink); box-shadow: 4px 4px 0 var(--ink); transform: translate(-2px, -2px);
+      }
+      .wa-circle:hover::before, .wa-circle:focus-visible::before { transform: scaleX(1); }
+      .wa-circle:active { transform: scale(0.94); box-shadow: 0 0 0 var(--ink); }
+      .wa-circle:hover .icon-chat, .wa-circle:focus-visible .icon-chat { transform: rotate(-8deg) scale(1.1); }
+      .site-nav a.wa-circle--nav { display: none; margin-left: var(--space-2); }
+      .site-nav a.wa-circle { padding: 0; width: var(--control-h-sm); height: var(--control-h-sm); border-radius: 999px; }
+      .site-nav a.wa-circle::after { display: none; }
+      .site-nav a.wa-circle:hover { background: var(--ink); }
+
+      /* ---------- Auto-slide preview karya (kartu Secret archive) ----------
+         Enam karya bergantian crossfade di bingkai poster hero. Gambar
+         asli tiap karya (musik: wave ASCII identitas player-nya; naskah:
+         lembar naskah mini beredaksi), grayscale → warna saat kartu
+         di-hover/fokus seperti poster lama. Slide aktif zoom perlahan
+         (Ken Burns halus); indikator titik memanjang jadi pil dengan
+         isian yang berjalan seirama durasi slide dan membeku saat
+         auto-slide berhenti (hover/sentuh/fokus). */
+      .hero-slider { --slide-dur: 4500ms; }
+      .hero-slider .img-frame { position: relative; aspect-ratio: 3 / 2; background: var(--paper-2); }
+      .hero-slide {
+        position: absolute; inset: 0; display: block; text-decoration: none;
+        opacity: 0; pointer-events: none;
+        transition: opacity 720ms var(--ease);
+      }
+      .hero-slide.is-active { opacity: 1; pointer-events: auto; }
+      .hero-slider .hero-slide picture { display: block; width: 100%; height: 100%; }
+      .hero-slider .hero-slide img {
+        width: 100%; height: 100%; aspect-ratio: auto; animation: none;
+      }
+      .hero-slider .hero-slide.is-active img {
+        animation: heroSlideZoom 6500ms var(--ease-out) both;
+      }
+      @keyframes heroSlideZoom {
+        from { transform: scale(1.001); }
+        to { transform: scale(1.055); }
+      }
+      .sheet:hover .hero-slider img, .sheet:focus-within .hero-slider img { transform: none; }
+      .slide-tag {
+        position: absolute; top: var(--space-3); left: var(--space-3); z-index: 2;
+        display: inline-flex; align-items: center; gap: 6px;
+        background: #fff; color: #000; border: 1.5px solid #000; border-radius: 999px;
+        font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
+        font-size: 0.7rem; font-weight: 500; letter-spacing: 0.05em;
+        padding: 5px 10px; box-shadow: 3px 3px 0 #000; white-space: nowrap;
+      }
+      .slide-tag .icon { width: 14px; height: 14px; }
+      .slide-cap {
+        position: absolute; left: var(--space-3); bottom: var(--space-3); z-index: 2;
+        max-width: calc(100% - 2 * var(--space-3));
+        background: #fff; color: #000; border: 1.5px solid #000;
+        border-radius: var(--radius-md); box-shadow: 3px 3px 0 #000;
+        padding: 8px 12px;
+      }
+      .slide-cap-title {
+        display: flex; align-items: center; gap: var(--space-2);
+        font-family: "Archivo", "Noto Sans JP", sans-serif; font-weight: 800;
+        font-size: 1rem; line-height: 1.15; letter-spacing: -0.01em;
+      }
+      .slide-cap-title .icon { width: 16px; height: 16px; flex: 0 0 auto; transition: transform var(--dur) var(--ease); }
+      .hero-slide:hover .slide-cap-title .icon,
+      .hero-slide:focus-visible .slide-cap-title .icon { transform: translateX(3px); }
+      .slide-cap-sub {
+        display: block; margin-top: 2px;
+        font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
+        font-size: 0.72rem; line-height: 1.4; color: rgba(0, 0, 0, 0.72);
+      }
+      /* Slide musik: panel ink + wave ASCII, identitas visual player-nya */
+      .slide-art-music {
+        position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+        background: var(--ink); color: var(--paper); overflow: hidden;
+      }
+      .slide-art-music pre {
+        margin: 0; font-family: "IBM Plex Mono", monospace;
+        font-size: clamp(9px, 1.9vw, 13px); line-height: 1.5; letter-spacing: 0.32em;
+        text-align: center; user-select: none;
+      }
+      /* Slide naskah: lembar naskah mini (garis margin + redaksi) */
+      .slide-art-script {
+        position: absolute; inset: 0; overflow: hidden; color: var(--ink);
+        background:
+          linear-gradient(to right, transparent 0, transparent 40px, var(--line) 40px, var(--line) 41.5px, transparent 41.5px),
+          repeating-linear-gradient(to bottom, transparent 0, transparent 25px, var(--paper-3) 25px, var(--paper-3) 26px),
+          var(--paper);
+        padding: 54px var(--space-5) var(--space-5) 56px;
+      }
+      .slide-art-script .sheet-id {
+        display: block; font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
+        font-size: 0.72rem; color: var(--ink-2); margin-bottom: var(--space-2);
+      }
+      .slide-art-script .slide-script-title {
+        display: block;
+        font-family: "Archivo", "Noto Sans JP", sans-serif; font-weight: 800;
+        font-size: clamp(1.15rem, 3.4vw, 1.6rem); line-height: 1.1; letter-spacing: -0.015em;
+        margin: 0 0 var(--space-2);
+      }
+      .slide-art-script .slide-script-premise { display: block; margin: 0; font-size: 0.92rem; line-height: 26px; max-width: 42ch; }
+      .slide-art-script .redact-lines { margin: var(--space-3) 0 0; gap: 10px; }
+      .slide-art-script .redact-lines span { height: 13px; }
+      .slider-bar {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: var(--space-3); padding-top: var(--space-2);
+      }
+      .slider-count {
+        font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
+        font-size: 0.78rem; color: var(--ink-2); letter-spacing: 0.08em;
+        font-variant-numeric: tabular-nums; white-space: nowrap;
+      }
+      .slider-count strong { color: var(--ink); font-weight: 500; }
+      .slider-dots { display: flex; align-items: center; gap: 2px; margin-right: -6px; }
+      .slider-dot {
+        display: inline-flex; align-items: center; justify-content: center;
+        height: 32px; padding: 0 3px; border-radius: 999px;
+      }
+      .dot-track {
+        position: relative; display: block; width: 10px; height: 10px;
+        border: 1.5px solid var(--ink); border-radius: 999px; overflow: hidden;
+        transition: width 420ms var(--ease-out), background-color var(--dur) var(--ease);
+      }
+      .slider-dot:hover .dot-track { background: var(--paper-3); }
+      .slider-dot:active .dot-track { transform: scale(0.9); }
+      .dot-fill {
+        position: absolute; inset: 0; background: var(--ink);
+        transform: scaleX(0); transform-origin: 0 50%;
+      }
+      .slider-dot.is-active .dot-track { width: 34px; }
+      .slider-dot.is-active .dot-fill { animation: dotFill var(--slide-dur) linear both; }
+      .hero-slider.is-paused .slider-dot.is-active .dot-fill { animation-play-state: paused; }
+      @keyframes dotFill {
+        from { transform: scaleX(0); }
+        to { transform: scaleX(1); }
+      }
+      /* Reduced-motion: tidak auto-slide (JS), isian titik penuh statis */
+      :root[data-motion="reduce"] .hero-slider .dot-fill { animation: none; }
+      :root[data-motion="reduce"] .slider-dot.is-active .dot-fill { transform: scaleX(1); }
+      :root[data-motion="reduce"] .hero-slider .hero-slide.is-active img { animation: none; }
 
       /* ---------- Ticker ---------- */
       .ticker { border-bottom: 1.5px solid var(--ink); overflow: hidden; background: var(--ink); color: var(--paper); }
@@ -1712,7 +1871,8 @@
           padding-block: 3px var(--space-1);
         }
         .site-nav a { padding-inline: var(--space-3); min-height: var(--control-h-sm); }
-        .site-nav .nav-wa { min-height: var(--control-h-sm); }
+        .site-nav a.wa-circle--nav { display: inline-flex; }
+        .wa-circle--controls { display: none; }
         /* Panel menu: melayang di bawah header, sejajar tepi kanan padding */
         .header-controls {
           position: absolute; top: calc(100% + var(--space-2)); right: max(var(--space-4), env(safe-area-inset-right, 0px)); z-index: 85;
@@ -1804,12 +1964,11 @@
         .stage-status { flex: 1 1 100%; margin-right: 0; }
         .repair-strip { padding: var(--space-6) var(--space-5); }
         .repair-strip .btn { width: 100%; }
-        .site-nav a { padding-inline: 6px; font-size: 0.86rem; }
+        .site-nav { gap: 2px; }
+        .site-nav a { padding-inline: 5px; font-size: 0.84rem; }
         .nav-label-full { display: none; }
         .nav-label-short { display: inline; }
-        .site-nav .nav-wa { padding-inline: var(--space-3); width: auto; }
-        .site-nav .nav-wa .wa-text { display: none; }
-        .site-nav .nav-wa .wa-short { display: inline; }
+        .wa-circle--nav { margin-left: var(--space-1); }
         .sheet { margin-right: var(--space-1); }
         .sheet:hover, .sheet:focus-within { box-shadow: 8px 8px 0 var(--ink); }
         .brand { font-size: 1.08rem; }
@@ -1825,10 +1984,9 @@
          logo + hamburger, jadi selalu muat penuh sampai 320px. Yang
          menyesuaikan hanya baris nav di bawah garis pembatas. */
       @media (max-width: 380px) {
-        .site-nav { gap: 2px; }
-        .site-nav a { padding-inline: 5px; font-size: 0.8rem; }
-        .site-nav .nav-wa { margin-left: var(--space-1); padding-inline: 0; width: var(--control-h-sm); }
-        .site-nav .nav-wa .wa-short { display: none; }
+        .site-nav { gap: 0; }
+        .site-nav a { padding-inline: 4px; font-size: 0.78rem; }
+        .wa-circle--nav { margin-left: 2px; }
         .archive-index a { padding-inline: var(--space-3); font-size: 0.86rem; }
         .poster-chip { font-size: 0.7rem; }
       }
@@ -1862,9 +2020,7 @@
         }
         .site-nav a { padding-inline: var(--space-2); font-size: 0.9rem; }
         .menu-toggle { grid-column: 3; grid-row: 1; }
-        .site-nav .nav-wa { padding-inline: var(--space-3); width: auto; }
-        .site-nav .nav-wa .wa-text { display: none; }
-        .site-nav .nav-wa .wa-short { display: inline; }
+        .wa-circle--nav { margin-left: var(--space-1); }
         .hero-inner { padding-block: var(--space-8); }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -1912,6 +2068,7 @@
         .hero::before, .hero::after, .hero-kanji, .hero-glyph { display: none !important; }
         .stage, .sheet, .playtest-route, .gallery-item, .music-card, .open-badge { box-shadow: none !important; }
         .music-viz, .music-controls, .music-error { display: none !important; }
+        .slider-bar { display: none !important; }
         .work, .section { break-inside: avoid-page; }
         body { padding-bottom: 0; }
       }
@@ -1984,10 +2141,11 @@
         <nav class="site-nav" data-id-aria="Navigasi utama" data-en-aria="Main navigation" data-ja-aria="メインナビゲーション" aria-label="Main navigation">
           <a href="#archive" data-nav="archive" data-id-aria="Arsip karya" data-en-aria="Archive" data-ja-aria="アーカイブ" aria-label="Archive"><span class="nav-label-full" data-id-text="Arsip karya" data-en-text="Archive" data-ja-text="アーカイブ">Archive</span><span class="nav-label-short" aria-hidden="true" data-id-text="Arsip" data-en-text="Archive" data-ja-text="アーカイブ">Archive</span></a>
           <a href="#abilities" data-nav="abilities" data-id-text="Kemampuan" data-en-text="What I do" data-ja-text="できること">What I do</a>
+          <a href="/about" data-id-text="Tentang" data-en-text="About" data-ja-text="プロフィール">About</a>
           <a href="#repair" data-nav="repair" data-id-text="Perbaikan" data-en-text="Repair" data-ja-text="修理">Repair</a>
-          <a class="btn btn-primary btn-small nav-wa" target="_blank" rel="noopener" data-wa="general" aria-label="Chat on WhatsApp"
+          <a class="wa-circle wa-circle--nav" target="_blank" rel="noopener" data-wa="general" aria-label="Chat on WhatsApp"
              href="https://wa.me/6285123395842?text=Hi%20Himitsu%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20ask%20about%20your%20work.">
-            <svg class="icon icon-sm icon-chat icon-wa" aria-hidden="true"><use href="#icon-whatsapp"></use></svg><span class="wa-text" data-id-text="Chat WhatsApp" data-en-text="Chat on WhatsApp" data-ja-text="WhatsAppでチャット">Chat on WhatsApp</span><span class="wa-short" aria-hidden="true">WhatsApp</span>
+            <svg class="icon icon-chat icon-wa" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
           </a>
         </nav>
         <div class="header-controls" id="header-controls">
@@ -2000,6 +2158,10 @@
               <button type="button" data-lang="ja" aria-pressed="false" aria-label="日本語">JP</button>
             </div>
           </div>
+          <a class="wa-circle wa-circle--controls" target="_blank" rel="noopener" data-wa="general" aria-label="Chat on WhatsApp"
+             href="https://wa.me/6285123395842?text=Hi%20Himitsu%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20ask%20about%20your%20work.">
+            <svg class="icon icon-chat icon-wa" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
+          </a>
           <div class="control-row">
             <span class="control-label" data-id-text="Animasi" data-en-text="Animation" data-ja-text="アニメーション">Animation</span>
             <button type="button" class="theme-toggle motion-toggle" data-motion-toggle aria-pressed="false" aria-label="Reduce animation" title="Reduce animation">
@@ -2051,17 +2213,146 @@
               <span class="sheet-title" data-id-text="Arsip rahasia" data-en-text="Secret archive" data-ja-text="秘密のアーカイブ">Secret archive</span>
               <span class="sheet-id">HMT-秘密</span>
             </div>
-            <figure class="hero-poster">
+            <figure class="hero-poster hero-slider" data-hero-slider aria-roledescription="carousel"
+                    data-id-aria="Pratinjau karya Himitsu — geser atau pilih titik untuk berganti karya"
+                    data-en-aria="Preview of Himitsu's work — swipe or pick a dot to change works"
+                    data-ja-aria="Himitsuの作品プレビュー — スワイプまたはドットで作品を切り替え"
+                    aria-label="Preview of Himitsu's work — swipe or pick a dot to change works">
               <div class="img-frame">
-                <picture>
-                  <source type="image/webp" srcset="assets/room13-hero-640.webp 640w, assets/room13-hero.webp 990w" sizes="(max-width: 980px) 100vw, 480px" />
-                  <img src="assets/room13-hero.jpg" srcset="assets/room13-hero-640.jpg 640w, assets/room13-hero.jpg 990w" sizes="(max-width: 980px) 100vw, 480px" width="990" height="660" fetchpriority="high"
-                       data-id-alt="Screenshot asli game Faded Within: Room 13 — gerbang Kos Putri Melati saat senja, Pak Sularso di pos jaga"
-                       data-en-alt="Actual screenshot from Faded Within: Room 13 — the Kos Putri Melati gate at dusk, Pak Sularso at the guard post" data-ja-alt="Faded Within: Room 13の実際のスクリーンショット — 夕暮れのKos Putri Melatiの門、守衛所のスラルソさん"
-                       alt="Actual screenshot from Faded Within: Room 13 — the Kos Putri Melati gate at dusk, Pak Sularso at the guard post" />
-                </picture>
+                <a class="hero-slide is-active" href="#room13" data-slide
+                   data-id-aria="Faded Within: Room 13 — lompat ke prototipe playable-nya"
+                   data-en-aria="Faded Within: Room 13 — jump to the playable prototype"
+                   data-ja-aria="Faded Within: Room 13 — プレイ可能なプロトタイプへ移動"
+                   aria-label="Faded Within: Room 13 — jump to the playable prototype">
+                  <picture>
+                    <source type="image/webp" srcset="assets/room13-hero-640.webp 640w, assets/room13-hero.webp 990w" sizes="(max-width: 980px) 100vw, 480px" />
+                    <img src="assets/room13-hero.jpg" srcset="assets/room13-hero-640.jpg 640w, assets/room13-hero.jpg 990w" sizes="(max-width: 980px) 100vw, 480px" width="990" height="660" fetchpriority="high"
+                         data-id-alt="Screenshot asli game Faded Within: Room 13 — gerbang Kos Putri Melati saat senja, Pak Sularso di pos jaga"
+                         data-en-alt="Actual screenshot from Faded Within: Room 13 — the Kos Putri Melati gate at dusk, Pak Sularso at the guard post" data-ja-alt="Faded Within: Room 13の実際のスクリーンショット — 夕暮れのKos Putri Melatiの門、守衛所のスラルソさん"
+                         alt="Actual screenshot from Faded Within: Room 13 — the Kos Putri Melati gate at dusk, Pak Sularso at the guard post" />
+                  </picture>
+                  <span class="slide-tag"><svg class="icon" aria-hidden="true"><use href="#icon-gamepad-2"></use></svg><span data-id-text="GAME · BISA DIMAINKAN" data-en-text="GAME · PLAYABLE HERE" data-ja-text="ゲーム · ここでプレイ可能">GAME · PLAYABLE HERE</span></span>
+                  <span class="slide-cap">
+                    <span class="slide-cap-title">Faded Within: Room 13<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+                    <span class="slide-cap-sub" data-id-text="Prototipe horor · Day 0 · screenshot asli" data-en-text="Horror prototype · Day 0 · actual screenshot" data-ja-text="ホラープロトタイプ · Day 0 · 実際の画面">Horror prototype · Day 0 · actual screenshot</span>
+                  </span>
+                </a>
+                <a class="hero-slide" href="#restaurant" data-slide tabindex="-1" aria-hidden="true"
+                   data-id-aria="Restaurant Playtest — lompat ke playtest-nya"
+                   data-en-aria="Restaurant Playtest — jump to the playtest"
+                   data-ja-aria="Restaurant Playtest — プレイテストへ移動"
+                   aria-label="Restaurant Playtest — jump to the playtest">
+                  <picture>
+                    <source type="image/webp" srcset="assets/restaurant-poster-640.webp 640w, assets/restaurant-poster-960.webp 960w" sizes="(max-width: 980px) 100vw, 480px" />
+                    <img src="assets/restaurant-poster-960.jpg" srcset="assets/restaurant-poster-640.jpg 640w, assets/restaurant-poster-960.jpg 960w" sizes="(max-width: 980px) 100vw, 480px" width="960" height="540" loading="lazy"
+                         data-id-alt="Screenshot asli gameplay Restaurant Playtest — Warung Kuro dari atas: meja dan kursi, pelayan Sari, koki Bima di dapur, HUD level, uang, dan popularitas"
+                         data-en-alt="Actual gameplay screenshot from Restaurant Playtest — Warung Kuro from above: tables and chairs, server Sari, cook Bima in the kitchen, level, money, and popularity HUD"
+                         data-ja-alt="Restaurant Playtestの実際のゲーム画面 — 上から見たWarung Kuro。テーブルと椅子、店員のサリ、厨房のコックのビマ、レベル・資金・人気のHUD"
+                         alt="Actual gameplay screenshot from Restaurant Playtest — Warung Kuro from above: tables and chairs, server Sari, cook Bima in the kitchen, level, money, and popularity HUD" />
+                  </picture>
+                  <span class="slide-tag"><svg class="icon" aria-hidden="true"><use href="#icon-gamepad-2"></use></svg><span data-id-text="GAME · BISA DIMAINKAN" data-en-text="GAME · PLAYABLE HERE" data-ja-text="ゲーム · ここでプレイ可能">GAME · PLAYABLE HERE</span></span>
+                  <span class="slide-cap">
+                    <span class="slide-cap-title">Restaurant Playtest<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+                    <span class="slide-cap-sub" data-id-text="Playtest manajemen warung · screenshot asli" data-en-text="Warung management playtest · actual screenshot" data-ja-text="食堂経営プレイテスト · 実際の画面">Warung management playtest · actual screenshot</span>
+                  </span>
+                </a>
+                <a class="hero-slide" href="#kampung" data-slide tabindex="-1" aria-hidden="true"
+                   data-id-aria="Kampung Mati — lompat ke playtest single-player-nya"
+                   data-en-aria="Kampung Mati — jump to the single-player playtest"
+                   data-ja-aria="Kampung Mati — シングルプレイのプレイテストへ移動"
+                   aria-label="Kampung Mati — jump to the single-player playtest">
+                  <picture>
+                    <source type="image/webp" srcset="assets/kampung-poster-640.webp 640w, assets/kampung-poster-960.webp 960w" sizes="(max-width: 980px) 100vw, 480px" />
+                    <img src="assets/kampung-poster-960.jpg" srcset="assets/kampung-poster-640.jpg 640w, assets/kampung-poster-960.jpg 960w" sizes="(max-width: 980px) 100vw, 480px" width="960" height="540" loading="lazy"
+                         data-id-alt="Screenshot asli gameplay Kampung Mati — Jalan Utama Sukamaju pagi hari, Pos Ronda, gerobak Bakso Mas Joko, golok karat di tangan, HUD misi bertahan"
+                         data-en-alt="Actual gameplay screenshot from Kampung Mati — Jalan Utama Sukamaju in the morning, the guard post, Bakso Mas Joko cart, a rusty machete in hand, survival-mission HUD"
+                         data-ja-alt="Kampung Matiの実際のゲーム画面 — 朝のJalan Utama Sukamaju、見張り小屋、Bakso Mas Jokoの屋台、手には錆びた山刀、生存ミッションのHUD"
+                         alt="Actual gameplay screenshot from Kampung Mati — Jalan Utama Sukamaju in the morning, the guard post, Bakso Mas Joko cart, a rusty machete in hand, survival-mission HUD" />
+                  </picture>
+                  <span class="slide-tag"><svg class="icon" aria-hidden="true"><use href="#icon-gamepad-2"></use></svg><span data-id-text="GAME · BISA DIMAINKAN" data-en-text="GAME · PLAYABLE HERE" data-ja-text="ゲーム · ここでプレイ可能">GAME · PLAYABLE HERE</span></span>
+                  <span class="slide-cap">
+                    <span class="slide-cap-title">Kampung Mati<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+                    <span class="slide-cap-sub" data-id-text="Playtest survival single-player · screenshot asli" data-en-text="Single-player survival playtest · actual screenshot" data-ja-text="シングルプレイ・サバイバル · 実際の画面">Single-player survival playtest · actual screenshot</span>
+                  </span>
+                </a>
+                <a class="hero-slide" href="#music" data-slide tabindex="-1" aria-hidden="true"
+                   data-id-aria="SAMPLE PHONK DRIFT — lompat ke player musiknya"
+                   data-en-aria="SAMPLE PHONK DRIFT — jump to the music player"
+                   data-ja-aria="SAMPLE PHONK DRIFT — 音楽プレイヤーへ移動"
+                   aria-label="SAMPLE PHONK DRIFT — jump to the music player">
+                  <span class="slide-art-music" aria-hidden="true"><pre>                ::::   ::::
+         ::::  :****: :****:: ::::
+    :: ::****::* :  *:*  : **:****::
+ ...**.** :  **   :  *:   :  *:   **.....
+.  :   :   :   :   :   :   :   :   :   : .
+:********####**######*#######*####*******:
+.:   :   :   :   :   :   :   :   :   :   .
+ ...**.** :  **   :  *:   :  *:   **.....
+    :: ::****::*   :*:*:   **:****::
+         ::::  :****: :****:: ::::
+                ::::   ::::</pre></span>
+                  <span class="slide-tag"><svg class="icon" aria-hidden="true"><use href="#icon-music"></use></svg><span data-id-text="MUSIK · BISA DIPUTAR" data-en-text="MUSIC · PLAYABLE HERE" data-ja-text="音楽 · ここで再生可能">MUSIC · PLAYABLE HERE</span></span>
+                  <span class="slide-cap">
+                    <span class="slide-cap-title">SAMPLE PHONK DRIFT<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+                    <span class="slide-cap-sub" data-id-text="FL Studio 2025 · phonk drift · 2:48" data-en-text="FL Studio 2025 · phonk drift · 2:48" data-ja-text="FL Studio 2025 · フォンク・ドリフト · 2:48">FL Studio 2025 · phonk drift · 2:48</span>
+                  </span>
+                </a>
+                <a class="hero-slide" href="#script" data-slide tabindex="-1" aria-hidden="true"
+                   data-id-aria="Naskah Faded Within: Room 13 v2 — lompat ke naskahnya"
+                   data-en-aria="Faded Within: Room 13 script v2 — jump to the script"
+                   data-ja-aria="Faded Within: Room 13 脚本v2 — 脚本へ移動"
+                   aria-label="Faded Within: Room 13 script v2 — jump to the script">
+                  <span class="slide-art-script" aria-hidden="true">
+                    <span class="sheet-id" data-id-text="HMT-秘密 / NASKAH REVISI V2" data-en-text="HMT-秘密 / REVISED SCRIPT V2" data-ja-text="HMT-秘密 / 改訂稿 V2">HMT-秘密 / REVISED SCRIPT V2</span>
+                    <span class="slide-script-title">Faded Within: Room 13</span>
+                    <span class="slide-script-premise" data-id-text="Sisca pindah ke Kamar 13 — kamar kos yang kosong enam bulan." data-en-text="Sisca moves into Room 13 — a boarding room empty for six months." data-ja-text="シスカは13号室へ引っ越す——半年間空き部屋だった寮の一室へ。">Sisca moves into Room 13 — a boarding room empty for six months.</span>
+                    <span class="redact-lines"><span></span><span></span><span></span></span>
+                  </span>
+                  <span class="slide-tag"><svg class="icon" aria-hidden="true"><use href="#icon-file-text"></use></svg><span data-id-text="NASKAH" data-en-text="SCRIPT" data-ja-text="脚本">SCRIPT</span></span>
+                  <span class="slide-cap">
+                    <span class="slide-cap-title"><span data-id-text="Naskah Room 13 — v2" data-en-text="Room 13 script — v2" data-ja-text="Room 13 脚本 — v2">Room 13 script — v2</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+                    <span class="slide-cap-sub" data-id-text="Naskah fondasi resmi · tanpa spoiler" data-en-text="Official foundation script · spoiler-free" data-ja-text="公式基礎脚本 · ネタバレなし">Official foundation script · spoiler-free</span>
+                  </span>
+                </a>
+                <a class="hero-slide" href="#faceless" data-slide tabindex="-1" aria-hidden="true"
+                   data-id-aria="Video faceless Kosong Enam Bulan Part 1 — lompat ke videonya"
+                   data-en-aria="Faceless video Empty for Six Months Part 1 — jump to the video"
+                   data-ja-aria="フェイスレス動画『半年間、空き部屋だった』Part 1 — 動画へ移動"
+                   aria-label="Faceless video Empty for Six Months Part 1 — jump to the video">
+                  <picture>
+                    <source type="image/webp" srcset="assets/room13-part1-poster.webp" />
+                    <img src="assets/room13-part1-poster.jpg" width="720" height="1280" loading="lazy" style="object-position: 50% 16%"
+                         data-id-alt="Poster video faceless Kosong Enam Bulan Part 1 — pintu Kamar 13 yang terbuka sedikit, papan nomor 13"
+                         data-en-alt="Poster for the faceless video Empty for Six Months Part 1 — the Room 13 door ajar, a number 13 sign"
+                         data-ja-alt="フェイスレス動画『半年間、空き部屋だった』Part 1のポスター — 少し開いた13号室の扉と13番の札"
+                         alt="Poster for the faceless video Empty for Six Months Part 1 — the Room 13 door ajar, a number 13 sign" />
+                  </picture>
+                  <span class="slide-tag"><svg class="icon" aria-hidden="true"><use href="#icon-clapperboard"></use></svg><span data-id-text="VIDEO FACELESS" data-en-text="FACELESS VIDEO" data-ja-text="フェイスレス動画">FACELESS VIDEO</span></span>
+                  <span class="slide-cap">
+                    <span class="slide-cap-title"><span data-id-text="Kosong Enam Bulan — Part 1" data-en-text="Empty for Six Months — Part 1" data-ja-text="半年間、空き部屋だった — Part 1">Empty for Six Months — Part 1</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+                    <span class="slide-cap-sub" data-id-text="Vertikal 9:16 · caption ID/EN/JP" data-en-text="Vertical 9:16 · ID/EN/JP captions" data-ja-text="縦型9:16 · ID/EN/JP字幕">Vertical 9:16 · ID/EN/JP captions</span>
+                  </span>
+                </a>
               </div>
-              <figcaption data-id-text="Faded Within: Room 13 — screenshot asli prototipe Day 0" data-en-text="Faded Within: Room 13 — actual Day 0 prototype screenshot" data-ja-text="Faded Within: Room 13 — Day 0プロトタイプの実際のスクリーンショット">Faded Within: Room 13 — actual Day 0 prototype screenshot</figcaption>
+              <div class="slider-bar">
+                <span class="slider-count" aria-hidden="true"><strong data-slider-current>01</strong> / 06</span>
+                <div class="slider-dots" role="group"
+                     data-id-aria="Pilih karya yang ditampilkan" data-en-aria="Choose which work to show" data-ja-aria="表示する作品を選択"
+                     aria-label="Choose which work to show">
+                  <button type="button" class="slider-dot is-active" data-slide-dot="0" aria-current="true"
+                          data-id-aria="Tampilkan Faded Within: Room 13" data-en-aria="Show Faded Within: Room 13" data-ja-aria="Faded Within: Room 13を表示" aria-label="Show Faded Within: Room 13"><span class="dot-track"><span class="dot-fill"></span></span></button>
+                  <button type="button" class="slider-dot" data-slide-dot="1"
+                          data-id-aria="Tampilkan Restaurant Playtest" data-en-aria="Show Restaurant Playtest" data-ja-aria="Restaurant Playtestを表示" aria-label="Show Restaurant Playtest"><span class="dot-track"><span class="dot-fill"></span></span></button>
+                  <button type="button" class="slider-dot" data-slide-dot="2"
+                          data-id-aria="Tampilkan Kampung Mati" data-en-aria="Show Kampung Mati" data-ja-aria="Kampung Matiを表示" aria-label="Show Kampung Mati"><span class="dot-track"><span class="dot-fill"></span></span></button>
+                  <button type="button" class="slider-dot" data-slide-dot="3"
+                          data-id-aria="Tampilkan SAMPLE PHONK DRIFT" data-en-aria="Show SAMPLE PHONK DRIFT" data-ja-aria="SAMPLE PHONK DRIFTを表示" aria-label="Show SAMPLE PHONK DRIFT"><span class="dot-track"><span class="dot-fill"></span></span></button>
+                  <button type="button" class="slider-dot" data-slide-dot="4"
+                          data-id-aria="Tampilkan naskah Room 13" data-en-aria="Show the Room 13 script" data-ja-aria="Room 13の脚本を表示" aria-label="Show the Room 13 script"><span class="dot-track"><span class="dot-fill"></span></span></button>
+                  <button type="button" class="slider-dot" data-slide-dot="5"
+                          data-id-aria="Tampilkan video faceless" data-en-aria="Show the faceless video" data-ja-aria="フェイスレス動画を表示" aria-label="Show the faceless video"><span class="dot-track"><span class="dot-fill"></span></span></button>
+                </div>
+              </div>
             </figure>
             <dl class="spec-rows">
               <div class="spec-row">
@@ -3755,6 +4046,183 @@
           });
         }
 
+
+        /* ---------- Auto-slide preview karya (kartu Secret archive) ----------
+           Enam karya bergantian tiap 4,5 detik dengan crossfade. Berhenti
+           saat hover, sentuh, fokus keyboard, tab tersembunyi, kartu di
+           luar layar, atau reduced-motion aktif (toggle header maupun
+           sistem). Sisa waktu dipertahankan saat berhenti, jadi isian
+           titik indikator dan timer selalu seirama. Klik slide lompat ke
+           karyanya; titik dan geser (swipe) mengganti slide manual. */
+        (function heroSlider() {
+          var slider = document.querySelector("[data-hero-slider]");
+          if (!slider) return;
+          var slides = Array.prototype.slice.call(slider.querySelectorAll("[data-slide]"));
+          var dots = Array.prototype.slice.call(slider.querySelectorAll("[data-slide-dot]"));
+          var counter = slider.querySelector("[data-slider-current]");
+          if (slides.length < 2 || dots.length !== slides.length) return;
+          var DURATION = 4500;
+          var index = 0;
+          var timer = null;
+          var startedAt = 0;
+          var remaining = DURATION;
+          var pauseReasons = {};
+          var inView = true;
+
+          function paused() {
+            for (var k in pauseReasons) if (pauseReasons[k]) return true;
+            return false;
+          }
+          function canRun() {
+            return !motionReduced() && !document.hidden && inView && !paused();
+          }
+          function syncPausedClass() {
+            slider.classList.toggle("is-paused", !canRun());
+          }
+          function clearTimer() {
+            if (timer !== null) { window.clearTimeout(timer); timer = null; }
+          }
+          function schedule() {
+            clearTimer();
+            syncPausedClass();
+            if (!canRun()) return;
+            startedAt = Date.now();
+            timer = window.setTimeout(function () {
+              timer = null;
+              goTo(index + 1, false);
+            }, remaining);
+          }
+          function hold(reason, on) {
+            var was = paused();
+            pauseReasons[reason] = on;
+            if (on && !was && timer !== null) {
+              /* Bekukan sisa waktu persis di titik berhenti. */
+              remaining = Math.max(0, remaining - (Date.now() - startedAt));
+              clearTimer();
+            }
+            if (!on && was && !paused()) schedule();
+            else syncPausedClass();
+          }
+          function goTo(next, manual) {
+            index = ((next % slides.length) + slides.length) % slides.length;
+            slides.forEach(function (slide, i) {
+              var active = i === index;
+              slide.classList.toggle("is-active", active);
+              if (active) {
+                slide.removeAttribute("aria-hidden");
+                slide.removeAttribute("tabindex");
+              } else {
+                slide.setAttribute("aria-hidden", "true");
+                slide.setAttribute("tabindex", "-1");
+              }
+            });
+            dots.forEach(function (dot, i) {
+              var active = i === index;
+              dot.classList.toggle("is-active", active);
+              if (active) dot.setAttribute("aria-current", "true");
+              else dot.removeAttribute("aria-current");
+            });
+            if (counter) counter.textContent = (index + 1 < 10 ? "0" : "") + (index + 1);
+            remaining = DURATION;
+            /* Isian titik mulai ulang dari nol: paksa reflow agar animasi
+               CSS yang sama bisa diputar lagi pada titik yang sama. */
+            var fill = dots[index].querySelector(".dot-fill");
+            if (fill) { fill.style.animation = "none"; void fill.offsetWidth; fill.style.animation = ""; }
+            schedule();
+          }
+
+          dots.forEach(function (dot, i) {
+            dot.addEventListener("click", function () { goTo(i, true); });
+          });
+          /* Hover (pointer halus) dan fokus keyboard menghentikan putaran
+             selama pengunjung membaca/menuju slide. */
+          slider.addEventListener("pointerenter", function (event) {
+            if (event.pointerType === "mouse" || event.pointerType === "pen") hold("hover", true);
+          });
+          slider.addEventListener("pointerleave", function (event) {
+            if (event.pointerType === "mouse" || event.pointerType === "pen") hold("hover", false);
+          });
+          slider.addEventListener("focusin", function () { hold("focus", true); });
+          slider.addEventListener("focusout", function (event) {
+            if (!slider.contains(event.relatedTarget)) hold("focus", false);
+          });
+          /* Sentuh: berhenti selama disentuh, lanjut 5 detik sesudah
+             dilepas agar tidak langsung berganti di depan mata. */
+          var touchResume = null;
+          slider.addEventListener("pointerdown", function (event) {
+            if (event.pointerType !== "touch") return;
+            if (touchResume) { window.clearTimeout(touchResume); touchResume = null; }
+            hold("touch", true);
+          }, { passive: true });
+          function releaseTouch() {
+            if (touchResume) window.clearTimeout(touchResume);
+            touchResume = window.setTimeout(function () {
+              touchResume = null;
+              hold("touch", false);
+            }, 5000);
+          }
+          slider.addEventListener("pointerup", function (event) {
+            if (event.pointerType === "touch") releaseTouch();
+          }, { passive: true });
+          slider.addEventListener("pointercancel", function (event) {
+            if (event.pointerType === "touch") releaseTouch();
+          }, { passive: true });
+          /* Swipe horizontal mengganti slide; klik sesudah swipe ditelan
+             agar tidak ikut lompat ke karya. */
+          var swipeX = null, swipeY = null, suppressClick = false;
+          slider.addEventListener("pointerdown", function (event) {
+            swipeX = event.clientX; swipeY = event.clientY;
+          }, { passive: true });
+          slider.addEventListener("pointerup", function (event) {
+            if (swipeX === null) return;
+            var dx = event.clientX - swipeX;
+            var dy = event.clientY - swipeY;
+            swipeX = null; swipeY = null;
+            if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+              suppressClick = true;
+              goTo(index + (dx < 0 ? 1 : -1), true);
+            }
+          }, { passive: true });
+          slider.addEventListener("click", function (event) {
+            if (suppressClick) {
+              suppressClick = false;
+              event.preventDefault();
+              event.stopPropagation();
+            }
+          }, true);
+          slider.addEventListener("keydown", function (event) {
+            if (event.key === "ArrowRight") { event.preventDefault(); goTo(index + 1, true); }
+            else if (event.key === "ArrowLeft") { event.preventDefault(); goTo(index - 1, true); }
+          });
+          document.addEventListener("visibilitychange", function () {
+            hold("hidden", document.hidden);
+          });
+          if (window.IntersectionObserver) {
+            new IntersectionObserver(function (entries) {
+              inView = entries[0].isIntersecting;
+              hold("offscreen", !inView);
+            }, { threshold: 0.25 }).observe(slider);
+          }
+          /* Toggle animasi di header berlaku seketika di tengah putaran. */
+          if (window.MutationObserver) {
+            new MutationObserver(function () {
+              if (motionReduced()) {
+                clearTimer();
+                remaining = DURATION;
+                syncPausedClass();
+              } else {
+                schedule();
+              }
+            }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-motion"] });
+          }
+          /* Mulai sesudah tirai intro terangkat, bukan di baliknya. */
+          if (introDelay > 0) {
+            hold("intro", true);
+            window.setTimeout(function () { hold("intro", false); }, introDelay);
+          }
+          syncPausedClass();
+          schedule();
+        })();
 
         /* Entrance headline selesai -> kunci keadaan akhir */
         if (headline) {
