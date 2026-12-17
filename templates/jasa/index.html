@@ -20,9 +20,10 @@
 <link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <script>
-(function(){try{var t=localStorage.getItem("servis-shiro-theme"),b=localStorage.getItem("servis-shiro-brand");
-if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);
-if(b)document.documentElement.setAttribute("data-brand",b);}catch(e){}})();
+(function(){try{var t=localStorage.getItem("servis-shiro-theme"),b=localStorage.getItem("servis-shiro-brand"),l=localStorage.getItem("servis-shiro-lang");
+document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");
+if(b)document.documentElement.setAttribute("data-brand",b);
+if(l==="en"||l==="id")document.documentElement.setAttribute("lang",l);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"Servis Shiro (demo)","description":"Contoh bisnis jasa servis HP, laptop, dan elektronik untuk demo template website.","telephone":"+62-812-3456-7890","priceRange":"Rp50.000–Rp450.000","address":{"@type":"PostalAddress","streetAddress":"Jl. Melati Raya No. 18","addressLocality":"Jakarta Timur","addressRegion":"DKI Jakarta","addressCountry":"ID"},"areaServed":["Jakarta Timur","Jakarta Pusat","Bekasi Barat"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"10:00","closes":"17:00"}],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Ganti layar HP"},"priceSpecification":{"@type":"PriceSpecification","minPrice":"350000","priceCurrency":"IDR"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Upgrade SSD dan RAM laptop"},"priceSpecification":{"@type":"PriceSpecification","minPrice":"450000","priceCurrency":"IDR"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Servis printer dan scanner"},"priceSpecification":{"@type":"PriceSpecification","minPrice":"200000","priceCurrency":"IDR"}}]}
@@ -42,15 +43,6 @@ if(b)document.documentElement.setAttribute("data-brand",b);}catch(e){}})();
   --s-7:28px;--s-8:32px;--s-9:40px;--s-10:48px;--s-11:64px;--s-12:72px;
   --font-head:"Plus Jakarta Sans",system-ui,sans-serif;--font-body:"Inter",system-ui,sans-serif;
 }
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#0b1120;--surface:#111a2e;--surface-2:#16233c;--text:#f2f6fc;--muted:#b7c3d4;
-    --primary:#60a5fa;--primary-hover:#93c5fd;--primary-soft:#16283f;--on-primary:#041c33;
-    --wa:#22c55e;--wa-hover:#4ade80;--on-wa:#052e16;--fab-icon:#4ade80;
-    --border:#263650;--border-strong:#3b5173;--danger:#fda29b;--danger-soft:#3a1714;
-    --shadow:0 18px 44px rgba(0,0,0,.42);--shadow-sm:0 6px 20px rgba(0,0,0,.32);
-  }
-}
 :root[data-theme="dark"]{
   --bg:#0b1120;--surface:#111a2e;--surface-2:#16233c;--text:#f2f6fc;--muted:#b7c3d4;
   --primary:#60a5fa;--primary-hover:#93c5fd;--primary-soft:#16283f;--on-primary:#041c33;
@@ -63,12 +55,6 @@ if(b)document.documentElement.setAttribute("data-brand",b);}catch(e){}})();
 :root[data-brand="oranye"]{--primary:#c2410c;--primary-hover:#9a3412;--primary-soft:#ffedd5}
 :root[data-brand="merah"]{--primary:#b91c1c;--primary-hover:#991b1b;--primary-soft:#fee2e2}
 :root[data-brand="ungu"]{--primary:#6d28d9;--primary-hover:#5b21b6;--primary-soft:#ede9fe}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"])[data-brand="teal"]{--primary:#2dd4bf;--primary-hover:#5eead4;--primary-soft:#123b38;--on-primary:#042f2b}
-  :root:not([data-theme="light"])[data-brand="oranye"]{--primary:#fb923c;--primary-hover:#fdba74;--primary-soft:#3a2415;--on-primary:#2a1503}
-  :root:not([data-theme="light"])[data-brand="merah"]{--primary:#f87171;--primary-hover:#fca5a5;--primary-soft:#3b1515;--on-primary:#2a0505}
-  :root:not([data-theme="light"])[data-brand="ungu"]{--primary:#a78bfa;--primary-hover:#c4b5fd;--primary-soft:#2b1d4d;--on-primary:#1e1040}
-}
 :root[data-theme="dark"][data-brand="teal"]{--primary:#2dd4bf;--primary-hover:#5eead4;--primary-soft:#123b38;--on-primary:#042f2b}
 :root[data-theme="dark"][data-brand="oranye"]{--primary:#fb923c;--primary-hover:#fdba74;--primary-soft:#3a2415;--on-primary:#2a1503}
 :root[data-theme="dark"][data-brand="merah"]{--primary:#f87171;--primary-hover:#fca5a5;--primary-soft:#3b1515;--on-primary:#2a0505}
@@ -80,7 +66,7 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body
 html.theme-anim body,html.theme-anim header,html.theme-anim section,html.theme-anim footer,
 html.theme-anim .card,html.theme-anim .service,html.theme-anim .step,html.theme-anim .quote,
 html.theme-anim .faq,html.theme-anim .field input,html.theme-anim .field select,html.theme-anim .field textarea,
-html.theme-anim .tab,html.theme-anim .icon-btn,html.theme-anim .trust,html.theme-anim .mobile-nav{
+html.theme-anim .tab,html.theme-anim .icon-btn,html.theme-anim .lang-pill,html.theme-anim .lang-btn,html.theme-anim .trust,html.theme-anim .mobile-nav{
   transition:background-color .22s ease,color .22s ease,border-color .22s ease}
 img{max-width:100%;display:block}
 h1,h2,h3{font-family:var(--font-head);line-height:1.14;margin:0;letter-spacing:-.02em}
@@ -115,15 +101,15 @@ section.alt{background:var(--surface)}
 /* Header */
 header{position:sticky;top:0;z-index:60;height:var(--header-h);background:color-mix(in srgb,var(--surface) 92%,transparent);
   backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
-.header-in{height:var(--header-h);display:flex;align-items:center;gap:var(--s-6)}
+.header-in{height:var(--header-h);display:flex;align-items:center;gap:var(--s-5)}
 .logo{display:flex;align-items:center;gap:var(--s-3);text-decoration:none;min-height:48px;margin-right:auto}
 .logo-mark{width:42px;height:42px;border-radius:var(--r-sm);background:var(--primary);color:var(--on-primary);
   display:grid;place-items:center;flex:none;transition:background-color .18s ease,color .18s ease}
 .logo-mark svg{width:23px;height:23px}
 .logo strong{font-family:var(--font-head);font-size:19px;line-height:1.05;display:block}
-.logo small{display:block;color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.02em;margin-top:var(--s-1)}
+.logo small{display:block;color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.02em;margin-top:var(--s-1);white-space:nowrap}
 nav.main{display:flex;align-items:center;gap:var(--s-1)}
-nav.main a{text-decoration:none;font-weight:600;font-size:15px;padding:var(--s-3) var(--s-3);border-radius:var(--r-pill);
+nav.main a{text-decoration:none;font-weight:600;font-size:15px;padding:var(--s-3) 10px;border-radius:var(--r-pill);white-space:nowrap;
   transition:background-color .18s ease,color .18s ease}
 nav.main a:hover{background:var(--surface-2);color:var(--primary)}
 .header-actions{display:flex;align-items:center;gap:var(--s-2)}
@@ -132,7 +118,15 @@ nav.main a:hover{background:var(--surface-2);color:var(--primary)}
 .icon-btn:hover{border-color:var(--primary);color:var(--primary);transform:translateY(-1px)}
 .icon-btn:active{transform:scale(.96)}
 .icon-btn svg{width:20px;height:20px}
-.header-cta{min-height:46px;padding:0 var(--s-5);font-size:15px}
+.lang-pill{display:inline-flex;align-items:center;gap:2px;height:46px;padding:3px;background:var(--surface-2);
+  border:1px solid var(--border);border-radius:var(--r-pill)}
+.lang-btn{height:38px;min-width:38px;padding:0 var(--s-2);border:0;border-radius:var(--r-pill);background:transparent;
+  color:var(--muted);font-weight:800;font-size:14px;letter-spacing:.02em;cursor:pointer;
+  transition:background-color .18s ease,color .18s ease,transform .18s ease}
+.lang-btn:hover{color:var(--primary)}
+.lang-btn:active{transform:scale(.96)}
+.lang-btn[aria-pressed="true"]{background:var(--primary);color:var(--on-primary)}
+.header-cta{min-height:46px;padding:0 var(--s-5);font-size:15px;white-space:nowrap}
 .burger{display:none}
 .mobile-nav{position:fixed;inset:var(--header-h) 0 auto 0;z-index:59;background:var(--surface);
   border-bottom:1px solid var(--border);box-shadow:var(--shadow-sm);padding:var(--s-4) var(--s-5) var(--s-5);
@@ -391,6 +385,13 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
 }
 @media (max-width:640px){
   section{padding:var(--s-10) 0}
+  .header-in{gap:var(--s-3)}
+  .logo{gap:10px}
+  .logo-mark{width:40px;height:40px}
+  .header-actions{gap:6px}
+  .icon-btn{width:42px;height:42px}
+  .lang-pill{height:42px}
+  .lang-btn{height:34px;min-width:34px;font-size:13px}
   .wrap{width:calc(100% - var(--s-8))}
   .logo small{display:none}
   .logo strong{font-size:18px}
@@ -426,12 +427,24 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
   .sticky-bar .btn{min-height:52px;padding:0 var(--s-3);font-size:15px;white-space:nowrap}
   body{padding-bottom:calc(var(--s-12) + var(--s-2) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 }
+@media (max-width:400px){
+  .header-in{gap:10px}
+  .logo{gap:8px}
+  .logo-mark{width:38px;height:38px}
+  .logo strong{font-size:16px}
+  .icon-btn{width:40px;height:40px}
+  .lang-pill{height:40px}
+  .lang-btn{height:32px;min-width:32px;padding:0 7px}
+}
 @media (max-width:380px){
   .hero-ctas{grid-template-columns:1fr}
   .tab{font-size:14px;gap:var(--s-1)}
   .tab svg{display:none}
   .service-foot{align-items:stretch;flex-direction:column}
   .ask-btn{width:100%}
+}
+@media (max-width:340px){
+  .logo strong{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -478,6 +491,10 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
       <a href="#galeri">Galeri</a><a href="#area">Area &amp; jam</a><a href="#faq">FAQ</a>
     </nav>
     <div class="header-actions">
+      <div class="lang-pill" role="group" aria-label="Pilih bahasa">
+        <button class="lang-btn" type="button" data-lang="id" aria-pressed="true">ID</button>
+        <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
       <button class="icon-btn" id="themeBtn" type="button" aria-label="Ganti mode gelap atau terang">
         <svg aria-hidden="true"><use id="themeIcon" href="#i-moon"/></svg>
       </button>
@@ -641,15 +658,15 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
             <legend>Pilihan antar / jemput</legend>
             <div class="choice-row">
               <label class="choice">
-                <input type="radio" name="delivery" value="Saya antar sendiri ke bengkel" checked>
+                <input type="radio" name="delivery" value="self" checked>
                 <span><svg aria-hidden="true"><use href="#i-pin"/></svg>Antar sendiri</span>
               </label>
               <label class="choice">
-                <input type="radio" name="delivery" value="Minta dijemput dari alamat saya">
+                <input type="radio" name="delivery" value="pickup">
                 <span><svg aria-hidden="true"><use href="#i-truck"/></svg>Minta dijemput</span>
               </label>
               <label class="choice">
-                <input type="radio" name="delivery" value="Kirim via ojek online / ekspedisi">
+                <input type="radio" name="delivery" value="ship">
                 <span><svg aria-hidden="true"><use href="#i-file"/></svg>Kirim paket</span>
               </label>
             </div>
@@ -886,6 +903,63 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
 (function(){
   "use strict";
   document.getElementById("year").textContent = new Date().getFullYear();
+  /* ============ Dwibahasa ID/EN (default Indonesia, pilihan tersimpan) ============ */
+  var LANG = document.documentElement.getAttribute("lang") === "en" ? "en" : "id";
+  var EN_TEXT = {"Servis Shiro — Demo Template Jasa Servis Himitsu": "Servis Shiro — Repair Service Template Demo by Himitsu", "Demo template website jasa servis oleh Himitsu — contoh untuk servis HP, laptop, dan elektronik dengan harga mulai dari, booking WhatsApp, area layanan, dan FAQ.": "Repair service website template demo by Himitsu — a sample for phone, laptop, and electronics repair with starting prices, WhatsApp booking, service areas, and FAQ.", "Contoh website jasa servis: layanan dan harga, cara kerja, booking WhatsApp, galeri bengkel, testimoni, area layanan, dan FAQ.": "A sample repair service website: services and pricing, how it works, WhatsApp booking, workshop gallery, testimonials, service areas, and FAQ.", "Contoh website jasa servis HP dan laptop dengan booking WhatsApp.": "A sample phone and laptop repair website with WhatsApp booking.", "Lewati ke layanan": "Skip to services", "Servis Shiro — kembali ke atas": "Servis Shiro — back to top", "Demo template jasa servis": "Repair service demo", "Navigasi utama": "Main navigation", "Navigasi seluler": "Mobile navigation", "Tautan footer": "Footer links", "Layanan": "Services", "Cara kerja": "How it works", "Galeri": "Gallery", "Area & jam": "Area & hours", "Booking servis": "Book a repair", "Galeri bengkel": "Workshop gallery", "Area & jam buka": "Area & opening hours", "Pilih bahasa": "Choose language", "Chat WhatsApp": "Chat on WhatsApp", "Memeriksa jam buka…": "Checking opening hours…", "HP atau laptop bermasalah?": "Phone or laptop acting up?", "Cek dulu, baru putuskan.": "Check first, then decide.", "Ceritakan keluhannya lewat WhatsApp. Kamu dapat perkiraan biaya dan waktu pengerjaan sebelum perangkat dibongkar, jadi tidak ada biaya yang muncul tiba-tiba.": "Tell us what's wrong on WhatsApp. You'll get an estimated cost and turnaround before anything is opened up, so no surprise charges appear later.", "Tanya via WhatsApp": "Ask via WhatsApp", "Estimasi sebelum pengerjaan": "Estimate before any work", "Garansi servis 30 hari": "30-day repair warranty", "Antar-jemput area tertentu": "Pickup in selected areas", "Bagian dalam laptop yang terbuka di meja servis, memperlihatkan motherboard, kipas pendingin, dan baterai": "Opened laptop on a repair bench showing the motherboard, cooling fan, and battery", "Biaya disetujui kamu dulu": "You approve the cost first", "Kalau hasil cek berubah dari perkiraan awal, teknisi mengabari sebelum lanjut.": "If the inspection changes the initial estimate, the technician lets you know before going further.", "Ringkasan kepercayaan Servis Shiro": "Servis Shiro trust summary", "4,9/5": "4.9/5", "dari 320 ulasan pelanggan pada contoh demo ini": "from 320 customer reviews in this demo example", "2.400+": "2,400+", "HP, laptop, dan perangkat lain yang pernah ditangani": "phones, laptops, and other devices handled", "30 hari": "30 days", "garansi tertulis untuk kerusakan yang sama": "written warranty for the same fault", "<15 menit": "<15 min", "target balas chat pada jam buka, hari kerja": "target chat reply time during opening hours on weekdays", "Layanan & harga": "Services & pricing", "Harga awalnya jelas, hasil cek menentukan akhirnya": "Clear starting prices, final quote after inspection", "Pilih kategori perangkatmu. Harga di bawah adalah titik mulai untuk kasus yang umum; tipe perangkat dan kondisi kerusakan bisa membuat biaya akhirnya berbeda.": "Pick your device category. The prices below are starting points for common cases; your device model and the extent of damage can change the final cost.", "Kategori layanan": "Service categories", "HP": "Phone", "Lainnya": "Other", "Belum yakin kerusakannya di mana? Kirim foto atau video gejalanya lewat WhatsApp. Teknisi akan bantu perkirakan dulu, tanpa kamu harus datang hanya untuk bertanya.": "Not sure what's actually broken? Send a photo or short video of the symptoms on WhatsApp. A technician will help estimate it first, so you don't have to come in just to ask.", "Tiga langkah, tidak ada yang disembunyikan": "Three steps, nothing hidden", "Dari chat pertama sampai perangkat kembali, kamu tahu sedang di tahap apa dan berapa biayanya.": "From the first chat until your device is back in your hands, you always know what stage it's at and what it costs.", "Ceritakan keluhannya": "Tell us the problem", "Sebutkan tipe perangkat dan gejalanya lewat form booking atau WhatsApp. Foto dan video singkat sangat membantu.": "Share your device model and symptoms through the booking form or WhatsApp. A photo or short video helps a lot.", "Cek dan estimasi biaya": "Inspection and cost estimate", "Teknisi memeriksa perangkat, lalu mengabari penyebab, pilihan sparepart, biaya, dan perkiraan selesai. Kamu yang memutuskan lanjut atau tidak.": "The technician inspects your device, then reports the cause, part options, cost, and estimated completion. You decide whether to go ahead.", "Servis, tes, lalu garansi": "Repair, testing, then warranty", "Setelah selesai, fungsi utama dites bersama kamu. Nota dan garansi 30 hari untuk kerusakan yang sama ikut diberikan.": "Once done, the main functions are tested together with you. You get a receipt and a 30-day warranty for the same fault.", "Estimasi tertulis sebelum bongkar": "Written estimate before opening", "Biaya jasa dan sparepart dipisah dengan jelas. Kalau ada temuan baru saat pengerjaan, teknisi berhenti dan minta persetujuanmu dulu.": "Labor and parts are itemized clearly. If something new turns up during the repair, the technician stops and asks for your approval first.", "Garansi 30 hari": "30-day warranty", "Kerusakan yang sama muncul lagi dalam masa garansi? Bawa kembali perangkat dan notanya untuk dicek ulang.": "Same fault comes back within the warranty period? Bring the device and receipt back for a re-check.", "Data tidak diutak-atik": "Your data stays untouched", "Reset, instal ulang, atau penghapusan data hanya dilakukan setelah kamu memberi izin secara jelas.": "Resets, reinstalls, or data deletion only happen after you give clear permission.", "Isi singkat saja, sisanya lanjut di WhatsApp": "Keep it short — the rest continues on WhatsApp", "Form ini menyusun pesan booking yang rapi. Setelah kamu menekan tombol kirim, WhatsApp terbuka dan kamu tinggal memeriksa pesannya sebelum terkirim.": "This form puts together a tidy booking message. Tap send and WhatsApp opens with the message ready for you to review before it goes out.", "Tangan teknisi membuka sekrup kecil pada HP yang sedang diperbaiki": "Technician's hands removing small screws from a phone being repaired", "Nama kamu": "Your name", "cth. Rina": "e.g. Rina", "Isi nama kamu dulu, ya.": "Please enter your name first.", "Perangkat": "Device", "cth. Samsung A54 / Lenovo IdeaPad": "e.g. Samsung A54 / Lenovo IdeaPad", "Sebutkan tipe perangkatnya agar teknisi bisa menyiapkan alat dan sparepart.": "Tell us the device model so the technician can prepare the right tools and parts.", "Layanan yang kamu butuhkan": "Service you need", "Belum tahu, minta dicek dulu": "Not sure yet, please inspect it first", "Keluhan": "What's wrong", "cth. Layar retak di pojok kanan, sentuh masih normal. Baterai juga cepat habis sejak minggu lalu.": "e.g. Screen cracked at the top-right corner, touch still works. Battery has also been draining fast since last week.", "Ceritakan keluhannya sedikit saja, satu kalimat juga cukup.": "Describe the problem briefly — one sentence is enough.", "Pilihan antar / jemput": "Drop-off / pickup option", "Antar sendiri": "I'll bring it in", "Minta dijemput": "Request pickup", "Kirim paket": "Ship it by courier", "Pratinjau pesan WhatsApp": "WhatsApp message preview", "Kirim booking via WhatsApp": "Send booking via WhatsApp", "Belum ada biaya yang ditagihkan dari form ini. Estimasi final diberikan setelah perangkat dicek.": "Nothing is charged through this form. The final estimate comes after your device has been inspected.", "Meja kerja yang memang dipakai setiap hari": "A workbench that's actually used every day", "Foto contoh pada demo ini memakai gambar bebas lisensi dari Pexels. Pada website aslimu, bagian ini diisi foto bengkel dan teknisi sendiri.": "The sample photos in this demo are royalty-free images from Pexels. On your real website, this section shows your own workshop and technicians.", "Teknisi memeriksa motherboard komputer dengan probe multimeter": "Technician testing a computer motherboard with multimeter probes", "Diagnostik motherboard": "Motherboard diagnostics", "Bagian dalam HP yang terbuka saat sekrup kecil dilepas dengan obeng presisi": "Inside of an opened phone as small screws are removed with a precision screwdriver", "Servis HP": "Phone repair", "Tangan teknisi menyolder komponen pada papan sirkuit": "Technician's hands soldering components on a circuit board", "Perbaikan jalur & komponen": "Trace & component repair", "Teknisi bekerja di meja servis dengan HP yang sedang dibongkar": "Technician working at a repair bench with a disassembled phone", "Meja teknisi": "Technician's bench", "Teknisi di meja bengkel elektronik dengan mikroskop servis dan beberapa HP yang sedang diperbaiki": "Technician at an electronics workbench with a repair microscope and several phones being fixed", "Area bengkel": "Workshop area", "Testimoni": "Testimonials", "Yang diceritakan pelanggan setelah servis": "What customers say after their repair", "Nama dan cerita di bawah adalah contoh untuk demo. Di versi asli, tampilkan ulasan pelangganmu yang sebenarnya.": "The names and stories below are demo examples. On the real version, show your actual customer reviews.", "Rating 5 dari 5": "Rated 5 out of 5", "“Layar HP saya retak, tapi data dan sentuhnya masih aman. Pilihan layar dijelaskan dulu, sore sudah bisa diambil. Sampai sekarang tidak ada kendala.”": "“My phone screen cracked, but my data and touch were fine. The screen options were explained first, and I picked it up the same afternoon. No issues since.”", "Rina — Jakarta Timur": "Rina — East Jakarta", "Ganti layar HP": "Phone screen replacement", "“Laptop kantor lemot sekali. Setelah ganti SSD dan tambah RAM, booting jauh lebih cepat. File kerja saya juga dipindahkan, tidak ada yang hilang.”": "“My work laptop was painfully slow. After the SSD swap and RAM upgrade it boots far faster. My work files were migrated too — nothing was lost.”", "Dimas — Bekasi Barat": "Dimas — West Bekasi", "Upgrade SSD & RAM laptop": "Laptop SSD & RAM upgrade", "“Printer toko sering menarik kertas miring. Dicek dulu, estimasinya masuk akal, lalu roller-nya diganti. Sekarang dipakai cetak nota setiap hari.”": "“Our shop printer kept pulling paper in crooked. They inspected it first, the estimate was fair, and the roller was replaced. Now it prints receipts every day.”", "Sari — Jakarta Pusat": "Sari — Central Jakarta", "Servis printer": "Printer repair", "Datang langsung atau minta dijemput": "Come in yourself or request a pickup", "Antar-jemput tersedia untuk area di bawah pada jam buka. Untuk alamat di luar area, perangkat bisa dikirim dengan ojek online atau ekspedisi.": "Pickup is available in the areas below during opening hours. Outside those areas, you can send your device by ride-hailing courier or parcel service.", "Area layanan antar-jemput": "Pickup service areas", "Biaya jemput dihitung dari jarak dan dikabarkan sebelum kurir berangkat. Kamu juga bisa datang langsung tanpa janji pada jam buka.": "The pickup fee is based on distance and confirmed before the courier sets off. You can also walk in without an appointment during opening hours.", "Jakarta Timur": "East Jakarta", "Jakarta Pusat": "Central Jakarta", "Bekasi Barat": "West Bekasi", "Servis Shiro (contoh alamat demo)": "Servis Shiro (demo address)", "Patokan: seberang minimarket, ruko pintu biru.": "Landmark: across from the minimarket, blue-door shophouse.", "Pembayaran fleksibel": "Flexible payment", "QRIS, transfer bank, atau tunai — dibayar setelah perangkat selesai dan dites bersama kamu.": "QRIS, bank transfer, or cash — paid after your device is finished and tested together with you.", "Buka di Google Maps": "Open in Google Maps", "Tanya rute via WhatsApp": "Ask for directions on WhatsApp", "Jam buka": "Opening hours", "Hari ini ditandai otomatis mengikuti tanggal di perangkatmu.": "Today is highlighted automatically based on your device's date.", "Pertanyaan yang paling sering masuk": "Questions we get most often", "Kalau pertanyaanmu belum ada di sini, chat saja. Menjawab pertanyaan tidak dikenai biaya.": "If your question isn't here, just chat with us. Answering questions is always free.", "Berapa biaya cek kerusakan?": "How much does an inspection cost?", "Cek awal untuk keluhan umum gratis. Khusus perangkat mati total atau kena air, diagnosanya perlu pembongkaran dan pengukuran jalur, jadi dikenai biaya mulai Rp50.000 — dan biaya itu dihitung sebagai bagian dari total bila kamu lanjut servis. Semua dikabarkan sebelum pembongkaran dimulai, jadi tidak ada tagihan yang muncul tiba-tiba.": "Initial checks for common problems are free. For devices that won't turn on or have water damage, diagnosis means opening the device and measuring circuits, so it starts at Rp50,000 — and that fee counts toward the total if you go ahead with the repair. Everything is confirmed before anything is opened, so no bill appears out of nowhere.", "Berapa lama pengerjaannya?": "How long does a repair take?", "Ganti layar dan baterai yang sparepart-nya tersedia biasanya selesai di hari yang sama. Kerusakan motherboard, kena air, dan pemulihan data perlu waktu lebih lama; perkiraannya diberikan setelah hasil cek keluar.": "Screen and battery replacements with parts in stock are usually done the same day. Motherboard damage, water damage, and data recovery take longer; you'll get an estimate once the inspection is done.", "Data saya aman tidak?": "Is my data safe?", "Teknisi hanya membuka fungsi yang perlu dites. Reset, instal ulang, dan penghapusan data tidak dilakukan tanpa izinmu. Untuk kerusakan berat, kamu juga akan disarankan backup dulu bila datanya masih bisa diakses.": "The technician only opens the functions that need testing. Resets, reinstalls, and data deletion never happen without your permission. For serious damage, you'll also be advised to back up first if your data is still accessible.", "Sparepart-nya original atau bukan?": "Are the parts original?", "Pilihannya dijelaskan sebelum pengerjaan: original, OEM, atau kompatibel, lengkap dengan perbedaan harga dan garansinya. Kamu bebas memilih sesuai budget, dan pilihan itu dicatat di nota.": "Your options are explained before any work starts: original, OEM, or compatible, with the price and warranty differences spelled out. You choose what fits your budget, and the choice is noted on the receipt.", "Garansinya bagaimana?": "How does the warranty work?", "Garansi 30 hari berlaku untuk kerusakan yang sama pada bagian yang diservis. Garansi tidak berlaku untuk kerusakan baru, misalnya perangkat jatuh atau kena air lagi setelah diambil.": "The 30-day warranty covers the same fault on the part that was repaired. It doesn't cover new damage, such as the device being dropped or getting wet again after pickup.", "Bisa dijemput dari rumah atau kantor?": "Can you pick up from my home or office?", "Bisa, untuk area Jakarta Timur, Jakarta Pusat, dan Bekasi Barat pada jam buka. Kirim alamatmu lewat WhatsApp untuk cek biaya jemputnya.": "Yes — for East Jakarta, Central Jakarta, and West Bekasi during opening hours. Send your address on WhatsApp to check the pickup fee.", "Perangkatmu jangan dibiarkan rusak terlalu lama": "Don't leave your device broken for too long", "Kerusakan kecil yang ditunda sering merembet ke bagian lain. Ceritakan gejalanya sekarang, biar kamu tahu pilihan dan perkiraan biayanya.": "Small faults left alone often spread to other parts. Tell us the symptoms now so you know your options and the likely cost.", "Chat sekarang": "Chat now", "Contoh website untuk usaha servis HP, laptop, dan elektronik. Nama usaha, harga, alamat, angka ulasan, dan testimoni di halaman ini fiktif untuk keperluan demo.": "A sample website for a phone, laptop, and electronics repair business. The business name, prices, address, review numbers, and testimonials on this page are fictional, for demo purposes.", "Jelajahi": "Explore", "Kontak contoh": "Sample contact", "WhatsApp: 0812-3456-7890 (nomor contoh)": "WhatsApp: 0812-3456-7890 (sample number)", "Senin–Jumat 09.00–20.00": "Mon–Fri 09.00–20.00", "Sabtu 09.00–19.00 · Minggu 10.00–17.00": "Sat 09.00–19.00 · Sun 10.00–17.00", "Ini demo template oleh": "This is a template demo by", "Mau website seperti ini untuk usaha servis, bengkel, laundry, cleaning, atau jasa lokalmu? Nama, foto, layanan, harga, area, dan nomor WhatsApp tinggal disesuaikan dengan bisnismu.": "Want a website like this for your repair shop, workshop, laundry, cleaning, or local service business? The name, photos, services, prices, areas, and WhatsApp number can all be adapted to your business.", "Mau website seperti ini? Chat Himitsu": "Want a website like this? Chat with Himitsu", "Coba warna brand": "Try a brand color", "Coba warna brand:": "Try a brand color:", "Biru": "Blue", "Oranye": "Orange", "Merah": "Red", "Ungu": "Purple", "Servis Shiro — bisnis fiktif untuk demo template.": "Servis Shiro — a fictional business for this template demo.", "Foto contoh dari Pexels · Dibuat oleh": "Sample photos from Pexels · Made by", "Mau website seperti ini?": "Want a website like this?", "Aksi cepat": "Quick actions"};
+  var EN_WA = {"Halo Servis Shiro, saya mau tanya soal servis perangkat saya.": "Hi Servis Shiro, I'd like to ask about repairing my device.", "Halo Servis Shiro, perangkat saya bermasalah. Saya mau konsultasi dulu sebelum servis.": "Hi Servis Shiro, my device has a problem. I'd like a consultation before deciding on a repair.", "Halo Servis Shiro, saya mau tanya rute dan area antar-jemput. Alamat saya di ...": "Hi Servis Shiro, I'd like to ask about directions and pickup areas. My address is ...", "Halo Servis Shiro, saya mau konsultasi soal kerusakan perangkat saya.": "Hi Servis Shiro, I'd like a consultation about my damaged device.", "Halo Himitsu, saya lihat demo template jasa servis (Servis Shiro) dan mau website seperti itu untuk bisnis jasa saya. Boleh info harga dan prosesnya?": "Hi Himitsu, I saw the repair service template demo (Servis Shiro) and I'd like a website like that for my service business. Could you share the price and process?"};
+  var textOrig = new WeakMap(), attrOrig = new WeakMap();
+  var META_ORIG = {title: document.title, items: []};
+  ["meta[name='description']","meta[property='og:title']","meta[property='og:description']",
+   "meta[name='twitter:title']","meta[name='twitter:description']"].forEach(function(sel){
+    var el = document.querySelector(sel);
+    if(el) META_ORIG.items.push({el: el, orig: el.getAttribute("content")});
+  });
+  var OG_LOCALE = document.querySelector("meta[property='og:locale']");
+  function applyLang(lang, save){
+    LANG = lang === "en" ? "en" : "id";
+    document.documentElement.setAttribute("lang", LANG);
+    if(save){ try{ window.localStorage.setItem("servis-shiro-lang", LANG); }catch(e){} }
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {acceptNode: function(node){
+      var p = node.parentNode; if(!p) return NodeFilter.FILTER_REJECT;
+      var tag = p.nodeName;
+      if(tag === "SCRIPT" || tag === "STYLE" || tag === "NOSCRIPT") return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }});
+    var node;
+    while((node = walker.nextNode())){
+      if(!textOrig.has(node)) textOrig.set(node, node.nodeValue);
+      var orig = textOrig.get(node), m = orig.match(/^(\s*)([\s\S]*?)(\s*)$/);
+      if(!m || !m[2]) continue;
+      node.nodeValue = LANG === "en" ? m[1] + (EN_TEXT[m[2]] || m[2]) + m[3] : orig;
+    }
+    document.querySelectorAll("[aria-label],[placeholder],[alt]").forEach(function(el){
+      ["aria-label","placeholder","alt"].forEach(function(attr){
+        if(!el.hasAttribute(attr)) return;
+        var store = attrOrig.get(el);
+        if(!store){ store = {}; attrOrig.set(el, store); }
+        if(!(attr in store)) store[attr] = el.getAttribute(attr);
+        var o = store[attr];
+        el.setAttribute(attr, LANG === "en" ? (EN_TEXT[o] || o) : o);
+      });
+    });
+    document.title = LANG === "en" ? (EN_TEXT[META_ORIG.title] || META_ORIG.title) : META_ORIG.title;
+    META_ORIG.items.forEach(function(it){
+      it.el.setAttribute("content", LANG === "en" ? (EN_TEXT[it.orig] || it.orig) : it.orig);
+    });
+    if(OG_LOCALE) OG_LOCALE.setAttribute("content", LANG === "en" ? "en_US" : "id_ID");
+    document.querySelectorAll(".lang-btn").forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-lang") === LANG ? "true" : "false");
+    });
+    applyWaLinks();
+    renderServices(currentCat);
+    buildServiceOptions(true);
+    updatePreview();
+    renderHours();
+    renderStatus();
+    syncThemeIcon();
+    setNav(document.getElementById("mobileNav").classList.contains("open"));
+  }
+
 
   /* ============ CONFIG — ganti data klien cukup di sini ============ */
   var CONFIG = {
@@ -917,33 +991,52 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
     ]
   };
 
-  var rp = function(n){ return "Rp" + n.toLocaleString("id-ID"); };
+  var SERVICE_EN = {"layar-hp": {"tag": "Popular", "name": "Phone screen replacement", "time": "1–3 hours if in stock", "desc": "For cracked, lined, blank, or unresponsive screens. Screen quality options are explained before anything is fitted."}, "baterai-hp": {"tag": "", "name": "Battery & charging port", "time": "1–2 hours for common cases", "desc": "Battery draining fast, swelling, or your phone struggling to charge. Battery health and the charging circuit are checked first."}, "mati-total": {"tag": "Needs diagnosis", "name": "Won't turn on / water damage", "time": "Diagnosis within 1 business day", "desc": "Initial check is free; in-depth diagnosis starts at Rp50,000 and counts toward the total if you proceed. The final repair cost is confirmed once the cause is found."}, "upgrade-laptop": {"tag": "Popular", "name": "SSD & RAM upgrade", "time": "Done the same day", "desc": "A sluggish laptop made responsive again. Pricing starts with installation plus a basic SSD; larger capacities depend on your choice."}, "engsel-keyboard": {"tag": "", "name": "Hinges, keyboard & laptop screen", "time": "1–3 days, depending on parts", "desc": "Loose or broken hinges, dead keyboard keys, and lined screens, handled with parts agreed up front."}, "cleaning-laptop": {"tag": "Maintenance", "name": "Cleaning & thermal paste", "time": "2–4 hours", "desc": "Fan and heatsink cleaning, fresh thermal paste, then a temperature test. Ideal for laptops that run hot and loud."}, "pc-upgrade": {"tag": "", "name": "Custom PC & upgrades", "time": "1–2 days for common cases", "desc": "New PC builds, extra storage, power supply replacement, or tracking down frequent restarts and blue screens."}, "printer": {"tag": "For businesses", "name": "Printer & scanner", "time": "1–3 days, depending on parts", "desc": "Paper jams, streaky prints, ink not coming out, and scanners that won't connect. For home and shop printers alike."}, "data-instal": {"tag": "", "name": "Data recovery & reinstall", "time": "1–3 days, depending on data condition", "desc": "Recovering files from failing storage and reinstalling your system. Data is only deleted with your permission."}};
+  CONFIG.services.forEach(function(s){
+    var en = SERVICE_EN[s.id] || {};
+    s.tagEn = en.tag || ""; s.nameEn = en.name || s.name;
+    s.timeEn = en.time || s.time; s.descEn = en.desc || s.desc;
+  });
+
+  var rp = function(n){ return "Rp" + n.toLocaleString(LANG === "en" ? "en-US" : "id-ID"); };
   var waLink = function(number, text){
     return "https://wa.me/" + number + "?text=" + encodeURIComponent(text);
   };
 
-  /* Tautan WhatsApp bisnis dan CTA Himitsu */
-  document.querySelectorAll("[data-wa]").forEach(function(a){
-    a.href = waLink(CONFIG.waNumber, a.getAttribute("data-wa"));
-  });
-  document.querySelectorAll("[data-himitsu]").forEach(function(a){
-    a.href = waLink(CONFIG.himitsuWa, a.getAttribute("data-himitsu"));
-  });
+  /* Tautan WhatsApp bisnis dan CTA Himitsu, mengikuti bahasa */
+  function waText(idText){ return LANG === "en" ? (EN_WA[idText] || idText) : idText; }
+  function applyWaLinks(){
+    document.querySelectorAll("[data-wa]").forEach(function(a){
+      a.href = waLink(CONFIG.waNumber, waText(a.getAttribute("data-wa")));
+    });
+    document.querySelectorAll("[data-himitsu]").forEach(function(a){
+      a.href = waLink(CONFIG.himitsuWa, waText(a.getAttribute("data-himitsu")));
+    });
+  }
+  applyWaLinks();
 
   /* Layanan + tab kategori */
   var grid = document.getElementById("serviceGrid");
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  var currentCat = "hp";
   function renderServices(cat){
+    currentCat = cat;
     grid.innerHTML = CONFIG.services.filter(function(s){ return s.cat === cat; }).map(function(s,i){
-      var msg = "Halo " + CONFIG.businessName + ", saya mau tanya layanan " + s.name +
-                " (mulai " + rp(s.price) + "). Perangkat saya: ";
+      var en = LANG === "en";
+      var name = en ? s.nameEn : s.name, tag = en ? s.tagEn : s.tag;
+      var desc = en ? s.descEn : s.desc, time = en ? s.timeEn : s.time;
+      var msg = en
+        ? "Hi " + CONFIG.businessName + ", I'd like to ask about the " + name +
+          " service (from " + rp(s.price) + "). My device is: "
+        : "Halo " + CONFIG.businessName + ", saya mau tanya layanan " + name +
+          " (mulai " + rp(s.price) + "). Perangkat saya: ";
       return '<article class="service" style="--i:'+i+'">'
         + '<div class="service-top"><span class="service-icon"><svg aria-hidden="true"><use href="#'+s.icon+'"/></svg></span>'
-        + (s.tag ? '<span class="service-tag">'+s.tag+'</span>' : '') + '</div>'
-        + '<h3>'+s.name+'</h3><p>'+s.desc+'</p>'
-        + '<div class="service-meta"><svg aria-hidden="true"><use href="#i-clock"/></svg>'+s.time+'</div>'
-        + '<div class="service-foot"><div class="price"><small>Mulai dari</small><strong>'+rp(s.price)+'</strong></div>'
-        + '<a class="ask-btn" href="'+waLink(CONFIG.waNumber,msg)+'" target="_blank" rel="noopener">Tanya layanan</a></div>'
+        + (tag ? '<span class="service-tag">'+tag+'</span>' : '') + '</div>'
+        + '<h3>'+name+'</h3><p>'+desc+'</p>'
+        + '<div class="service-meta"><svg aria-hidden="true"><use href="#i-clock"/></svg>'+time+'</div>'
+        + '<div class="service-foot"><div class="price"><small>'+(en ? "From" : "Mulai dari")+'</small><strong>'+rp(s.price)+'</strong></div>'
+        + '<a class="ask-btn" href="'+waLink(CONFIG.waNumber,msg)+'" target="_blank" rel="noopener">'+(en ? "Ask about this" : "Tanya layanan")+'</a></div>'
         + '</article>';
     }).join("");
   }
@@ -970,14 +1063,25 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
   });
   renderServices("hp");
 
-  /* Pilihan layanan pada form booking */
+  /* Pilihan layanan pada form booking, mengikuti bahasa */
   var serviceSelect = document.getElementById("serviceSelect");
-  CONFIG.services.forEach(function(s){
-    var opt = document.createElement("option");
-    opt.value = s.name + " (mulai " + rp(s.price) + ")";
-    opt.textContent = s.name + " — mulai " + rp(s.price);
-    serviceSelect.appendChild(opt);
-  });
+  function buildServiceOptions(preserve){
+    var idx = preserve ? serviceSelect.selectedIndex : 0;
+    serviceSelect.innerHTML = "";
+    var first = document.createElement("option");
+    first.value = LANG === "en" ? "Not sure yet, please inspect it first" : "Belum tahu, minta dicek dulu";
+    first.textContent = first.value;
+    serviceSelect.appendChild(first);
+    CONFIG.services.forEach(function(s){
+      var en = LANG === "en", name = en ? s.nameEn : s.name;
+      var opt = document.createElement("option");
+      opt.value = name + (en ? " (from " : " (mulai ") + rp(s.price) + ")";
+      opt.textContent = name + (en ? " — from " : " — mulai ") + rp(s.price);
+      serviceSelect.appendChild(opt);
+    });
+    serviceSelect.selectedIndex = Math.min(Math.max(idx, 0), serviceSelect.options.length - 1);
+  }
+  buildServiceOptions(false);
 
   /* Form booking -> pesan WhatsApp terformat */
   var form = document.getElementById("bookingForm");
@@ -992,11 +1096,30 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
     complaint: document.getElementById("errComplaint")
   };
   var preview = document.getElementById("messagePreview");
+  var DELIVERY = {
+    self:   {id: "Saya antar sendiri ke bengkel", en: "I'll bring it to the workshop"},
+    pickup: {id: "Minta dijemput dari alamat saya", en: "Please pick it up from my address"},
+    ship:   {id: "Kirim via ojek online / ekspedisi", en: "Sending via ride-hailing courier / parcel service"}
+  };
   function deliveryValue(){
     var checked = form.querySelector('input[name="delivery"]:checked');
-    return checked ? checked.value : "Saya antar sendiri ke bengkel";
+    return checked ? checked.value : "self";
   }
   function bookingMessage(){
+    var delivery = (DELIVERY[deliveryValue()] || DELIVERY.self)[LANG];
+    if(LANG === "en"){
+      return [
+        "Hi " + CONFIG.businessName + ", I'd like to book a repair.",
+        "",
+        "Name: " + (fields.name.value.trim() || "…"),
+        "Device: " + (fields.device.value.trim() || "…"),
+        "Service: " + serviceSelect.value,
+        "Problem: " + (fields.complaint.value.trim() || "…"),
+        "Drop-off/pickup: " + delivery,
+        "",
+        "Please let me know the estimated cost and schedule. Thank you."
+      ].join("\n");
+    }
     return [
       "Halo " + CONFIG.businessName + ", saya mau booking servis.",
       "",
@@ -1004,7 +1127,7 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
       "Perangkat: " + (fields.device.value.trim() || "…"),
       "Layanan: " + serviceSelect.value,
       "Keluhan: " + (fields.complaint.value.trim() || "…"),
-      "Antar/jemput: " + deliveryValue(),
+      "Antar/jemput: " + delivery,
       "",
       "Mohon info estimasi biaya dan jadwalnya. Terima kasih."
     ].join("\n");
@@ -1043,13 +1166,13 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
   var themeBtn = document.getElementById("themeBtn");
   var themeIcon = document.getElementById("themeIcon");
   function isDark(){
-    var t = root.getAttribute("data-theme");
-    if(t) return t === "dark";
-    return window.matchMedia("(prefers-color-scheme: dark)").matches;
+    return root.getAttribute("data-theme") === "dark";
   }
   function syncThemeIcon(){
     themeIcon.setAttribute("href", isDark() ? "#i-sun" : "#i-moon");
-    themeBtn.setAttribute("aria-label", isDark() ? "Ganti ke mode terang" : "Ganti ke mode gelap");
+    themeBtn.setAttribute("aria-label", LANG === "en"
+      ? (isDark() ? "Switch to light mode" : "Switch to dark mode")
+      : (isDark() ? "Ganti ke mode terang" : "Ganti ke mode gelap"));
   }
   syncThemeIcon();
   themeBtn.addEventListener("click", function(){
@@ -1089,7 +1212,7 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
     mobileNav.classList.toggle("open", open);
     mobileNav.setAttribute("aria-hidden", open ? "false" : "true");
     burger.setAttribute("aria-expanded", open ? "true" : "false");
-    burger.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
+    burger.setAttribute("aria-label", LANG === "en" ? (open ? "Close menu" : "Open menu") : (open ? "Tutup menu" : "Buka menu"));
     burgerIcon.setAttribute("href", open ? "#i-close" : "#i-menu");
     mobileNav.querySelectorAll("a").forEach(function(a){ a.tabIndex = open ? 0 : -1; });
   }
@@ -1107,7 +1230,10 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
   });
 
   /* Status buka/tutup + daftar jam, dari jam asli perangkat */
-  var DAY_NAMES = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+  var DAY_NAMES = {
+    id: ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"],
+    en: ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]
+  };
   function fmtHour(h){
     var hh = Math.floor(h), mm = Math.round((h - hh) * 60);
     if(mm === 60){ hh += 1; mm = 0; }
@@ -1118,7 +1244,7 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
     var order = [1,2,3,4,5,6,0];
     document.getElementById("hoursList").innerHTML = order.map(function(d){
       var h = CONFIG.hours[d];
-      return '<li class="'+(d === today ? "today" : "")+'"><span>'+DAY_NAMES[d]+(d === today ? " · hari ini" : "")+
+      return '<li class="'+(d === today ? "today" : "")+'"><span>'+DAY_NAMES[LANG][d]+(d === today ? (LANG === "en" ? " · today" : " · hari ini") : "")+
              '</span><span>'+fmtHour(h[0])+'–'+fmtHour(h[1])+'</span></li>';
     }).join("");
   }
@@ -1129,16 +1255,17 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
     var h = CONFIG.hours[d];
     var badge = document.getElementById("openBadge");
     var text = document.getElementById("openText");
+    var en = LANG === "en";
     if(cur >= h[0] && cur < h[1]){
       badge.classList.remove("closed");
-      text.textContent = "Buka sekarang · tutup " + fmtHour(h[1]);
+      text.textContent = (en ? "Open now · closes " : "Buka sekarang · tutup ") + fmtHour(h[1]);
     }else{
       badge.classList.add("closed");
       if(cur < h[0]){
-        text.textContent = "Tutup · buka hari ini " + fmtHour(h[0]);
+        text.textContent = (en ? "Closed · opens today at " : "Tutup · buka hari ini ") + fmtHour(h[0]);
       }else{
         var nd = (d + 1) % 7;
-        text.textContent = "Tutup · buka besok " + fmtHour(CONFIG.hours[nd][0]);
+        text.textContent = (en ? "Closed · opens tomorrow at " : "Tutup · buka besok ") + fmtHour(CONFIG.hours[nd][0]);
       }
     }
   }
@@ -1151,6 +1278,15 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
   function syncFab(){ fab.classList.toggle("show", window.scrollY > 560); }
   window.addEventListener("scroll", syncFab, {passive:true});
   syncFab();
+
+  /* Toggle bahasa ID/EN */
+  document.querySelectorAll(".lang-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var lang = btn.getAttribute("data-lang");
+      if(lang !== LANG) applyLang(lang, true);
+    });
+  });
+  applyLang(LANG, false);
 
   /* Reveal sekali jalan */
   var revealEls = document.querySelectorAll(".reveal");

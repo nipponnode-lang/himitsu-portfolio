@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f9fc">
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Demo template company profile oleh Himitsu — contoh website perusahaan konstruksi dan teknik dengan layanan, proyek, tim, testimoni, FAQ, dan form enquiry WhatsApp.">
 <meta property="og:type" content="website">
@@ -20,9 +21,14 @@
 <link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <script>
-(function(){try{var t=localStorage.getItem("shiro-karya-theme"),b=localStorage.getItem("shiro-karya-brand");
-if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);
-if(b)document.documentElement.setAttribute("data-brand",b);}catch(e){}})();
+/* Default terang saat pertama dibuka (mengabaikan mode gelap sistem);
+   pilihan manual tersimpan. Bahasa default Indonesia, pilihan tersimpan. */
+(function(){var d=document.documentElement,t=null,b=null,l=null;
+try{t=localStorage.getItem("shiro-karya-theme");b=localStorage.getItem("shiro-karya-brand");
+l=localStorage.getItem("shiro-karya-lang");}catch(e){}
+d.setAttribute("data-theme",t==="dark"?"dark":"light");
+if(b)d.setAttribute("data-brand",b);
+d.setAttribute("lang",l==="en"?"en":"id");})();
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"PT Shiro Karya (demo)","description":"Contoh perusahaan jasa konstruksi dan teknik untuk demo template company profile.","telephone":"+62-812-3456-7890","email":"halo@shirokarya.example","address":{"@type":"PostalAddress","streetAddress":"Jl. Kenanga Raya No. 8","addressLocality":"Jakarta Selatan","addressRegion":"DKI Jakarta","addressCountry":"ID"},"areaServed":["Jabodetabek","Karawang","Cikarang"],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Konstruksi gedung komersial"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Renovasi dan interior kantor"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Instalasi mekanikal dan elektrikal"}}]}
@@ -42,15 +48,7 @@ if(b)document.documentElement.setAttribute("data-brand",b);}catch(e){}})();
   --s-7:28px;--s-8:32px;--s-9:40px;--s-10:48px;--s-11:64px;--s-12:72px;
   --font-head:"Plus Jakarta Sans",system-ui,sans-serif;--font-body:"Inter",system-ui,sans-serif;
 }
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#0b1120;--surface:#111a2e;--surface-2:#16233c;--text:#f2f6fc;--muted:#b7c3d4;
-    --primary:#7dd3fc;--primary-hover:#bae6fd;--primary-soft:#12303f;--on-primary:#082f49;
-    --wa:#22c55e;--wa-hover:#4ade80;--on-wa:#052e16;--fab-icon:#4ade80;
-    --border:#263650;--border-strong:#3b5173;--danger:#fda29b;--danger-soft:#3a1714;
-    --shadow:0 18px 44px rgba(0,0,0,.42);--shadow-sm:0 6px 20px rgba(0,0,0,.32);
-  }
-}
+/* Mode gelap hanya lewat toggle manual; bawaan selalu terang. */
 :root[data-theme="dark"]{
   --bg:#0b1120;--surface:#111a2e;--surface-2:#16233c;--text:#f2f6fc;--muted:#b7c3d4;
   --primary:#7dd3fc;--primary-hover:#bae6fd;--primary-soft:#12303f;--on-primary:#082f49;
@@ -63,12 +61,6 @@ if(b)document.documentElement.setAttribute("data-brand",b);}catch(e){}})();
 :root[data-brand="oranye"]{--primary:#c2410c;--primary-hover:#9a3412;--primary-soft:#ffedd5}
 :root[data-brand="biru"]{--primary:#1d4ed8;--primary-hover:#1e40af;--primary-soft:#dbeafe}
 :root[data-brand="ungu"]{--primary:#6d28d9;--primary-hover:#5b21b6;--primary-soft:#ede9fe}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"])[data-brand="teal"]{--primary:#2dd4bf;--primary-hover:#5eead4;--primary-soft:#123b38;--on-primary:#042f2b}
-  :root:not([data-theme="light"])[data-brand="oranye"]{--primary:#fb923c;--primary-hover:#fdba74;--primary-soft:#3a2415;--on-primary:#2a1503}
-  :root:not([data-theme="light"])[data-brand="biru"]{--primary:#60a5fa;--primary-hover:#93c5fd;--primary-soft:#16283f;--on-primary:#041c33}
-  :root:not([data-theme="light"])[data-brand="ungu"]{--primary:#a78bfa;--primary-hover:#c4b5fd;--primary-soft:#2b1d4d;--on-primary:#1e1040}
-}
 :root[data-theme="dark"][data-brand="teal"]{--primary:#2dd4bf;--primary-hover:#5eead4;--primary-soft:#123b38;--on-primary:#042f2b}
 :root[data-theme="dark"][data-brand="oranye"]{--primary:#fb923c;--primary-hover:#fdba74;--primary-soft:#3a2415;--on-primary:#2a1503}
 :root[data-theme="dark"][data-brand="biru"]{--primary:#60a5fa;--primary-hover:#93c5fd;--primary-soft:#16283f;--on-primary:#041c33}
@@ -116,7 +108,7 @@ section.alt{background:var(--surface)}
 /* Header */
 header{position:sticky;top:0;z-index:60;height:var(--header-h);background:color-mix(in srgb,var(--surface) 92%,transparent);
   backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
-.header-in{height:var(--header-h);display:flex;align-items:center;gap:var(--s-6)}
+.header-in{height:var(--header-h);display:flex;align-items:center;gap:var(--s-4)}
 .logo{display:flex;align-items:center;gap:var(--s-3);text-decoration:none;min-height:48px;margin-right:auto}
 .logo-mark{width:42px;height:42px;border-radius:var(--r-sm);background:var(--primary);color:var(--on-primary);
   display:grid;place-items:center;flex:none;transition:background-color .18s ease,color .18s ease}
@@ -356,7 +348,7 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
   .stat{padding:var(--s-5) var(--s-4)}
   .stat strong{font-size:26px}
   .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;border-radius:var(--r-md)}
-  .tab{padding:0 var(--s-1);font-size:14px;min-width:0;border-radius:calc(var(--r-md) - var(--s-1))}
+  .tab{padding:0 2px;font-size:13px;letter-spacing:-.01em;min-width:0;border-radius:calc(var(--r-md) - var(--s-1))}
   .service-grid,.project-grid,.testi-grid,.benefits,.benefits-row2,.steps{grid-template-columns:minmax(0,1fr)}
   .service,.step,.benefit,.quote,.enquiry-form{padding:var(--s-6)}
   .form-grid{grid-template-columns:minmax(0,1fr)}
@@ -374,11 +366,36 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
 }
 @media (max-width:380px){
   .hero-ctas{grid-template-columns:minmax(0,1fr)}
-  .tab{font-size:14px;gap:var(--s-1)}
+  .tab{font-size:12.5px;gap:var(--s-1)}
   }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   }
+
+/* Toggle bahasa ID|EN */
+.lang-pill{display:inline-flex;align-items:center;gap:2px;height:46px;padding:3px;border:1px solid var(--border);
+  border-radius:var(--r-pill);background:var(--surface);flex:none;
+  transition:border-color .18s ease,background-color .18s ease}
+.lang-pill button{min-width:40px;height:38px;padding:0 var(--s-2);border:0;border-radius:var(--r-pill);
+  background:transparent;color:var(--muted);font-weight:800;font-size:14px;letter-spacing:.04em;cursor:pointer;
+  transition:background-color .18s ease,color .18s ease,transform .18s ease}
+.lang-pill button:hover{color:var(--primary)}
+.lang-pill button:active{transform:scale(.95)}
+.lang-pill button[aria-pressed="true"]{background:var(--primary);color:var(--on-primary)}
+html.theme-anim .lang-pill{transition:background-color .22s ease,border-color .22s ease}
+@media (max-width:640px){
+  .header-in{gap:var(--s-2)}
+  .logo{gap:var(--s-2)}
+  .logo-mark{width:38px;height:38px}
+  .logo strong{font-size:16px}
+  .header-actions{gap:var(--s-1)}
+  .lang-pill{height:42px;padding:2px}
+  .lang-pill button{min-width:34px;height:36px;font-size:13px;padding:0 var(--s-1)}
+  .icon-btn{width:42px;height:42px}
+}
+@media (max-width:380px){
+  .logo span:last-child{display:none}
+}
 
 /* Tentang, proyek, tim, klien, kontak — komponen company profile */
 .stats-note{color:var(--muted);font-size:13px;margin-top:var(--s-3)}
@@ -494,6 +511,10 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
       <a href="#kontak">Kontak</a>
     </nav>
     <div class="header-actions">
+      <div class="lang-pill" role="group" aria-label="Bahasa / Language">
+        <button type="button" data-lang="id" aria-pressed="true">ID</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
       <button class="icon-btn" id="themeBtn" type="button" aria-label="Ganti ke mode gelap">
         <svg aria-hidden="true"><use id="themeIcon" href="#i-moon"/></svg>
       </button>
@@ -1010,58 +1031,334 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
 
   /* ============ CONFIG — ganti data klien cukup di sini ============
      Pengecualian: kartu proyek ditulis statis di HTML (lihat #projectGrid)
-     supaya foto proyek ikut terproses saat halaman diterbitkan. */
+     supaya foto proyek ikut terproses saat halaman diterbitkan.
+     Dwibahasa: teks statis diterjemahkan lewat kamus T di bawah (kunci =
+     teks Indonesia persis); layanan & pesan form punya versi EN di sini. */
   var CONFIG = {
     businessName: "PT Shiro Karya",
     waNumber: "6281234567890",        /* nomor WhatsApp perusahaan (contoh demo) */
     himitsuWa: "6285123395842",       /* nomor bisnis Himitsu untuk CTA demo */
     services: [
       {id:"konstruksi",icon:"i-building",name:"Konstruksi gedung komersial",
+       nameEn:"Commercial building construction",
        desc:"Bangun baru kantor, gudang, dan fasilitas produksi skala menengah, dari fondasi sampai finishing dan serah terima kunci.",
-       points:["Struktur beton & baja","Serah terima bertahap"]},
+       descEn:"New mid-scale offices, warehouses, and production facilities, from foundations to finishing and handover.",
+       points:["Struktur beton & baja","Serah terima bertahap"],
+       pointsEn:["Concrete & steel structure","Phased handover"]},
       {id:"renovasi",icon:"i-paint",name:"Renovasi & interior kantor",
+       nameEn:"Office renovation & interiors",
        desc:"Peremajaan ruang kerja, lobi, dan area publik — termasuk pengerjaan saat gedung tetap beroperasi, dengan area kerja terbatas rapi.",
-       points:["Fit-out ruang kerja","Pekerjaan malam bila perlu"]},
+       descEn:"Refreshing workspaces, lobbies, and public areas — including work while the building stays occupied, with neatly contained work zones.",
+       points:["Fit-out ruang kerja","Pekerjaan malam bila perlu"],
+       pointsEn:["Workspace fit-out","Night work when needed"]},
       {id:"mep",icon:"i-bolt",name:"Mekanikal & elektrikal (MEP)",
+       nameEn:"Mechanical & electrical (MEP)",
        desc:"Instalasi listrik, panel distribusi, plumbing, dan tata udara untuk gedung dan pabrik, lengkap dengan pengujian dan dokumen as-built.",
-       points:["Panel & distribusi daya","Plumbing & HVAC"]},
+       descEn:"Electrical installation, distribution panels, plumbing, and air conditioning for buildings and factories, complete with testing and as-built documents.",
+       points:["Panel & distribusi daya","Plumbing & HVAC"],
+       pointsEn:["Panels & power distribution","Plumbing & HVAC"]},
       {id:"baja",icon:"i-steel",name:"Struktur baja & atap",
+       nameEn:"Steel structures & roofing",
        desc:"Rangka baja untuk gudang dan kanopi skala besar, penggantian atap, serta perbaikan kebocoran dengan garansi tertulis.",
-       points:["Gudang bentang lebar","Ganti atap tanpa bongkar total"]},
+       descEn:"Steel frames for large-span warehouses and canopies, roof replacement, and leak repair with a written warranty.",
+       points:["Gudang bentang lebar","Ganti atap tanpa bongkar total"],
+       pointsEn:["Wide-span warehouses","Re-roofing without full teardown"]},
       {id:"perawatan",icon:"i-wrench",name:"Perawatan gedung",
+       nameEn:"Building maintenance",
        desc:"Kontrak pemeliharaan berkala: inspeksi, perbaikan kecil, dan respons darurat untuk kebocoran atau gangguan instalasi.",
-       points:["Inspeksi terjadwal","Respons darurat 1×24 jam"]},
+       descEn:"Scheduled maintenance contracts: inspections, minor repairs, and emergency response for leaks or installation faults.",
+       points:["Inspeksi terjadwal","Respons darurat 1×24 jam"],
+       pointsEn:["Scheduled inspections","24-hour emergency response"]},
       {id:"konsultasi",icon:"i-ruler",name:"Konsultasi & penyusunan RAB",
+       nameEn:"Consulting & cost estimation (RAB)",
        desc:"Perhitungan kebutuhan dan estimasi biaya sebelum kamu memutuskan membangun — berguna untuk pengajuan anggaran dan perbandingan penawaran.",
-       points:["Estimasi per item","Jadwal pelaksanaan awal"]}
+       descEn:"Requirement calculations and cost estimates before you decide to build — useful for budget proposals and comparing offers.",
+       points:["Estimasi per item","Jadwal pelaksanaan awal"],
+       pointsEn:["Itemised estimates","Initial work schedule"]}
     ]
   };
+
+  /* Kamus EN untuk teks statis & atribut (kunci = teks Indonesia persis) */
+  var T = {
+  "Lewati ke layanan": "Skip to services",
+  "PT · Konstruksi & Teknik": "PT · Construction & Engineering",
+  "Tentang": "About",
+  "Layanan": "Services",
+  "Proyek": "Projects",
+  "Tim": "Team",
+  "Kontak": "Contact",
+  "Demo template — perusahaan contoh": "Template demo — sample company",
+  "Bangunan selesai": "Buildings finished",
+  "tepat waktu": "on schedule",
+  ", progresnya bisa kamu pantau.": ", with progress you can track.",
+  "PT Shiro Karya mengerjakan konstruksi, renovasi, dan instalasi teknik untuk gedung kantor, gudang, dan pabrik. RAB dibuka di awal, laporan foto dikirim tiap minggu, dan satu penanggung jawab lapangan mendampingi proyekmu sampai serah terima.": "PT Shiro Karya handles construction, renovation, and engineering installations for office buildings, warehouses, and factories. The cost estimate (RAB) is open from the start, photo reports arrive weekly, and one site lead stays with your project through handover.",
+  "Konsultasi via WhatsApp": "Consult via WhatsApp",
+  "Lihat proyek": "View projects",
+  "RAB transparan per item": "Transparent itemised cost estimate (RAB)",
+  "Laporan progres mingguan": "Weekly progress reports",
+  "Garansi pemeliharaan 12 bulan": "12-month maintenance warranty",
+  "Satu tim inti, bukan borongan lepas": "One core team, not casual day labour",
+  "Engineer, pengawas, dan teknisi yang sama dari survei sampai garansi berakhir.": "The same engineers, supervisors, and technicians from survey until the warranty ends.",
+  "12 tahun": "12 years",
+  "beroperasi melayani klien korporat dan industri": "serving corporate and industrial clients",
+  "86 proyek": "86 projects",
+  "gedung, gudang, dan fasilitas produksi selesai": "buildings, warehouses, and production facilities completed",
+  "40+ klien": "40+ clients",
+  "perusahaan logistik, retail, dan manufaktur": "logistics, retail, and manufacturing companies",
+  "proyek serah terima sesuai jadwal kontrak": "of projects handed over on the contract schedule",
+  "Angka di atas contoh untuk demo. Di website aslimu, tampilkan angka perusahaanmu yang sebenarnya.": "The figures above are samples for this demo. On your real website, show your company's actual numbers.",
+  "Tentang perusahaan": "About the company",
+  "Kontraktor menengah yang rapi di kertas, rapi di lapangan.": "A mid-size contractor, tidy on paper and tidy on site.",
+  "Shiro Karya berdiri sebagai perusahaan jasa konstruksi dan teknik untuk kebutuhan bisnis: bangun baru skala menengah, renovasi kantor dan gudang, sampai instalasi mekanikal-elektrikal. Kami sengaja membatasi jumlah proyek berjalan supaya setiap lokasi benar-benar diawasi, bukan sekadar dititipkan ke mandor.": "Shiro Karya is a construction and engineering services company for business needs: mid-scale new builds, office and warehouse renovation, through to mechanical and electrical installations. We deliberately limit how many projects run at once so every site is genuinely supervised, not just left to a foreman.",
+  "Buat kamu, artinya sederhana: jadwal yang masuk akal sejak awal, biaya yang bisa ditelusuri per item, dan kabar progres tanpa harus kamu kejar.": "For you, that means something simple: a realistic schedule from day one, costs you can trace item by item, and progress updates you never have to chase.",
+  "Wilayah kerja": "Service area",
+  "— Jabodetabek, Karawang, dan Cikarang; di luar itu dibicarakan per proyek.": "— Greater Jakarta (Jabodetabek), Karawang, and Cikarang; beyond that, discussed per project.",
+  "Skala proyek": "Project scale",
+  "— nilai pekerjaan mulai Rp250 juta sampai Rp25 miliar.": "— project values from IDR 250 million to IDR 25 billion.",
+  "Cara bayar": "Payment terms",
+  "— termin mengikuti progres terverifikasi, bukan tanggal semata.": "— instalments follow verified progress, not just dates.",
+  "NIB aktif (contoh)": "Active NIB business licence (sample)",
+  "NPWP perusahaan (contoh)": "Company tax ID / NPWP (sample)",
+  "SBU konstruksi (contoh)": "Construction SBU certificate (sample)",
+  "PKP (contoh)": "VAT-registered / PKP (sample)",
+  "Bidang layanan": "Service areas",
+  "Enam bidang yang kami kerjakan sendiri.": "Six areas we handle in-house.",
+  "Setiap bidang ditangani tim inti kami. Kalau kebutuhanmu di luar daftar ini, tanya saja — kami jawab jujur bisa atau tidak, bukan asal sanggup.": "Every area is handled by our core team. If your need falls outside this list, just ask — we'll answer honestly whether we can do it, rather than promising anything.",
+  "Aktifkan JavaScript untuk melihat daftar layanan, atau langsung": "Enable JavaScript to see the service list, or",
+  "chat WhatsApp": "chat on WhatsApp",
+  "untuk tanya kebutuhan proyekmu.": "to ask about your project needs.",
+  "Kenapa klien kembali untuk proyek berikutnya": "Why clients come back for the next project",
+  "Bukan karena slogan. Karena hal-hal membosankan ini kami kerjakan konsisten.": "Not because of a slogan. Because we do these unglamorous things consistently.",
+  "RAB terbuka, tidak ada biaya siluman": "Open cost estimate (RAB), no hidden charges",
+  "Setiap item pekerjaan, volume, dan harga satuan tertulis sebelum kontrak. Pekerjaan tambah hanya jalan setelah kamu setujui tertulis — tidak ada tagihan kejutan di akhir proyek.": "Every work item, volume, and unit price is written down before the contract. Extra work only proceeds after your written approval — no surprise bills at the end of the project.",
+  "Laporan tiap Jumat": "A report every Friday",
+  "Foto progres, persentase penyelesaian, dan kendala lapangan dikirim ke grup WhatsApp proyek setiap minggu.": "Progress photos, completion percentage, and site issues are sent to the project WhatsApp group every week.",
+  "Tim inti tetap": "A permanent core team",
+  "Engineer dan pengawas karyawan sendiri, bukan borongan yang berganti orang di tengah jalan.": "Engineers and supervisors are our own employees, not day labour that changes faces mid-project.",
+  "Keselamatan kerja bukan formalitas": "Workplace safety is not a formality",
+  "APD lengkap, toolbox meeting harian, dan area kerja dibatasi rapi — penting terutama saat renovasi di gedung yang tetap beroperasi.": "Full PPE, daily toolbox meetings, and neatly contained work areas — especially important when renovating a building that stays in operation.",
+  "Keretakan, kebocoran, atau instalasi bermasalah dalam masa garansi kami perbaiki tanpa biaya, dengan jadwal kunjungan yang jelas.": "Cracks, leaks, or faulty installations during the warranty period are repaired free of charge, with a clear visit schedule.",
+  "Portofolio proyek": "Project portfolio",
+  "Pekerjaan yang sudah serah terima.": "Work that has been handed over.",
+  "Contoh portofolio untuk demo — nama proyek, lokasi, dan durasi di bawah ini fiktif. Di versi asli, bagian ini diisi proyek perusahaanmu.": "Sample portfolio for this demo — the project names, locations, and durations below are fictional. In the real version, this section holds your company's projects.",
+  "Semua": "All",
+  "Konstruksi": "Construction",
+  "Gudang logistik 4.800 m²": "4,800 m² logistics warehouse",
+  "Bangun baru gudang distribusi dengan rangka baja bentang lebar, loading dock, dan kantor operasional dua lantai.": "New distribution warehouse with a wide-span steel frame, loading dock, and two-storey operations office.",
+  "Cikarang (contoh)": "Cikarang (sample)",
+  "2025 · 7 bulan": "2025 · 7 months",
+  "Fit-out kantor pusat 3 lantai": "3-storey head office fit-out",
+  "Renovasi ruang kerja terbuka, ruang rapat kaca, dan area pantry untuk 180 karyawan, dikerjakan bertahap per lantai.": "Renovation of open workspaces, glass meeting rooms, and a pantry area for 180 employees, phased floor by floor.",
+  "Jakarta Selatan (contoh)": "South Jakarta (sample)",
+  "2025 · 4 bulan": "2025 · 4 months",
+  "Instalasi utilitas area produksi": "Production area utility installation",
+  "Penataan ulang jalur listrik dan udara tekan di area produksi pabrik kemasan tanpa menghentikan lini yang berjalan.": "Re-routing electrical and compressed-air lines in a packaging plant's production area without stopping the running lines.",
+  "Karawang (contoh)": "Karawang (sample)",
+  "2024 · 3 bulan": "2024 · 3 months",
+  "Gedung perkantoran 6 lantai": "6-storey office building",
+  "Struktur, fasad kaca, dan finishing gedung perkantoran sewa, termasuk basement parkir dan genset cadangan.": "Structure, glass facade, and finishing for a rental office building, including basement parking and a backup generator.",
+  "Tangerang (contoh)": "Tangerang (sample)",
+  "2024 · 14 bulan": "2024 · 14 months",
+  "Upgrade panel listrik pabrik": "Factory electrical panel upgrade",
+  "Penggantian panel distribusi utama dan penyeimbangan beban, dikerjakan saat libur panjang agar produksi tidak terganggu.": "Replacement of the main distribution panel and load balancing, done over a long holiday so production was undisturbed.",
+  "Bekasi (contoh)": "Bekasi (sample)",
+  "2025 · 5 hari": "2025 · 5 days",
+  "Renovasi ruang kerja & lobi": "Workspace & lobby renovation",
+  "Pengecatan ulang, penggantian plafon dan pencahayaan, serta penataan lobi penerimaan tamu di gedung yang tetap beroperasi.": "Repainting, ceiling and lighting replacement, and a refreshed reception lobby in a building that stayed in operation.",
+  "Jakarta Timur (contoh)": "East Jakarta (sample)",
+  "2023 · 6 minggu": "2023 · 6 weeks",
+  "Foto contoh pada demo ini memakai gambar bebas lisensi dari Pexels. Pada website aslimu, bagian ini diisi foto proyek sendiri.": "The sample photos in this demo are royalty-free images from Pexels. On your real website, this section holds your own project photos.",
+  "Dari survei sampai serah terima, lima tahap": "From survey to handover, in five stages",
+  "Kamu tahu sedang berada di tahap mana, dan apa yang terjadi berikutnya.": "You always know which stage you're at, and what happens next.",
+  "Survei & konsultasi": "Survey & consultation",
+  "Kami datang melihat lokasi, mendengar kebutuhanmu, dan mengukur kondisi eksisting. Gratis untuk wilayah kerja kami.": "We visit the site, listen to your needs, and measure existing conditions. Free within our service area.",
+  "RAB & jadwal": "Cost estimate (RAB) & schedule",
+  "Kamu menerima rincian biaya per item dan jadwal mingguan. Di tahap ini kamu bebas membandingkan dengan penawaran lain.": "You receive an itemised cost breakdown and a weekly schedule. At this stage you're free to compare with other offers.",
+  "Kontrak & mobilisasi": "Contract & mobilisation",
+  "Lingkup, termin pembayaran, dan denda keterlambatan tertulis. Material dan tim masuk lokasi sesuai jadwal.": "Scope, payment instalments, and late penalties in writing. Materials and crew arrive on site as scheduled.",
+  "Pelaksanaan": "Execution",
+  "Pekerjaan berjalan dengan pengawas di lokasi dan laporan foto tiap Jumat. Perubahan lingkup selalu lewat persetujuan tertulis.": "Work proceeds with a supervisor on site and photo reports every Friday. Scope changes always go through written approval.",
+  "Serah terima & garansi": "Handover & warranty",
+  "Pemeriksaan bersama, daftar perbaikan kecil diselesaikan, lalu masa garansi pemeliharaan 12 bulan dimulai.": "A joint inspection, the snagging list is cleared, then the 12-month maintenance warranty begins.",
+  "Tim kami": "Our team",
+  "Orang-orang yang akan kamu temui.": "The people you will meet.",
+  "Nama dan foto di bawah contoh untuk demo. Di versi asli, tampilkan tim perusahaanmu yang sebenarnya.": "The names and photos below are samples for this demo. In the real version, show your company's actual team.",
+  "Direktur Utama": "President Director",
+  "18 tahun di konstruksi komersial; menandatangani sendiri setiap kontrak dan ikut rapat progres proyek besar.": "18 years in commercial construction; personally signs every contract and joins progress meetings on major projects.",
+  "Manajer Proyek": "Project Manager",
+  "Mengatur jadwal dan laporan mingguan. Orang yang mengabarimu sebelum kamu sempat bertanya.": "Runs the schedule and weekly reports. The person who updates you before you even have to ask.",
+  "Kepala Engineer": "Head Engineer",
+  "Struktur dan MEP. Memeriksa gambar kerja dan perhitungan sebelum satu pun material dipesan.": "Structure and MEP. Checks drawings and calculations before a single material is ordered.",
+  "Keuangan & Administrasi": "Finance & Administration",
+  "Termin, invoice, dan dokumen tender rapi dari awal — bagian yang sering disepelekan kontraktor lain.": "Instalments, invoices, and tender documents tidy from the start — the part other contractors often neglect.",
+  "Dipercaya perusahaan di berbagai industri": "Trusted by companies across industries",
+  "Nama klien di bawah contoh untuk demo, bukan klien sungguhan.": "The client names below are samples for this demo, not real clients.",
+  "Kata klien setelah serah terima": "What clients say after handover",
+  "Nama dan cerita di bawah contoh untuk demo. Di versi asli, tampilkan testimoni klienmu yang sebenarnya.": "The names and stories below are samples for this demo. In the real version, show your clients' actual testimonials.",
+  "“Gudang kami selesai dua minggu lebih awal dari jadwal, dan RAB-nya tidak berubah sampai akhir. Laporan foto tiap Jumat membuat direksi tenang tanpa harus turun ke lokasi.”": "“Our warehouse finished two weeks ahead of schedule, and the cost estimate never changed through to the end. The Friday photo reports kept our directors at ease without visiting the site.”",
+  "Manajer Operasional, perusahaan logistik (contoh)": "Operations Manager, logistics company (sample)",
+  "“Renovasi kantor berjalan sementara kami tetap bekerja di lantai yang sama. Area kerja dibatasi rapi, berisiknya diatur di luar jam rapat penting.”": "“The office renovation ran while we kept working on the same floor. Work areas were neatly contained, and noisy work was scheduled outside important meeting hours.”",
+  "HR & GA Manager, perusahaan retail (contoh)": "HR & GA Manager, retail company (sample)",
+  "“Upgrade panel listrik pabrik dikerjakan saat libur panjang sesuai janji. Senin pagi produksi jalan normal, tidak ada drama mati listrik.”": "“The factory panel upgrade was done over the long holiday exactly as promised. Monday morning production ran as normal, no power-outage drama.”",
+  "Kepala Teknik, pabrik kemasan (contoh)": "Head of Engineering, packaging plant (sample)",
+  "Pertanyaan yang sering diajukan": "Frequently asked questions",
+  "Belum terjawab di sini? Tanya langsung lewat WhatsApp, dibalas di jam kerja.": "Not answered here? Ask directly on WhatsApp — replies during working hours.",
+  "Berapa nilai proyek minimum yang diterima?": "What is the minimum project value you accept?",
+  "Umumnya mulai Rp250 juta untuk pekerjaan konstruksi dan renovasi. Untuk perawatan gedung dan pekerjaan MEP, kami menerima kontrak tahunan dengan nilai lebih kecil. Di bawah itu, kami biasanya merekomendasikan rekanan yang lebih cocok daripada memaksakan diri.": "Generally from IDR 250 million for construction and renovation work. For building maintenance and MEP work, we accept annual contracts of smaller value. Below that, we'd rather recommend a better-suited partner than force a fit.",
+  "Apakah survei dan RAB berbayar?": "Do the survey and cost estimate cost anything?",
+  "Survei dan penyusunan RAB awal gratis untuk wilayah Jabodetabek, Karawang, dan Cikarang. Kamu menerima rincian per item dan bebas membandingkannya. Biaya hanya muncul bila kamu meminta gambar desain detail sebelum kontrak.": "The survey and initial cost estimate (RAB) are free for Greater Jakarta, Karawang, and Cikarang. You receive the itemised breakdown and are free to compare it. A fee only appears if you request detailed design drawings before the contract.",
+  "Bagaimana sistem pembayarannya?": "How does payment work?",
+  "Termin mengikuti progres yang terverifikasi bersama: uang muka mobilisasi, lalu pembayaran per capaian pekerjaan, dan pelunasan setelah serah terima. Persentase tiap termin tertulis di kontrak sebelum pekerjaan dimulai.": "Instalments follow jointly verified progress: a mobilisation down payment, then payments per work milestone, and final settlement after handover. Each instalment percentage is written in the contract before work begins.",
+  "Bisa renovasi saat gedung tetap beroperasi?": "Can you renovate while the building stays in operation?",
+  "Bisa, dan itu pekerjaan rutin kami. Area kerja dibatasi, pekerjaan berisik dijadwalkan di luar jam sibuk, dan jalur evakuasi tetap terbuka. Rencana pengaturannya kami sampaikan sebelum mulai.": "Yes — that's routine work for us. Work areas are contained, noisy work is scheduled outside busy hours, and evacuation routes stay open. We share the arrangement plan before starting.",
+  "Apa saja yang termasuk garansi 12 bulan?": "What does the 12-month warranty cover?",
+  "Keretakan struktur ringan, kebocoran atap dan kamar mandi, serta gangguan instalasi listrik dan plumbing hasil pekerjaan kami. Kerusakan karena pemakaian di luar peruntukan atau modifikasi pihak lain tidak termasuk — batasnya tertulis jelas di kontrak.": "Minor structural cracking, roof and bathroom leaks, and faults in electrical and plumbing installations from our work. Damage from misuse or third-party modification is not covered — the boundaries are spelled out in the contract.",
+  "Apakah bisa ikut tender perusahaan kami?": "Can you join our company's tender?",
+  "Bisa. Dokumen legalitas, portofolio, dan referensi proyek kami siapkan dalam format yang diminta panitia tender. Kirim undangannya lewat email atau WhatsApp, kami balas dengan kelengkapan administrasinya.": "Yes. We prepare our legal documents, portfolio, and project references in the format your tender committee requests. Send the invitation by email or WhatsApp and we'll reply with the complete administration pack.",
+  "Ceritakan kebutuhan proyekmu.": "Tell us about your project needs.",
+  "Isi form di samping, pesannya tersusun rapi dan terkirim ke WhatsApp kami. Atau hubungi langsung lewat tombol di bawah — alamat dan nomor di sini contoh untuk demo.": "Fill in the form beside this and a tidy message is composed for our WhatsApp. Or contact us directly with the buttons below — the address and number here are samples for this demo.",
+  "Kantor (contoh alamat demo)": "Office (sample demo address)",
+  "Jl. Kenanga Raya No. 8, Jakarta Selatan": "Jl. Kenanga Raya No. 8, South Jakarta",
+  "Jam kerja": "Working hours",
+  "Senin–Jumat 08.00–17.00 · Sabtu 08.00–13.00 WIB": "Mon–Fri 08.00–17.00 · Sat 08.00–13.00 WIB (GMT+7)",
+  "Buka di Google Maps": "Open in Google Maps",
+  "Chat WhatsApp": "Chat on WhatsApp",
+  "Nama kamu": "Your name",
+  "Isi nama kamu dulu ya.": "Please enter your name first.",
+  "Perusahaan": "Company",
+  "Isi nama perusahaanmu dulu ya.": "Please enter your company name first.",
+  "Kebutuhan": "Requirement",
+  "Estimasi anggaran": "Estimated budget",
+  "Belum tahu, minta arahan": "Not sure yet, need guidance",
+  "Rp250 juta – Rp1 miliar": "IDR 250 million – 1 billion",
+  "Rp1 – 5 miliar": "IDR 1–5 billion",
+  "Rp5 – 25 miliar": "IDR 5–25 billion",
+  "Di atas Rp25 miliar": "Above IDR 25 billion",
+  "Lokasi proyek": "Project location",
+  "Isi lokasi proyeknya dulu ya.": "Please enter the project location first.",
+  "Ceritakan kebutuhanmu": "Describe your needs",
+  "Ceritakan sedikit kebutuhanmu dulu ya.": "Please briefly describe your needs first.",
+  "Pratinjau pesan WhatsApp": "WhatsApp message preview",
+  "Kirim enquiry via WhatsApp": "Send enquiry via WhatsApp",
+  "Tombol ini membuka WhatsApp dengan pesan yang sudah tersusun. Kamu masih bisa mengubahnya sebelum terkirim.": "This button opens WhatsApp with the message already composed. You can still edit it before sending.",
+  "Punya rencana bangun atau renovasi tahun ini?": "Planning to build or renovate this year?",
+  "Mulai dari survei dan RAB gratis. Kamu dapat angka yang jelas dulu, keputusan belakangan.": "Start with a free survey and cost estimate. You get clear numbers first; the decision comes later.",
+  "Kirim enquiry": "Send enquiry",
+  "Contoh website company profile untuk perusahaan konstruksi dan teknik. Nama perusahaan, angka, proyek, tim, klien, dan testimoni di halaman ini fiktif untuk keperluan demo.": "A sample company profile website for a construction and engineering firm. The company name, figures, projects, team, clients, and testimonials on this page are fictional, for demo purposes.",
+  "Jelajahi": "Explore",
+  "Kontak contoh": "Sample contact",
+  "Senin–Jumat 08.00–17.00 WIB": "Mon–Fri 08.00–17.00 WIB (GMT+7)",
+  "Ini demo template oleh": "This is a template demo by",
+  "Perusahaan di atas fiktif — yang dijual adalah websitenya. Versi untuk perusahaanmu akan diisi nama, layanan, proyek, dan nomor WhatsApp aslimu, lalu dipasang sampai siap dibagikan ke calon klien dan panitia tender.": "The company above is fictional — what's for sale is the website. Your version will carry your real name, services, projects, and WhatsApp number, installed and ready to share with prospective clients and tender committees.",
+  "Mau website seperti ini? Chat Himitsu": "Want a website like this? Chat with Himitsu",
+  "Coba warna brand:": "Try a brand colour:",
+  "PT Shiro Karya — perusahaan fiktif untuk demo template.": "PT Shiro Karya — a fictional company for this template demo.",
+  "Foto contoh dari Pexels · Dibuat oleh": "Sample photos from Pexels · Made by",
+  "Mau website seperti ini?": "Want a website like this?",
+  "PT Shiro Karya — kembali ke atas": "PT Shiro Karya — back to top",
+  "Navigasi utama": "Main navigation",
+  "Navigasi seluler": "Mobile navigation",
+  "Legalitas contoh": "Sample legal credentials",
+  "Kategori proyek": "Project categories",
+  "Bintang 5 dari 5": "5 out of 5 stars",
+  "Coba warna brand": "Try a brand colour",
+  "Biru tua": "Deep blue",
+  "Biru": "Blue",
+  "Oranye": "Orange",
+  "Ungu": "Purple",
+  "cth. Nadia": "e.g. Nadia",
+  "cth. PT Arunika Logistik": "e.g. PT Arunika Logistik",
+  "cth. Kawasan industri Cikarang": "e.g. Cikarang industrial estate",
+  "cth. Renovasi gudang 1.200 m², ganti atap dan tambah loading dock. Target selesai sebelum peak season.": "e.g. Renovate a 1,200 m² warehouse, replace the roof and add a loading dock. Target completion before peak season.",
+  "Tim engineer berhelm dan rompi keselamatan meninjau dokumen proyek bersama": "Engineers in helmets and safety vests reviewing project documents together",
+  "Tim proyek membahas gambar kerja di atas meja rapat": "Project team discussing working drawings at a meeting table",
+  "Foto contoh proyek Gudang logistik 4.800 m²": "Sample project photo: 4,800 m² logistics warehouse",
+  "Foto contoh proyek Fit-out kantor pusat 3 lantai": "Sample project photo: 3-storey head office fit-out",
+  "Foto contoh proyek Instalasi utilitas area produksi": "Sample project photo: production area utility installation",
+  "Foto contoh proyek Gedung perkantoran 6 lantai": "Sample project photo: 6-storey office building",
+  "Foto contoh proyek Upgrade panel listrik pabrik": "Sample project photo: factory electrical panel upgrade",
+  "Foto contoh proyek Renovasi ruang kerja & lobi": "Sample project photo: workspace & lobby renovation",
+  "Foto contoh direktur utama": "Sample photo of the president director",
+  "Foto contoh manajer proyek": "Sample photo of the project manager",
+  "Foto contoh kepala engineer": "Sample photo of the head engineer",
+  "Foto contoh kepala keuangan dan administrasi proyek": "Sample photo of the head of finance and project administration"
+};
+  var WA_MSG = {
+    id:"Halo PT Shiro Karya, saya mau konsultasi soal kebutuhan proyek perusahaan kami.",
+    en:"Hello PT Shiro Karya, I'd like to consult about our company's project needs."};
+  var HIMITSU_MSG = {
+    id:"Halo Himitsu, saya lihat demo template company profile (PT Shiro Karya) dan mau website seperti itu untuk perusahaan saya. Boleh info harga dan prosesnya?",
+    en:"Hello Himitsu, I saw the company profile template demo (PT Shiro Karya) and I'd like a website like that for my company. Could you share pricing and the process?"};
+  var META = {
+    id:{title:"PT Shiro Karya — Demo Template Company Profile Himitsu",
+        desc:"Demo template company profile oleh Himitsu — contoh website perusahaan konstruksi dan teknik dengan layanan, proyek, tim, testimoni, FAQ, dan form enquiry WhatsApp.",
+        ogDesc:"Contoh website company profile: tentang perusahaan, bidang layanan, portofolio proyek, proses kerja, tim, dan enquiry WhatsApp.",
+        twDesc:"Contoh website company profile perusahaan konstruksi dan teknik dengan enquiry WhatsApp.",locale:"id_ID"},
+    en:{title:"PT Shiro Karya — Company Profile Template Demo by Himitsu",
+        desc:"Company profile template demo by Himitsu — a sample construction and engineering company website with services, projects, team, testimonials, FAQ, and a WhatsApp enquiry form.",
+        ogDesc:"Sample company profile website: about the company, service areas, project portfolio, work process, team, and WhatsApp enquiry.",
+        twDesc:"Sample company profile website for a construction and engineering firm with WhatsApp enquiry.",locale:"en_US"}};
+
+  var root = document.documentElement;
+  var lang = root.getAttribute("lang") === "en" ? "en" : "id";
+  function L(idText, enText){ return lang === "en" ? enText : idText; }
 
   var waLink = function(number, text){
     return "https://wa.me/" + number + "?text=" + encodeURIComponent(text);
   };
+  function syncWaLinks(){
+    document.querySelectorAll("[data-wa]").forEach(function(a){
+      a.href = waLink(CONFIG.waNumber, WA_MSG[lang]);
+    });
+    document.querySelectorAll("[data-himitsu]").forEach(function(a){
+      a.href = waLink(CONFIG.himitsuWa, HIMITSU_MSG[lang]);
+    });
+  }
 
-  /* Tautan WhatsApp perusahaan dan CTA Himitsu */
-  document.querySelectorAll("[data-wa]").forEach(function(a){
-    a.href = waLink(CONFIG.waNumber, a.getAttribute("data-wa"));
+  /* Kumpulkan teks statis & atribut sekali, sebelum render dinamis */
+  var textNodes = [];
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode: function(node){
+      var el = node.parentElement;
+      if(!el || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+      if(el.closest("script,style,svg,#serviceGrid,#serviceSelect,#messagePreview,#year"))
+        return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
   });
-  document.querySelectorAll("[data-himitsu]").forEach(function(a){
-    a.href = waLink(CONFIG.himitsuWa, a.getAttribute("data-himitsu"));
+  while(walker.nextNode()){
+    var n = walker.currentNode, raw = n.nodeValue, key = raw.trim();
+    textNodes.push({node:n, key:key,
+      lead:raw.slice(0, raw.indexOf(key)), trail:raw.slice(raw.indexOf(key) + key.length)});
+  }
+  var attrNodes = [];
+  document.querySelectorAll("[placeholder],[aria-label],[alt]").forEach(function(el){
+    if(el.id === "themeBtn" || el.id === "burgerBtn") return;
+    ["placeholder","aria-label","alt"].forEach(function(attr){
+      var v = el.getAttribute(attr);
+      if(v) attrNodes.push({el:el, attr:attr, key:v});
+    });
   });
 
-  /* Layanan */
+  /* Layanan (dirender ulang tiap ganti bahasa) */
   var serviceGrid = document.getElementById("serviceGrid");
-  serviceGrid.innerHTML = CONFIG.services.map(function(s){
-    var msg = "Halo " + CONFIG.businessName + ", saya mau tanya layanan " + s.name + " untuk perusahaan kami.";
-    return '<article class="service reveal">'
-      + '<span class="service-icon"><svg aria-hidden="true"><use href="#'+s.icon+'"/></svg></span>'
-      + '<h3>'+s.name+'</h3><p>'+s.desc+'</p>'
-      + '<ul>' + s.points.map(function(p){
-          return '<li><svg aria-hidden="true"><use href="#i-check"/></svg>'+p+'</li>';
-        }).join("") + '</ul>'
-      + '<a class="ask-btn" href="'+waLink(CONFIG.waNumber,msg)+'" target="_blank" rel="noopener">Tanya layanan ini</a>'
-      + '</article>';
-  }).join("");
+  var servicesReady = false;
+  function renderServices(){
+    serviceGrid.innerHTML = CONFIG.services.map(function(s){
+      var name = L(s.name, s.nameEn);
+      var msg = L("Halo " + CONFIG.businessName + ", saya mau tanya layanan " + name + " untuk perusahaan kami.",
+                  "Hello " + CONFIG.businessName + ", I'd like to ask about your " + name + " service for our company.");
+      return '<article class="service reveal' + (servicesReady ? " in" : "") + '">'
+        + '<span class="service-icon"><svg aria-hidden="true"><use href="#'+s.icon+'"/></svg></span>'
+        + '<h3>'+name+'</h3><p>'+L(s.desc, s.descEn)+'</p>'
+        + '<ul>' + L(s.points, s.pointsEn).map(function(p){
+            return '<li><svg aria-hidden="true"><use href="#i-check"/></svg>'+p+'</li>';
+          }).join("") + '</ul>'
+        + '<a class="ask-btn" href="'+waLink(CONFIG.waNumber,msg)+'" target="_blank" rel="noopener">'
+        + L("Tanya layanan ini","Ask about this service") + '</a>'
+        + '</article>';
+    }).join("");
+  }
 
   /* Proyek + tab kategori — kartu statis di HTML, di sini hanya disaring.
      Foto proyek sengaja tidak dirender dari JavaScript: gambar yang ditulis
@@ -1107,16 +1404,19 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
 
   /* Pilihan kebutuhan pada form enquiry */
   var serviceSelect = document.getElementById("serviceSelect");
-  CONFIG.services.forEach(function(s){
-    var opt = document.createElement("option");
-    opt.value = s.name;
-    opt.textContent = s.name;
-    serviceSelect.appendChild(opt);
-  });
-  var otherOpt = document.createElement("option");
-  otherOpt.value = "Lainnya / belum tahu";
-  otherOpt.textContent = "Lainnya / belum tahu";
-  serviceSelect.appendChild(otherOpt);
+  function renderServiceOptions(){
+    var idx = serviceSelect.selectedIndex < 0 ? 0 : serviceSelect.selectedIndex;
+    serviceSelect.innerHTML = "";
+    CONFIG.services.forEach(function(s){
+      var opt = document.createElement("option");
+      opt.value = opt.textContent = L(s.name, s.nameEn);
+      serviceSelect.appendChild(opt);
+    });
+    var otherOpt = document.createElement("option");
+    otherOpt.value = otherOpt.textContent = L("Lainnya / belum tahu","Other / not sure yet");
+    serviceSelect.appendChild(otherOpt);
+    serviceSelect.selectedIndex = Math.min(idx, serviceSelect.options.length - 1);
+  }
 
   /* Form enquiry -> pesan WhatsApp terformat */
   var form = document.getElementById("enquiryForm");
@@ -1135,6 +1435,18 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
   var budgetSelect = document.getElementById("budgetSelect");
   var preview = document.getElementById("messagePreview");
   function enquiryMessage(){
+    if(lang === "en") return [
+      "Hello " + CONFIG.businessName + ", I'd like to submit a project enquiry.",
+      "",
+      "Name: " + (fields.name.value.trim() || "…"),
+      "Company: " + (fields.company.value.trim() || "…"),
+      "Requirement: " + serviceSelect.value,
+      "Project location: " + (fields.location.value.trim() || "…"),
+      "Estimated budget: " + budgetSelect.value,
+      "Details: " + (fields.message.value.trim() || "…"),
+      "",
+      "Please let me know the survey schedule and next steps. Thank you."
+    ].join("\n");
     return [
       "Halo " + CONFIG.businessName + ", saya mau mengajukan enquiry proyek.",
       "",
@@ -1166,7 +1478,6 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
   });
   serviceSelect.addEventListener("change", updatePreview);
   budgetSelect.addEventListener("change", updatePreview);
-  updatePreview();
   form.addEventListener("submit", function(e){
     e.preventDefault();
     var results = Object.keys(fields).map(validateField);
@@ -1175,20 +1486,18 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
     window.open(waLink(CONFIG.waNumber, enquiryMessage()), "_blank", "noopener");
   });
 
-  /* Tema gelap/terang tersimpan */
-  var root = document.documentElement;
+  /* Tema: bawaan terang, gelap hanya pilihan manual tersimpan */
   var themeBtn = document.getElementById("themeBtn");
   var themeIcon = document.getElementById("themeIcon");
-  function isDark(){
-    var t = root.getAttribute("data-theme");
-    if(t) return t === "dark";
-    return window.matchMedia("(prefers-color-scheme: dark)").matches;
-  }
+  var themeColor = document.querySelector('meta[name="theme-color"]');
+  function isDark(){ return root.getAttribute("data-theme") === "dark"; }
   function syncThemeIcon(){
     themeIcon.setAttribute("href", isDark() ? "#i-sun" : "#i-moon");
-    themeBtn.setAttribute("aria-label", isDark() ? "Ganti ke mode terang" : "Ganti ke mode gelap");
+    themeBtn.setAttribute("aria-label", isDark()
+      ? L("Ganti ke mode terang","Switch to light mode")
+      : L("Ganti ke mode gelap","Switch to dark mode"));
+    if(themeColor) themeColor.setAttribute("content", isDark() ? "#0b1120" : "#f7f9fc");
   }
-  syncThemeIcon();
   themeBtn.addEventListener("click", function(){
     var next = isDark() ? "light" : "dark";
     root.classList.add("theme-anim");
@@ -1196,26 +1505,6 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
     try{ window.localStorage.setItem("shiro-karya-theme", next); }catch(e){}
     syncThemeIcon();
     window.setTimeout(function(){ root.classList.remove("theme-anim"); }, 280);
-  });
-
-  /* Pemilih warna brand (demo) */
-  var swatches = Array.prototype.slice.call(document.querySelectorAll(".swatch"));
-  function syncSwatches(){
-    var cur = root.getAttribute("data-brand") || "";
-    swatches.forEach(function(s){
-      s.setAttribute("aria-pressed", s.getAttribute("data-brand") === cur ? "true" : "false");
-    });
-  }
-  syncSwatches();
-  swatches.forEach(function(s){
-    s.addEventListener("click", function(){
-      var brand = s.getAttribute("data-brand");
-      root.classList.add("theme-anim");
-      if(brand) root.setAttribute("data-brand", brand); else root.removeAttribute("data-brand");
-      try{ window.localStorage.setItem("shiro-karya-brand", brand); }catch(e){}
-      syncSwatches();
-      window.setTimeout(function(){ root.classList.remove("theme-anim"); }, 280);
-    });
   });
 
   /* Menu seluler */
@@ -1226,11 +1515,11 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
     mobileNav.classList.toggle("open", open);
     mobileNav.setAttribute("aria-hidden", open ? "false" : "true");
     burger.setAttribute("aria-expanded", open ? "true" : "false");
-    burger.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
+    burger.setAttribute("aria-label", open
+      ? L("Tutup menu","Close menu") : L("Buka menu","Open menu"));
     burgerIcon.setAttribute("href", open ? "#i-close" : "#i-menu");
     mobileNav.querySelectorAll("a").forEach(function(a){ a.tabIndex = open ? 0 : -1; });
   }
-  setNav(false);
   burger.addEventListener("click", function(){
     setNav(!mobileNav.classList.contains("open"));
   });
@@ -1241,6 +1530,65 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
     if(e.key === "Escape" && mobileNav.classList.contains("open")){
       setNav(false); burger.focus();
     }
+  });
+
+  /* Bahasa ID/EN: default Indonesia, pilihan tersimpan */
+  var langBtns = Array.prototype.slice.call(document.querySelectorAll(".lang-pill button"));
+  function setMeta(sel, value){
+    var el = document.querySelector(sel);
+    if(el) el.setAttribute("content", value);
+  }
+  function applyLang(next, save){
+    lang = next === "en" ? "en" : "id";
+    root.setAttribute("lang", lang);
+    if(save){ try{ window.localStorage.setItem("shiro-karya-lang", lang); }catch(e){} }
+    langBtns.forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
+    });
+    textNodes.forEach(function(t){
+      t.node.nodeValue = t.lead + (lang === "en" && T[t.key] ? T[t.key] : t.key) + t.trail;
+    });
+    attrNodes.forEach(function(a){
+      a.el.setAttribute(a.attr, lang === "en" && T[a.key] ? T[a.key] : a.key);
+    });
+    document.title = META[lang].title;
+    setMeta('meta[name="description"]', META[lang].desc);
+    setMeta('meta[property="og:title"]', META[lang].title);
+    setMeta('meta[property="og:description"]', META[lang].ogDesc);
+    setMeta('meta[property="og:locale"]', META[lang].locale);
+    setMeta('meta[name="twitter:title"]', META[lang].title);
+    setMeta('meta[name="twitter:description"]', META[lang].twDesc);
+    renderServices();
+    renderServiceOptions();
+    syncWaLinks();
+    syncThemeIcon();
+    setNav(mobileNav.classList.contains("open"));
+    updatePreview();
+  }
+  langBtns.forEach(function(b){
+    b.addEventListener("click", function(){ applyLang(b.getAttribute("data-lang"), true); });
+  });
+  applyLang(lang, false);
+  servicesReady = true;
+
+  /* Pemilih warna brand (demo) */
+  var swatches = Array.prototype.slice.call(document.querySelectorAll(".swatch"));
+  function syncSwatches(){
+    var cur = root.getAttribute("data-brand") || "";
+    swatches.forEach(function(sw){
+      sw.setAttribute("aria-pressed", sw.getAttribute("data-brand") === cur ? "true" : "false");
+    });
+  }
+  syncSwatches();
+  swatches.forEach(function(sw){
+    sw.addEventListener("click", function(){
+      var brand = sw.getAttribute("data-brand");
+      root.classList.add("theme-anim");
+      if(brand) root.setAttribute("data-brand", brand); else root.removeAttribute("data-brand");
+      try{ window.localStorage.setItem("shiro-karya-brand", brand); }catch(e){}
+      syncSwatches();
+      window.setTimeout(function(){ root.classList.remove("theme-anim"); }, 280);
+    });
   });
 
   /* Balon demo muncul setelah scroll melewati hero */

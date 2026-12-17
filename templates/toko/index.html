@@ -20,9 +20,10 @@
 <link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <script>
-(function(){try{var t=localStorage.getItem("toko-shiro-theme"),b=localStorage.getItem("toko-shiro-brand");
-if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);
-if(b)document.documentElement.setAttribute("data-brand",b);}catch(e){}})();
+(function(){try{var t=localStorage.getItem("toko-shiro-theme"),b=localStorage.getItem("toko-shiro-brand"),l=localStorage.getItem("toko-shiro-lang");
+document.documentElement.setAttribute("data-theme",(t==="dark"||t==="light")?t:"light");
+if(b)document.documentElement.setAttribute("data-brand",b);
+if(l==="en"||l==="id")document.documentElement.lang=l;}catch(e){}})();
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Store","name":"Toko Shiro (demo)","description":"Contoh toko kebutuhan harian untuk demo template toko katalog WhatsApp.","telephone":"+62-812-3456-7890","address":{"@type":"PostalAddress","streetAddress":"Jl. Shiro Raya No. 12","addressLocality":"Jakarta","addressCountry":"ID"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"06:30","closes":"21:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"07:00","closes":"21:00"}],"paymentAccepted":"Tunai, QRIS, Transfer bank","currenciesAccepted":"IDR"}
@@ -132,6 +133,11 @@ nav.main + .header-actions{margin-left:0}
 .cart-badge.bump{animation:bump .32s ease}
 @keyframes bump{40%{transform:scale(1.35)}}
 .header-wa{min-height:44px;padding:0 var(--s-5);font-size:15px}
+.lang-pill{display:flex;align-items:center;gap:2px;height:44px;padding:3px;border:1px solid var(--border-strong);border-radius:var(--r-pill);background:var(--surface);flex:none}
+.lang-pill button{min-width:38px;height:36px;padding:0 10px;border:0;border-radius:var(--r-pill);background:transparent;color:var(--muted);font-weight:700;font-size:14px;cursor:pointer;transition:background-color .18s ease,color .18s ease}
+.lang-pill button:hover{color:var(--primary)}
+.lang-pill button[aria-pressed="true"]{background:var(--primary);color:var(--on-primary)}
+@media (max-width:760px){.header-in{gap:var(--s-2)}.logo{gap:var(--s-2)}.lang-pill button{min-width:34px;padding:0 8px}}
 .hero{padding:var(--s-11) 0 var(--s-12)}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:var(--s-10);align-items:center}
 .hero-chip{display:inline-flex;align-items:center;gap:var(--s-2);background:var(--primary-soft);color:var(--primary);font-weight:700;font-size:14px;padding:var(--s-2) var(--s-4);border-radius:var(--r-pill);margin-bottom:var(--s-5)}
@@ -336,7 +342,7 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
 </style>
 </head>
 <body>
-<a class="skip" href="#produk">Lewati ke katalog produk</a>
+<a class="skip" href="#produk" data-i18n="skip">Lewati ke katalog produk</a>
 <svg style="position:absolute" aria-hidden="true">
   <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35ZM12.04 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 1 1 8.38 4.63Zm0-21.79C5.5.0.16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9C23.93 5.34 18.6 0 12.04 0Z"/></symbol>
   <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></symbol>
@@ -358,19 +364,20 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
 
 <header>
   <div class="wrap header-in">
-    <a class="logo" href="#atas" aria-label="Toko Shiro — kembali ke atas">
+    <a class="logo" href="#atas" aria-label="Toko Shiro — kembali ke atas" data-i18n-aria="logoAria">
       <span class="logo-mark"><svg aria-hidden="true"><use href="#i-bag"/></svg></span>
-      <span class="logo-text"><strong>Toko Shiro</strong><span>Kebutuhan harian, dekat rumah</span></span>
+      <span class="logo-text"><strong>Toko Shiro</strong><span data-i18n="logoTag">Kebutuhan harian, dekat rumah</span></span>
     </a>
-    <nav class="main" aria-label="Navigasi utama">
-      <a href="#produk">Produk</a><a href="#cara">Cara Belanja</a><a href="#keunggulan">Keunggulan</a><a href="#lokasi">Lokasi</a><a href="#faq">FAQ</a>
+    <nav class="main" aria-label="Navigasi utama" data-i18n-aria="navAria">
+      <a href="#produk" data-i18n="navProducts">Produk</a><a href="#cara" data-i18n="navHow">Cara Belanja</a><a href="#keunggulan" data-i18n="navPerks">Keunggulan</a><a href="#lokasi" data-i18n="navLoc">Lokasi</a><a href="#faq">FAQ</a>
     </nav>
     <div class="header-actions">
-      <button class="icon-btn" id="themeBtn" type="button" aria-label="Ganti mode gelap atau terang"></button>
-      <button class="icon-btn" id="cartBtn" type="button" aria-label="Buka keranjang belanja">
+      <div class="lang-pill" role="group" aria-label="Bahasa / Language"><button type="button" data-lang="id" aria-pressed="true">ID</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Ganti mode gelap atau terang" data-i18n-aria="themeAria"></button>
+      <button class="icon-btn" id="cartBtn" type="button" aria-label="Buka keranjang belanja" data-i18n-aria="cartAria">
         <svg aria-hidden="true"><use href="#i-cart"/></svg><span class="cart-badge" id="cartCount">0</span>
       </button>
-      <a class="btn btn-wa header-wa" href="#" data-wa="Halo Toko Shiro, saya mau tanya stok dan harga produk hari ini." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Chat Toko</a>
+      <a class="btn btn-wa header-wa" href="#" data-wa="Halo Toko Shiro, saya mau tanya stok dan harga produk hari ini." data-wa-en="Hello Toko Shiro, I would like to ask about today's stock and prices." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="chatStore">Chat Toko</span></a>
     </div>
   </div>
 </header>
@@ -380,23 +387,23 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
     <div class="wrap hero-grid">
       <div>
         <span class="hero-chip" id="heroStatus"><span class="dot"></span><span id="heroStatusText">Memuat jam buka…</span></span>
-        <h1>Belanja kebutuhan harian, <em>tinggal chat</em> dari rumah.</h1>
-        <p class="hero-lede">Beras, minyak, kopi, sampai deterjen — pilih dari katalog, masukkan ke keranjang, lalu checkout lewat WhatsApp. Pesananmu kami antar hari yang sama untuk area sekitar toko.</p>
+        <h1 data-i18n="heroH1">Belanja kebutuhan harian, <em>tinggal chat</em> dari rumah.</h1>
+        <p class="hero-lede" data-i18n="heroLede">Beras, minyak, kopi, sampai deterjen — pilih dari katalog, masukkan ke keranjang, lalu checkout lewat WhatsApp. Pesananmu kami antar hari yang sama untuk area sekitar toko.</p>
         <div class="hero-cta">
-          <a class="btn btn-wa" href="#produk"><svg aria-hidden="true"><use href="#i-cart"/></svg>Lihat Katalog</a>
-          <a class="btn btn-ghost" href="#" data-wa="Halo Toko Shiro, saya mau pesan kebutuhan harian. Boleh dibantu?" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pesan via WhatsApp</a>
+          <a class="btn btn-wa" href="#produk"><svg aria-hidden="true"><use href="#i-cart"/></svg><span data-i18n="seeCatalog">Lihat Katalog</span></a>
+          <a class="btn btn-ghost" href="#" data-wa="Halo Toko Shiro, saya mau pesan kebutuhan harian. Boleh dibantu?" data-wa-en="Hello Toko Shiro, I would like to order daily essentials. Could you help me?" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="orderWa">Pesan via WhatsApp</span></a>
         </div>
         <ul class="hero-points">
-          <li><svg aria-hidden="true"><use href="#i-truck"/></svg>Antar hari yang sama</li>
-          <li><svg aria-hidden="true"><use href="#i-wallet"/></svg>COD &amp; QRIS</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Gratis ongkir belanja Rp100 ribu</li>
+          <li><svg aria-hidden="true"><use href="#i-truck"/></svg><span data-i18n="point1">Antar hari yang sama</span></li>
+          <li><svg aria-hidden="true"><use href="#i-wallet"/></svg><span data-i18n="point2">COD &amp; QRIS</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="point3">Gratis ongkir belanja Rp100 ribu</span></li>
         </ul>
       </div>
       <div class="hero-media">
-        <img src="assets/hero.jpg" srcset="assets/hero-480.jpg 640w, assets/hero.jpg 1080w" sizes="(max-width:1020px) 92vw, 540px" alt="Rak-rak toko kebutuhan harian yang terisi penuh" fetchpriority="high">
+        <img src="assets/hero.jpg" srcset="assets/hero-480.jpg 640w, assets/hero.jpg 1080w" sizes="(max-width:1020px) 92vw, 540px" alt="Rak-rak toko kebutuhan harian yang terisi penuh" data-i18n-alt="altHero" fetchpriority="high">
         <div class="hero-card">
-          <strong>Promo minggu ini (contoh)</strong>
-          <span>Beras premium 5 kg <span class="price">Rp74.500</span> dari Rp79.000. Selama stok masih ada.</span>
+          <strong data-i18n="heroCardTitle">Promo minggu ini (contoh)</strong>
+          <span data-i18n="heroCardText">Beras premium 5 kg <span class="price">Rp74.500</span> dari Rp79.000. Selama stok masih ada.</span>
         </div>
       </div>
     </div>
@@ -404,187 +411,187 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
 
   <div class="cats">
     <div class="wrap cat-grid">
-      <a class="cat-card reveal" href="#produk" data-cat-link="sembako"><span class="cat-icon"><svg aria-hidden="true"><use href="#i-rice"/></svg></span><span><strong>Sembako</strong><span>Beras, minyak, gula, telur</span></span></a>
-      <a class="cat-card reveal" href="#produk" data-cat-link="camilan"><span class="cat-icon"><svg aria-hidden="true"><use href="#i-cup"/></svg></span><span><strong>Minuman &amp; Camilan</strong><span>Kopi, teh, biskuit, keripik</span></span></a>
-      <a class="cat-card reveal" href="#produk" data-cat-link="rumah"><span class="cat-icon"><svg aria-hidden="true"><use href="#i-home"/></svg></span><span><strong>Rumah Tangga</strong><span>Deterjen, sabun, tisu</span></span></a>
+      <a class="cat-card reveal" href="#produk" data-cat-link="sembako"><span class="cat-icon"><svg aria-hidden="true"><use href="#i-rice"/></svg></span><span><strong data-i18n="catStaples">Sembako</strong><span data-i18n="cat1d">Beras, minyak, gula, telur</span></span></a>
+      <a class="cat-card reveal" href="#produk" data-cat-link="camilan"><span class="cat-icon"><svg aria-hidden="true"><use href="#i-cup"/></svg></span><span><strong data-i18n="catSnacks">Minuman &amp; Camilan</strong><span data-i18n="cat2d">Kopi, teh, biskuit, keripik</span></span></a>
+      <a class="cat-card reveal" href="#produk" data-cat-link="rumah"><span class="cat-icon"><svg aria-hidden="true"><use href="#i-home"/></svg></span><span><strong data-i18n="catHousehold">Rumah Tangga</strong><span data-i18n="cat3d">Deterjen, sabun, tisu</span></span></a>
     </div>
   </div>
 
   <section id="produk" class="alt">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="kicker">Katalog Produk</span>
-        <h2>Produk unggulan minggu ini</h2>
-        <p>Harga di katalog adalah harga yang kamu bayar. Ketuk Tambah, atur jumlahnya di keranjang, lalu kirim pesananmu lewat WhatsApp.</p>
+        <span class="kicker" data-i18n="kickerCatalog">Katalog Produk</span>
+        <h2 data-i18n="catalogH2">Produk unggulan minggu ini</h2>
+        <p data-i18n="catalogP">Harga di katalog adalah harga yang kamu bayar. Ketuk Tambah, atur jumlahnya di keranjang, lalu kirim pesananmu lewat WhatsApp.</p>
       </div>
-      <noscript><p class="noscript-note">Keranjang belanja butuh JavaScript. Tanpa itu, kamu tetap bisa melihat katalog ini dan memesan langsung lewat tombol WhatsApp.</p></noscript>
-      <div class="tabs" role="tablist" aria-label="Kategori produk">
-        <button class="tab" type="button" role="tab" data-tab="semua" aria-selected="true">Semua</button>
-        <button class="tab" type="button" role="tab" data-tab="sembako" aria-selected="false">Sembako</button>
-        <button class="tab" type="button" role="tab" data-tab="camilan" aria-selected="false">Minuman &amp; Camilan</button>
-        <button class="tab" type="button" role="tab" data-tab="rumah" aria-selected="false">Rumah Tangga</button>
+      <noscript><p class="noscript-note" data-i18n="noscript">Keranjang belanja butuh JavaScript. Tanpa itu, kamu tetap bisa melihat katalog ini dan memesan langsung lewat tombol WhatsApp.</p></noscript>
+      <div class="tabs" role="tablist" aria-label="Kategori produk" data-i18n-aria="tabsAria">
+        <button class="tab" type="button" role="tab" data-tab="semua" aria-selected="true" data-i18n="tabAll">Semua</button>
+        <button class="tab" type="button" role="tab" data-tab="sembako" aria-selected="false" data-i18n="catStaples">Sembako</button>
+        <button class="tab" type="button" role="tab" data-tab="camilan" aria-selected="false" data-i18n="catSnacks">Minuman &amp; Camilan</button>
+        <button class="tab" type="button" role="tab" data-tab="rumah" aria-selected="false" data-i18n="catHousehold">Rumah Tangga</button>
       </div>
       <div class="product-grid" id="productGrid">
-        <article class="product" data-id="beras" data-cat="sembako" data-name="Beras Premium 5 kg" data-price="74500">
-          <div class="product-media"><img src="assets/beras.jpg" srcset="assets/beras-480.jpg 480w, assets/beras.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Beras putih di sendok kayu" loading="lazy"><span class="badge">Promo</span></div>
+        <article class="product" data-id="beras" data-cat="sembako" data-name="Beras Premium 5 kg" data-name-en="Premium Rice 5 kg" data-price="74500">
+          <div class="product-media"><img src="assets/beras.jpg" srcset="assets/beras-480.jpg 480w, assets/beras.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Beras putih di sendok kayu" data-i18n-alt="alt_beras" loading="lazy"><span class="badge" data-i18n="badgePromo">Promo</span></div>
           <div class="product-body">
-            <span class="product-cat">Sembako</span>
-            <h3>Beras Premium</h3>
-            <p class="product-unit">Kemasan 5 kg · pulen, bersih</p>
+            <span class="product-cat" data-i18n="catStaples">Sembako</span>
+            <h3 data-i18n="p_beras_name">Beras Premium</h3>
+            <p class="product-unit" data-i18n="p_beras_unit">Kemasan 5 kg · pulen, bersih</p>
             <div class="product-foot">
               <div class="price-row"><span class="price">Rp74.500</span><span class="price-was">Rp79.000</span></div>
-              <button class="add-btn" type="button" data-add="beras" aria-label="Tambah Beras Premium ke keranjang"><svg aria-hidden="true"><use href="#i-plus"/></svg>Tambah</button>
+              <button class="add-btn" type="button" data-add="beras" aria-label="Tambah Beras Premium ke keranjang"><svg aria-hidden="true"><use href="#i-plus"/></svg><span data-i18n="add">Tambah</span></button>
             </div>
           </div>
         </article>
-        <article class="product" data-id="minyak" data-cat="sembako" data-name="Minyak Goreng 2 liter" data-price="42900">
-          <div class="product-media"><img src="assets/minyak.jpg" srcset="assets/minyak-480.jpg 480w, assets/minyak.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Botol minyak goreng keemasan di dapur" loading="lazy"><span class="badge">Promo</span></div>
+        <article class="product" data-id="minyak" data-cat="sembako" data-name="Minyak Goreng 2 liter" data-name-en="Cooking Oil 2 L" data-price="42900">
+          <div class="product-media"><img src="assets/minyak.jpg" srcset="assets/minyak-480.jpg 480w, assets/minyak.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Botol minyak goreng keemasan di dapur" data-i18n-alt="alt_minyak" loading="lazy"><span class="badge" data-i18n="badgePromo">Promo</span></div>
           <div class="product-body">
-            <span class="product-cat">Sembako</span>
-            <h3>Minyak Goreng</h3>
-            <p class="product-unit">Botol 2 liter · jernih</p>
+            <span class="product-cat" data-i18n="catStaples">Sembako</span>
+            <h3 data-i18n="p_minyak_name">Minyak Goreng</h3>
+            <p class="product-unit" data-i18n="p_minyak_unit">Botol 2 liter · jernih</p>
             <div class="product-foot">
               <div class="price-row"><span class="price">Rp42.900</span><span class="price-was">Rp46.500</span></div>
-              <button class="add-btn" type="button" data-add="minyak" aria-label="Tambah Minyak Goreng ke keranjang"><svg aria-hidden="true"><use href="#i-plus"/></svg>Tambah</button>
+              <button class="add-btn" type="button" data-add="minyak" aria-label="Tambah Minyak Goreng ke keranjang"><svg aria-hidden="true"><use href="#i-plus"/></svg><span data-i18n="add">Tambah</span></button>
             </div>
           </div>
         </article>
-        <article class="product" data-id="gula" data-cat="sembako" data-name="Gula Pasir 1 kg" data-price="17500">
-          <div class="product-media"><img src="assets/gula.jpg" srcset="assets/gula-480.jpg 480w, assets/gula.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Gula pasir putih dalam mangkuk" loading="lazy"><span class="badge">Promo</span></div>
+        <article class="product" data-id="gula" data-cat="sembako" data-name="Gula Pasir 1 kg" data-name-en="Granulated Sugar 1 kg" data-price="17500">
+          <div class="product-media"><img src="assets/gula.jpg" srcset="assets/gula-480.jpg 480w, assets/gula.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Gula pasir putih dalam mangkuk" data-i18n-alt="alt_gula" loading="lazy"><span class="badge" data-i18n="badgePromo">Promo</span></div>
           <div class="product-body">
-            <span class="product-cat">Sembako</span>
-            <h3>Gula Pasir</h3>
-            <p class="product-unit">Kemasan 1 kg · butiran halus</p>
+            <span class="product-cat" data-i18n="catStaples">Sembako</span>
+            <h3 data-i18n="p_gula_name">Gula Pasir</h3>
+            <p class="product-unit" data-i18n="p_gula_unit">Kemasan 1 kg · butiran halus</p>
             <div class="product-foot">
               <div class="price-row"><span class="price">Rp17.500</span><span class="price-was">Rp19.000</span></div>
-              <button class="add-btn" type="button" data-add="gula" aria-label="Tambah Gula Pasir ke keranjang"><svg aria-hidden="true"><use href="#i-plus"/></svg>Tambah</button>
+              <button class="add-btn" type="button" data-add="gula" aria-label="Tambah Gula Pasir ke keranjang"><svg aria-hidden="true"><use href="#i-plus"/></svg><span data-i18n="add">Tambah</span></button>
             </div>
           </div>
         </article>
-        <article class="product" data-id="telur" data-cat="sembako" data-name="Telur Ayam Negeri 1 kg" data-price="28500">
-          <div class="product-media"><img src="assets/telur.jpg" srcset="assets/telur-480.jpg 480w, assets/telur.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Telur ayam dalam tray karton" loading="lazy"><span class="badge stock">Sisa sedikit</span></div>
+        <article class="product" data-id="telur" data-cat="sembako" data-name="Telur Ayam Negeri 1 kg" data-name-en="Chicken Eggs 1 kg" data-price="28500">
+          <div class="product-media"><img src="assets/telur.jpg" srcset="assets/telur-480.jpg 480w, assets/telur.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Telur ayam dalam tray karton" data-i18n-alt="alt_telur" loading="lazy"><span class="badge stock" data-i18n="badgeLow">Sisa sedikit</span></div>
           <div class="product-body">
-            <span class="product-cat">Sembako</span>
-            <h3>Telur Ayam Negeri</h3>
-            <p class="product-unit">1 kg · ditimbang saat dipesan</p>
+            <span class="product-cat" data-i18n="catStaples">Sembako</span>
+            <h3 data-i18n="p_telur_name">Telur Ayam Negeri</h3>
+            <p class="product-unit" data-i18n="p_telur_unit">1 kg · ditimbang saat dipesan</p>
             <div class="product-foot">
               <div class="price-row"><span class="price">Rp28.500</span></div>
-              <button class="add-btn" type="button" data-add="telur" aria-label="Tambah Telur Ayam Negeri ke keranjang"><svg aria-hidden="true"><use href="#i-plus"/></svg>Tambah</button>
+              <button class="add-btn" type="button" data-add="telur" aria-label="Tambah Telur Ayam Negeri ke keranjang"><svg aria-hidden="true"><use href="#i-plus"/></svg><span data-i18n="add">Tambah</span></button>
             </div>
           </div>
         </article>
-        <article class="product" data-id="kopi" data-cat="camilan" data-name="Kopi Bubuk Robusta 200 g" data-price="24000">
-          <div class="product-media"><img src="assets/kopi.jpg" srcset="assets/kopi-480.jpg 480w, assets/kopi.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Biji kopi sangrai dalam kantong kain" loading="lazy"><span class="badge">Promo</span></div>
+        <article class="product" data-id="kopi" data-cat="camilan" data-name="Kopi Bubuk Robusta 200 g" data-name-en="Robusta Ground Coffee 200 g" data-price="24000">
+          <div class="product-media"><img src="assets/kopi.jpg" srcset="assets/kopi-480.jpg 480w, assets/kopi.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Biji kopi sangrai dalam kantong kain" data-i18n-alt="alt_kopi" loading="lazy"><span class="badge" data-i18n="badgePromo">Promo</span></div>
           <div class="product-body">
-            <span class="product-cat">Minuman & Camilan</span>
-            <h3>Kopi Bubuk Robusta</h3>
-            <p class="product-unit">Kemasan 200 gram · sangrai medium</p>
+            <span class="product-cat" data-i18n="catSnacks">Minuman & Camilan</span>
+            <h3 data-i18n="p_kopi_name">Kopi Bubuk Robusta</h3>
+            <p class="product-unit" data-i18n="p_kopi_unit">Kemasan 200 gram · sangrai medium</p>
             <div class="product-foot">
               <div class="price-row"><span class="price">Rp24.000</span><span class="price-was">Rp28.000</span></div>
-              <button class="add-btn" type="button" data-add="kopi" aria-label="Tambah Kopi Bubuk Robusta ke keranjang"><svg aria-hidden="true"><use href="#i-plus"/></svg>Tambah</button>
+              <button class="add-btn" type="button" data-add="kopi" aria-label="Tambah Kopi Bubuk Robusta ke keranjang"><svg aria-hidden="true"><use href="#i-plus"/></svg><span data-i18n="add">Tambah</span></button>
             </div>
           </div>
         </article>
-        <article class="product" data-id="teh" data-cat="camilan" data-name="Teh Celup Melati isi 25" data-price="9500">
-          <div class="product-media"><img src="assets/teh.jpg" srcset="assets/teh-480.jpg 480w, assets/teh.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Secangkir teh celup yang sedang diseduh" loading="lazy"></div>
+        <article class="product" data-id="teh" data-cat="camilan" data-name="Teh Celup Melati isi 25" data-name-en="Jasmine Tea Bags, 25 pcs" data-price="9500">
+          <div class="product-media"><img src="assets/teh.jpg" srcset="assets/teh-480.jpg 480w, assets/teh.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Secangkir teh celup yang sedang diseduh" data-i18n-alt="alt_teh" loading="lazy"></div>
           <div class="product-body">
-            <span class="product-cat">Minuman & Camilan</span>
-            <h3>Teh Celup Melati</h3>
-            <p class="product-unit">Isi 25 kantong · wangi melati</p>
+            <span class="product-cat" data-i18n="catSnacks">Minuman & Camilan</span>
+            <h3 data-i18n="p_teh_name">Teh Celup Melati</h3>
+            <p class="product-unit" data-i18n="p_teh_unit">Isi 25 kantong · wangi melati</p>
             <div class="product-foot">
               <div class="price-row"><span class="price">Rp9.500</span></div>
-              <button class="add-btn" type="button" data-add="teh" aria-label="Tambah Teh Celup Melati ke keranjang"><svg aria-hidden="true"><use href="#i-plus"/></svg>Tambah</button>
+              <button class="add-btn" type="button" data-add="teh" aria-label="Tambah Teh Celup Melati ke keranjang"><svg aria-hidden="true"><use href="#i-plus"/></svg><span data-i18n="add">Tambah</span></button>
             </div>
           </div>
         </article>
-        <article class="product" data-id="biskuit" data-cat="camilan" data-name="Biskuit Cokelat 300 g" data-price="12500">
-          <div class="product-media"><img src="assets/biskuit.jpg" srcset="assets/biskuit-480.jpg 480w, assets/biskuit.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Biskuit cokelat di atas piring" loading="lazy"><span class="badge">Promo</span></div>
+        <article class="product" data-id="biskuit" data-cat="camilan" data-name="Biskuit Cokelat 300 g" data-name-en="Chocolate Biscuits 300 g" data-price="12500">
+          <div class="product-media"><img src="assets/biskuit.jpg" srcset="assets/biskuit-480.jpg 480w, assets/biskuit.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Biskuit cokelat di atas piring" data-i18n-alt="alt_biskuit" loading="lazy"><span class="badge" data-i18n="badgePromo">Promo</span></div>
           <div class="product-body">
-            <span class="product-cat">Minuman & Camilan</span>
-            <h3>Biskuit Cokelat</h3>
-            <p class="product-unit">Kemasan 300 gram · renyah</p>
+            <span class="product-cat" data-i18n="catSnacks">Minuman & Camilan</span>
+            <h3 data-i18n="p_biskuit_name">Biskuit Cokelat</h3>
+            <p class="product-unit" data-i18n="p_biskuit_unit">Kemasan 300 gram · renyah</p>
             <div class="product-foot">
               <div class="price-row"><span class="price">Rp12.500</span><span class="price-was">Rp15.000</span></div>
-              <button class="add-btn" type="button" data-add="biskuit" aria-label="Tambah Biskuit Cokelat ke keranjang"><svg aria-hidden="true"><use href="#i-plus"/></svg>Tambah</button>
+              <button class="add-btn" type="button" data-add="biskuit" aria-label="Tambah Biskuit Cokelat ke keranjang"><svg aria-hidden="true"><use href="#i-plus"/></svg><span data-i18n="add">Tambah</span></button>
             </div>
           </div>
         </article>
-        <article class="product" data-id="keripik" data-cat="camilan" data-name="Keripik Singkong Balado 150 g" data-price="14000">
-          <div class="product-media"><img src="assets/keripik.jpg" srcset="assets/keripik-480.jpg 480w, assets/keripik.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Keripik singkong dalam mangkuk" loading="lazy"></div>
+        <article class="product" data-id="keripik" data-cat="camilan" data-name="Keripik Singkong Balado 150 g" data-name-en="Balado Cassava Chips 150 g" data-price="14000">
+          <div class="product-media"><img src="assets/keripik.jpg" srcset="assets/keripik-480.jpg 480w, assets/keripik.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Keripik singkong dalam mangkuk" data-i18n-alt="alt_keripik" loading="lazy"></div>
           <div class="product-body">
-            <span class="product-cat">Minuman & Camilan</span>
-            <h3>Keripik Singkong Balado</h3>
-            <p class="product-unit">Kemasan 150 gram · pedas manis</p>
+            <span class="product-cat" data-i18n="catSnacks">Minuman & Camilan</span>
+            <h3 data-i18n="p_keripik_name">Keripik Singkong Balado</h3>
+            <p class="product-unit" data-i18n="p_keripik_unit">Kemasan 150 gram · pedas manis</p>
             <div class="product-foot">
               <div class="price-row"><span class="price">Rp14.000</span></div>
-              <button class="add-btn" type="button" data-add="keripik" aria-label="Tambah Keripik Singkong Balado ke keranjang"><svg aria-hidden="true"><use href="#i-plus"/></svg>Tambah</button>
+              <button class="add-btn" type="button" data-add="keripik" aria-label="Tambah Keripik Singkong Balado ke keranjang"><svg aria-hidden="true"><use href="#i-plus"/></svg><span data-i18n="add">Tambah</span></button>
             </div>
           </div>
         </article>
-        <article class="product" data-id="deterjen" data-cat="rumah" data-name="Deterjen Cair 800 ml" data-price="21900">
-          <div class="product-media"><img src="assets/deterjen.jpg" srcset="assets/deterjen-480.jpg 480w, assets/deterjen.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Menuang deterjen cair ke mesin cuci" loading="lazy"><span class="badge">Promo</span></div>
+        <article class="product" data-id="deterjen" data-cat="rumah" data-name="Deterjen Cair 800 ml" data-name-en="Liquid Detergent 800 ml" data-price="21900">
+          <div class="product-media"><img src="assets/deterjen.jpg" srcset="assets/deterjen-480.jpg 480w, assets/deterjen.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Menuang deterjen cair ke mesin cuci" data-i18n-alt="alt_deterjen" loading="lazy"><span class="badge" data-i18n="badgePromo">Promo</span></div>
           <div class="product-body">
-            <span class="product-cat">Rumah Tangga</span>
-            <h3>Deterjen Cair</h3>
-            <p class="product-unit">Botol 800 ml · untuk mesin & tangan</p>
+            <span class="product-cat" data-i18n="catHousehold">Rumah Tangga</span>
+            <h3 data-i18n="p_deterjen_name">Deterjen Cair</h3>
+            <p class="product-unit" data-i18n="p_deterjen_unit">Botol 800 ml · untuk mesin & tangan</p>
             <div class="product-foot">
               <div class="price-row"><span class="price">Rp21.900</span><span class="price-was">Rp25.900</span></div>
-              <button class="add-btn" type="button" data-add="deterjen" aria-label="Tambah Deterjen Cair ke keranjang"><svg aria-hidden="true"><use href="#i-plus"/></svg>Tambah</button>
+              <button class="add-btn" type="button" data-add="deterjen" aria-label="Tambah Deterjen Cair ke keranjang"><svg aria-hidden="true"><use href="#i-plus"/></svg><span data-i18n="add">Tambah</span></button>
             </div>
           </div>
         </article>
-        <article class="product" data-id="sabun" data-cat="rumah" data-name="Sabun Mandi Batang isi 3" data-price="13500">
-          <div class="product-media"><img src="assets/sabun.jpg" srcset="assets/sabun-480.jpg 480w, assets/sabun.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Sabun batang di tangan di wastafel" loading="lazy"></div>
+        <article class="product" data-id="sabun" data-cat="rumah" data-name="Sabun Mandi Batang isi 3" data-name-en="Bar Soap, 3-pack" data-price="13500">
+          <div class="product-media"><img src="assets/sabun.jpg" srcset="assets/sabun-480.jpg 480w, assets/sabun.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Sabun batang di tangan di wastafel" data-i18n-alt="alt_sabun" loading="lazy"></div>
           <div class="product-body">
-            <span class="product-cat">Rumah Tangga</span>
-            <h3>Sabun Mandi Batang</h3>
-            <p class="product-unit">Isi 3 batang · lembut di kulit</p>
+            <span class="product-cat" data-i18n="catHousehold">Rumah Tangga</span>
+            <h3 data-i18n="p_sabun_name">Sabun Mandi Batang</h3>
+            <p class="product-unit" data-i18n="p_sabun_unit">Isi 3 batang · lembut di kulit</p>
             <div class="product-foot">
               <div class="price-row"><span class="price">Rp13.500</span></div>
-              <button class="add-btn" type="button" data-add="sabun" aria-label="Tambah Sabun Mandi Batang ke keranjang"><svg aria-hidden="true"><use href="#i-plus"/></svg>Tambah</button>
+              <button class="add-btn" type="button" data-add="sabun" aria-label="Tambah Sabun Mandi Batang ke keranjang"><svg aria-hidden="true"><use href="#i-plus"/></svg><span data-i18n="add">Tambah</span></button>
             </div>
           </div>
         </article>
-        <article class="product" data-id="tisu" data-cat="rumah" data-name="Tisu Gulung isi 4" data-price="18900">
-          <div class="product-media"><img src="assets/tisu.jpg" srcset="assets/tisu-480.jpg 480w, assets/tisu.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Gulungan tisu putih bertumpuk" loading="lazy"><span class="badge">Promo</span></div>
+        <article class="product" data-id="tisu" data-cat="rumah" data-name="Tisu Gulung isi 4" data-name-en="Toilet Paper, 4 rolls" data-price="18900">
+          <div class="product-media"><img src="assets/tisu.jpg" srcset="assets/tisu-480.jpg 480w, assets/tisu.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Gulungan tisu putih bertumpuk" data-i18n-alt="alt_tisu" loading="lazy"><span class="badge" data-i18n="badgePromo">Promo</span></div>
           <div class="product-body">
-            <span class="product-cat">Rumah Tangga</span>
-            <h3>Tisu Gulung</h3>
-            <p class="product-unit">Isi 4 gulung · 2 lapis</p>
+            <span class="product-cat" data-i18n="catHousehold">Rumah Tangga</span>
+            <h3 data-i18n="p_tisu_name">Tisu Gulung</h3>
+            <p class="product-unit" data-i18n="p_tisu_unit">Isi 4 gulung · 2 lapis</p>
             <div class="product-foot">
               <div class="price-row"><span class="price">Rp18.900</span><span class="price-was">Rp22.000</span></div>
-              <button class="add-btn" type="button" data-add="tisu" aria-label="Tambah Tisu Gulung ke keranjang"><svg aria-hidden="true"><use href="#i-plus"/></svg>Tambah</button>
+              <button class="add-btn" type="button" data-add="tisu" aria-label="Tambah Tisu Gulung ke keranjang"><svg aria-hidden="true"><use href="#i-plus"/></svg><span data-i18n="add">Tambah</span></button>
             </div>
           </div>
         </article>
-        <article class="product" data-id="piring" data-cat="rumah" data-name="Sabun Cuci Piring 650 ml" data-price="14900">
-          <div class="product-media"><img src="assets/piring.jpg" srcset="assets/piring-480.jpg 480w, assets/piring.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Mencuci piring dengan busa sabun" loading="lazy"></div>
+        <article class="product" data-id="piring" data-cat="rumah" data-name="Sabun Cuci Piring 650 ml" data-name-en="Dish Soap 650 ml" data-price="14900">
+          <div class="product-media"><img src="assets/piring.jpg" srcset="assets/piring-480.jpg 480w, assets/piring.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Mencuci piring dengan busa sabun" data-i18n-alt="alt_piring" loading="lazy"></div>
           <div class="product-body">
-            <span class="product-cat">Rumah Tangga</span>
-            <h3>Sabun Cuci Piring</h3>
-            <p class="product-unit">Botol 650 ml · jeruk nipis</p>
+            <span class="product-cat" data-i18n="catHousehold">Rumah Tangga</span>
+            <h3 data-i18n="p_piring_name">Sabun Cuci Piring</h3>
+            <p class="product-unit" data-i18n="p_piring_unit">Botol 650 ml · jeruk nipis</p>
             <div class="product-foot">
               <div class="price-row"><span class="price">Rp14.900</span></div>
-              <button class="add-btn" type="button" data-add="piring" aria-label="Tambah Sabun Cuci Piring ke keranjang"><svg aria-hidden="true"><use href="#i-plus"/></svg>Tambah</button>
+              <button class="add-btn" type="button" data-add="piring" aria-label="Tambah Sabun Cuci Piring ke keranjang"><svg aria-hidden="true"><use href="#i-plus"/></svg><span data-i18n="add">Tambah</span></button>
             </div>
           </div>
         </article>
       </div>
-      <p class="catalog-note">Produk, harga, dan promo di halaman ini adalah contoh untuk demo template. Di toko aslinya, katalog ini diganti dengan stok dan harga bisnismu — dan bisa ditambah sebanyak yang kamu mau.</p>
+      <p class="catalog-note" data-i18n="catalogNote">Produk, harga, dan promo di halaman ini adalah contoh untuk demo template. Di toko aslinya, katalog ini diganti dengan stok dan harga bisnismu — dan bisa ditambah sebanyak yang kamu mau.</p>
     </div>
   </section>
 
   <section id="cara">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="kicker">Cara Belanja</span>
-        <h2>Tiga langkah, tanpa antre</h2>
-        <p>Nggak perlu daftar akun, nggak perlu aplikasi tambahan. Semua selesai di WhatsApp yang sudah ada di HP kamu.</p>
+        <span class="kicker" data-i18n="kickerHow">Cara Belanja</span>
+        <h2 data-i18n="howH2">Tiga langkah, tanpa antre</h2>
+        <p data-i18n="howP">Nggak perlu daftar akun, nggak perlu aplikasi tambahan. Semua selesai di WhatsApp yang sudah ada di HP kamu.</p>
       </div>
       <div class="steps">
-        <article class="step reveal"><span class="step-num">1</span><h3>Pilih produk</h3><p>Jelajahi katalog dan ketuk Tambah untuk produk yang kamu butuhkan. Harga dan promo terlihat jelas sejak awal.</p></article>
-        <article class="step reveal"><span class="step-num">2</span><h3>Checkout WhatsApp</h3><p>Isi nama dan alamat di keranjang, lalu kirim. Daftar belanja dan totalnya tersusun rapi jadi satu pesan.</p></article>
-        <article class="step reveal"><span class="step-num">3</span><h3>Diantar atau diambil</h3><p>Kami cek stok dan konfirmasi di chat. Pesanan diantar hari yang sama, atau kamu ambil sendiri di toko.</p></article>
+        <article class="step reveal"><span class="step-num">1</span><h3 data-i18n="step1t">Pilih produk</h3><p data-i18n="step1p">Jelajahi katalog dan ketuk Tambah untuk produk yang kamu butuhkan. Harga dan promo terlihat jelas sejak awal.</p></article>
+        <article class="step reveal"><span class="step-num">2</span><h3 data-i18n="step2t">Checkout WhatsApp</h3><p data-i18n="step2p">Isi nama dan alamat di keranjang, lalu kirim. Daftar belanja dan totalnya tersusun rapi jadi satu pesan.</p></article>
+        <article class="step reveal"><span class="step-num">3</span><h3 data-i18n="step3t">Diantar atau diambil</h3><p data-i18n="step3p">Kami cek stok dan konfirmasi di chat. Pesanan diantar hari yang sama, atau kamu ambil sendiri di toko.</p></article>
       </div>
     </div>
   </section>
@@ -592,21 +599,21 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
   <section id="keunggulan" class="alt">
     <div class="wrap perks-grid">
       <div class="perks-media reveal">
-        <img src="assets/antar.jpg" srcset="assets/antar-480.jpg 480w, assets/antar.jpg 940w" sizes="(max-width:1020px) 92vw, 500px" alt="Kantong belanjaan diserahkan ke pelanggan" loading="lazy">
+        <img src="assets/antar.jpg" srcset="assets/antar-480.jpg 480w, assets/antar.jpg 940w" sizes="(max-width:1020px) 92vw, 500px" alt="Kantong belanjaan diserahkan ke pelanggan" data-i18n-alt="altAntar" loading="lazy">
       </div>
       <div>
         <div class="sec-head reveal" style="margin-bottom:var(--s-7)">
-          <span class="kicker">Kenapa Belanja di Sini</span>
-          <h2>Dekat, cepat, dan harganya jujur</h2>
+          <span class="kicker" data-i18n="kickerPerks">Kenapa Belanja di Sini</span>
+          <h2 data-i18n="perksH2">Dekat, cepat, dan harganya jujur</h2>
         </div>
         <div class="perk-list">
-          <article class="perk reveal"><span class="perk-icon"><svg aria-hidden="true"><use href="#i-truck"/></svg></span><h3>Antar hari yang sama</h3><p>Pesan sebelum pukul 19.00, belanjaanmu sampai di hari yang sama untuk radius 3 km dari toko.</p></article>
-          <article class="perk reveal"><span class="perk-icon"><svg aria-hidden="true"><use href="#i-check"/></svg></span><h3>Gratis ongkir</h3><p>Belanja Rp100 ribu ke atas bebas ongkir. Di bawah itu, ongkir flat Rp5.000 — tanpa biaya siluman.</p></article>
-          <article class="perk reveal"><span class="perk-icon"><svg aria-hidden="true"><use href="#i-wallet"/></svg></span><h3>Bayar sesukamu</h3><p>COD tunai saat barang sampai, QRIS, atau transfer bank. Pilih yang paling nyaman buat kamu.</p></article>
-          <article class="perk reveal"><span class="perk-icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><h3>Stok dicek dulu</h3><p>Sebelum diantar, kami konfirmasi stok dan total akhir di WhatsApp. Nggak ada barang diganti diam-diam.</p></article>
+          <article class="perk reveal"><span class="perk-icon"><svg aria-hidden="true"><use href="#i-truck"/></svg></span><h3 data-i18n="perk1t">Antar hari yang sama</h3><p data-i18n="perk1p">Pesan sebelum pukul 19.00, belanjaanmu sampai di hari yang sama untuk radius 3 km dari toko.</p></article>
+          <article class="perk reveal"><span class="perk-icon"><svg aria-hidden="true"><use href="#i-check"/></svg></span><h3 data-i18n="perk2t">Gratis ongkir</h3><p data-i18n="perk2p">Belanja Rp100 ribu ke atas bebas ongkir. Di bawah itu, ongkir flat Rp5.000 — tanpa biaya siluman.</p></article>
+          <article class="perk reveal"><span class="perk-icon"><svg aria-hidden="true"><use href="#i-wallet"/></svg></span><h3 data-i18n="perk3t">Bayar sesukamu</h3><p data-i18n="perk3p">COD tunai saat barang sampai, QRIS, atau transfer bank. Pilih yang paling nyaman buat kamu.</p></article>
+          <article class="perk reveal"><span class="perk-icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><h3 data-i18n="perk4t">Stok dicek dulu</h3><p data-i18n="perk4p">Sebelum diantar, kami konfirmasi stok dan total akhir di WhatsApp. Nggak ada barang diganti diam-diam.</p></article>
         </div>
-        <div class="pay-row" aria-label="Metode pembayaran">
-          <span class="pay-chip">COD Tunai</span><span class="pay-chip">QRIS</span><span class="pay-chip">Transfer Bank</span><span class="pay-chip">E-Wallet</span>
+        <div class="pay-row" aria-label="Metode pembayaran" data-i18n-aria="payAria">
+          <span class="pay-chip" data-i18n="payCod">COD Tunai</span><span class="pay-chip">QRIS</span><span class="pay-chip" data-i18n="payTransfer">Transfer Bank</span><span class="pay-chip">E-Wallet</span>
         </div>
       </div>
     </div>
@@ -615,25 +622,25 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
   <section id="testimoni">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="kicker">Kata Pelanggan</span>
-        <h2>Yang sudah belanja di sini</h2>
-        <p>Testimoni contoh untuk demo — di toko aslinya, bagian ini diisi ulasan pelanggan sungguhan.</p>
+        <span class="kicker" data-i18n="kickerQuotes">Kata Pelanggan</span>
+        <h2 data-i18n="quotesH2">Yang sudah belanja di sini</h2>
+        <p data-i18n="quotesP">Testimoni contoh untuk demo — di toko aslinya, bagian ini diisi ulasan pelanggan sungguhan.</p>
       </div>
       <div class="quotes">
         <article class="quote reveal">
-          <span class="stars" aria-label="Bintang 5 dari 5"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></span>
-          <p>“Pesan beras 5 kg dan telur sekilo jam empat sore, sebelum magrib sudah sampai. Telurnya ditimbang pas, nggak ada yang retak.”</p>
-          <p class="quote-who"><strong>Bu Ratna (contoh)</strong>Pelanggan antar · radius 2 km</p>
+          <span class="stars" aria-label="Bintang 5 dari 5" data-i18n-aria="starsAria"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></span>
+          <p data-i18n="q1">“Pesan beras 5 kg dan telur sekilo jam empat sore, sebelum magrib sudah sampai. Telurnya ditimbang pas, nggak ada yang retak.”</p>
+          <p class="quote-who" data-i18n="q1who"><strong>Bu Ratna (contoh)</strong>Pelanggan antar · radius 2 km</p>
         </article>
         <article class="quote reveal">
-          <span class="stars" aria-label="Bintang 5 dari 5"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></span>
-          <p>“Deterjen dan tisu lagi promo, totalnya sama persis kayak di katalog. Bayar COD, kurirnya ramah. Langganan tetap sekarang.”</p>
-          <p class="quote-who"><strong>Pak Dedi (contoh)</strong>Pelanggan COD</p>
+          <span class="stars" aria-label="Bintang 5 dari 5" data-i18n-aria="starsAria"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></span>
+          <p data-i18n="q2">“Deterjen dan tisu lagi promo, totalnya sama persis kayak di katalog. Bayar COD, kurirnya ramah. Langganan tetap sekarang.”</p>
+          <p class="quote-who" data-i18n="q2who"><strong>Pak Dedi (contoh)</strong>Pelanggan COD</p>
         </article>
         <article class="quote reveal">
-          <span class="stars" aria-label="Bintang 5 dari 5"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></span>
-          <p>“Kopi bubuknya wangi, keripik singkongnya nagih. Checkout-nya gampang, tinggal kirim pesan yang sudah tersusun.”</p>
-          <p class="quote-who"><strong>Mbak Sari (contoh)</strong>Ambil sendiri di toko</p>
+          <span class="stars" aria-label="Bintang 5 dari 5" data-i18n-aria="starsAria"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></span>
+          <p data-i18n="q3">“Kopi bubuknya wangi, keripik singkongnya nagih. Checkout-nya gampang, tinggal kirim pesan yang sudah tersusun.”</p>
+          <p class="quote-who" data-i18n="q3who"><strong>Mbak Sari (contoh)</strong>Ambil sendiri di toko</p>
         </article>
       </div>
     </div>
@@ -642,20 +649,20 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
   <section id="lokasi" class="alt">
     <div class="wrap loc-grid">
       <div>
-        <span class="kicker">Lokasi &amp; Jam Buka</span>
-        <h2 style="font-size:clamp(30px,4vw,40px);font-weight:800">Mampir langsung juga bisa</h2>
+        <span class="kicker" data-i18n="kickerLoc">Lokasi &amp; Jam Buka</span>
+        <h2 style="font-size:clamp(30px,4vw,40px);font-weight:800" data-i18n="locH2">Mampir langsung juga bisa</h2>
         <div class="info-list">
-          <div class="info-item"><span class="info-icon"><svg aria-hidden="true"><use href="#i-pin"/></svg></span><div><strong>Alamat toko (contoh)</strong><span>Jl. Shiro Raya No. 12, Jakarta — dekat pasar dan halte bus.</span></div></div>
-          <div class="info-item"><span class="info-icon"><svg aria-hidden="true"><use href="#i-clock"/></svg></span><div><strong>Jam buka <span class="status-pill" id="locStatus">Memuat…</span></strong><span>Senin–Sabtu 06.30–21.30 · Minggu 07.00–21.00</span></div></div>
-          <div class="info-item"><span class="info-icon"><svg aria-hidden="true"><use href="#i-truck"/></svg></span><div><strong>Area antar</strong><span>Radius 3 km dari toko, setiap hari. Pesan sebelum 19.00 untuk antar hari yang sama.</span></div></div>
+          <div class="info-item"><span class="info-icon"><svg aria-hidden="true"><use href="#i-pin"/></svg></span><div><strong data-i18n="addrT">Alamat toko (contoh)</strong><span data-i18n="addrD">Jl. Shiro Raya No. 12, Jakarta — dekat pasar dan halte bus.</span></div></div>
+          <div class="info-item"><span class="info-icon"><svg aria-hidden="true"><use href="#i-clock"/></svg></span><div><strong><span data-i18n="hoursT">Jam buka</span> <span class="status-pill" id="locStatus">Memuat…</span></strong><span data-i18n="hoursD">Senin–Sabtu 06.30–21.30 · Minggu 07.00–21.00</span></div></div>
+          <div class="info-item"><span class="info-icon"><svg aria-hidden="true"><use href="#i-truck"/></svg></span><div><strong data-i18n="areaT">Area antar</strong><span data-i18n="areaD">Radius 3 km dari toko, setiap hari. Pesan sebelum 19.00 untuk antar hari yang sama.</span></div></div>
         </div>
         <div class="loc-cta">
-          <a class="btn btn-primary" href="#" data-link="maps" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Buka di Google Maps</a>
-          <a class="btn btn-wa" href="#" data-wa="Halo Toko Shiro, saya mau tanya alamat dan jam buka toko." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Tanya via WhatsApp</a>
+          <a class="btn btn-primary" href="#" data-link="maps" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="mapsBtn">Buka di Google Maps</span></a>
+          <a class="btn btn-wa" href="#" data-wa="Halo Toko Shiro, saya mau tanya alamat dan jam buka toko." data-wa-en="Hello Toko Shiro, I would like to ask about the store address and opening hours." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="askWa">Tanya via WhatsApp</span></a>
         </div>
       </div>
       <div class="loc-media reveal">
-        <img src="assets/toko.jpg" srcset="assets/toko-480.jpg 480w, assets/toko.jpg 960w" sizes="(max-width:1020px) 92vw, 500px" alt="Suasana di dalam toko kebutuhan harian dengan timbangan di meja kasir" loading="lazy">
+        <img src="assets/toko.jpg" srcset="assets/toko-480.jpg 480w, assets/toko.jpg 960w" sizes="(max-width:1020px) 92vw, 500px" alt="Suasana di dalam toko kebutuhan harian dengan timbangan di meja kasir" data-i18n-alt="altToko" loading="lazy">
       </div>
     </div>
   </section>
@@ -663,16 +670,16 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
   <section id="faq">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="kicker">Tanya Jawab</span>
-        <h2>Yang sering ditanyakan</h2>
+        <span class="kicker" data-i18n="kickerFaq">Tanya Jawab</span>
+        <h2 data-i18n="faqH2">Yang sering ditanyakan</h2>
       </div>
       <div class="faq-grid">
-        <details class="faq reveal"><summary>Minimal belanja untuk diantar berapa?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary><p>Nggak ada minimal. Ongkir flat Rp5.000 untuk radius 3 km, dan gratis kalau belanjamu Rp100 ribu ke atas.</p></details>
-        <details class="faq reveal"><summary>Berapa lama pesananku sampai?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary><p>Pesanan yang masuk sebelum pukul 19.00 kami antar di hari yang sama, biasanya dalam 1–3 jam tergantung antrean. Lewat dari itu, diantar besok pagi — kami kabari dulu di WhatsApp.</p></details>
-        <details class="faq reveal"><summary>Bisa bayar di tempat?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary><p>Bisa. Kamu bisa COD tunai saat barang sampai, atau bayar duluan pakai QRIS, transfer bank, dan e-wallet.</p></details>
-        <details class="faq reveal"><summary>Kalau stok produk yang kupesan habis?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary><p>Kami konfirmasi dulu lewat WhatsApp sebelum mengantar. Kamu bisa ganti produk lain, kurangi pesanan, atau batalkan — nggak akan kami ganti diam-diam.</p></details>
-        <details class="faq reveal"><summary>Harga di katalog sudah final?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary><p>Sudah. Total di keranjang adalah total yang kamu bayar, di luar ongkir bila belanjamu di bawah Rp100 ribu. Harga promo berlaku selama stok promo masih ada.</p></details>
-        <details class="faq reveal"><summary>Bisa pesan untuk diambil sendiri?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary><p>Bisa banget. Pilih “Ambil di toko” saat checkout, kami siapkan belanjaanmu dan kabari kalau sudah siap diambil.</p></details>
+        <details class="faq reveal"><summary><span data-i18n="faq1q">Minimal belanja untuk diantar berapa?</span><svg aria-hidden="true"><use href="#i-chev"/></svg></summary><p data-i18n="faq1a">Nggak ada minimal. Ongkir flat Rp5.000 untuk radius 3 km, dan gratis kalau belanjamu Rp100 ribu ke atas.</p></details>
+        <details class="faq reveal"><summary><span data-i18n="faq2q">Berapa lama pesananku sampai?</span><svg aria-hidden="true"><use href="#i-chev"/></svg></summary><p data-i18n="faq2a">Pesanan yang masuk sebelum pukul 19.00 kami antar di hari yang sama, biasanya dalam 1–3 jam tergantung antrean. Lewat dari itu, diantar besok pagi — kami kabari dulu di WhatsApp.</p></details>
+        <details class="faq reveal"><summary><span data-i18n="faq3q">Bisa bayar di tempat?</span><svg aria-hidden="true"><use href="#i-chev"/></svg></summary><p data-i18n="faq3a">Bisa. Kamu bisa COD tunai saat barang sampai, atau bayar duluan pakai QRIS, transfer bank, dan e-wallet.</p></details>
+        <details class="faq reveal"><summary><span data-i18n="faq4q">Kalau stok produk yang kupesan habis?</span><svg aria-hidden="true"><use href="#i-chev"/></svg></summary><p data-i18n="faq4a">Kami konfirmasi dulu lewat WhatsApp sebelum mengantar. Kamu bisa ganti produk lain, kurangi pesanan, atau batalkan — nggak akan kami ganti diam-diam.</p></details>
+        <details class="faq reveal"><summary><span data-i18n="faq5q">Harga di katalog sudah final?</span><svg aria-hidden="true"><use href="#i-chev"/></svg></summary><p data-i18n="faq5a">Sudah. Total di keranjang adalah total yang kamu bayar, di luar ongkir bila belanjamu di bawah Rp100 ribu. Harga promo berlaku selama stok promo masih ada.</p></details>
+        <details class="faq reveal"><summary><span data-i18n="faq6q">Bisa pesan untuk diambil sendiri?</span><svg aria-hidden="true"><use href="#i-chev"/></svg></summary><p data-i18n="faq6a">Bisa banget. Pilih “Ambil di toko” saat checkout, kami siapkan belanjaanmu dan kabari kalau sudah siap diambil.</p></details>
       </div>
     </div>
   </section>
@@ -680,9 +687,9 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
   <section style="padding-top:0">
     <div class="wrap">
       <div class="cta-band reveal">
-        <h2>Stok dapur menipis? Pesan sekarang, diantar hari ini.</h2>
-        <p>Pilih produknya di katalog, atau langsung chat kami — sebutkan saja kebutuhanmu, biar kami yang siapkan.</p>
-        <a class="btn btn-wa" href="#" data-wa="Halo Toko Shiro, saya mau pesan kebutuhan harian. Ini daftar saya:" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Chat Toko Sekarang</a>
+        <h2 data-i18n="ctaH2">Stok dapur menipis? Pesan sekarang, diantar hari ini.</h2>
+        <p data-i18n="ctaP">Pilih produknya di katalog, atau langsung chat kami — sebutkan saja kebutuhanmu, biar kami yang siapkan.</p>
+        <a class="btn btn-wa" href="#" data-wa="Halo Toko Shiro, saya mau pesan kebutuhan harian. Ini daftar saya:" data-wa-en="Hello Toko Shiro, I would like to order daily essentials. Here is my list:" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="ctaBtn">Chat Toko Sekarang</span></a>
       </div>
     </div>
   </section>
@@ -691,68 +698,68 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
 <footer>
   <div class="wrap">
     <div class="demo-note">
-      <strong>Ini demo template oleh <a href="https://himitsu-portfolio.pages.dev/" target="_blank" rel="noopener">Himitsu</a>.</strong>
-      Mau website seperti ini untuk toko, warung, atau usaha katalogmu? Nama, foto, produk, harga, warna, dan nomor WhatsApp tinggal diganti dengan milik bisnismu — lalu siap dibagikan ke pelanggan.
+      <span data-i18n="demoNote"><strong>Ini demo template oleh <a href="https://himitsu-portfolio.pages.dev/" target="_blank" rel="noopener">Himitsu</a>.</strong>
+      Mau website seperti ini untuk toko, warung, atau usaha katalogmu? Nama, foto, produk, harga, warna, dan nomor WhatsApp tinggal diganti dengan milik bisnismu — lalu siap dibagikan ke pelanggan.</span>
       <div class="demo-row">
-        <a class="btn btn-wa" href="#" data-himitsu="Halo Himitsu, saya lihat demo template toko katalog (Toko Shiro) dan mau website seperti itu untuk toko saya. Boleh info harga dan prosesnya?" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Mau website seperti ini? Chat Himitsu</a>
-        <div class="swatches" role="group" aria-label="Coba warna brand">
-          <span>Coba warna brand:</span>
-          <button class="swatch" type="button" data-brand="" style="background:#166534" aria-label="Hijau" aria-pressed="true"></button>
-          <button class="swatch" type="button" data-brand="biru" style="background:#1d4ed8" aria-label="Biru" aria-pressed="false"></button>
-          <button class="swatch" type="button" data-brand="oranye" style="background:#c2410c" aria-label="Oranye" aria-pressed="false"></button>
-          <button class="swatch" type="button" data-brand="merah" style="background:#b91c1c" aria-label="Merah" aria-pressed="false"></button>
-          <button class="swatch" type="button" data-brand="ungu" style="background:#6d28d9" aria-label="Ungu" aria-pressed="false"></button>
+        <a class="btn btn-wa" href="#" data-himitsu="Halo Himitsu, saya lihat demo template toko katalog (Toko Shiro) dan mau website seperti itu untuk toko saya. Boleh info harga dan prosesnya?" data-himitsu-en="Hello Himitsu, I saw the catalog shop template demo (Toko Shiro) and I want a website like that for my shop. Could you share the price and process?" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="demoCta">Mau website seperti ini? Chat Himitsu</span></a>
+        <div class="swatches" role="group" aria-label="Coba warna brand" data-i18n-aria="swatchAria">
+          <span data-i18n="tryBrand">Coba warna brand:</span>
+          <button class="swatch" type="button" data-brand="" style="background:#166534" aria-label="Hijau" data-i18n-aria="colorGreen" aria-pressed="true"></button>
+          <button class="swatch" type="button" data-brand="biru" style="background:#1d4ed8" aria-label="Biru" data-i18n-aria="colorBlue" aria-pressed="false"></button>
+          <button class="swatch" type="button" data-brand="oranye" style="background:#c2410c" aria-label="Oranye" data-i18n-aria="colorOrange" aria-pressed="false"></button>
+          <button class="swatch" type="button" data-brand="merah" style="background:#b91c1c" aria-label="Merah" data-i18n-aria="colorRed" aria-pressed="false"></button>
+          <button class="swatch" type="button" data-brand="ungu" style="background:#6d28d9" aria-label="Ungu" data-i18n-aria="colorPurple" aria-pressed="false"></button>
         </div>
       </div>
     </div>
     <div class="footer-grid">
       <div>
         <h3>Toko Shiro</h3>
-        <p>Toko kebutuhan harian contoh untuk demo template. Di versi aslinya, bagian ini berisi cerita singkat tokomu.</p>
+        <p data-i18n="footAbout">Toko kebutuhan harian contoh untuk demo template. Di versi aslinya, bagian ini berisi cerita singkat tokomu.</p>
       </div>
       <div>
-        <h3>Jelajahi</h3>
+        <h3 data-i18n="footExplore">Jelajahi</h3>
         <div class="footer-links">
-          <a href="#produk">Katalog Produk</a>
-          <a href="#cara">Cara Belanja</a>
-          <a href="#lokasi">Lokasi &amp; Jam Buka</a>
-          <a href="#faq">Tanya Jawab</a>
+          <a href="#produk" data-i18n="footCat">Katalog Produk</a>
+          <a href="#cara" data-i18n="navHow">Cara Belanja</a>
+          <a href="#lokasi" data-i18n="footLoc">Lokasi &amp; Jam Buka</a>
+          <a href="#faq" data-i18n="kickerFaq">Tanya Jawab</a>
         </div>
       </div>
       <div>
-        <h3>Hubungi Toko</h3>
+        <h3 data-i18n="footContact">Hubungi Toko</h3>
         <div class="footer-links">
-          <a href="#" data-wa="Halo Toko Shiro, saya mau bertanya." target="_blank" rel="noopener">WhatsApp Toko</a>
+          <a href="#" data-wa="Halo Toko Shiro, saya mau bertanya." data-wa-en="Hello Toko Shiro, I have a question." target="_blank" rel="noopener" data-i18n="footWa">WhatsApp Toko</a>
           <a href="#" data-link="maps" target="_blank" rel="noopener">Google Maps</a>
-          <a href="#lokasi">Jl. Shiro Raya No. 12, Jakarta (contoh)</a>
+          <a href="#lokasi" data-i18n="footAddr">Jl. Shiro Raya No. 12, Jakarta (contoh)</a>
         </div>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© <span id="year">2026</span> Toko Shiro (demo). Produk dan harga adalah contoh.</span>
-      <span>Template oleh <a href="https://himitsu-portfolio.pages.dev/" target="_blank" rel="noopener">Himitsu</a></span>
+      <span>© <span id="year">2026</span> <span data-i18n="footCopy">Toko Shiro (demo). Produk dan harga adalah contoh.</span></span>
+      <span data-i18n="footTemplate">Template oleh <a href="https://himitsu-portfolio.pages.dev/" target="_blank" rel="noopener">Himitsu</a></span>
     </div>
   </div>
 </footer>
 
-<a class="demo-fab" href="#" data-himitsu="Halo Himitsu, saya lihat demo template toko katalog (Toko Shiro) dan mau website seperti itu untuk toko saya. Boleh info harga dan prosesnya?" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Mau website seperti ini?</a>
+<a class="demo-fab" href="#" data-himitsu="Halo Himitsu, saya lihat demo template toko katalog (Toko Shiro) dan mau website seperti itu untuk toko saya. Boleh info harga dan prosesnya?" data-himitsu-en="Hello Himitsu, I saw the catalog shop template demo (Toko Shiro) and I want a website like that for my shop. Could you share the price and process?" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="fab">Mau website seperti ini?</span></a>
 
 <div class="sticky-bar" id="stickyBar">
-  <button class="btn btn-ghost" id="stickyCart" type="button" aria-label="Buka keranjang belanja"><svg aria-hidden="true"><use href="#i-cart"/></svg><span><span id="stickyCount">0</span> · <span id="stickyTotal">Rp0</span></span></button>
-  <a class="btn btn-wa" href="#" data-wa="Halo Toko Shiro, saya mau pesan kebutuhan harian." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Chat Toko</a>
+  <button class="btn btn-ghost" id="stickyCart" type="button" aria-label="Buka keranjang belanja" data-i18n-aria="cartAria"><svg aria-hidden="true"><use href="#i-cart"/></svg><span><span id="stickyCount">0</span> · <span id="stickyTotal">Rp0</span></span></button>
+  <a class="btn btn-wa" href="#" data-wa="Halo Toko Shiro, saya mau pesan kebutuhan harian." data-wa-en="Hello Toko Shiro, I would like to order daily essentials." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="chatStore">Chat Toko</span></a>
 </div>
 
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true" inert>
   <div class="drawer-head">
-    <h2 id="drawerTitle">Keranjang Belanja</h2>
-    <button class="icon-btn" id="drawerClose" type="button" aria-label="Tutup keranjang"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+    <h2 id="drawerTitle" data-i18n="drawerTitle">Keranjang Belanja</h2>
+    <button class="icon-btn" id="drawerClose" type="button" aria-label="Tutup keranjang" data-i18n-aria="closeCartAria"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
   </div>
   <div class="drawer-body" id="drawerBody"></div>
   <div class="drawer-foot" id="drawerFoot" hidden>
-    <div class="total-row"><span>Subtotal</span><strong id="cartTotal">Rp0</strong></div>
+    <div class="total-row"><span data-i18n="subtotal">Subtotal</span><strong id="cartTotal">Rp0</strong></div>
     <p class="ongkir-note" id="ongkirNote"></p>
-    <button class="btn btn-wa" id="checkoutBtn" type="button"><svg aria-hidden="true"><use href="#i-wa"/></svg>Checkout via WhatsApp</button>
+    <button class="btn btn-wa" id="checkoutBtn" type="button"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="checkoutBtn">Checkout via WhatsApp</span></button>
   </div>
 </aside>
 
@@ -781,6 +788,7 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
     return {
       id: card.getAttribute("data-id"),
       name: card.getAttribute("data-name"),
+      nameEn: card.getAttribute("data-name-en") || card.getAttribute("data-name"),
       price: parseInt(card.getAttribute("data-price"), 10)
     };
   });
@@ -788,14 +796,211 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
   var deliveryMode = "antar";
   var rp = function(n){ return "Rp" + n.toLocaleString("id-ID"); };
   var byId = function(id){ return PRODUCTS.filter(function(p){return p.id===id;})[0]; };
+  /* ============ Dwibahasa ID/EN ============ */
+  var lang = "id";
+  try{ var savedLang = window.localStorage.getItem("toko-shiro-lang"); if(savedLang==="en"||savedLang==="id") lang = savedLang; }catch(e){}
+  var EN = {
+    skip:"Skip to the product catalog", logoTag:"Daily essentials, close to home",
+    navProducts:"Products", navHow:"How to Shop", navPerks:"Why Us", navLoc:"Location",
+    chatStore:"Chat the Store",
+    heroH1:"Daily essentials, <em>just a chat</em> away from home.",
+    heroLede:"Rice, cooking oil, coffee, all the way to detergent — pick from the catalog, add to your cart, then check out on WhatsApp. We deliver your order the same day around the store area.",
+    seeCatalog:"Browse the Catalog", orderWa:"Order via WhatsApp",
+    point1:"Same-day delivery", point2:"COD & QRIS", point3:"Free delivery over Rp100,000",
+    heroCardTitle:"This week\u2019s promo (example)",
+    heroCardText:'Premium rice 5 kg <span class="price">Rp74.500</span> down from Rp79.000. While stocks last.',
+    catStaples:"Staples", catSnacks:"Drinks & Snacks", catHousehold:"Household",
+    cat1d:"Rice, oil, sugar, eggs", cat2d:"Coffee, tea, biscuits, chips", cat3d:"Detergent, soap, tissues",
+    kickerCatalog:"Product Catalog", catalogH2:"This week\u2019s featured products",
+    catalogP:"The price in the catalog is the price you pay. Tap Add, adjust quantities in the cart, then send your order via WhatsApp.",
+    noscript:"The shopping cart needs JavaScript. Without it, you can still browse this catalog and order directly with the WhatsApp button.",
+    tabAll:"All", badgePromo:"Promo", badgeLow:"Almost out", add:"Add",
+    p_beras_name:"Premium Rice", p_beras_unit:"5 kg pack · fluffy, clean",
+    p_minyak_name:"Cooking Oil", p_minyak_unit:"2 L bottle · clear",
+    p_gula_name:"Granulated Sugar", p_gula_unit:"1 kg pack · fine grains",
+    p_telur_name:"Chicken Eggs", p_telur_unit:"1 kg · weighed when ordered",
+    p_kopi_name:"Robusta Ground Coffee", p_kopi_unit:"200 g pack · medium roast",
+    p_teh_name:"Jasmine Tea Bags", p_teh_unit:"25 bags · jasmine scented",
+    p_biskuit_name:"Chocolate Biscuits", p_biskuit_unit:"300 g pack · crunchy",
+    p_keripik_name:"Balado Cassava Chips", p_keripik_unit:"150 g pack · sweet and spicy",
+    p_deterjen_name:"Liquid Detergent", p_deterjen_unit:"800 ml bottle · machine & hand wash",
+    p_sabun_name:"Bar Soap", p_sabun_unit:"3 bars · gentle on skin",
+    p_tisu_name:"Toilet Paper Rolls", p_tisu_unit:"4 rolls · 2-ply",
+    p_piring_name:"Dish Soap", p_piring_unit:"650 ml bottle · lime",
+    catalogNote:"The products, prices, and promos on this page are examples for a template demo. In a real store, this catalog is replaced with your own stock and prices — and you can add as many as you like.",
+    kickerHow:"How to Shop", howH2:"Three steps, no queues",
+    howP:"No account to register, no extra app. Everything finishes in the WhatsApp already on your phone.",
+    step1t:"Pick your products", step1p:"Browse the catalog and tap Add for what you need. Prices and promos are clear from the start.",
+    step2t:"Check out on WhatsApp", step2p:"Fill in your name and address in the cart, then send. Your shopping list and total are neatly composed into one message.",
+    step3t:"Delivered or picked up", step3p:"We check stock and confirm in chat. Orders are delivered the same day, or you can pick them up at the store.",
+    kickerPerks:"Why Shop Here", perksH2:"Close, fast, and honestly priced",
+    perk1t:"Same-day delivery", perk1p:"Order before 19:00 and your groceries arrive the same day within a 3 km radius of the store.",
+    perk2t:"Free delivery", perk2p:"Orders of Rp100,000 and up ship free. Below that, delivery is a flat Rp5.000 — no hidden fees.",
+    perk3t:"Pay your way", perk3p:"Cash on delivery, QRIS, or bank transfer. Pick whatever is most comfortable for you.",
+    perk4t:"Stock checked first", perk4p:"Before delivery, we confirm stock and the final total on WhatsApp. Nothing gets swapped quietly.",
+    payCod:"Cash on Delivery", payTransfer:"Bank Transfer",
+    kickerQuotes:"Customer Stories", quotesH2:"People who shop here",
+    quotesP:"Example testimonials for the demo — in a real store, this section holds genuine customer reviews.",
+    q1:"\u201cOrdered 5 kg of rice and a kilo of eggs at four in the afternoon, and it arrived before sunset. The eggs were weighed exactly, none cracked.\u201d",
+    q1who:"<strong>Ratna (example)</strong>Delivery customer · 2 km radius",
+    q2:"\u201cDetergent and tissues were on promo, and the total matched the catalog exactly. Paid COD, friendly courier. A regular now.\u201d",
+    q2who:"<strong>Dedi (example)</strong>COD customer",
+    q3:"\u201cThe ground coffee smells great and the cassava chips are addictive. Checkout is easy — just send the ready-made message.\u201d",
+    q3who:"<strong>Sari (example)</strong>Picks up at the store",
+    kickerLoc:"Location & Opening Hours", locH2:"Drop by in person, too",
+    addrT:"Store address (example)", addrD:"Jl. Shiro Raya No. 12, Jakarta — near the market and bus stop.",
+    hoursT:"Opening hours", hoursD:"Mon–Sat 06:30–21:30 · Sun 07:00–21:00",
+    areaT:"Delivery area", areaD:"3 km radius from the store, every day. Order before 19:00 for same-day delivery.",
+    mapsBtn:"Open in Google Maps", askWa:"Ask via WhatsApp",
+    kickerFaq:"Questions & Answers", faqH2:"Frequently asked",
+    faq1q:"Is there a minimum order for delivery?",
+    faq1a:"No minimum. Delivery is a flat Rp5.000 within 3 km, and free when your order reaches Rp100,000.",
+    faq2q:"How long until my order arrives?",
+    faq2a:"Orders placed before 19:00 are delivered the same day, usually within 1–3 hours depending on the queue. After that, delivery is the next morning — we will let you know on WhatsApp first.",
+    faq3q:"Can I pay on delivery?",
+    faq3a:"Yes. You can pay cash on delivery, or pay ahead with QRIS, bank transfer, and e-wallets.",
+    faq4q:"What if a product I ordered is out of stock?",
+    faq4a:"We confirm with you on WhatsApp before delivering. You can switch to another product, reduce the order, or cancel — we never swap anything quietly.",
+    faq5q:"Are catalog prices final?",
+    faq5a:"Yes. The total in your cart is the total you pay, excluding delivery if your order is under Rp100,000. Promo prices apply while promo stock lasts.",
+    faq6q:"Can I order for pickup instead?",
+    faq6a:"Absolutely. Choose \u201cPick up at store\u201d at checkout; we will prepare your groceries and let you know when they are ready.",
+    ctaH2:"Pantry running low? Order now, delivered today.",
+    ctaP:"Pick products from the catalog, or just chat with us — tell us what you need and we will prepare it.",
+    ctaBtn:"Chat the Store Now",
+    demoNote:'<strong>This is a template demo by <a href="https://himitsu-portfolio.pages.dev/" target="_blank" rel="noopener">Himitsu</a>.</strong> Want a website like this for your shop, stall, or catalog business? The name, photos, products, prices, colors, and WhatsApp number are simply replaced with your own — then it is ready to share with customers.',
+    demoCta:"Want a website like this? Chat Himitsu", tryBrand:"Try a brand color:",
+    footAbout:"An example daily-essentials store for a template demo. In the real version, this section tells your store\u2019s short story.",
+    footExplore:"Explore", footCat:"Product Catalog", footLoc:"Location & Opening Hours",
+    footContact:"Contact the Store", footWa:"Store WhatsApp", footAddr:"Jl. Shiro Raya No. 12, Jakarta (example)",
+    footCopy:"Toko Shiro (demo). Products and prices are examples.",
+    footTemplate:'Template by <a href="https://himitsu-portfolio.pages.dev/" target="_blank" rel="noopener">Himitsu</a>',
+    fab:"Want a website like this?", drawerTitle:"Shopping Cart", subtotal:"Subtotal",
+    checkoutBtn:"Check Out via WhatsApp",
+    logoAria:"Toko Shiro — back to top", navAria:"Main navigation",
+    themeAria:"Switch dark or light mode", cartAria:"Open shopping cart",
+    tabsAria:"Product categories", payAria:"Payment methods", starsAria:"5 out of 5 stars",
+    swatchAria:"Try a brand color", colorGreen:"Green", colorBlue:"Blue", colorOrange:"Orange",
+    colorRed:"Red", colorPurple:"Purple", closeCartAria:"Close cart",
+    altHero:"Fully stocked shelves in a daily-essentials store",
+    altAntar:"A bag of groceries handed to a customer",
+    altToko:"Inside a daily-essentials store with a scale on the checkout counter",
+    alt_beras:"White rice on a wooden spoon", alt_minyak:"A bottle of golden cooking oil in a kitchen",
+    alt_gula:"White granulated sugar in a bowl", alt_telur:"Chicken eggs in a cardboard tray",
+    alt_kopi:"Roasted coffee beans in a cloth sack", alt_teh:"A cup of tea being brewed",
+    alt_biskuit:"Chocolate biscuits on a plate", alt_keripik:"Cassava chips in a bowl",
+    alt_deterjen:"Pouring liquid detergent into a washing machine",
+    alt_sabun:"A bar of soap held over a sink", alt_tisu:"Stacked white toilet paper rolls",
+    alt_piring:"Washing dishes with soap suds"
+  };
+  var STR = {
+    id:{
+      openUntil:"Buka sekarang · tutup pukul ", openNow:"Buka sekarang",
+      closedUntil:"Sedang tutup · buka pukul ", closedNow:"Sedang tutup", tomorrow:" besok",
+      cartEmpty:"Keranjangmu masih kosong.<br>Yuk pilih kebutuhanmu dari katalog dulu.",
+      perItem:" / item", dec:"Kurangi ", inc:"Tambah ",
+      modeAria:"Cara menerima pesanan", modeDeliver:"Diantar", modePickup:"Ambil di toko",
+      nameLabel:"Nama kamu", namePh:"cth. Ratna", addrLabel:"Alamat antar",
+      addrPh:"Jalan, nomor rumah, patokan…", noteLabel:"Catatan (boleh kosong)",
+      notePh:"cth. titip di pos satpam", added:"Ditambahkan",
+      notePickup:"Ambil di toko — <b>tanpa ongkir</b>. Kami kabari saat pesanan siap.",
+      noteFree:"Belanjamu sudah <b>gratis ongkir</b> untuk radius 3 km.",
+      noteFlatA:"Ongkir flat ", noteFlatB:" · tambah <b>", noteFlatC:"</b> lagi untuk gratis ongkir.",
+      errDeliver:"Isi nama dan alamat antar dulu ya, supaya pesananmu sampai ke tempat yang benar.",
+      errPickup:"Isi nama kamu dulu ya, supaya pesananmu gampang dikenali saat diambil.",
+      waIntro:"Halo ", waIntroB:", saya mau pesan:", waSubtotal:"Subtotal: ",
+      waShipping:"Ongkir: ", waFree:"Gratis", waTotal:"Total: ",
+      waTotalPickup:" (ambil di toko)", waName:"Nama: ", waAddress:"Alamat: ",
+      waPickup:"Cara terima: ambil di toko", waNote:"Catatan: ", waThanks:"Terima kasih!",
+      title:"Toko Shiro — Demo Template Toko Katalog Himitsu",
+      metaDesc:"Demo template toko katalog WhatsApp oleh Himitsu — contoh website toko kebutuhan harian dengan katalog produk, keranjang, dan checkout WhatsApp."
+    },
+    en:{
+      openUntil:"Open now · closes ", openNow:"Open now",
+      closedUntil:"Closed · opens ", closedNow:"Closed", tomorrow:" tomorrow",
+      cartEmpty:"Your cart is still empty.<br>Pick what you need from the catalog first.",
+      perItem:" / item", dec:"Decrease ", inc:"Increase ",
+      modeAria:"How to receive your order", modeDeliver:"Delivery", modePickup:"Pick up at store",
+      nameLabel:"Your name", namePh:"e.g. Ratna", addrLabel:"Delivery address",
+      addrPh:"Street, house number, landmark…", noteLabel:"Note (optional)",
+      notePh:"e.g. leave with security", added:"Added",
+      notePickup:"Pick up at the store — <b>no delivery fee</b>. We will let you know when your order is ready.",
+      noteFree:"Your order already qualifies for <b>free delivery</b> within 3 km.",
+      noteFlatA:"Flat delivery fee ", noteFlatB:" · add <b>", noteFlatC:"</b> more for free delivery.",
+      errDeliver:"Please fill in your name and delivery address so your order arrives at the right place.",
+      errPickup:"Please fill in your name so your order is easy to identify at pickup.",
+      waIntro:"Hello ", waIntroB:", I would like to order:", waSubtotal:"Subtotal: ",
+      waShipping:"Delivery: ", waFree:"Free", waTotal:"Total: ",
+      waTotalPickup:" (store pickup)", waName:"Name: ", waAddress:"Address: ",
+      waPickup:"Pickup: at the store", waNote:"Note: ", waThanks:"Thank you!",
+      title:"Toko Shiro — WhatsApp Catalog Shop Template Demo by Himitsu",
+      metaDesc:"WhatsApp catalog shop template demo by Himitsu — an example daily-essentials store website with a product catalog, cart, and WhatsApp checkout."
+    }
+  };
+  function tr(k){ return STR[lang][k]; }
+  function pName(p){ return lang==="en" ? p.nameEn : p.name; }
+  /* Teks Indonesia asli ditangkap dari DOM agar bisa kembali persis */
+  var ID_TEXT = {}, ID_ARIA = {}, ID_ALT = {};
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    var k = el.getAttribute("data-i18n"); if(!(k in ID_TEXT)) ID_TEXT[k] = el.innerHTML;
+  });
+  document.querySelectorAll("[data-i18n-aria]").forEach(function(el){
+    var k = el.getAttribute("data-i18n-aria"); if(!(k in ID_ARIA)) ID_ARIA[k] = el.getAttribute("aria-label");
+  });
+  document.querySelectorAll("[data-i18n-alt]").forEach(function(el){
+    var k = el.getAttribute("data-i18n-alt"); if(!(k in ID_ALT)) ID_ALT[k] = el.getAttribute("alt");
+  });
+  var ID_ADD_ARIA = {};
+  document.querySelectorAll("[data-add]").forEach(function(b){
+    ID_ADD_ARIA[b.getAttribute("data-add")] = b.getAttribute("aria-label");
+  });
+  function refreshWaLinks(){
+    document.querySelectorAll("[data-wa]").forEach(function(a){
+      var msg = lang==="en" ? (a.getAttribute("data-wa-en") || a.getAttribute("data-wa")) : a.getAttribute("data-wa");
+      a.href = "https://wa.me/" + CONFIG.waNumber + "?text=" + encodeURIComponent(msg);
+    });
+    document.querySelectorAll("[data-himitsu]").forEach(function(a){
+      var msg = lang==="en" ? (a.getAttribute("data-himitsu-en") || a.getAttribute("data-himitsu")) : a.getAttribute("data-himitsu");
+      a.href = "https://wa.me/" + CONFIG.himitsuWa + "?text=" + encodeURIComponent(msg);
+    });
+  }
+  function applyLang(next){
+    lang = next;
+    document.documentElement.lang = lang;
+    try{ window.localStorage.setItem("toko-shiro-lang", lang); }catch(e){}
+    document.querySelectorAll("[data-lang]").forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-lang")===lang ? "true" : "false");
+    });
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      var k = el.getAttribute("data-i18n");
+      el.innerHTML = lang==="en" ? (EN[k] !== undefined ? EN[k] : ID_TEXT[k]) : ID_TEXT[k];
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function(el){
+      var k = el.getAttribute("data-i18n-aria");
+      el.setAttribute("aria-label", lang==="en" ? (EN[k] || ID_ARIA[k]) : ID_ARIA[k]);
+    });
+    document.querySelectorAll("[data-i18n-alt]").forEach(function(el){
+      var k = el.getAttribute("data-i18n-alt");
+      el.setAttribute("alt", lang==="en" ? (EN[k] || ID_ALT[k]) : ID_ALT[k]);
+    });
+    document.querySelectorAll("[data-add]").forEach(function(b){
+      var id = b.getAttribute("data-add");
+      b.setAttribute("aria-label", lang==="en" ? "Add " + EN["p_"+id+"_name"] + " to cart" : ID_ADD_ARIA[id]);
+    });
+    document.title = tr("title");
+    var meta = document.querySelector('meta[name="description"]');
+    if(meta) meta.setAttribute("content", tr("metaDesc"));
+    refreshWaLinks();
+    paintStatus();
+    syncCart();
+  }
+  document.querySelectorAll("[data-lang]").forEach(function(b){
+    b.addEventListener("click", function(){ applyLang(b.getAttribute("data-lang")); });
+  });
 
-  /* Tautan WhatsApp toko, CTA Himitsu, dan tautan eksternal */
-  document.querySelectorAll("[data-wa]").forEach(function(a){
-    a.href = "https://wa.me/" + CONFIG.waNumber + "?text=" + encodeURIComponent(a.getAttribute("data-wa"));
-  });
-  document.querySelectorAll("[data-himitsu]").forEach(function(a){
-    a.href = "https://wa.me/" + CONFIG.himitsuWa + "?text=" + encodeURIComponent(a.getAttribute("data-himitsu"));
-  });
+
+  /* Tautan WhatsApp toko dan CTA Himitsu mengikuti bahasa aktif */
+  refreshWaLinks();
   document.querySelectorAll("[data-link]").forEach(function(a){
     a.href = CONFIG.links[a.getAttribute("data-link")] || "#";
   });
@@ -803,7 +1008,7 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
   /* Status buka/tutup dari jam asli */
   function fmtHour(h){
     var hh = Math.floor(h), mm = Math.round((h-hh)*60);
-    return (hh<10?"0":"")+hh+"."+(mm<10?"0":"")+mm;
+    return (hh<10?"0":"")+hh+(lang==="en"?":":".")+(mm<10?"0":"")+mm;
   }
   function paintStatus(){
     var now = new Date(), day = now.getDay();
@@ -812,12 +1017,12 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
     var hero = document.getElementById("heroStatus"), heroText = document.getElementById("heroStatusText");
     var loc = document.getElementById("locStatus");
     if(open){
-      heroText.textContent = "Buka sekarang · tutup pukul " + fmtHour(range[1]);
-      loc.textContent = "Buka sekarang";
+      heroText.textContent = tr("openUntil") + fmtHour(range[1]);
+      loc.textContent = tr("openNow");
     }else{
       var next = cur < range[0] ? range[0] : CONFIG.hours[(day+1)%7][0];
-      heroText.textContent = "Sedang tutup · buka pukul " + fmtHour(next) + (cur < range[0] ? "" : " besok");
-      loc.textContent = "Sedang tutup";
+      heroText.textContent = tr("closedUntil") + fmtHour(next) + (cur < range[0] ? "" : tr("tomorrow"));
+      loc.textContent = tr("closedNow");
     }
     hero.classList.toggle("closed", !open);
     loc.classList.toggle("closed", !open);
@@ -862,7 +1067,7 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
     document.getElementById("stickyTotal").textContent = rp(t.total);
     if(!ids.length){
       body.innerHTML = '<div class="cart-empty"><svg aria-hidden="true"><use href="#i-cart"/></svg>'
-        + '<p>Keranjangmu masih kosong.<br>Yuk pilih kebutuhanmu dari katalog dulu.</p></div>';
+        + '<p>' + tr("cartEmpty") + '</p></div>';
       foot.hidden = true; return;
     }
     foot.hidden = false;
@@ -873,23 +1078,23 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
     body.innerHTML = ids.map(function(id){
       var p = byId(id);
       return '<div class="cart-item" data-cart-id="'+id+'">'
-        + '<div class="cart-item-main"><strong>'+p.name+'</strong><span>'+rp(p.price)+' / item</span>'
-        + '<div class="qty"><button type="button" data-dec="'+id+'" aria-label="Kurangi '+p.name+'">−</button>'
+        + '<div class="cart-item-main"><strong>'+pName(p)+'</strong><span>'+rp(p.price)+tr("perItem")+'</span>'
+        + '<div class="qty"><button type="button" data-dec="'+id+'" aria-label="'+tr("dec")+pName(p)+'">−</button>'
         + '<b>'+cart[id]+'</b>'
-        + '<button type="button" data-inc="'+id+'" aria-label="Tambah '+p.name+'">+</button></div></div>'
+        + '<button type="button" data-inc="'+id+'" aria-label="'+tr("inc")+pName(p)+'">+</button></div></div>'
         + '<span class="cart-item-price">'+rp(p.price*cart[id])+'</span></div>';
     }).join("")
     + '<form class="drawer-form" id="checkoutForm" novalidate>'
-    + '<div class="seg" role="group" aria-label="Cara menerima pesanan">'
-    + '<button type="button" data-mode="antar" aria-pressed="'+(deliveryMode==="antar")+'">Diantar</button>'
-    + '<button type="button" data-mode="ambil" aria-pressed="'+(deliveryMode==="ambil")+'">Ambil di toko</button></div>'
+    + '<div class="seg" role="group" aria-label="'+tr("modeAria")+'">'
+    + '<button type="button" data-mode="antar" aria-pressed="'+(deliveryMode==="antar")+'">'+tr("modeDeliver")+'</button>'
+    + '<button type="button" data-mode="ambil" aria-pressed="'+(deliveryMode==="ambil")+'">'+tr("modePickup")+'</button></div>'
     + '<p class="form-error" id="formError" role="alert"></p>'
-    + '<div class="field"><label for="custName">Nama kamu</label>'
-    + '<input id="custName" type="text" autocomplete="name" placeholder="cth. Ratna"></div>'
-    + '<div class="field" id="addressField"><label for="custAddress">Alamat antar</label>'
-    + '<textarea id="custAddress" autocomplete="street-address" placeholder="Jalan, nomor rumah, patokan…"></textarea></div>'
-    + '<div class="field"><label for="custNote">Catatan (boleh kosong)</label>'
-    + '<input id="custNote" type="text" placeholder="cth. titip di pos satpam"></div>'
+    + '<div class="field"><label for="custName">'+tr("nameLabel")+'</label>'
+    + '<input id="custName" type="text" autocomplete="name" placeholder="'+tr("namePh")+'"></div>'
+    + '<div class="field" id="addressField"><label for="custAddress">'+tr("addrLabel")+'</label>'
+    + '<textarea id="custAddress" autocomplete="street-address" placeholder="'+tr("addrPh")+'"></textarea></div>'
+    + '<div class="field"><label for="custNote">'+tr("noteLabel")+'</label>'
+    + '<input id="custNote" type="text" placeholder="'+tr("notePh")+'"></div>'
     + '</form>';
     /* Thumbnail di-clone dari kartu statis — gambar tidak pernah dibuat dari string */
     body.querySelectorAll(".cart-item").forEach(function(el){
@@ -921,11 +1126,11 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
     document.getElementById("cartTotal").textContent = rp(t.total);
     var note = document.getElementById("ongkirNote");
     if(deliveryMode==="ambil"){
-      note.innerHTML = "Ambil di toko — <b>tanpa ongkir</b>. Kami kabari saat pesanan siap.";
+      note.innerHTML = tr("notePickup");
     }else if(t.total >= CONFIG.freeOngkirMin){
-      note.innerHTML = "Belanjamu sudah <b>gratis ongkir</b> untuk radius 3 km.";
+      note.innerHTML = tr("noteFree");
     }else{
-      note.innerHTML = "Ongkir flat " + rp(CONFIG.ongkirFlat) + " · tambah <b>" + rp(CONFIG.freeOngkirMin - t.total) + "</b> lagi untuk gratis ongkir.";
+      note.innerHTML = tr("noteFlatA") + rp(CONFIG.ongkirFlat) + tr("noteFlatB") + rp(CONFIG.freeOngkirMin - t.total) + tr("noteFlatC");
     }
   }
   syncCart();
@@ -937,10 +1142,12 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
       syncCart();
       var badge = document.getElementById("cartCount");
       badge.classList.remove("bump"); void badge.offsetWidth; badge.classList.add("bump");
-      var original = btn.innerHTML;
       btn.classList.add("added");
-      btn.innerHTML = '<svg aria-hidden="true"><use href="#i-check"/></svg>Ditambahkan';
-      setTimeout(function(){ btn.classList.remove("added"); btn.innerHTML = original; }, 1200);
+      btn.innerHTML = '<svg aria-hidden="true"><use href="#i-check"/></svg>' + tr("added");
+      setTimeout(function(){
+        btn.classList.remove("added");
+        btn.innerHTML = '<svg aria-hidden="true"><use href="#i-plus"/></svg><span data-i18n="add">' + (lang==="en" ? EN.add : ID_TEXT.add) + '</span>';
+      }, 1200);
     });
   });
 
@@ -980,9 +1187,7 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
     var note = document.getElementById("custNote").value.trim();
     var err = document.getElementById("formError");
     if(!name || (deliveryMode==="antar" && !address)){
-      err.textContent = deliveryMode==="antar"
-        ? "Isi nama dan alamat antar dulu ya, supaya pesananmu sampai ke tempat yang benar."
-        : "Isi nama kamu dulu ya, supaya pesananmu gampang dikenali saat diambil.";
+      err.textContent = deliveryMode==="antar" ? tr("errDeliver") : tr("errPickup");
       err.classList.add("show");
       document.getElementById(!name ? "custName" : "custAddress").focus();
       return;
@@ -990,22 +1195,22 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
     err.classList.remove("show");
     var t = cartTotals();
     var ongkir = deliveryMode==="antar" && t.total < CONFIG.freeOngkirMin ? CONFIG.ongkirFlat : 0;
-    var lines = ["Halo " + CONFIG.businessName + ", saya mau pesan:", ""];
+    var lines = [tr("waIntro") + CONFIG.businessName + tr("waIntroB"), ""];
     ids.forEach(function(id, i){
       var p = byId(id);
-      lines.push((i+1) + ". " + p.name + " x" + cart[id] + " — " + rp(p.price*cart[id]));
+      lines.push((i+1) + ". " + pName(p) + " x" + cart[id] + " — " + rp(p.price*cart[id]));
     });
-    lines.push("", "Subtotal: " + rp(t.total));
+    lines.push("", tr("waSubtotal") + rp(t.total));
     if(deliveryMode==="antar"){
-      lines.push("Ongkir: " + (ongkir ? rp(ongkir) : "Gratis"));
-      lines.push("Total: " + rp(t.total + ongkir));
+      lines.push(tr("waShipping") + (ongkir ? rp(ongkir) : tr("waFree")));
+      lines.push(tr("waTotal") + rp(t.total + ongkir));
     }else{
-      lines.push("Total: " + rp(t.total) + " (ambil di toko)");
+      lines.push(tr("waTotal") + rp(t.total) + tr("waTotalPickup"));
     }
-    lines.push("", "Nama: " + name);
-    lines.push(deliveryMode==="antar" ? "Alamat: " + address : "Cara terima: ambil di toko");
-    if(note) lines.push("Catatan: " + note);
-    lines.push("", "Terima kasih!");
+    lines.push("", tr("waName") + name);
+    lines.push(deliveryMode==="antar" ? tr("waAddress") + address : tr("waPickup"));
+    if(note) lines.push(tr("waNote") + note);
+    lines.push("", tr("waThanks"));
     window.open("https://wa.me/" + CONFIG.waNumber + "?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
   });
 
@@ -1048,6 +1253,9 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
       setTimeout(function(){ root.classList.remove("theme-anim"); }, 300);
     });
   });
+
+  /* Bahasa awal: Indonesia, atau pilihan tersimpan */
+  applyLang(lang);
 
   /* Reveal halus, sekali jalan */
   if("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
