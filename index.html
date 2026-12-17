@@ -1366,6 +1366,11 @@
 
       /* ---------- Poster Kampung Mati + aksen ASCII ---------- */
       .kampung-poster { position: relative; aspect-ratio: 16 / 9; max-height: 720px; background: #000; overflow: hidden; container-type: inline-size; }
+      /* Poster Kampung kini juga stage-poster playable: mengisi stage-screen,
+         ASCII di antara screenshot dan shade, teks/tombol tetap di atasnya. */
+      .stage-poster.kampung-poster { position: absolute; inset: 0; aspect-ratio: auto; max-height: none; }
+      .kampung-poster .ascii-layer { z-index: 1; }
+      .kampung-poster .poster-shade { z-index: 2; }
       .kampung-poster picture, .kampung-poster img.poster-img { position: absolute; inset: 0; width: 100%; height: 100%; }
       .kampung-poster img.poster-img { object-fit: cover; filter: grayscale(1) contrast(1.06); transition: filter 520ms var(--ease), opacity 420ms var(--ease); }
       .kampung-poster:hover img.poster-img, .kampung-poster:focus-visible img.poster-img { filter: grayscale(0) contrast(1); }
@@ -1381,9 +1386,9 @@
       .kampung-poster:hover .ascii-layer, .kampung-poster:focus-visible .ascii-layer { opacity: 1; }
       :root[data-motion="reduce"] .ascii-layer { display: none; }
       @media (prefers-reduced-motion: reduce) { .ascii-layer { display: none; } }
-      .kampung-poster .poster-chips { position: absolute; top: var(--space-4); left: var(--space-4); z-index: 2; margin: 0; }
+      .kampung-poster .poster-chips { position: absolute; top: var(--space-4); left: var(--space-4); z-index: 3; margin: 0; }
       .kampung-poster .ascii-hint {
-        position: absolute; right: var(--space-4); bottom: var(--space-4); z-index: 2;
+        position: absolute; right: var(--space-4); bottom: var(--space-4); z-index: 3;
         background: #000; color: #fff; border: 1.5px solid #fff; border-radius: 999px;
         font-family: "IBM Plex Mono", "Noto Sans JP", monospace; font-size: 0.72rem; font-weight: 500;
         padding: 4px var(--space-3); pointer-events: none;
@@ -1767,6 +1772,7 @@
         .stage:hover { box-shadow: 6px 6px 0 var(--ink); }
         .stage[data-game="room13"] .stage-screen { aspect-ratio: auto; height: clamp(540px, 80svh, 700px); max-height: none; }
         .stage[data-game="restaurant"] .stage-screen { aspect-ratio: auto; height: clamp(500px, 78svh, 680px); max-height: none; }
+        .stage[data-game="kampung"] .stage-screen { aspect-ratio: auto; height: clamp(540px, 80svh, 700px); max-height: none; }
         .stage-poster { padding: var(--space-5); overflow: hidden; }
         /* Poster mobile: screenshot UTUH (contain) di atas backdrop
            blur dari gambar yang sama. Cover di bingkai portrait
@@ -1782,7 +1788,7 @@
           object-fit: contain; object-position: 50% 14%;
         }
         .poster-shade { z-index: 2; }
-        .stage-poster > *:not(picture):not(.poster-shade) { z-index: 3; }
+        .stage-poster > *:not(picture):not(.poster-shade):not(.ascii-layer) { z-index: 3; }
         .poster-title { font-size: clamp(1.55rem, 8vw, 2.1rem); }
         .poster-sub { font-size: 0.96rem; margin-bottom: var(--space-4); }
         .play-btn { width: 100%; }
@@ -2025,7 +2031,7 @@
             </p>
             <h1><span class="visually-hidden" data-id-text="Himitsu memperbaiki perangkat — dan menciptakan dunia di dalamnya." data-en-text="Himitsu fixes devices — and builds worlds inside them." data-ja-text="Himitsuはデバイスを直し——そして、その中に世界を作る。">Himitsu fixes devices — and builds worlds inside them.</span><span aria-hidden="true"><span class="line-1" data-blitz="Himitsu fixes devices —" data-id-text="Himitsu memperbaiki perangkat —" data-en-text="Himitsu fixes devices —" data-ja-text="Himitsuは&#8203;デバイスを直し——">Himitsu fixes devices —</span>
               <span class="hl" data-id-text="dan menciptakan dunia di dalamnya." data-en-text="and builds worlds inside them." data-ja-text="そして、&#8203;その中に&#8203;世界を作る。">and builds worlds inside them.</span></span></h1>
-            <p class="lede" data-id-text="Prototipe game horor yang bisa langsung dimainkan di halaman ini, playtest simulasi restoran, video faceless, dan naskah di baliknya — dibuat dari satu meja kerja yang tenang di Indonesia." data-en-text="A playable horror game prototype right on this page, a restaurant-management playtest, a faceless video, and the script behind them — made from one quiet workbench in Indonesia." data-ja-text="このページでそのまま遊べるホラーゲームのプロトタイプ、レストラン経営のプレイテスト、フェイスレス動画、そしてその背景にある脚本——インドネシアの静かな作業机から生まれた作品です。">A playable horror game prototype right on this page, a restaurant-management playtest, a faceless video, and the script behind them — made from one quiet workbench in Indonesia.</p>
+            <p class="lede" data-id-text="Prototipe game horor, playtest restoran, dan playtest survival Kampung Mati yang bisa langsung dimainkan di halaman ini, plus video faceless dan naskah di baliknya — dibuat dari satu meja kerja yang tenang di Indonesia." data-en-text="A horror game prototype, a restaurant playtest, and the Kampung Mati survival playtest — all playable right on this page — plus a faceless video and the script behind them, made from one quiet workbench in Indonesia." data-ja-text="このページでそのまま遊べるホラーゲームのプロトタイプ、レストランのプレイテスト、そしてKampung Matiのサバイバル・プレイテスト。フェイスレス動画とその背景にある脚本も——インドネシアの静かな作業机から生まれた作品です。">A horror game prototype, a restaurant playtest, and the Kampung Mati survival playtest — all playable right on this page — plus a faceless video and the script behind them, made from one quiet workbench in Indonesia.</p>
             <div class="hero-ctas">
               <a class="btn btn-primary" href="#room13" data-hero-play><svg class="icon icon-sm icon-fill icon-play" aria-hidden="true"><use href="#icon-play"></use></svg><span data-id-text="Mainkan prototipenya" data-en-text="Play the prototype" data-ja-text="プロトタイプをプレイ">Play the prototype</span></a>
               <a class="btn btn-ghost" href="#abilities"><span data-id-text="Apa yang bisa kubuat" data-en-text="What I can make" data-ja-text="作れるもの">What I can make</span><svg class="icon icon-sm icon-arrow" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
@@ -2060,7 +2066,7 @@
               </div>
               <div class="spec-row">
                 <dt data-id-text="Di halaman ini" data-en-text="On this page" data-ja-text="このページの内容">On this page</dt>
-                <dd data-id-text="3 game (2 playable di sini) · 1 video faceless · naskah v2 · sample musik" data-en-text="3 games (2 playable here) · 1 faceless video · script v2 · music sample" data-ja-text="ゲーム3本（うち2本はここでプレイ可能）· フェイスレス動画1本 · 脚本v2 · 音楽サンプル">3 games (2 playable here) · 1 faceless video · script v2 · music sample</dd>
+                <dd data-id-text="3 game (3 playable di sini) · 1 video faceless · naskah v2 · sample musik" data-en-text="3 games (3 playable here) · 1 faceless video · script v2 · music sample" data-ja-text="ゲーム3本（3本ともここでプレイ可能）· フェイスレス動画1本 · 脚本v2 · 音楽サンプル">3 games (3 playable here) · 1 faceless video · script v2 · music sample</dd>
               </div>
             </dl>
           </aside>
@@ -2078,7 +2084,7 @@
           <ul>
             <li data-id-text="Room 13 — prototipe Day 0 playable di halaman ini" data-en-text="Room 13 — Day 0 prototype playable on this page" data-ja-text="Room 13 — このページで遊べるDay 0プロトタイプ">Room 13 — Day 0 prototype playable on this page</li>
             <li data-id-text="Restaurant Playtest — terbuka untuk feedback" data-en-text="Restaurant Playtest — open for feedback" data-ja-text="Restaurant Playtest — 感想募集中">Restaurant Playtest — open for feedback</li>
-            <li data-id-text="Kampung Mati — co-op PvE FPS survival, karya ketiga di arsip" data-en-text="Kampung Mati — co-op PvE FPS survival, third work in the archive" data-ja-text="Kampung Mati — 協力PvE FPSサバイバル、アーカイブ3作目">Kampung Mati — co-op PvE FPS survival, third work in the archive</li>
+            <li data-id-text="Kampung Mati — playtest single-player kini playable di halaman ini" data-en-text="Kampung Mati — single-player playtest now playable on this page" data-ja-text="Kampung Mati — シングルプレイのプレイテストがこのページで公開中">Kampung Mati — single-player playtest now playable on this page</li>
             <li data-id-text="Sample musik SAMPLE PHONK DRIFT — putar langsung di halaman ini" data-en-text="Music sample SAMPLE PHONK DRIFT — play it right on this page" data-ja-text="音楽サンプル SAMPLE PHONK DRIFT — このページでそのまま再生">Music sample SAMPLE PHONK DRIFT — play it right on this page</li>
           </ul>
         </div>
@@ -2090,7 +2096,7 @@
           <span class="rule" aria-hidden="true"></span>
           <span class="kanji-tag" aria-hidden="true">作品</span>
         </div>
-        <p class="section-lede" data-reveal data-id-text="Karya aslinya: dua prototipe game yang bisa dimainkan langsung di bingkai di bawah, satu game co-op multiplayer dengan poster dan galeri screenshot asli, contoh video faceless, sample musik, dan naskah di balik Room 13. Poster tiap game adalah screenshot asli dari gamenya. Game playable baru dimuat setelah kamu menekan tombol main, jadi halaman tetap ringan." data-en-text="The real work: two game prototypes playable right inside the frames below, one co-op multiplayer game shown with a poster and actual screenshot gallery, a faceless video sample, a music sample, and the script behind Room 13. Each game poster is an actual screenshot from that game. Playable games only load after you press play, so the page stays light." data-ja-text="実際の作品です。下のフレーム内でそのまま遊べるゲームのプロトタイプ2本、ポスターと実際のスクリーンショット集で紹介する協力マルチプレイゲーム1本、フェイスレス動画のサンプル、音楽サンプル、そしてRoom 13の背景にある脚本。各ゲームのポスターは、そのゲームの実際のスクリーンショットです。プレイ可能なゲームは再生を押してから読み込まれるため、ページは軽いままです。">The real work: two game prototypes playable right inside the frames below, one co-op multiplayer game shown with a poster and actual screenshot gallery, a faceless video sample, a music sample, and the script behind Room 13. Each game poster is an actual screenshot from that game. Playable games only load after you press play, so the page stays light.</p>
+        <p class="section-lede" data-reveal data-id-text="Karya aslinya: tiga game yang bisa dimainkan langsung di bingkai di bawah — termasuk playtest single-player Kampung Mati, yang versi co-op penuhnya butuh server — contoh video faceless, sample musik, dan naskah di balik Room 13. Poster tiap game adalah screenshot asli dari gamenya. Game playable baru dimuat setelah kamu menekan tombol main, jadi halaman tetap ringan." data-en-text="The real work: three games playable right inside the frames below — including the Kampung Mati single-player playtest, whose full co-op version needs a server — a faceless video sample, a music sample, and the script behind Room 13. Each game poster is an actual screenshot from that game. Playable games only load after you press play, so the page stays light." data-ja-text="実際の作品です。下のフレーム内でそのまま遊べるゲーム3本——協力版の完全版にはサーバーが必要なKampung Matiのシングルプレイのプレイテストを含む——フェイスレス動画のサンプル、音楽サンプル、そしてRoom 13の背景にある脚本。各ゲームのポスターは、そのゲームの実際のスクリーンショットです。プレイ可能なゲームは再生を押してから読み込まれるため、ページは軽いままです。">The real work: three games playable right inside the frames below — including the Kampung Mati single-player playtest, whose full co-op version needs a server — a faceless video sample, a music sample, and the script behind Room 13. Each game poster is an actual screenshot from that game. Playable games only load after you press play, so the page stays light.</p>
 
         <nav class="archive-index" data-id-aria="Indeks arsip karya" data-en-aria="Work archive index" data-ja-aria="作品アーカイブの索引" aria-label="Work archive index">
           <a href="#room13" data-index="room13"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-gamepad-2"></use></svg>Faded Within: Room 13</a>
@@ -2289,51 +2295,63 @@
 
         <article class="work" id="kampung" data-reveal>
           <div class="work-head">
-            <span class="row-tag"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-gamepad-2"></use></svg><span>GAME · CO-OP FPS</span></span>
+            <span class="row-tag"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-gamepad-2"></use></svg><span>GAME · FPS SURVIVAL</span></span>
             <h3>Kampung Mati</h3>
-            <span class="row-status" data-id-text="Co-op multiplayer · butuh server" data-en-text="Co-op multiplayer · needs a server" data-ja-text="協力マルチプレイ · サーバーが必要">Co-op multiplayer · needs a server</span>
+            <span class="row-status" data-id-text="Playtest single-player di sini · co-op penuh butuh server" data-en-text="Single-player playtest here · full co-op needs a server" data-ja-text="シングルプレイのプレイテスト公開中 · 協力版はサーバーが必要">Single-player playtest here · full co-op needs a server</span>
             <button type="button" class="btn btn-ghost btn-small share-btn" data-share="kampung" data-id-aria="Bagikan tautan Kampung Mati" data-en-aria="Share a link to Kampung Mati" data-ja-aria="Kampung Matiのリンクを共有" aria-label="Share a link to Kampung Mati"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-share"></use></svg><span data-id-text="Bagikan" data-en-text="Share" data-ja-text="共有">Share</span></button>
           </div>
-          <p class="work-meta" data-id-text="2026 · FPS co-op PvE survival open-world · Three.js + server Node/WebSocket · berbahasa Indonesia" data-en-text="2026 · co-op PvE open-world FPS survival · Three.js + Node/WebSocket server · in Indonesian" data-ja-text="2026 · 協力PvEオープンワールドFPSサバイバル · Three.js＋Node/WebSocketサーバー · インドネシア語">2026 · co-op PvE open-world FPS survival · Three.js + Node/WebSocket server · in Indonesian</p>
-          <p class="work-desc" data-id-text="Bertahan hidup bersama teman di Kampung Sukamaju (240m × 240m) yang dikepung zombie: pilih latar belakang warga — Petugas Hansip, Anak Warung, Montir Bengkel, atau Anak Pramuka — lalu jarah warung dan rumah, rakit busur bambu senyap, pasang barikade dan ranjau, bangun api unggun dan tenda, dan tolong rekan yang sekarat. Ada siklus siang–malam, hujan tropis, paket bantuan BNPB, dan gelombang Malam Kelabu. Karena multiplayer-nya berjalan di server Node/WebSocket, game ini tidak bisa dimainkan langsung di halaman ini — poster dan galeri di bawah adalah screenshot asli dari sesi co-op lokal." data-en-text="Survive with friends in Kampung Sukamaju (240m × 240m), a village besieged by zombies: pick a resident background — night-watch officer, stall kid, workshop mechanic, or scout — then loot stalls and houses, craft a silent bamboo bow, place barricades and traps, build campfires and tents, and rescue downed teammates. There is a day–night cycle, tropical rain, BNPB relief drops, and Grey Night attack waves. Because its multiplayer runs on a Node/WebSocket server, this game cannot be played right on this page — the poster and gallery below are actual screenshots from a local co-op session." data-ja-text="ゾンビに包囲されたKampung Sukamaju（240m×240m）で仲間と生き延びよう。住民の背景——夜警、屋台の子、整備工場の職人、スカウト——を選び、屋台や家を漁り、静かな竹の弓を作り、バリケードや罠を設置し、焚き火やテントを建て、倒れた仲間を救助する。昼夜サイクル、熱帯の雨、BNPBの救援物資、そして「灰色の夜」の襲撃ウェーブもある。マルチプレイはNode/WebSocketサーバーで動くため、このページでは直接プレイできない——下のポスターとギャラリーはローカル協力セッションの実際のスクリーンショットである。">Survive with friends in Kampung Sukamaju (240m × 240m), a village besieged by zombies: pick a resident background — night-watch officer, stall kid, workshop mechanic, or scout — then loot stalls and houses, craft a silent bamboo bow, place barricades and traps, build campfires and tents, and rescue downed teammates. There is a day–night cycle, tropical rain, BNPB relief drops, and Grey Night attack waves. Because its multiplayer runs on a Node/WebSocket server, this game cannot be played right on this page — the poster and gallery below are actual screenshots from a local co-op session.</p>
+          <p class="work-meta" data-id-text="2026 · FPS co-op PvE survival open-world · Three.js + server Node/WebSocket · berbahasa Indonesia · playtest single-player di halaman ini" data-en-text="2026 · co-op PvE open-world FPS survival · Three.js + Node/WebSocket server · in Indonesian · single-player playtest on this page" data-ja-text="2026 · 協力PvEオープンワールドFPSサバイバル · Three.js＋Node/WebSocketサーバー · インドネシア語 · このページでシングルプレイのプレイテスト">2026 · co-op PvE open-world FPS survival · Three.js + Node/WebSocket server · in Indonesian · single-player playtest on this page</p>
+          <p class="work-desc" data-id-text="Bertahan hidup bersama teman di Kampung Sukamaju (240m × 240m) yang dikepung zombie: pilih latar belakang warga — Petugas Hansip, Anak Warung, Montir Bengkel, atau Anak Pramuka — lalu jarah warung dan rumah, rakit busur bambu senyap, pasang barikade dan ranjau, bangun api unggun dan tenda, dan tolong rekan yang sekarat. Ada siklus siang–malam, hujan tropis, paket bantuan BNPB, dan gelombang Malam Kelabu. Di halaman ini kamu bisa memainkan playtest single-player-nya langsung: simulasi servernya berjalan lokal di browser, fitur tim (chat, ping lokasi, tolong rekan sekarat) dimatikan, dan versi co-op penuhnya tetap butuh server Node/WebSocket. Poster dan galeri di bawah adalah screenshot asli dari sesi co-op lokal." data-en-text="Survive with friends in Kampung Sukamaju (240m × 240m), a village besieged by zombies: pick a resident background — night-watch officer, stall kid, workshop mechanic, or scout — then loot stalls and houses, craft a silent bamboo bow, place barricades and traps, build campfires and tents, and rescue downed teammates. There is a day–night cycle, tropical rain, BNPB relief drops, and Grey Night attack waves. On this page you can play its single-player playtest right away: the server simulation runs locally in your browser, team features (chat, location ping, rescuing downed teammates) are switched off, and the full co-op version still needs a Node/WebSocket server. The poster and gallery below are actual screenshots from a local co-op session." data-ja-text="ゾンビに包囲されたKampung Sukamaju（240m×240m）で仲間と生き延びよう。住民の背景——夜警、屋台の子、整備工場の職人、スカウト——を選び、屋台や家を漁り、静かな竹の弓を作り、バリケードや罠を設置し、焚き火やテントを建て、倒れた仲間を救助する。昼夜サイクル、熱帯の雨、BNPBの救援物資、そして「灰色の夜」の襲撃ウェーブもある。このページではシングルプレイのプレイテストをそのまま遊べる。サーバーのシミュレーションはブラウザ内でローカルに動き、チーム機能（チャット、位置ピン、倒れた仲間の救助）はオフになっており、協力版の完全版には引き続きNode/WebSocketサーバーが必要。下のポスターとギャラリーはローカル協力セッションの実際のスクリーンショットである。">Survive with friends in Kampung Sukamaju (240m × 240m), a village besieged by zombies: pick a resident background — night-watch officer, stall kid, workshop mechanic, or scout — then loot stalls and houses, craft a silent bamboo bow, place barricades and traps, build campfires and tents, and rescue downed teammates. There is a day–night cycle, tropical rain, BNPB relief drops, and Grey Night attack waves. On this page you can play its single-player playtest right away: the server simulation runs locally in your browser, team features (chat, location ping, rescuing downed teammates) are switched off, and the full co-op version still needs a Node/WebSocket server. The poster and gallery below are actual screenshots from a local co-op session.</p>
           <p class="work-role" data-id-text="Peran Himitsu: konsep &amp; pengembangan game co-op" data-en-text="Himitsu's role: concept &amp; co-op game development" data-ja-text="Himitsuの役割：企画＆協力ゲーム開発">Himitsu's role: concept &amp; co-op game development</p>
           <div class="process-note">
             <strong data-id-text="CATATAN PROSES" data-en-text="PROCESS NOTE" data-ja-text="制作メモ">PROCESS NOTE</strong>
-            <p data-id-text="Dunia dan simulasinya otoritatif di server: zombie bereaksi terhadap pandangan, senter, langkah lari, tembakan, dan kentongan, sementara tiga keahlian survivor (Bertarung, Tukang, Atletik) naik level saat bermain. Dioptimalkan ringan untuk laptop dengan grafis terintegrasi — teman satu Wi-Fi/LAN bisa ikut lewat browser." data-en-text="The world and simulation are server-authoritative: zombies react to sight, flashlights, sprinting footsteps, gunshots, and the kentongan drum, while three survivor skills (Fighting, Crafting, Athletics) level up as you play. Optimized to run lightly on laptops with integrated graphics — friends on the same Wi-Fi/LAN can join from their browser." data-ja-text="世界とシミュレーションはサーバー権威型。ゾンビは視界、懐中電灯、走る足音、銃声、ケントンガンの音に反応し、3つのサバイバースキル（戦闘・工作・運動）はプレイ中にレベルアップする。内蔵グラフィックスのノ⁠ー⁠ト⁠パ⁠ソ⁠コ⁠ンでも軽く動くよう最適化され、同じWi-Fi/LANの友達はブラウザから参加できる。">The world and simulation are server-authoritative: zombies react to sight, flashlights, sprinting footsteps, gunshots, and the kentongan drum, while three survivor skills (Fighting, Crafting, Athletics) level up as you play. Optimized to run lightly on laptops with integrated graphics — friends on the same Wi-Fi/LAN can join from their browser.</p>
+            <p data-id-text="Dunia dan simulasinya otoritatif di server: zombie bereaksi terhadap pandangan, senter, langkah lari, tembakan, dan kentongan, sementara tiga keahlian survivor (Bertarung, Tukang, Atletik) naik level saat bermain. Dioptimalkan ringan untuk laptop dengan grafis terintegrasi — teman satu Wi-Fi/LAN bisa ikut lewat browser. Untuk portofolio ini, simulasi yang sama dijalankan lokal di browser sebagai playtest single-player — co-op-nya dimatikan, bukan dihapus." data-en-text="The world and simulation are server-authoritative: zombies react to sight, flashlights, sprinting footsteps, gunshots, and the kentongan drum, while three survivor skills (Fighting, Crafting, Athletics) level up as you play. Optimized to run lightly on laptops with integrated graphics — friends on the same Wi-Fi/LAN can join from their browser. For this portfolio, that same simulation runs locally in the browser as a single-player playtest — the co-op is switched off, not removed." data-ja-text="世界とシミュレーションはサーバー権威型。ゾンビは視界、懐中電灯、走る足音、銃声、ケントンガンの音に反応し、3つのサバイバースキル（戦闘・工作・運動）はプレイ中にレベルアップする。内蔵グラフィックスのノ⁠ー⁠ト⁠パ⁠ソ⁠コ⁠ンでも軽く動くよう最適化され、同じWi-Fi/LANの友達はブラウザから参加できる。このポートフォリオでは、同じシミュレーションをブラウザ内でローカルに動かし、シングルプレイのプレイテストとして公開している——協力プレイは削除ではなくオフになっている。">The world and simulation are server-authoritative: zombies react to sight, flashlights, sprinting footsteps, gunshots, and the kentongan drum, while three survivor skills (Fighting, Crafting, Athletics) level up as you play. Optimized to run lightly on laptops with integrated graphics — friends on the same Wi-Fi/LAN can join from their browser. For this portfolio, that same simulation runs locally in the browser as a single-player playtest — the co-op is switched off, not removed.</p>
           </div>
           <dl class="spec-list">
-            <div><dt data-id-text="Platform" data-en-text="Platform" data-ja-text="プラットフォーム">Platform</dt><dd data-id-text="Browser + server lokal/LAN (Node/WebSocket)" data-en-text="Browser + local/LAN server (Node/WebSocket)" data-ja-text="ブラウザ＋ローカル/LANサーバー（Node/WebSocket）">Browser + local/LAN server (Node/WebSocket)</dd></div>
-            <div><dt data-id-text="Mode" data-en-text="Mode" data-ja-text="モード">Mode</dt><dd data-id-text="Co-op PvE multiplayer · 4 latar belakang warga" data-en-text="Co-op PvE multiplayer · 4 resident backgrounds" data-ja-text="協力PvEマルチプレイ · 住民の背景4種">Co-op PvE multiplayer · 4 resident backgrounds</dd></div>
+            <div><dt data-id-text="Platform" data-en-text="Platform" data-ja-text="プラットフォーム">Platform</dt><dd data-id-text="Browser (playtest single-player di sini) · co-op: server lokal/LAN (Node/WebSocket)" data-en-text="Browser (single-player playtest here) · co-op: local/LAN server (Node/WebSocket)" data-ja-text="ブラウザ（ここでシングルプレイのプレイテスト）· 協力版：ローカル/LANサーバー（Node/WebSocket）">Browser (single-player playtest here) · co-op: local/LAN server (Node/WebSocket)</dd></div>
+            <div><dt data-id-text="Mode" data-en-text="Mode" data-ja-text="モード">Mode</dt><dd data-id-text="Playtest single-player di sini · aslinya co-op PvE · 4 latar belakang warga" data-en-text="Single-player playtest here · originally co-op PvE · 4 resident backgrounds" data-ja-text="ここではシングルプレイのプレイテスト · 本来は協力PvE · 住民の背景4種">Single-player playtest here · originally co-op PvE · 4 resident backgrounds</dd></div>
             <div><dt data-id-text="Kontrol" data-en-text="Controls" data-ja-text="操作">Controls</dt><dd data-id-text="WASD + mouse · E interaksi · Tab tas/crafting · M peta" data-en-text="WASD + mouse · E interact · Tab bag/crafting · M map" data-ja-text="WASD＋マウス · E操作 · Tabバッグ/クラフト · Mマップ">WASD + mouse · E interact · Tab bag/crafting · M map</dd></div>
-            <div><dt data-id-text="Status" data-en-text="Status" data-ja-text="状態">Status</dt><dd data-id-text="Build co-op · tidak playable di halaman ini" data-en-text="Co-op build · not playable on this page" data-ja-text="協力ビルド · このページではプレイ不可">Co-op build · not playable on this page</dd></div>
+            <div><dt data-id-text="Status" data-en-text="Status" data-ja-text="状態">Status</dt><dd data-id-text="Playtest single-player playable di halaman ini" data-en-text="Single-player playtest playable on this page" data-ja-text="このページで遊べるシングルプレイのプレイテスト">Single-player playtest playable on this page</dd></div>
           </dl>
-          <div class="stage" data-game="kampung">
-            <div class="kampung-poster" tabindex="0" data-ascii-poster
-                 data-id-aria="Poster Kampung Mati — screenshot asli Jalan Utama Sukamaju. Arahkan kursor atau fokus untuk melihat versi ASCII."
-                 data-en-aria="Kampung Mati poster — actual screenshot of Jalan Utama Sukamaju. Hover or focus to see the ASCII version."
-                 data-ja-aria="Kampung Matiのポスター — Jalan Utama Sukamajuの実際のスクリーンショット。ホバーまたはフォーカスでASCII版が表示されます。"
-                 aria-label="Kampung Mati poster — actual screenshot of Jalan Utama Sukamaju. Hover or focus to see the ASCII version.">
-              <picture>
-                <source type="image/webp" srcset="assets/kampung-poster-640.webp 640w, assets/kampung-poster-960.webp 960w, assets/kampung-poster.webp 1600w" sizes="(max-width: 1180px) 100vw, 1132px" />
-                <img class="poster-img" src="assets/kampung-poster.jpg" srcset="assets/kampung-poster-640.jpg 640w, assets/kampung-poster-960.jpg 960w, assets/kampung-poster.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1132px" width="1600" height="900" loading="lazy"
-                     data-id-alt="Screenshot asli gameplay Kampung Mati — Jalan Utama Sukamaju pagi hari, Pos Ronda, gerobak Bakso Mas Joko, golok karat di tangan, HUD misi bertahan"
-                     data-en-alt="Actual gameplay screenshot from Kampung Mati — Jalan Utama Sukamaju in the morning, the guard post, Bakso Mas Joko cart, a rusty machete in hand, survival-mission HUD"
-                     data-ja-alt="Kampung Matiの実際のゲーム画面 — 朝のJalan Utama Sukamaju、見張り小屋、Bakso Mas Jokoの屋台、手には錆びた山刀、生存ミッションのHUD"
-                     alt="Actual gameplay screenshot from Kampung Mati — Jalan Utama Sukamaju in the morning, the guard post, Bakso Mas Joko cart, a rusty machete in hand, survival-mission HUD" />
-              </picture>
-              <pre class="ascii-layer" data-ascii-layer aria-hidden="true"></pre>
-              <span class="poster-chips">
-                <span class="poster-chip"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-camera"></use></svg><span data-id-text="Screenshot asli dari game" data-en-text="Actual in-game screenshot" data-ja-text="ゲーム内の実際のスクリーンショット">Actual in-game screenshot</span></span>
-                <span class="poster-chip size-chip" data-id-text="Co-op · butuh server" data-en-text="Co-op · needs a server" data-ja-text="協力プレイ · サーバーが必要">Co-op · needs a server</span>
-              </span>
-              <span class="ascii-hint" aria-hidden="true">ASCII</span>
+          <div class="stage" data-stage data-game="kampung" data-state="idle" data-src="assets/kampung-mati-playable.html" data-bytes="987004" data-title="Kampung Mati — Playtest Single-Player">
+            <div class="stage-screen">
+              <div class="stage-poster kampung-poster" data-poster tabindex="0" data-ascii-poster style="--poster-bg:url('assets/kampung-poster-640.jpg')"
+                   data-id-aria="Poster Kampung Mati — screenshot asli Jalan Utama Sukamaju. Arahkan kursor atau fokus untuk melihat versi ASCII, lalu tekan Mainkan untuk playtest single-player."
+                   data-en-aria="Kampung Mati poster — actual screenshot of Jalan Utama Sukamaju. Hover or focus to see the ASCII version, then press Play for the single-player playtest."
+                   data-ja-aria="Kampung Matiのポスター — Jalan Utama Sukamajuの実際のスクリーンショット。ホバーまたはフォーカスでASCII版が表示されます。シングルプレイのプレイテストは再生を押してください。"
+                   aria-label="Kampung Mati poster — actual screenshot of Jalan Utama Sukamaju. Hover or focus to see the ASCII version, then press Play for the single-player playtest.">
+                <picture>
+                  <source type="image/webp" srcset="assets/kampung-poster-640.webp 640w, assets/kampung-poster-960.webp 960w, assets/kampung-poster.webp 1600w" sizes="(max-width: 1180px) 100vw, 1132px" />
+                  <img class="poster-img" src="assets/kampung-poster.jpg" srcset="assets/kampung-poster-640.jpg 640w, assets/kampung-poster-960.jpg 960w, assets/kampung-poster.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1132px" width="1600" height="900" loading="lazy"
+                       data-id-alt="Screenshot asli gameplay Kampung Mati — Jalan Utama Sukamaju pagi hari, Pos Ronda, gerobak Bakso Mas Joko, golok karat di tangan, HUD misi bertahan"
+                       data-en-alt="Actual gameplay screenshot from Kampung Mati — Jalan Utama Sukamaju in the morning, the guard post, Bakso Mas Joko cart, a rusty machete in hand, survival-mission HUD"
+                       data-ja-alt="Kampung Matiの実際のゲーム画面 — 朝のJalan Utama Sukamaju、見張り小屋、Bakso Mas Jokoの屋台、手には錆びた山刀、生存ミッションのHUD"
+                       alt="Actual gameplay screenshot from Kampung Mati — Jalan Utama Sukamaju in the morning, the guard post, Bakso Mas Joko cart, a rusty machete in hand, survival-mission HUD" />
+                </picture>
+                <pre class="ascii-layer" data-ascii-layer aria-hidden="true"></pre>
+                <div class="poster-shade"></div>
+                <span class="poster-chips">
+                  <span class="poster-chip"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-camera"></use></svg><span data-id-text="Screenshot asli dari game" data-en-text="Actual in-game screenshot" data-ja-text="ゲーム内の実際のスクリーンショット">Actual in-game screenshot</span></span>
+                  <span class="poster-chip size-chip" data-id-text="±1,0 MB · dimuat saat ditekan" data-en-text="±1.0 MB · loads when pressed" data-ja-text="±1.0 MB · 押してから読み込み">±1.0 MB · loads when pressed</span>
+                </span>
+                <p class="poster-kicker" data-id-text="KAMPUNG SUKAMAJU · PLAYTEST SINGLE-PLAYER" data-en-text="KAMPUNG SUKAMAJU · SINGLE-PLAYER PLAYTEST" data-ja-text="Kampung Sukamaju · シングルプレイのプレイテスト">KAMPUNG SUKAMAJU · SINGLE-PLAYER PLAYTEST</p>
+                <p class="poster-title">Kampung Mati</p>
+                <p class="poster-sub" data-id-text="Playtest single-player langsung di browser — pilih latar belakang warga, lalu bertahan di Sukamaju. Versi co-op penuhnya butuh server." data-en-text="A single-player playtest right in your browser — pick a resident background, then survive Sukamaju. The full co-op version needs a server." data-ja-text="ブラウザでそのまま遊べるシングルプレイのプレイテスト——住民の背景を選んで、Sukamajuで生き延びよう。協力版の完全版にはサーバーが必要です。">A single-player playtest right in your browser — pick a resident background, then survive Sukamaju. The full co-op version needs a server.</p>
+                <button type="button" class="play-btn" data-play><svg class="icon icon-fill icon-play" aria-hidden="true"><use href="#icon-play"></use></svg><span data-id-text="Mainkan di sini" data-en-text="Play it here" data-ja-text="ここでプレイ">Play it here</span></button>
+                <span class="ascii-hint" aria-hidden="true">ASCII</span>
+              </div>
             </div>
             <div class="stage-bar">
-              <span class="stage-status"><span class="status-dot" aria-hidden="true"></span><span data-id-text="Tidak dimuat di halaman ini — multiplayer butuh server Node/WebSocket" data-en-text="Not loaded on this page — multiplayer needs a Node/WebSocket server" data-ja-text="このページでは読み込まれません — マルチプレイにはNode/WebSocketサーバーが必要です">Not loaded on this page — multiplayer needs a Node/WebSocket server</span></span>
-              <a class="btn btn-ghost btn-small" target="_blank" rel="noopener" data-wa="kampung" href="https://wa.me/6285123395842?text=Hi%20Himitsu%2C%20I%20saw%20Kampung%20Mati%20in%20your%20portfolio%20and%20would%20like%20to%20share%20feedback."><svg class="icon icon-sm icon-chat icon-wa" aria-hidden="true"><use href="#icon-whatsapp"></use></svg><span data-id-text="Kirim feedback Kampung Mati via WhatsApp" data-en-text="Send Kampung Mati feedback on WhatsApp" data-ja-text="Kampung Matiの感想をWhatsAppで送る">Send Kampung Mati feedback on WhatsApp</span></a>
+              <span class="stage-status"><span class="status-dot" aria-hidden="true"></span><span data-status data-id-text="Belum dimuat — tekan Mainkan" data-en-text="Not loaded yet — press Play" data-ja-text="未読み込み — 再生を押してください">Not loaded yet — press Play</span></span>
+              <span class="visually-hidden" data-live role="status" aria-live="polite" aria-atomic="true"></span>
+              <button type="button" class="btn btn-ghost btn-small" data-reload hidden><svg class="icon icon-sm icon-reload" aria-hidden="true"><use href="#icon-rotate-ccw"></use></svg><span data-id-text="Muat ulang" data-en-text="Reload" data-ja-text="再読み込み">Reload</span></button>
+              <button type="button" class="btn btn-ghost btn-small" data-fullscreen><svg class="icon icon-sm icon-max" aria-hidden="true"><use href="#icon-maximize"></use></svg><span data-id-text="Layar penuh" data-en-text="Fullscreen" data-ja-text="全画面">Fullscreen</span></button>
+              <a class="btn btn-ghost btn-small" href="assets/kampung-mati-playable.html" target="_blank" rel="noopener"><svg class="icon icon-sm icon-ext" aria-hidden="true"><use href="#icon-external-link"></use></svg><span data-id-text="Buka halaman penuh" data-en-text="Open full page" data-ja-text="全画面ページを開く">Open full page</span></a>
+              <button type="button" class="btn btn-ghost btn-small" data-close hidden><svg class="icon icon-sm icon-close" aria-hidden="true"><use href="#icon-x"></use></svg><span data-id-text="Tutup game" data-en-text="Close game" data-ja-text="ゲームを閉じる">Close game</span></button>
+              <a class="btn btn-ghost btn-small" target="_blank" rel="noopener" data-wa="kampung" href="https://wa.me/6285123395842?text=Hi%20Himitsu%2C%20I%20tried%20the%20Kampung%20Mati%20single-player%20playtest%20in%20your%20portfolio%20and%20would%20like%20to%20share%20feedback."><svg class="icon icon-sm icon-chat icon-wa" aria-hidden="true"><use href="#icon-whatsapp"></use></svg><span data-id-text="Kirim feedback Kampung Mati via WhatsApp" data-en-text="Send Kampung Mati feedback on WhatsApp" data-ja-text="Kampung Matiの感想をWhatsAppで送る">Send Kampung Mati feedback on WhatsApp</span></a>
             </div>
           </div>
-          <p class="controls-line"><b>W</b> <b>A</b> <b>S</b> <b>D</b> <span data-id-text="gerak" data-en-text="move" data-ja-text="移動">move</span> · <b>Shift</b> <span data-id-text="lari" data-en-text="sprint" data-ja-text="ダッシュ">sprint</span> · <b>C</b> <span data-id-text="jongkok senyap" data-en-text="crouch quietly" data-ja-text="静かにしゃがむ">crouch quietly</span> · <b>E</b> <span data-id-text="interaksi / tolong teman" data-en-text="interact / rescue teammate" data-ja-text="操作／仲間を救助">interact / rescue teammate</span> · <b>Tab</b> <span data-id-text="tas &amp; crafting" data-en-text="bag &amp; crafting" data-ja-text="バッグ＆クラフト">bag &amp; crafting</span> · <b>M</b> <span data-id-text="peta kampung" data-en-text="village map" data-ja-text="村のマップ">village map</span> · <b>G</b> <span data-id-text="ping lokasi tim" data-en-text="team location ping" data-ja-text="チーム位置ピン">team location ping</span></p>
+          <p class="controls-line"><b>W</b> <b>A</b> <b>S</b> <b>D</b> <span data-id-text="gerak" data-en-text="move" data-ja-text="移動">move</span> · <b>Shift</b> <span data-id-text="lari" data-en-text="sprint" data-ja-text="ダッシュ">sprint</span> · <b>C</b> <span data-id-text="jongkok senyap" data-en-text="crouch quietly" data-ja-text="静かにしゃがむ">crouch quietly</span> · <b>E</b> <span data-id-text="interaksi" data-en-text="interact" data-ja-text="操作">interact</span> · <b>Tab</b> <span data-id-text="tas &amp; crafting" data-en-text="bag &amp; crafting" data-ja-text="バッグ＆クラフト">bag &amp; crafting</span> · <b>M</b> <span data-id-text="peta kampung" data-en-text="village map" data-ja-text="村のマップ">village map</span><br /><span data-id-text="Desktop disarankan (WASD + mouse, klik layar game untuk mengunci mouse). Di HP: joystick kiri untuk gerak (dorong mentok = lari), geser sisi kanan layar untuk kamera, tombol SERANG / E / LOMPAT / TAS / PETA." data-en-text="Desktop recommended (WASD + mouse; click the game screen to lock the mouse). On a phone: left joystick to move (push it fully to sprint), swipe the right side for the camera, SERANG / E / LOMPAT / TAS / PETA buttons to act." data-ja-text="デスクトップ推奨（WASD＋マウス、ゲーム画面をクリックでマウス固定）。スマートフォンでは左のジョイスティックで移動（奥まで倒すとダッシュ）、画面右側をスワイプしてカメラ、SERANG / E / LOMPAT / TAS / PETAボタンで操作します。">Desktop recommended (WASD + mouse; click the game screen to lock the mouse). On a phone: left joystick to move (push it fully to sprint), swipe the right side for the camera, SERANG / E / LOMPAT / TAS / PETA buttons to act.</span></p>
           <div class="gallery" data-gallery="kampung">
             <p class="gallery-head"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-camera"></use></svg><span data-id-text="Galeri screenshot asli — ketuk untuk memperbesar" data-en-text="Actual screenshot gallery — tap to enlarge" data-ja-text="実際のスクリーンショット集 — タップで拡大">Actual screenshot gallery — tap to enlarge</span></p>
             <div class="gallery-grid">
@@ -2796,9 +2814,9 @@
             labelJa: "Restaurant Playtestの感想をWhatsAppで送る"
           },
           kampung: {
-            en: "Hi Himitsu, I saw Kampung Mati (co-op PvE FPS survival) in your portfolio and would like to share feedback / ask about playing it.",
-            id: "Halo Himitsu, saya melihat Kampung Mati (FPS co-op PvE survival) di portofolio Anda dan ingin mengirim feedback / bertanya soal cara mainnya.",
-            ja: "こんにちは、Himitsuさん。ポートフォリオで『Kampung Mati』（協力PvE FPSサバイバル）を拝見しました。感想を送りたい／遊び方を聞きたいです。",
+            en: "Hi Himitsu, I tried the Kampung Mati single-player playtest in your portfolio and would like to share feedback.",
+            id: "Halo Himitsu, saya mencoba playtest single-player Kampung Mati di portofolio Anda dan ingin mengirim feedback.",
+            ja: "こんにちは、Himitsuさん。ポートフォリオで『Kampung Mati』のシングルプレイのプレイテストを試しました。感想を送りたいです。",
             labelEn: "Send Kampung Mati feedback on WhatsApp",
             labelId: "Kirim feedback Kampung Mati via WhatsApp",
             labelJa: "Kampung Matiの感想をWhatsAppで送る"
@@ -3382,6 +3400,8 @@
               hideLoad();
               if (gameId === "room13") {
                 setStatus("Siap — tekan “Mulai Day 0” di layar game", "Ready — press “Mulai Day 0” on the game screen", "準備完了 — ゲーム画面で「Mulai Day 0」を押してください", "ready", true);
+              } else if (gameId === "kampung") {
+                setStatus("Siap — pilih latar belakang warga, lalu tekan MASUK KAMPUNG SUKAMAJU", "Ready — pick a resident background, then press MASUK KAMPUNG SUKAMAJU", "準備完了 — 住民の背景を選んで、MASUK KAMPUNG SUKAMAJUを押してください", "ready", true);
               } else {
                 setStatus("Berjalan — klik/ketuk untuk mengelola restoran", "Running — click/tap to manage the restaurant", "実行中 — クリック／タップしてレストランを経営してください", "running", true);
               }
@@ -3389,7 +3409,11 @@
               gameReady = true;
               clearReadyTimer();
               hideLoad();
-              setStatus("Day 0 berjalan — WASD/joystick untuk jalan, E untuk interaksi", "Day 0 is running — WASD/joystick to move, E to interact", "Day 0実行中 — WASD／ジョイスティックで移動、Eで操作", "running", true);
+              if (gameId === "kampung") {
+                setStatus("Berjalan — WASD + mouse (klik layar game untuk mengunci mouse), E interaksi, Tab tas", "Running — WASD + mouse (click the game screen to lock the mouse), E to interact, Tab for your bag", "実行中 — WASD＋マウス（ゲーム画面をクリックでマウス固定）、Eで操作、Tabでバッグ", "running", true);
+              } else {
+                setStatus("Day 0 berjalan — WASD/joystick untuk jalan, E untuk interaksi", "Day 0 is running — WASD/joystick to move, E to interact", "Day 0実行中 — WASD／ジョイスティックで移動、Eで操作", "running", true);
+              }
             } else if (data.type === "error") {
               clearReadyTimer();
               hideLoad();
