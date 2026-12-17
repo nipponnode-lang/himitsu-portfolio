@@ -400,6 +400,7 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
 .project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-5)}
 .project{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;
   box-shadow:var(--shadow-sm);display:flex;flex-direction:column;animation:cardIn .24s ease both;animation-delay:calc(var(--i)*55ms)}
+.project[hidden]{display:none}
 .project-media{position:relative}
 .project-media img{width:100%;height:220px;object-fit:cover}
 .project-cat{position:absolute;left:var(--s-4);bottom:var(--s-4);background:rgba(8,15,30,.82);color:#fff;
@@ -654,8 +655,95 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
         <button class="tab" role="tab" id="tab-interior" data-cat="interior" aria-selected="false" aria-controls="projectGrid" tabindex="-1">Interior</button>
         <button class="tab" role="tab" id="tab-mep" data-cat="mep" aria-selected="false" aria-controls="projectGrid" tabindex="-1">MEP</button>
       </div>
-      <div class="project-grid" id="projectGrid" role="tabpanel" aria-labelledby="tab-semua"></div>
-      <noscript><p class="noscript-note" style="margin-top:var(--s-5)">Aktifkan JavaScript untuk melihat portofolio proyek, atau langsung <a href="https://wa.me/6281234567890?text=Halo%20PT%20Shiro%20Karya%2C%20saya%20mau%20tanya%20soal%20proyek%20yang%20pernah%20dikerjakan." target="_blank" rel="noopener">chat WhatsApp</a> untuk minta contoh pekerjaan kami.</p></noscript>
+      <!-- Kartu proyek ditulis statis di HTML (bukan dirender JavaScript) supaya
+           foto proyek ikut terproses saat halaman diterbitkan. Tab kategori
+           di atas hanya menyaring kartu ini lewat atribut data-cat. -->
+      <div class="project-grid" id="projectGrid" role="tabpanel" aria-labelledby="tab-semua">
+        <article class="project" data-cat="konstruksi" style="--i:0">
+          <div class="project-media">
+            <img src="assets/proj-gudang.jpg" srcset="assets/proj-gudang-480.jpg 480w, assets/proj-gudang.jpg 960w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" width="960" height="540" loading="lazy" alt="Foto contoh proyek Gudang logistik 4.800 m²">
+            <span class="project-cat">Konstruksi</span>
+          </div>
+          <div class="project-body">
+            <h3>Gudang logistik 4.800 m²</h3>
+            <p>Bangun baru gudang distribusi dengan rangka baja bentang lebar, loading dock, dan kantor operasional dua lantai.</p>
+            <div class="project-meta">
+              <span><svg aria-hidden="true"><use href="#i-pin"/></svg>Cikarang (contoh)</span>
+              <span><svg aria-hidden="true"><use href="#i-clock"/></svg>2025 · 7 bulan</span>
+            </div>
+          </div>
+        </article>
+        <article class="project" data-cat="interior" style="--i:1">
+          <div class="project-media">
+            <img src="assets/proj-kantor.jpg" srcset="assets/proj-kantor-480.jpg 480w, assets/proj-kantor.jpg 1200w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" width="1200" height="801" loading="lazy" alt="Foto contoh proyek Fit-out kantor pusat 3 lantai">
+            <span class="project-cat">Interior</span>
+          </div>
+          <div class="project-body">
+            <h3>Fit-out kantor pusat 3 lantai</h3>
+            <p>Renovasi ruang kerja terbuka, ruang rapat kaca, dan area pantry untuk 180 karyawan, dikerjakan bertahap per lantai.</p>
+            <div class="project-meta">
+              <span><svg aria-hidden="true"><use href="#i-pin"/></svg>Jakarta Selatan (contoh)</span>
+              <span><svg aria-hidden="true"><use href="#i-clock"/></svg>2025 · 4 bulan</span>
+            </div>
+          </div>
+        </article>
+        <article class="project" data-cat="mep" style="--i:2">
+          <div class="project-media">
+            <img src="assets/proj-pabrik.jpg" srcset="assets/proj-pabrik-480.jpg 480w, assets/proj-pabrik.jpg 960w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" width="960" height="640" loading="lazy" alt="Foto contoh proyek Instalasi utilitas area produksi">
+            <span class="project-cat">MEP</span>
+          </div>
+          <div class="project-body">
+            <h3>Instalasi utilitas area produksi</h3>
+            <p>Penataan ulang jalur listrik dan udara tekan di area produksi pabrik kemasan tanpa menghentikan lini yang berjalan.</p>
+            <div class="project-meta">
+              <span><svg aria-hidden="true"><use href="#i-pin"/></svg>Karawang (contoh)</span>
+              <span><svg aria-hidden="true"><use href="#i-clock"/></svg>2024 · 3 bulan</span>
+            </div>
+          </div>
+        </article>
+        <article class="project" data-cat="konstruksi" style="--i:3">
+          <div class="project-media">
+            <img src="assets/proj-gedung.jpg" srcset="assets/proj-gedung-480.jpg 480w, assets/proj-gedung.jpg 960w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" width="960" height="719" loading="lazy" alt="Foto contoh proyek Gedung perkantoran 6 lantai">
+            <span class="project-cat">Konstruksi</span>
+          </div>
+          <div class="project-body">
+            <h3>Gedung perkantoran 6 lantai</h3>
+            <p>Struktur, fasad kaca, dan finishing gedung perkantoran sewa, termasuk basement parkir dan genset cadangan.</p>
+            <div class="project-meta">
+              <span><svg aria-hidden="true"><use href="#i-pin"/></svg>Tangerang (contoh)</span>
+              <span><svg aria-hidden="true"><use href="#i-clock"/></svg>2024 · 14 bulan</span>
+            </div>
+          </div>
+        </article>
+        <article class="project" data-cat="mep" style="--i:4">
+          <div class="project-media">
+            <img src="assets/proj-panel.jpg" srcset="assets/proj-panel-480.jpg 480w, assets/proj-panel.jpg 1200w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" width="1200" height="900" loading="lazy" alt="Foto contoh proyek Upgrade panel listrik pabrik">
+            <span class="project-cat">MEP</span>
+          </div>
+          <div class="project-body">
+            <h3>Upgrade panel listrik pabrik</h3>
+            <p>Penggantian panel distribusi utama dan penyeimbangan beban, dikerjakan saat libur panjang agar produksi tidak terganggu.</p>
+            <div class="project-meta">
+              <span><svg aria-hidden="true"><use href="#i-pin"/></svg>Bekasi (contoh)</span>
+              <span><svg aria-hidden="true"><use href="#i-clock"/></svg>2025 · 5 hari</span>
+            </div>
+          </div>
+        </article>
+        <article class="project" data-cat="interior" style="--i:5">
+          <div class="project-media">
+            <img src="assets/proj-renovasi.jpg" srcset="assets/proj-renovasi-480.jpg 480w, assets/proj-renovasi.jpg 1200w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" width="1200" height="627" loading="lazy" alt="Foto contoh proyek Renovasi ruang kerja &amp; lobi">
+            <span class="project-cat">Interior</span>
+          </div>
+          <div class="project-body">
+            <h3>Renovasi ruang kerja &amp; lobi</h3>
+            <p>Pengecatan ulang, penggantian plafon dan pencahayaan, serta penataan lobi penerimaan tamu di gedung yang tetap beroperasi.</p>
+            <div class="project-meta">
+              <span><svg aria-hidden="true"><use href="#i-pin"/></svg>Jakarta Timur (contoh)</span>
+              <span><svg aria-hidden="true"><use href="#i-clock"/></svg>2023 · 6 minggu</span>
+            </div>
+          </div>
+        </article>
+      </div>
       <p class="project-note">Foto contoh pada demo ini memakai gambar bebas lisensi dari Pexels. Pada website aslimu, bagian ini diisi foto proyek sendiri.</p>
     </div>
   </section>
@@ -920,7 +1008,9 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
   "use strict";
   document.getElementById("year").textContent = new Date().getFullYear();
 
-  /* ============ CONFIG — ganti data klien cukup di sini ============ */
+  /* ============ CONFIG — ganti data klien cukup di sini ============
+     Pengecualian: kartu proyek ditulis statis di HTML (lihat #projectGrid)
+     supaya foto proyek ikut terproses saat halaman diterbitkan. */
   var CONFIG = {
     businessName: "PT Shiro Karya",
     waNumber: "6281234567890",        /* nomor WhatsApp perusahaan (contoh demo) */
@@ -944,26 +1034,6 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
       {id:"konsultasi",icon:"i-ruler",name:"Konsultasi & penyusunan RAB",
        desc:"Perhitungan kebutuhan dan estimasi biaya sebelum kamu memutuskan membangun — berguna untuk pengajuan anggaran dan perbandingan penawaran.",
        points:["Estimasi per item","Jadwal pelaksanaan awal"]}
-    ],
-    projects: [
-      {cat:"konstruksi",catLabel:"Konstruksi",img:"proj-gudang",imgW:960,imgH:540,name:"Gudang logistik 4.800 m²",
-       desc:"Bangun baru gudang distribusi dengan rangka baja bentang lebar, loading dock, dan kantor operasional dua lantai.",
-       location:"Cikarang (contoh)",year:"2025",duration:"7 bulan"},
-      {cat:"interior",catLabel:"Interior",img:"proj-kantor",imgW:1200,imgH:801,name:"Fit-out kantor pusat 3 lantai",
-       desc:"Renovasi ruang kerja terbuka, ruang rapat kaca, dan area pantry untuk 180 karyawan, dikerjakan bertahap per lantai.",
-       location:"Jakarta Selatan (contoh)",year:"2025",duration:"4 bulan"},
-      {cat:"mep",catLabel:"MEP",img:"proj-pabrik",imgW:960,imgH:640,name:"Instalasi utilitas area produksi",
-       desc:"Penataan ulang jalur listrik dan udara tekan di area produksi pabrik kemasan tanpa menghentikan lini yang berjalan.",
-       location:"Karawang (contoh)",year:"2024",duration:"3 bulan"},
-      {cat:"konstruksi",catLabel:"Konstruksi",img:"proj-gedung",imgW:960,imgH:719,name:"Gedung perkantoran 6 lantai",
-       desc:"Struktur, fasad kaca, dan finishing gedung perkantoran sewa, termasuk basement parkir dan genset cadangan.",
-       location:"Tangerang (contoh)",year:"2024",duration:"14 bulan"},
-      {cat:"mep",catLabel:"MEP",img:"proj-panel",imgW:1200,imgH:900,name:"Upgrade panel listrik pabrik",
-       desc:"Penggantian panel distribusi utama dan penyeimbangan beban, dikerjakan saat libur panjang agar produksi tidak terganggu.",
-       location:"Bekasi (contoh)",year:"2025",duration:"5 hari"},
-      {cat:"interior",catLabel:"Interior",img:"proj-renovasi",imgW:1200,imgH:627,name:"Renovasi ruang kerja & lobi",
-       desc:"Pengecatan ulang, penggantian plafon dan pencahayaan, serta penataan lobi penerimaan tamu di gedung yang tetap beroperasi.",
-       location:"Jakarta Timur (contoh)",year:"2023",duration:"6 minggu"}
     ]
   };
 
@@ -993,23 +1063,25 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
       + '</article>';
   }).join("");
 
-  /* Proyek + tab kategori */
+  /* Proyek + tab kategori — kartu statis di HTML, di sini hanya disaring.
+     Foto proyek sengaja tidak dirender dari JavaScript: gambar yang ditulis
+     statis di HTML ikut terproses saat halaman diterbitkan, yang dibangun
+     lewat string JavaScript tidak. */
   var grid = document.getElementById("projectGrid");
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
-  function renderProjects(cat){
-    var list = CONFIG.projects.filter(function(p){ return cat === "semua" || p.cat === cat; });
-    grid.innerHTML = list.map(function(p,i){
-      return '<article class="project" style="--i:'+i+'">'
-        + '<div class="project-media"><img src="assets/'+p.img+'.jpg" srcset="assets/'+p.img+'-480.jpg 480w, assets/'+p.img+'.jpg '+p.imgW+'w"'
-        + ' sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" width="'+p.imgW+'" height="'+p.imgH+'" loading="lazy"'
-        + ' alt="Foto contoh proyek '+p.name+'">'
-        + '<span class="project-cat">'+p.catLabel+'</span></div>'
-        + '<div class="project-body"><h3>'+p.name+'</h3><p>'+p.desc+'</p>'
-        + '<div class="project-meta">'
-        + '<span><svg aria-hidden="true"><use href="#i-pin"/></svg>'+p.location+'</span>'
-        + '<span><svg aria-hidden="true"><use href="#i-clock"/></svg>'+p.year+' · '+p.duration+'</span>'
-        + '</div></div></article>';
-    }).join("");
+  var projectCards = Array.prototype.slice.call(grid.querySelectorAll(".project"));
+  function filterProjects(cat){
+    var i = 0;
+    projectCards.forEach(function(card){
+      var show = cat === "semua" || card.getAttribute("data-cat") === cat;
+      card.hidden = !show;
+      if(show){
+        card.style.setProperty("--i", i++);
+        card.style.animation = "none";
+        void card.offsetWidth;
+        card.style.animation = "";
+      }
+    });
   }
   function selectTab(tab, focus){
     tabs.forEach(function(t){
@@ -1018,7 +1090,7 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
       t.tabIndex = active ? 0 : -1;
     });
     grid.setAttribute("aria-labelledby", tab.id);
-    renderProjects(tab.getAttribute("data-cat"));
+    filterProjects(tab.getAttribute("data-cat"));
     if(focus) tab.focus();
   }
   tabs.forEach(function(tab, idx){
@@ -1032,7 +1104,6 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
       if(next){ e.preventDefault(); selectTab(next, true); }
     });
   });
-  renderProjects("semua");
 
   /* Pilihan kebutuhan pada form enquiry */
   var serviceSelect = document.getElementById("serviceSelect");
