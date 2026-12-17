@@ -276,10 +276,12 @@ figure{margin:0}
 .faq summary{min-height:58px;padding:var(--s-4) var(--s-5);cursor:pointer;font-family:var(--font-head);
   font-weight:700;font-size:17px;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:var(--s-4)}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";width:34px;height:34px;border-radius:50%;background:var(--primary-soft);
-  color:var(--primary);display:grid;place-items:center;font-size:22px;line-height:1;flex:none;
+.faq summary::after{content:"";width:34px;height:34px;border-radius:50%;background-color:var(--primary-soft);
+  background-image:linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor);
+  background-size:11px 2.5px,2.5px 11px;background-position:center;background-repeat:no-repeat;
+  color:var(--primary);flex:none;
   transition:transform .2s ease,background-color .2s ease,color .2s ease}
-.faq[open] summary::after{transform:rotate(45deg);background:var(--primary);color:var(--on-primary)}
+.faq[open] summary::after{transform:rotate(45deg);background-color:var(--primary);color:var(--on-primary)}
 .faq p{color:var(--muted);font-size:15px;padding:0 var(--s-5) var(--s-5)}
 
 /* CTA + footer + lapisan demo */
