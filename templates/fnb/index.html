@@ -4,24 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Demo template website F&B/kuliner oleh Himitsu — contoh tampilan untuk kafe, resto, dan catering dengan menu, keranjang pesanan, dan tombol WhatsApp.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Dapur Shiro — Demo Template F&B Himitsu">
 <meta property="og:description" content="Contoh website kuliner: menu dengan harga, keranjang pesanan checkout WhatsApp, galeri, testimoni, lokasi, dan FAQ.">
 <meta property="og:url" content="https://himitsu-portfolio.pages.dev/templates/fnb/">
 <meta property="og:image" content="https://himitsu-portfolio.pages.dev/templates/fnb/assets/og.jpg">
+<meta property="og:image:alt" content="Dapur Shiro — demo template website F&B oleh Himitsu">
 <meta property="og:locale" content="id_ID">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Dapur Shiro — Demo Template F&B Himitsu">
 <meta name="twitter:description" content="Contoh website kuliner dengan menu, keranjang WhatsApp, dan info lokasi.">
 <meta name="twitter:image" content="https://himitsu-portfolio.pages.dev/templates/fnb/assets/og.jpg">
-<link rel="canonical" href="https://himitsu-portfolio.pages.dev/templates/fnb/">
+<meta name="twitter:image:alt" content="Dapur Shiro — demo template website F&B oleh Himitsu">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <title>Dapur Shiro — Demo Template F&amp;B Himitsu</title>
 <link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Restaurant","name":"Dapur Shiro (demo)","servesCuisine":"Indonesian","priceRange":"Rp15.000–Rp32.000","telephone":"+62-812-3456-7890","address":{"@type":"PostalAddress","streetAddress":"Jl. Shiro Raya No. 12","addressLocality":"Jakarta","addressCountry":"ID"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"09:00","closes":"21:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"09:00","closes":"21:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"08:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"08:00","closes":"21:00"}],"hasMenu":{"@type":"Menu","hasMenuItem":[{"@type":"MenuItem","name":"Nasi Campur Spesial","offers":{"@type":"Offer","price":"32000","priceCurrency":"IDR"}},{"@type":"MenuItem","name":"Ayam Bakar Sambal","offers":{"@type":"Offer","price":"28000","priceCurrency":"IDR"}},{"@type":"MenuItem","name":"Nasi Goreng Spesial","offers":{"@type":"Offer","price":"25000","priceCurrency":"IDR"}},{"@type":"MenuItem","name":"Sate Ayam (10 tusuk)","offers":{"@type":"Offer","price":"30000","priceCurrency":"IDR"}},{"@type":"MenuItem","name":"Mie Goreng Jawa","offers":{"@type":"Offer","price":"24000","priceCurrency":"IDR"}},{"@type":"MenuItem","name":"Mie Ayam Kuah","offers":{"@type":"Offer","price":"22000","priceCurrency":"IDR"}},{"@type":"MenuItem","name":"Pisang Goreng","offers":{"@type":"Offer","price":"15000","priceCurrency":"IDR"}},{"@type":"MenuItem","name":"Es Kopi Susu Gula Aren","offers":{"@type":"Offer","price":"18000","priceCurrency":"IDR"}},{"@type":"MenuItem","name":"Jus Alpukat Segar","offers":{"@type":"Offer","price":"20000","priceCurrency":"IDR"}}]}}
+{"@context":"https://schema.org","@type":"WebPage","name":"Dapur Shiro \u2014 Demo Template F&B Himitsu","description":"Demo template website F&B/kuliner oleh Himitsu. Bisnis, menu, harga, dan alamat yang tampil di halaman ini adalah contoh fiktif.","inLanguage":"id-ID","url":"https://himitsu-portfolio.pages.dev/templates/fnb/","isPartOf":{"@type":"WebSite","name":"Himitsu \u2014 Secret Archive","url":"https://himitsu-portfolio.pages.dev/"}}
 </script>
 <script>(function(){try{var t=window.localStorage.getItem("dapur-shiro-theme");document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");var l=window.localStorage.getItem("dapur-shiro-lang");if(l==="en"||l==="id")document.documentElement.lang=l;var b=window.localStorage.getItem("dapur-shiro-brand");if(b)document.documentElement.setAttribute("data-brand",b);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <style>
@@ -31,7 +33,7 @@
   color-scheme:light;
   --bg:#fffdf9; --surface:#ffffff; --surface-2:#faf3ea; --text:#211712; --muted:#6f5d52;
   --primary:#c2410c; --primary-hover:#9a3412; --primary-soft:#ffedd5; --on-primary:#ffffff;
-  --wa:#0f7f42; --wa-hover:#0c6b38; --on-wa:#ffffff; --fab-icon:#4ade80; --border:#eadfd2;
+  --wa:#0f7f42; --wa-hover:#0c6b38; --on-wa:#ffffff; --fab-icon:#4ade80; --border:#eadfd2; --border-strong:#9a7a5f;
   --star:#b45309; --cta-wa-bg:#ffffff; --cta-wa-text:#0c6b38; --cta-wa-hover:#e9f9ef; --closed:#dc2626; --pulse:rgba(34,197,94,.45);
   --shadow:0 12px 32px rgba(80,40,10,.10); --shadow-sm:0 4px 14px rgba(80,40,10,.08);
   --r-sm:12px; --r-md:18px; --r-lg:26px; --r-pill:999px; --header-h:64px;
@@ -43,7 +45,7 @@
   color-scheme:dark;
   --bg:#171210; --surface:#211a16; --surface-2:#2a211b; --text:#f7efe7; --muted:#c4b0a1;
   --primary:#fb923c; --primary-hover:#fdba74; --primary-soft:#3a2415; --on-primary:#2a1503;
-  --wa:#22c55e; --wa-hover:#4ade80; --on-wa:#052e16; --fab-icon:#0e7a3e; --border:#3a2d24;
+  --wa:#22c55e; --wa-hover:#4ade80; --on-wa:#052e16; --fab-icon:#0e7a3e; --border:#3a2d24; --border-strong:#8a7360;
   --star:#fbbf24; --cta-wa-bg:#ffffff; --cta-wa-text:#0c6b38; --cta-wa-hover:#e9f9ef; --closed:#f87171; --pulse:rgba(74,222,128,.45);
   --shadow:0 12px 32px rgba(0,0,0,.45); --shadow-sm:0 4px 14px rgba(0,0,0,.35);
 }
@@ -62,7 +64,7 @@
   --primary:#0a0a0a; --primary-hover:#27272a; --primary-soft:#f4f4f5; --on-primary:#ffffff;
   --wa:#0a0a0a; --wa-hover:#27272a; --on-wa:#ffffff; --fab-icon:#ffffff; --border:#e4e4e7;
   --star:#0a0a0a; --cta-wa-bg:#ffffff; --cta-wa-text:#0a0a0a; --cta-wa-hover:#f4f4f5;
-  --closed:#a1a1aa; --pulse:rgba(10,10,10,.35);
+  --closed:#52525b; --border-strong:#71717a; --pulse:rgba(10,10,10,.35);
   --shadow:0 12px 32px rgba(0,0,0,.12); --shadow-sm:0 4px 14px rgba(0,0,0,.08);
 }
 :root[data-theme="dark"][data-brand="bnw"]{
@@ -70,7 +72,7 @@
   --primary:#fafafa; --primary-hover:#e4e4e7; --primary-soft:#262626; --on-primary:#0a0a0a;
   --wa:#fafafa; --wa-hover:#e4e4e7; --on-wa:#0a0a0a; --fab-icon:#0a0a0a; --border:#2e2e2e;
   --star:#fafafa; --cta-wa-bg:#0a0a0a; --cta-wa-text:#ffffff; --cta-wa-hover:#27272a;
-  --closed:#71717a; --pulse:rgba(250,250,250,.35);
+  --closed:#a1a1aa; --border-strong:#a1a1aa; --pulse:rgba(250,250,250,.35);
   --shadow:0 12px 32px rgba(0,0,0,.55); --shadow-sm:0 4px 14px rgba(0,0,0,.4);
 }
 *{box-sizing:border-box}
@@ -105,12 +107,16 @@ section{padding:var(--s-12) 0}
 .btn-ghost:hover{border-color:var(--primary);color:var(--primary);transform:translateY(-1px)}
 .btn svg{width:20px;height:20px;flex:none}
 :focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+.skip-link{position:fixed;top:var(--s-3);left:var(--s-3);z-index:100;background:var(--primary);color:var(--on-primary);
+  font-weight:700;font-size:15px;padding:var(--s-3) var(--s-5);border-radius:var(--r-pill);text-decoration:none;
+  transform:translateY(calc(-100% - var(--s-5)));transition:transform .16s ease}
+.skip-link:focus-visible{transform:none;outline-offset:2px}
 
 /* Header */
 header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);
   backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
 .header-in{height:var(--header-h);display:flex;align-items:center;gap:var(--s-4)}
-.logo{display:flex;align-items:center;gap:var(--s-3);flex:none;white-space:nowrap;text-decoration:none;font-family:var(--font-head);font-weight:800;font-size:19px;letter-spacing:-.01em}
+.logo{display:flex;align-items:center;min-height:44px;gap:var(--s-3);flex:none;white-space:nowrap;text-decoration:none;font-family:var(--font-head);font-weight:800;font-size:19px;letter-spacing:-.01em}
 .logo-mark{width:38px;height:38px;border-radius:var(--r-sm);background:var(--primary);color:var(--on-primary);
   display:grid;place-items:center;flex:none}
 .logo small{display:block;white-space:nowrap;font:600 12px var(--font-body);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
@@ -126,12 +132,14 @@ nav.main + .header-actions{margin-left:var(--s-2)}
 .icon-btn svg{width:20px;height:20px}
 .lang-pill{display:inline-flex;align-items:center;gap:2px;height:44px;padding:3px;flex:none;
   border:1px solid var(--border);border-radius:var(--r-pill);background:var(--surface)}
-.lang-pill button{min-width:34px;height:36px;padding:0 var(--s-2);border:0;border-radius:var(--r-pill);
+.lang-pill button{position:relative;min-width:34px;height:36px;padding:0 var(--s-2);border:0;border-radius:var(--r-pill);
   background:transparent;color:var(--muted);font:700 13px var(--font-body);cursor:pointer;
   transition:background .16s ease,color .16s ease,transform .16s ease}
 .lang-pill button:hover{color:var(--primary)}
 .lang-pill button:active{transform:scale(.96)}
 .lang-pill button[aria-pressed="true"]{background:var(--primary);color:var(--on-primary)}
+/* Hit-area sentuh 44px tanpa mengubah ukuran visual/layout */
+.lang-pill button::after{content:"";position:absolute;inset:-4px -5px;border-radius:var(--r-pill)}
 .cart-count{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;padding:0 var(--s-1);border-radius:var(--r-pill);
   background:var(--primary);color:var(--on-primary);font-size:12px;font-weight:700;display:grid;place-items:center;
   transform:scale(0);transition:transform .18s ease}
@@ -140,7 +148,7 @@ nav.main + .header-actions{margin-left:var(--s-2)}
 .header-cta svg{width:18px;height:18px}
 .burger{display:none}
 .mobile-nav{display:none;border-top:1px solid var(--border);background:var(--bg);padding:var(--s-2) var(--s-5) var(--s-4)}
-.mobile-nav.open{display:block;animation:navIn .28s ease both}
+.mobile-nav.open{display:block;animation:navIn .28s ease backwards}
 @keyframes navIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 .mobile-nav a{display:block;padding:var(--s-4) var(--s-1);font-weight:600;text-decoration:none;border-bottom:1px solid var(--border)}
 .mobile-nav a:last-child{border-bottom:0}
@@ -199,7 +207,7 @@ nav.main + .header-actions{margin-left:var(--s-2)}
 .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-6)}
 .dish{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;
   display:flex;flex-direction:column;transition:transform .2s ease,box-shadow .2s ease;
-  animation:dishIn .32s ease both;animation-delay:calc(var(--i,0)*45ms)}
+  animation:dishIn .32s ease backwards;animation-delay:calc(var(--i,0)*45ms)}
 @keyframes dishIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .dish:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
 .dish[hidden]{display:none}
@@ -341,8 +349,8 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
 .demo-fab{position:fixed;right:var(--s-5);bottom:calc(var(--s-5) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:55;
   align-items:center;gap:var(--s-3);min-height:52px;padding:0 var(--s-6);border-radius:var(--r-pill);
   background:var(--text);color:var(--bg);font:600 15px var(--font-body);text-decoration:none;box-shadow:var(--shadow);
-  display:none}
-.demo-fab.show{display:inline-flex;animation:fabIn .28s ease both}
+  transition:transform .16s ease;display:none}
+.demo-fab.show{display:inline-flex;animation:fabIn .28s ease backwards}
 @keyframes fabIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .demo-fab:hover{transform:translateY(-2px)}
 .demo-fab svg{width:19px;height:19px;color:var(--fab-icon)}
@@ -354,7 +362,7 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
 .sticky-bar .btn{min-height:52px}
 .sticky-wa{flex:1}
 .sticky-cart{display:none;flex:0 1 auto;white-space:nowrap}
-.sticky-bar.has-cart .sticky-cart{display:inline-flex;padding:0 var(--s-5);animation:navIn .28s ease both}
+.sticky-bar.has-cart .sticky-cart{display:inline-flex;padding:0 var(--s-5);animation:navIn .28s ease backwards}
 
 /* Cart drawer */
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:70;opacity:0;pointer-events:none;transition:opacity .2s ease}
@@ -371,7 +379,7 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
 .cart-item-main{flex:1;min-width:0}
 .cart-item-main strong{display:block;font-size:15px;line-height:1.35}
 .cart-item-main span{color:var(--muted);font-size:14px}
-.qty{display:inline-flex;align-items:center;gap:var(--s-1);margin-top:var(--s-2);border:1px solid var(--border);border-radius:var(--r-pill);padding:var(--s-1)}
+.qty{display:inline-flex;align-items:center;max-width:100%;gap:var(--s-1);margin-top:var(--s-2);border:1px solid var(--border);border-radius:var(--r-pill);padding:var(--s-1)}
 .qty button{width:44px;height:44px;border-radius:var(--r-pill);border:0;background:var(--surface-2);color:var(--text);
   font-size:18px;font-weight:700;cursor:pointer;transition:background .16s,color .16s}
 .qty button:hover{background:var(--primary);color:var(--on-primary)}
@@ -383,13 +391,13 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
 .drawer-foot .btn{width:100%}
 .field{margin-bottom:var(--s-4)}
 .field label{display:block;font-weight:600;font-size:14px;margin-bottom:var(--s-2)}
-.field input,.field textarea{width:100%;min-height:48px;padding:var(--s-3) var(--s-4);border:1px solid var(--border);border-radius:var(--r-sm);
+.field input,.field textarea{width:100%;min-height:48px;padding:var(--s-3) var(--s-4);border:1px solid var(--border-strong);border-radius:var(--r-sm);
   background:var(--surface);color:var(--text);font:400 15px var(--font-body);transition:border-color .16s}
-.field input:focus,.field textarea:focus{outline:none;border-color:var(--primary)}
+.field input:focus,.field textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
 
 /* Reveal dengan stagger */
 .reveal.pre{opacity:0}
-.reveal.in{animation:rise .5s cubic-bezier(.22,.61,.21,1) both;animation-delay:calc(var(--d,0)*70ms)}
+.reveal.in{animation:rise .5s cubic-bezier(.22,.61,.21,1) backwards;animation-delay:calc(var(--d,0)*70ms)}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 
 @media (max-width:1100px){ .header-cta{display:none} }
@@ -410,8 +418,10 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
   header .logo-mark{width:36px;height:36px}
   .header-actions{gap:6px}
   .icon-btn{width:40px;height:40px}
+  .icon-btn::after{content:"";position:absolute;inset:-2px;border-radius:inherit}
   .lang-pill{height:44px}
   .lang-pill button{min-width:30px;height:36px;padding:0 6px;font-size:12px}
+  .lang-pill button::after{inset:-4px -7px}
   .logo small{display:none}
   .hero-badge{left:var(--s-4);right:var(--s-4);bottom:var(--s-4)}
   .float-card{top:var(--s-4);right:var(--s-4);width:228px;padding:var(--s-3) var(--s-4)}
@@ -433,12 +443,23 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
   .tab{padding:0 var(--s-4);font-size:15px}
 }
 @media (max-width:420px){
+  /* Cart drawer 320/360: pill qty tidak lagi menabrak kolom harga */
+  .drawer-head,.drawer-body,.drawer-foot{padding-left:var(--s-4);padding-right:var(--s-4)}
+  .cart-item{gap:var(--s-3)}
+  .cart-item img{width:56px;height:56px}
+  .cart-item-price{font-size:15px}
+  .qty{max-width:100%;padding:2px}
+  .qty button{position:relative;width:40px;height:40px;flex:none}
+  .qty button::after{content:"";position:absolute;inset:-2px;border-radius:var(--r-pill)}
+  .qty b{min-width:24px}
   header .logo{gap:6px;font-size:15px}
   header .logo-mark{width:34px;height:34px}
   .header-actions{gap:5px}
   .icon-btn{width:38px;height:38px}
+  .icon-btn::after{inset:-3px}
   .lang-pill{height:42px}
   .lang-pill button{min-width:26px;height:34px;padding:0 5px}
+  .lang-pill button::after{inset:-5px -9px}
 }
 @media (max-width:350px){ header .logo-text{display:none} }
 @media (max-width:420px){
@@ -456,11 +477,19 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .reveal.pre{opacity:1}
+  .dish:hover,.step:hover,.pack:hover,.quote:hover,.point:hover,.demo-fab:hover{transform:none}
 }
 </style>
 </head>
 <body>
-<noscript><style>.sticky-cart{display:none}</style></noscript>
+<noscript><style>
+/* Tanpa JS: CTA WhatsApp statis tetap jalan; kontrol yang butuh JS disembunyikan,
+   jawaban FAQ dibuka, dan balloon demo ditampilkan di desktop. */
+.sticky-cart,.add-btn,.tabs,#themeBtn,#cartBtn,.burger,.lang-pill,.hero-badge{display:none!important}
+.faq-body{max-height:none}.faq .chev{display:none}
+@media (min-width:961px){.demo-fab{display:inline-flex}}
+</style></noscript>
+<a class="skip-link" href="#atas">Lewati ke konten utama</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35ZM12.04 2C6.56 2 2.1 6.45 2.1 11.93c0 1.75.46 3.47 1.33 4.98L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.47 0 9.93-4.45 9.93-9.93C21.98 6.45 17.52 2 12.04 2Z"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></g></symbol>
@@ -485,7 +514,7 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
         <span class="cart-count" id="cartCount">0</span>
       </button>
-      <a class="btn btn-wa header-cta" href="#" data-wa="Halo Dapur Shiro, saya mau pesan makanan. Boleh info menu hari ini?" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pesan via WhatsApp</a>
+      <a class="btn btn-wa header-cta" href="https://wa.me/6281234567890?text=Halo%20Dapur%20Shiro%2C%20saya%20mau%20pesan%20makanan.%20Boleh%20info%20menu%20hari%20ini%3F" data-wa="Halo Dapur Shiro, saya mau pesan makanan. Boleh info menu hari ini?" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pesan via WhatsApp</a>
       <button class="icon-btn burger" id="burger" type="button" aria-label="Buka menu navigasi" aria-expanded="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
@@ -497,7 +526,7 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
   </nav>
 </header>
 
-<main id="atas">
+<main id="atas" tabindex="-1">
   <!-- HERO -->
   <div class="hero">
     <div class="wrap hero-grid">
@@ -506,7 +535,7 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
         <h1><span class="h-line">Ayam bakar, nasi campur, sate.</span> <span class="h-line h-muted">Pesan lewat WhatsApp, tinggal ambil atau diantar.</span></h1>
         <p class="lede">Dapur Shiro masak segar setiap hari sejak pagi. Lihat menu dan harganya di bawah, masukkan ke keranjang, lalu kirim pesanannya lewat WhatsApp. Nggak perlu daftar akun.</p>
         <div class="hero-ctas">
-          <a class="btn btn-wa" href="#" data-wa="Halo Dapur Shiro, saya mau pesan makanan. Boleh info menu hari ini?" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pesan via WhatsApp</a>
+          <a class="btn btn-wa" href="https://wa.me/6281234567890?text=Halo%20Dapur%20Shiro%2C%20saya%20mau%20pesan%20makanan.%20Boleh%20info%20menu%20hari%20ini%3F" data-wa="Halo Dapur Shiro, saya mau pesan makanan. Boleh info menu hari ini?" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pesan via WhatsApp</a>
           <a class="btn btn-ghost" href="#menu">Lihat Menu</a>
         </div>
         <div class="hero-proof">
@@ -525,7 +554,7 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
             <li>2× Ayam Bakar Sambal</li>
             <li>1× Es Kopi Susu Gula Aren</li>
           </ul>
-          <div class="float-total"><span>Total</span><span>Rp74.000</span></div>
+          <div class="float-total"><span>Total</span><span data-price="74000">Rp74.000</span></div>
         </div>
         <div class="hero-badge" id="openBadge">
           <span class="dot" aria-hidden="true"></span>
@@ -549,11 +578,11 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
   </div>
 
   <!-- MENU -->
-  <section id="menu">
+  <section id="menu" aria-labelledby="menu-title">
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="eyebrow">Menu</span>
-        <h2>Menu dan harganya</h2>
+        <h2 id="menu-title">Menu dan harganya</h2>
         <p>Harga contoh dalam Rupiah. Tekan “+ Keranjang” di menu yang kamu mau, atur jumlahnya, lalu checkout lewat WhatsApp.</p>
       </div>
       <div class="tabs" role="group" aria-label="Kategori menu">
@@ -568,7 +597,7 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
             <span class="dish-tag">Terlaris</span>
           </div>
           <div class="dish-body"><h3>Nasi Campur Spesial</h3><p>Nasi pulen dengan aneka lauk rumahan, sambal segar, dan sayuran di atas tampah.</p>
-            <div class="dish-foot"><span class="price">Rp32.000</span>
+            <div class="dish-foot"><span class="price" data-price="32000">Rp32.000</span>
               <button class="add-btn" type="button" data-add="nasi-campur">+ Keranjang</button>
             </div>
           </div>
@@ -578,7 +607,7 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
             <span class="dish-tag">Favorit</span>
           </div>
           <div class="dish-body"><h3>Ayam Bakar Sambal</h3><p>Ayam bakar bumbu rempah dengan sambal, lalapan, dan nasi hangat.</p>
-            <div class="dish-foot"><span class="price">Rp28.000</span>
+            <div class="dish-foot"><span class="price" data-price="28000">Rp28.000</span>
               <button class="add-btn" type="button" data-add="ayam-bakar">+ Keranjang</button>
             </div>
           </div>
@@ -587,7 +616,7 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
           <div class="dish-media"><img src="assets/nasgor.jpg" srcset="assets/nasgor-480.jpg 384w, assets/nasgor.jpg 768w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" alt="Nasi goreng dengan telur mata sapi" loading="lazy">
           </div>
           <div class="dish-body"><h3>Nasi Goreng Spesial</h3><p>Nasi goreng smoky dengan telur mata sapi, ayam suwir, dan kerupuk.</p>
-            <div class="dish-foot"><span class="price">Rp25.000</span>
+            <div class="dish-foot"><span class="price" data-price="25000">Rp25.000</span>
               <button class="add-btn" type="button" data-add="nasgor">+ Keranjang</button>
             </div>
           </div>
@@ -596,7 +625,7 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
           <div class="dish-media"><img src="assets/mie.jpg" srcset="assets/mie-480.jpg 320w, assets/mie.jpg 600w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" alt="Mie goreng dengan telur dan sambal" loading="lazy">
           </div>
           <div class="dish-body"><h3>Mie Goreng Jawa</h3><p>Mie goreng manis-gurih khas Jawa, telur, sayuran, dan acar segar.</p>
-            <div class="dish-foot"><span class="price">Rp24.000</span>
+            <div class="dish-foot"><span class="price" data-price="24000">Rp24.000</span>
               <button class="add-btn" type="button" data-add="mie-goreng">+ Keranjang</button>
             </div>
           </div>
@@ -605,7 +634,7 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
           <div class="dish-media"><img src="assets/mieayam.jpg" srcset="assets/mieayam-480.jpg 480w, assets/mieayam.jpg 768w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" alt="Semangkuk mie ayam kuah dengan sawi" loading="lazy">
           </div>
           <div class="dish-body"><h3>Mie Ayam Kuah</h3><p>Mie kuah kaldu ayam dengan ayam cincang berbumbu dan sawi segar.</p>
-            <div class="dish-foot"><span class="price">Rp22.000</span>
+            <div class="dish-foot"><span class="price" data-price="22000">Rp22.000</span>
               <button class="add-btn" type="button" data-add="mie-ayam">+ Keranjang</button>
             </div>
           </div>
@@ -614,7 +643,7 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
           <div class="dish-media"><img src="assets/sate.jpg" srcset="assets/sate-480.jpg 360w, assets/sate.jpg 600w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" alt="Sate ayam dengan bumbu kacang" loading="lazy">
           </div>
           <div class="dish-body"><h3>Sate Ayam (10 tusuk)</h3><p>Sate ayam dibakar di atas arang, bumbu kacang kental dan lontong.</p>
-            <div class="dish-foot"><span class="price">Rp30.000</span>
+            <div class="dish-foot"><span class="price" data-price="30000">Rp30.000</span>
               <button class="add-btn" type="button" data-add="sate">+ Keranjang</button>
             </div>
           </div>
@@ -623,7 +652,7 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
           <div class="dish-media"><img src="assets/pisang.jpg" srcset="assets/pisang-480.jpg 480w, assets/pisang.jpg 900w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" alt="Pisang goreng keemasan di tampah bambu" loading="lazy">
           </div>
           <div class="dish-body"><h3>Pisang Goreng</h3><p>Pisang goreng tepung renyah, digoreng dadakan pas kamu pesan.</p>
-            <div class="dish-foot"><span class="price">Rp15.000</span>
+            <div class="dish-foot"><span class="price" data-price="15000">Rp15.000</span>
               <button class="add-btn" type="button" data-add="pisang">+ Keranjang</button>
             </div>
           </div>
@@ -633,7 +662,7 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
             <span class="dish-tag">Terlaris</span>
           </div>
           <div class="dish-body"><h3>Es Kopi Susu Gula Aren</h3><p>Kopi susu gula aren disajikan dingin, manisnya nggak berlebihan.</p>
-            <div class="dish-foot"><span class="price">Rp18.000</span>
+            <div class="dish-foot"><span class="price" data-price="18000">Rp18.000</span>
               <button class="add-btn" type="button" data-add="kopi">+ Keranjang</button>
             </div>
           </div>
@@ -642,7 +671,7 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
           <div class="dish-media"><img src="assets/jus.jpg" srcset="assets/jus-480.jpg 480w, assets/jus.jpg 900w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" alt="Jus alpukat segar dalam gelas" loading="lazy">
           </div>
           <div class="dish-body"><h3>Jus Alpukat Segar</h3><p>Alpukat mentega diblender kental, manisnya pas, disajikan dingin.</p>
-            <div class="dish-foot"><span class="price">Rp20.000</span>
+            <div class="dish-foot"><span class="price" data-price="20000">Rp20.000</span>
               <button class="add-btn" type="button" data-add="jus">+ Keranjang</button>
             </div>
           </div>
@@ -653,12 +682,12 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
   </section>
 
   <!-- TENTANG -->
-  <section class="about" id="tentang">
+  <section class="about" id="tentang" aria-labelledby="tentang-title">
     <div class="wrap about-grid">
       <div class="about-media reveal"><img src="assets/interior.jpg" srcset="assets/interior-480.jpg 480w, assets/interior.jpg 600w" sizes="(max-width:960px) 100vw, 540px" alt="Suasana ruang makan terang dengan meja kayu dan lampu gantung" loading="lazy"></div>
       <div class="reveal">
         <span class="eyebrow">Tentang</span>
-        <h2>Tentang Dapur Shiro</h2>
+        <h2 id="tentang-title">Tentang Dapur Shiro</h2>
         <p>Dapur Shiro adalah bisnis fiktif untuk demo template ini. Di versi asli, bagian ini kamu isi cerita dapurmu: mulai jualan tahun berapa, siapa yang masak, dan menu apa yang paling dicari pelanggan.</p>
         <p>Bumbunya diracik sendiri, sambal dibuat segar tiap pagi, dan lauk nggak dipanaskan berulang. Itu saja — yang penting rasanya sama setiap kamu datang.</p>
         <div class="about-points">
@@ -672,11 +701,11 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
   </section>
 
   <!-- CARA PESAN -->
-  <section>
+  <section aria-labelledby="cara-pesan-title">
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="eyebrow">Cara pesan</span>
-        <h2>Cara pesan</h2>
+        <h2 id="cara-pesan-title">Cara pesan</h2>
       </div>
       <div class="steps">
         <div class="step reveal"><div class="step-num">1</div><h3>Pilih menu</h3><p>Pilih dari daftar menu di atas, lalu masukkan ke keranjang.</p></div>
@@ -687,42 +716,42 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
   </section>
 
   <!-- CATERING -->
-  <section class="catering" id="catering">
+  <section class="catering" id="catering" aria-labelledby="catering-title">
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="eyebrow">Catering</span>
-        <h2>Paket catering &amp; nasi boks</h2>
+        <h2 id="catering-title">Paket catering &amp; nasi boks</h2>
         <p>Harga contoh per porsi, minimal 30 porsi. Isi paket bisa kamu sesuaikan dengan budget — chat saja dulu.</p>
       </div>
       <div class="packs">
         <article class="pack reveal">
           <h3>Paket Hemat</h3>
-          <p class="pack-price">Rp18.000 <span>/ porsi</span></p>
+          <p class="pack-price" data-price="18000">Rp18.000 <span>/ porsi</span></p>
           <ul><li>Nasi + ayam goreng/bakar</li><li>Sayur + sambal</li><li>Kerupuk + air mineral</li></ul>
-          <a class="btn btn-wa" href="#" data-wa="Halo Dapur Shiro, saya mau tanya Paket Hemat catering (Rp18.000/porsi). Untuk berapa porsi dan tanggal berapa, saya info menyusul." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Tanya Paket Hemat</a>
+          <a class="btn btn-wa" href="https://wa.me/6281234567890?text=Halo%20Dapur%20Shiro%2C%20saya%20mau%20tanya%20Paket%20Hemat%20catering%20%28Rp18.000%2Fporsi%29.%20Untuk%20berapa%20porsi%20dan%20tanggal%20berapa%2C%20saya%20info%20menyusul." data-wa="Halo Dapur Shiro, saya mau tanya Paket Hemat catering (Rp18.000/porsi). Untuk berapa porsi dan tanggal berapa, saya info menyusul." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Tanya Paket Hemat</a>
         </article>
         <article class="pack reveal">
           <h3>Paket Komplit</h3>
-          <p class="pack-price">Rp25.000 <span>/ porsi</span></p>
+          <p class="pack-price" data-price="25000">Rp25.000 <span>/ porsi</span></p>
           <ul><li>Nasi + ayam bakar + telur</li><li>Sayur, sambal, lalapan</li><li>Buah + air mineral</li></ul>
-          <a class="btn btn-wa" href="#" data-wa="Halo Dapur Shiro, saya mau tanya Paket Komplit catering (Rp25.000/porsi). Untuk berapa porsi dan tanggal berapa, saya info menyusul." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Tanya Paket Komplit</a>
+          <a class="btn btn-wa" href="https://wa.me/6281234567890?text=Halo%20Dapur%20Shiro%2C%20saya%20mau%20tanya%20Paket%20Komplit%20catering%20%28Rp25.000%2Fporsi%29.%20Untuk%20berapa%20porsi%20dan%20tanggal%20berapa%2C%20saya%20info%20menyusul." data-wa="Halo Dapur Shiro, saya mau tanya Paket Komplit catering (Rp25.000/porsi). Untuk berapa porsi dan tanggal berapa, saya info menyusul." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Tanya Paket Komplit</a>
         </article>
         <article class="pack reveal">
           <h3>Prasmanan Acara</h3>
-          <p class="pack-price">Rp45.000 <span>/ porsi</span></p>
+          <p class="pack-price" data-price="45000">Rp45.000 <span>/ porsi</span></p>
           <ul><li>5 menu utama + 2 camilan</li><li>Peralatan &amp; petugas saji</li><li>Minimal 100 porsi</li></ul>
-          <a class="btn btn-wa" href="#" data-wa="Halo Dapur Shiro, saya mau tanya paket Prasmanan Acara (Rp45.000/porsi). Untuk berapa porsi dan tanggal berapa, saya info menyusul." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Tanya Prasmanan</a>
+          <a class="btn btn-wa" href="https://wa.me/6281234567890?text=Halo%20Dapur%20Shiro%2C%20saya%20mau%20tanya%20paket%20Prasmanan%20Acara%20%28Rp45.000%2Fporsi%29.%20Untuk%20berapa%20porsi%20dan%20tanggal%20berapa%2C%20saya%20info%20menyusul." data-wa="Halo Dapur Shiro, saya mau tanya paket Prasmanan Acara (Rp45.000/porsi). Untuk berapa porsi dan tanggal berapa, saya info menyusul." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Tanya Prasmanan</a>
         </article>
       </div>
     </div>
   </section>
 
   <!-- GALERI -->
-  <section id="galeri">
+  <section id="galeri" aria-labelledby="galeri-title">
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="eyebrow">Galeri</span>
-        <h2>Galeri</h2>
+        <h2 id="galeri-title">Galeri</h2>
         <p>Foto contoh. Di website aslimu, pakai foto masakan dan tempatmu sendiri — itu yang paling meyakinkan pelanggan.</p>
       </div>
       <div class="gallery-grid">
@@ -735,11 +764,11 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
   </section>
 
   <!-- TESTIMONI -->
-  <section class="testi" id="testimoni">
+  <section class="testi" id="testimoni" aria-labelledby="testimoni-title">
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="eyebrow">Testimoni</span>
-        <h2>Kata pelanggan</h2>
+        <h2 id="testimoni-title">Kata pelanggan</h2>
         <p>Contoh testimoni — di versi asli, tampilkan ulasan pelanggan sungguhanmu.</p>
       </div>
       <div class="testi-grid">
@@ -757,11 +786,11 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
   </section>
 
   <!-- LOKASI -->
-  <section id="lokasi">
+  <section id="lokasi" aria-labelledby="lokasi-title">
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="eyebrow">Lokasi</span>
-        <h2>Alamat &amp; jam buka</h2>
+        <h2 id="lokasi-title">Alamat &amp; jam buka</h2>
       </div>
       <div class="info-grid">
         <div class="info-card reveal">
@@ -779,25 +808,33 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
             <div><strong>Reservasi meja &amp; acara</strong><span>Rombongan 10 orang ke atas, kabari kami minimal sehari sebelumnya ya.</span></div>
           </div>
           <div class="info-actions">
-            <a class="btn btn-primary" href="#" data-link="maps" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Buka di Google Maps</a>
-            <a class="btn btn-ghost" href="#" data-link="gofood" target="_blank" rel="noopener">GoFood (contoh)</a>
-            <a class="btn btn-ghost" href="#" data-link="grabfood" target="_blank" rel="noopener">GrabFood (contoh)</a>
+            <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&amp;query=Jakarta" data-link="maps" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Buka di Google Maps</a>
+            <a class="btn btn-ghost" href="https://gofood.co.id/" data-link="gofood" target="_blank" rel="noopener">GoFood (contoh)</a>
+            <a class="btn btn-ghost" href="https://food.grab.com/id/id/" data-link="grabfood" target="_blank" rel="noopener">GrabFood (contoh)</a>
           </div>
         </div>
         <div class="info-card reveal">
           <h3>Jam buka</h3>
-          <ul class="hours" id="hoursList"></ul>
+          <ul class="hours" id="hoursList">
+            <li><span>Senin</span><span>09.00–21.00</span></li>
+            <li><span>Selasa</span><span>09.00–21.00</span></li>
+            <li><span>Rabu</span><span>09.00–21.00</span></li>
+            <li><span>Kamis</span><span>09.00–21.00</span></li>
+            <li><span>Jumat</span><span>09.00–21.30</span></li>
+            <li><span>Sabtu</span><span>08.00–22.00</span></li>
+            <li><span>Minggu</span><span>08.00–21.00</span></li>
+          </ul>
         </div>
       </div>
     </div>
   </section>
 
   <!-- FAQ -->
-  <section id="faq">
+  <section id="faq" aria-labelledby="faq-title">
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="eyebrow">FAQ</span>
-        <h2>Pertanyaan yang sering masuk</h2>
+        <h2 id="faq-title">Pertanyaan yang sering masuk</h2>
       </div>
       <div class="faq-list" id="faqList">
         <div class="faq"><button type="button" aria-expanded="false">Bagaimana cara memesan?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
@@ -817,12 +854,12 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
   </section>
 
   <!-- CTA -->
-  <section>
+  <section aria-labelledby="cta-title">
     <div class="wrap">
       <div class="cta-band reveal">
-        <h2>Mau pesan untuk hari ini?</h2>
+        <h2 id="cta-title">Mau pesan untuk hari ini?</h2>
         <p>Chat kami sekarang, sebutkan mau menu apa. Pesananmu kami siapkan begitu masuk — ambil di tempat atau kami antar.</p>
-        <a class="btn btn-wa" href="#" data-wa="Halo Dapur Shiro, saya mau pesan makanan hari ini." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Chat WhatsApp Sekarang</a>
+        <a class="btn btn-wa" href="https://wa.me/6281234567890?text=Halo%20Dapur%20Shiro%2C%20saya%20mau%20pesan%20makanan%20hari%20ini." data-wa="Halo Dapur Shiro, saya mau pesan makanan hari ini." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Chat WhatsApp Sekarang</a>
       </div>
     </div>
   </section>
@@ -841,8 +878,8 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
       </div>
       <div>
         <h3>Hubungi</h3>
-        <a href="#" data-wa="Halo Dapur Shiro, saya mau pesan makanan." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp (contoh)</a>
-        <a href="#" data-link="maps" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Jl. Shiro Raya No. 12, Jakarta</a>
+        <a href="https://wa.me/6281234567890?text=Halo%20Dapur%20Shiro%2C%20saya%20mau%20pesan%20makanan." data-wa="Halo Dapur Shiro, saya mau pesan makanan." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp (contoh)</a>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Jakarta" data-link="maps" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Jl. Shiro Raya No. 12, Jakarta</a>
         <a href="#lokasi">Buka setiap hari · lihat jam buka</a>
       </div>
     </div>
@@ -850,7 +887,7 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
       <strong>Ini demo template oleh <a class="himitsu-link" href="https://himitsu-portfolio.pages.dev/" target="_blank" rel="noopener">Himitsu</a>.</strong> Mau website seperti ini untuk kafe, resto, warung, atau cateringmu?
       Nama, foto, menu, harga, warna, dan nomor WhatsApp tinggal diganti dengan milik bisnismu — lalu siap dibagikan ke pelanggan.
       <div class="demo-row">
-        <a class="btn btn-wa" href="#" data-himitsu="Halo Himitsu, saya lihat demo template F&B (Dapur Shiro) dan mau website seperti itu untuk bisnis kuliner saya. Boleh info harga dan prosesnya?" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Mau website seperti ini? Chat Himitsu</a>
+        <a class="btn btn-wa" href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20saya%20lihat%20demo%20template%20F%26B%20%28Dapur%20Shiro%29%20dan%20mau%20website%20seperti%20itu%20untuk%20bisnis%20kuliner%20saya.%20Boleh%20info%20harga%20dan%20prosesnya%3F" data-himitsu="Halo Himitsu, saya lihat demo template F&B (Dapur Shiro) dan mau website seperti itu untuk bisnis kuliner saya. Boleh info harga dan prosesnya?" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Mau website seperti ini? Chat Himitsu</a>
         <div class="swatches" role="group" aria-label="Coba warna brand">
           <span>Coba warna brand:</span>
           <button class="swatch" type="button" data-brand="" style="background:#c2410c" aria-label="Oranye" aria-pressed="true"></button>
@@ -872,19 +909,19 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
   </div>
 </footer>
 
-<a class="demo-fab" href="#" data-himitsu="Halo Himitsu, saya lihat demo template F&B (Dapur Shiro) dan mau website seperti itu untuk bisnis kuliner saya. Boleh info harga dan prosesnya?" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Mau website seperti ini?</a>
+<a class="demo-fab" href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20saya%20lihat%20demo%20template%20F%26B%20%28Dapur%20Shiro%29%20dan%20mau%20website%20seperti%20itu%20untuk%20bisnis%20kuliner%20saya.%20Boleh%20info%20harga%20dan%20prosesnya%3F" data-himitsu="Halo Himitsu, saya lihat demo template F&B (Dapur Shiro) dan mau website seperti itu untuk bisnis kuliner saya. Boleh info harga dan prosesnya?" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Mau website seperti ini?</a>
 
 <!-- Sticky mobile bar -->
 <div class="sticky-bar" id="stickyBar">
   <button class="btn btn-ghost sticky-cart" id="stickyCart" type="button" aria-label="Buka keranjang pesanan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span id="stickyCount">0</span><span class="sticky-sep"> · </span><span id="stickyTotal">Rp0</span></button>
-  <a class="btn btn-wa sticky-wa" href="#" data-wa="Halo Dapur Shiro, saya mau pesan makanan. Boleh info menu hari ini?" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pesan via WhatsApp</a>
+  <a class="btn btn-wa sticky-wa" href="https://wa.me/6281234567890?text=Halo%20Dapur%20Shiro%2C%20saya%20mau%20pesan%20makanan.%20Boleh%20info%20menu%20hari%20ini%3F" data-wa="Halo Dapur Shiro, saya mau pesan makanan. Boleh info menu hari ini?" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pesan via WhatsApp</a>
 </div>
 
 <!-- Cart drawer -->
 <div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Keranjang pesanan" aria-hidden="true" inert>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true" inert>
   <div class="drawer-head">
-    <h2>Keranjang Pesanan</h2>
+    <h2 id="drawer-title">Keranjang Pesanan</h2>
     <button class="icon-btn" id="drawerClose" type="button" aria-label="Tutup keranjang">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
     </button>
@@ -895,7 +932,7 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
     <div class="field"><label for="custNote">Catatan (opsional)</label><textarea id="custNote" rows="2" placeholder="cth. sambal dipisah, antar ke Jl. ..."></textarea></div>
     <div class="total-row"><span>Total</span><span id="cartTotal">Rp0</span></div>
     <small>Belum termasuk ongkir (bila antar). Checkout membuka WhatsApp dengan pesananmu terformat rapi.</small>
-    <button class="btn btn-wa" id="checkoutBtn" type="button"><svg aria-hidden="true"><use href="#i-wa"/></svg>Checkout via WhatsApp</button>
+    <button class="btn btn-wa" id="checkoutBtn" type="button"><svg aria-hidden="true"><use href="#i-wa"/></svg>Kirim Pesanan via WhatsApp</button>
   </div>
 </aside>
 
@@ -939,7 +976,16 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
   };
   var MENU = CONFIG.menu;
   var cart = {};
-  var rp = function(n){ return "Rp" + n.toLocaleString("id-ID"); };
+  var rp = function(n){ return "Rp" + n.toLocaleString(lang === "en" ? "en-US" : "id-ID"); };
+  /* Harga statis di HTML (format ID) ditulis ulang mengikuti bahasa aktif:
+     ID Rp32.000, EN Rp32,000 — sama dengan format di pesan WhatsApp. */
+  function paintPrices(){
+    document.querySelectorAll("[data-price]").forEach(function(el){
+      var txt = rp(parseInt(el.getAttribute("data-price"), 10));
+      if(el.firstChild && el.firstChild.nodeType === 3) el.firstChild.nodeValue = txt + (el.children.length ? " " : "");
+      else el.textContent = txt;
+    });
+  }
   var byId = function(id){ return MENU.filter(function(m){return m.id===id;})[0]; };
 
 
@@ -1059,7 +1105,7 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
     "Dibuat oleh Himitsu":"Made by Himitsu",
     "Foto contoh dari sumber publik · Template kategori: Kuliner / F&B":"Sample photos from public sources · Template category: Food & Beverage",
     "Mau website seperti ini?":"Want a website like this?",
-    "Keranjang Pesanan":"Your Cart","Nama kamu":"Your name","Catatan (opsional)":"Notes (optional)",
+    "Keranjang Pesanan":"Your Cart","Kirim Pesanan via WhatsApp":"Checkout via WhatsApp","Lewati ke konten utama":"Skip to main content","Nama kamu":"Your name","Catatan (opsional)":"Notes (optional)",
     "Belum termasuk ongkir (bila antar). Checkout membuka WhatsApp dengan pesananmu terformat rapi.":"Delivery fee not included (if delivered). Checkout opens WhatsApp with your order neatly formatted."
   };
   var EN_ATTR = {
@@ -1151,6 +1197,7 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
       ? "Himitsu F&B/restaurant website template demo — a sample site for cafés, restaurants, and catering with menu, order cart, and WhatsApp buttons."
       : DESC_ID);
     if(ogLocale) ogLocale.setAttribute("content", lang==="en" ? "en_US" : "id_ID");
+    paintPrices();
   }
   function paintWaLinks(){
     document.querySelectorAll("[data-wa]").forEach(function(a){

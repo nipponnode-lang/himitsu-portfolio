@@ -9,12 +9,16 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Toko Shiro — Demo Template Toko Katalog Himitsu">
 <meta property="og:description" content="Contoh website toko kelontong modern: katalog sembako dan kebutuhan rumah, keranjang belanja, antar hari yang sama, checkout WhatsApp.">
-<meta property="og:image" content="assets/og.jpg">
+<meta property="og:url" content="https://himitsu-portfolio.pages.dev/templates/toko/">
+<meta property="og:image" content="https://himitsu-portfolio.pages.dev/templates/toko/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:locale" content="id_ID">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Toko Shiro — Demo Template Toko Katalog Himitsu">
 <meta name="twitter:description" content="Contoh website toko kebutuhan harian dengan katalog dan checkout WhatsApp.">
-<meta name="twitter:image" content="assets/og.jpg">
+<meta name="twitter:image" content="https://himitsu-portfolio.pages.dev/templates/toko/assets/og.jpg">
+<link rel="canonical" href="https://himitsu-portfolio.pages.dev/templates/toko/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <title>Toko Shiro — Demo Template Toko Katalog Himitsu</title>
 <link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -36,7 +40,7 @@ if(l==="en"||l==="id")document.documentElement.lang=l;}catch(e){}})();
   --primary:#166534;--primary-hover:#14532d;--primary-soft:#dcf2e2;--on-primary:#ffffff;
   --wa:#0f7f42;--wa-hover:#0c6b38;--on-wa:#ffffff;--fab-icon:#4ade80;
   --promo:#b91c1c;--promo-soft:#fdecec;--border:#d9e4db;--border-strong:#b3c6b8;
-  --danger:#b42318;--danger-soft:#fef3f2;
+  --danger:#b42318;--danger-soft:#fef3f2;--border-input:#6f8a78;
   --shadow:0 18px 44px rgba(20,60,35,.14);--shadow-sm:0 6px 20px rgba(20,60,35,.09);
   --r-sm:12px;--r-md:18px;--r-lg:26px;--r-pill:999px;--header-h:68px;
   --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:20px;--s-6:24px;
@@ -47,7 +51,7 @@ if(l==="en"||l==="id")document.documentElement.lang=l;}catch(e){}})();
   :root:not([data-theme="light"]){
     --bg:#0c1410;--surface:#14201a;--surface-2:#1a2a21;--text:#eef6f0;--muted:#b3c6b8;
     --primary:#4ade80;--primary-hover:#86efac;--primary-soft:#173325;--on-primary:#052e16;
-    --wa:#22c55e;--wa-hover:#4ade80;--on-wa:#052e16;--fab-icon:#4ade80;
+    --wa:#22c55e;--wa-hover:#4ade80;--on-wa:#052e16;--fab-icon:#15803d;
     --promo:#fca5a5;--promo-soft:#3a1a1a;--border:#26382d;--border-strong:#3a5443;
     --danger:#fda29b;--danger-soft:#3a1714;
     --shadow:0 18px 44px rgba(0,0,0,.44);--shadow-sm:0 6px 20px rgba(0,0,0,.34);
@@ -56,7 +60,7 @@ if(l==="en"||l==="id")document.documentElement.lang=l;}catch(e){}})();
 :root[data-theme="dark"]{
   --bg:#0c1410;--surface:#14201a;--surface-2:#1a2a21;--text:#eef6f0;--muted:#b3c6b8;
   --primary:#4ade80;--primary-hover:#86efac;--primary-soft:#173325;--on-primary:#052e16;
-  --wa:#22c55e;--wa-hover:#4ade80;--on-wa:#052e16;--fab-icon:#4ade80;
+  --wa:#22c55e;--wa-hover:#4ade80;--on-wa:#052e16;--fab-icon:#15803d;
   --promo:#fca5a5;--promo-soft:#3a1a1a;--border:#26382d;--border-strong:#3a5443;
   --danger:#fda29b;--danger-soft:#3a1714;
   --shadow:0 18px 44px rgba(0,0,0,.44);--shadow-sm:0 6px 20px rgba(0,0,0,.34);
@@ -71,15 +75,17 @@ if(l==="en"||l==="id")document.documentElement.lang=l;}catch(e){}})();
   --primary:#111111;--primary-hover:#000000;--primary-soft:#e8e8e8;--on-primary:#ffffff;
   --wa:#111111;--wa-hover:#000000;--on-wa:#ffffff;--fab-icon:#d4d4d4;
   --promo:#111111;--promo-soft:#ececec;--border:#e2e2e2;--border-strong:#a3a3a3;
+  --danger:#111111;--danger-soft:#ececec;--border-input:#737373;
   --shadow:0 18px 44px rgba(0,0,0,.16);--shadow-sm:0 6px 20px rgba(0,0,0,.10);
 }
 :root[data-brand="bnw"] .stars{color:#404040}
+:root[data-brand="bnw"] .scrim{background:rgba(0,0,0,.52)}
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"])[data-brand="biru"]{--primary:#60a5fa;--primary-hover:#93c5fd;--primary-soft:#16283f;--on-primary:#041c33}
   :root:not([data-theme="light"])[data-brand="oranye"]{--primary:#fb923c;--primary-hover:#fdba74;--primary-soft:#3a2415;--on-primary:#2a1503}
   :root:not([data-theme="light"])[data-brand="merah"]{--primary:#f87171;--primary-hover:#fca5a5;--primary-soft:#3a1a1a;--on-primary:#2a0505}
   :root:not([data-theme="light"])[data-brand="ungu"]{--primary:#a78bfa;--primary-hover:#c4b5fd;--primary-soft:#2b1d4d;--on-primary:#1e1040}
-  :root:not([data-theme="light"])[data-brand="bnw"]{--bg:#0a0a0a;--surface:#171717;--surface-2:#262626;--text:#fafafa;--muted:#c4c4c4;--primary:#fafafa;--primary-hover:#ffffff;--primary-soft:#262626;--on-primary:#0a0a0a;--wa:#fafafa;--wa-hover:#ffffff;--on-wa:#0a0a0a;--fab-icon:#404040;--promo:#fafafa;--promo-soft:#262626;--border:#2a2a2a;--border-strong:#525252;--shadow:0 18px 44px rgba(0,0,0,.55);--shadow-sm:0 6px 20px rgba(0,0,0,.42)}
+  :root:not([data-theme="light"])[data-brand="bnw"]{--bg:#0a0a0a;--surface:#171717;--surface-2:#262626;--text:#fafafa;--muted:#c4c4c4;--primary:#fafafa;--primary-hover:#ffffff;--primary-soft:#262626;--on-primary:#0a0a0a;--wa:#fafafa;--wa-hover:#ffffff;--on-wa:#0a0a0a;--fab-icon:#404040;--promo:#fafafa;--promo-soft:#262626;--border:#2a2a2a;--border-strong:#525252;--danger:#fafafa;--danger-soft:#262626;--border-input:#8a8a8a;--shadow:0 18px 44px rgba(0,0,0,.55);--shadow-sm:0 6px 20px rgba(0,0,0,.42)}
   :root:not([data-theme="light"])[data-brand="bnw"] .stars{color:#e5e5e5}
   :root:not([data-theme="light"])[data-brand="bnw"] .badge,:root:not([data-theme="light"])[data-brand="bnw"] .cart-badge{color:#0a0a0a}
 }
@@ -87,7 +93,7 @@ if(l==="en"||l==="id")document.documentElement.lang=l;}catch(e){}})();
 :root[data-theme="dark"][data-brand="oranye"]{--primary:#fb923c;--primary-hover:#fdba74;--primary-soft:#3a2415;--on-primary:#2a1503}
 :root[data-theme="dark"][data-brand="merah"]{--primary:#f87171;--primary-hover:#fca5a5;--primary-soft:#3a1a1a;--on-primary:#2a0505}
 :root[data-theme="dark"][data-brand="ungu"]{--primary:#a78bfa;--primary-hover:#c4b5fd;--primary-soft:#2b1d4d;--on-primary:#1e1040}
-:root[data-theme="dark"][data-brand="bnw"]{--bg:#0a0a0a;--surface:#171717;--surface-2:#262626;--text:#fafafa;--muted:#c4c4c4;--primary:#fafafa;--primary-hover:#ffffff;--primary-soft:#262626;--on-primary:#0a0a0a;--wa:#fafafa;--wa-hover:#ffffff;--on-wa:#0a0a0a;--fab-icon:#404040;--promo:#fafafa;--promo-soft:#262626;--border:#2a2a2a;--border-strong:#525252;--shadow:0 18px 44px rgba(0,0,0,.55);--shadow-sm:0 6px 20px rgba(0,0,0,.42)}
+:root[data-theme="dark"][data-brand="bnw"]{--bg:#0a0a0a;--surface:#171717;--surface-2:#262626;--text:#fafafa;--muted:#c4c4c4;--primary:#fafafa;--primary-hover:#ffffff;--primary-soft:#262626;--on-primary:#0a0a0a;--wa:#fafafa;--wa-hover:#ffffff;--on-wa:#0a0a0a;--fab-icon:#404040;--promo:#fafafa;--promo-soft:#262626;--border:#2a2a2a;--border-strong:#525252;--danger:#fafafa;--danger-soft:#262626;--border-input:#8a8a8a;--shadow:0 18px 44px rgba(0,0,0,.55);--shadow-sm:0 6px 20px rgba(0,0,0,.42)}
 :root[data-theme="dark"][data-brand="bnw"] .stars{color:#e5e5e5}
 :root[data-theme="dark"][data-brand="bnw"] .badge,:root[data-theme="dark"][data-brand="bnw"] .cart-badge{color:#0a0a0a}
 *{box-sizing:border-box}
@@ -107,7 +113,7 @@ button,input,textarea{font:inherit}
 .wrap{width:min(1160px,100% - var(--s-9));margin-inline:auto}
 section{padding:var(--s-12) 0}
 section.alt{background:var(--surface)}
-.skip{position:fixed;left:var(--s-4);top:-80px;z-index:100;background:var(--primary);color:var(--on-primary);padding:var(--s-3) var(--s-4);border-radius:var(--r-pill);font-weight:700;text-decoration:none;transition:top .18s ease}
+.skip{position:fixed;left:var(--s-4);top:-80px;display:inline-flex;align-items:center;min-height:44px;z-index:100;background:var(--primary);color:var(--on-primary);padding:var(--s-3) var(--s-4);border-radius:var(--r-pill);font-weight:700;text-decoration:none;transition:top .18s ease}
 .skip:focus{top:var(--s-3)}
 .sec-head{max-width:680px;margin-bottom:var(--s-9)}
 .sec-head h2{font-size:clamp(30px,4vw,40px);font-weight:800}
@@ -126,16 +132,16 @@ section.alt{background:var(--surface)}
 .btn-ghost:hover{border-color:var(--primary);color:var(--primary)}
 header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
 .header-in{display:flex;align-items:center;gap:var(--s-4);min-height:var(--header-h)}
-.logo{display:flex;align-items:center;gap:var(--s-3);text-decoration:none;min-height:44px}
+.logo{display:flex;align-items:center;gap:var(--s-3);text-decoration:none;min-height:44px;flex:none}
 .logo-mark{width:44px;height:44px;flex:none;border-radius:var(--r-sm);background:var(--primary);color:var(--on-primary);display:grid;place-items:center}
 .logo-mark svg{width:24px;height:24px}
-.logo-text{line-height:1.15}
+.logo-text{line-height:1.15;white-space:nowrap}
 .logo-text strong{font-family:var(--font-head);font-size:19px;font-weight:800;display:block}
 .logo-text span{font-size:13px;color:var(--muted)}
 nav.main{margin-left:auto;display:flex;gap:var(--s-2)}
 nav.main a{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s-3);border-radius:var(--r-pill);text-decoration:none;font-weight:600;font-size:15px;color:var(--muted);transition:color .18s ease,background-color .18s ease}
 nav.main a:hover{color:var(--primary);background:var(--primary-soft)}
-.header-actions{margin-left:auto;display:flex;align-items:center;gap:var(--s-2)}
+.header-actions{margin-left:auto;display:flex;align-items:center;gap:var(--s-2);flex:none}
 nav.main + .header-actions{margin-left:0}
 .icon-btn{position:relative;width:44px;height:44px;flex:none;border-radius:var(--r-pill);border:1px solid var(--border-strong);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:border-color .18s ease,color .18s ease,transform .18s ease}
 .icon-btn:hover{border-color:var(--primary);color:var(--primary)}
@@ -154,6 +160,12 @@ nav.main + .header-actions{margin-left:0}
 .lang-pill button[aria-pressed="true"]{background:var(--primary);color:var(--on-primary)}
 .lang-pill button::after{content:"";position:absolute;inset:-4px -3px}
 @media (max-width:760px){.header-in{gap:var(--s-2)}.logo{gap:var(--s-2)}.lang-pill button{min-width:34px;padding:0 8px}.lang-pill button::after{inset:-4px -5px}}
+/* Header sempit: total kebutuhan 340px > wrap 328px@360 & 288px@320.
+   Tier <=380: wrap=100%-24, logo 38+6+81,2=125,2, gap6, aksi 70+6+44+6+44=170 -> 301,2px (wrap 336@360).
+   Tier <=340: logo 36+6+76,1=118,1, gap6, aksi 68+6+44+6+44=168 -> 292,1px (wrap 296@320).
+   Tombol dark/cart tetap 44px; lang-pill hit-area tetap 44px via ::after. */
+@media (max-width:380px){body .wrap{width:calc(100% - var(--s-6))}.header-in{gap:6px}.logo{gap:6px}.logo-mark{width:38px;height:38px}.logo-mark svg{width:22px;height:22px}.logo-text strong{font-size:16px;letter-spacing:-.01em}.header-actions{gap:6px}.lang-pill{padding:2px}.lang-pill button{min-width:31px;padding:0 6px}.lang-pill button::after{inset:-4px -7px}}
+@media (max-width:340px){.logo-mark{width:36px;height:36px}.logo-mark svg{width:20px;height:20px}.logo-text strong{font-size:15px}.lang-pill button{min-width:30px}}
 .hero{padding:var(--s-11) 0 var(--s-12)}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:var(--s-10);align-items:center}
 .hero-chip{display:inline-flex;align-items:center;gap:var(--s-2);background:var(--primary-soft);color:var(--primary);font-weight:700;font-size:14px;padding:var(--s-2) var(--s-4);border-radius:var(--r-pill);margin-bottom:var(--s-5)}
@@ -266,7 +278,8 @@ section.alt .faq{background:var(--bg)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cta-band .btn-wa{color:var(--wa)}}
 footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
 .demo-note{border:1px dashed var(--primary);background:var(--primary-soft);border-radius:var(--r-md);padding:var(--s-6);font-size:15px;margin-bottom:var(--s-8)}
-.demo-note a{font-weight:700}
+.demo-note a{font-weight:700;position:relative}
+.demo-note a::after{content:"";position:absolute;inset:-12px -4px}
 .demo-row{display:flex;align-items:center;gap:var(--s-6);flex-wrap:wrap;margin-top:var(--s-5)}
 .swatches{display:flex;align-items:center;gap:var(--s-3);flex-wrap:wrap;font-weight:600;font-size:14px}
 .swatch{width:44px;height:44px;border-radius:var(--r-pill);border:3px solid var(--surface);box-shadow:0 0 0 1px var(--border-strong);cursor:pointer;padding:0;transition:transform .18s ease,box-shadow .18s ease}
@@ -314,7 +327,7 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
 .seg button[aria-pressed="true"]{background:var(--surface);color:var(--primary);box-shadow:var(--shadow-sm)}
 .field{display:grid;gap:var(--s-2)}
 .field label{font-weight:700;font-size:14px}
-.field input,.field textarea{width:100%;min-height:52px;padding:var(--s-3) var(--s-4);border:1px solid var(--border-strong);border-radius:var(--r-sm);background:var(--surface);color:var(--text);font-size:16px}
+.field input,.field textarea{width:100%;min-height:52px;padding:var(--s-3) var(--s-4);border:1px solid var(--border-input);border-radius:var(--r-sm);background:var(--surface);color:var(--text);font-size:16px}
 .field textarea{min-height:76px;resize:vertical}
 .field input:focus,.field textarea:focus{outline:3px solid var(--primary);outline-offset:1px;border-color:var(--primary)}
 .form-error{display:none;background:var(--danger-soft);color:var(--danger);border-radius:var(--r-sm);padding:var(--s-3) var(--s-4);font-size:14px;font-weight:600}
@@ -408,10 +421,10 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
     <div class="header-actions">
       <div class="lang-pill" role="group" aria-label="Bahasa / Language"><button type="button" data-lang="id" aria-pressed="true">ID</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
       <button class="icon-btn" id="themeBtn" type="button" aria-label="Ganti mode gelap atau terang" data-i18n-aria="themeAria"></button>
-      <button class="icon-btn" id="cartBtn" type="button" aria-label="Buka keranjang belanja" data-i18n-aria="cartAria">
+      <button class="icon-btn" id="cartBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="drawer" aria-label="Buka keranjang belanja" data-i18n-aria="cartAria">
         <svg aria-hidden="true"><use href="#i-cart"/></svg><span class="cart-badge" id="cartCount">0</span>
       </button>
-      <a class="btn btn-wa header-wa" href="#" data-wa="Halo Toko Shiro, saya mau tanya stok dan harga produk hari ini." data-wa-en="Hello Toko Shiro, I would like to ask about today's stock and prices." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="chatStore">Chat Toko</span></a>
+      <a class="btn btn-wa header-wa" href="https://wa.me/6281234567890?text=Halo%20Toko%20Shiro%2C%20saya%20mau%20tanya%20stok%20dan%20harga%20produk%20hari%20ini." data-wa="Halo Toko Shiro, saya mau tanya stok dan harga produk hari ini." data-wa-en="Hello Toko Shiro, I would like to ask about today's stock and prices." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="chatStore">Chat Toko</span></a>
     </div>
   </div>
 </header>
@@ -425,7 +438,7 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
         <p class="hero-lede" data-i18n="heroLede">Beras, minyak, kopi, sampai deterjen — pilih dari katalog, masukkan ke keranjang, lalu checkout lewat WhatsApp. Pesananmu kami antar hari yang sama untuk area sekitar toko.</p>
         <div class="hero-cta">
           <a class="btn btn-wa" href="#produk"><svg aria-hidden="true"><use href="#i-cart"/></svg><span data-i18n="seeCatalog">Lihat Katalog</span></a>
-          <a class="btn btn-ghost" href="#" data-wa="Halo Toko Shiro, saya mau pesan kebutuhan harian. Boleh dibantu?" data-wa-en="Hello Toko Shiro, I would like to order daily essentials. Could you help me?" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="orderWa">Pesan via WhatsApp</span></a>
+          <a class="btn btn-ghost" href="https://wa.me/6281234567890?text=Halo%20Toko%20Shiro%2C%20saya%20mau%20pesan%20kebutuhan%20harian.%20Boleh%20dibantu%3F" data-wa="Halo Toko Shiro, saya mau pesan kebutuhan harian. Boleh dibantu?" data-wa-en="Hello Toko Shiro, I would like to order daily essentials. Could you help me?" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="orderWa">Pesan via WhatsApp</span></a>
         </div>
         <ul class="hero-points">
           <li><svg aria-hidden="true"><use href="#i-truck"/></svg><span data-i18n="point1">Antar hari yang sama</span></li>
@@ -462,7 +475,7 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
         <h2 data-i18n="catalogH2">Produk unggulan minggu ini</h2>
         <p data-i18n="catalogP">Harga di katalog adalah harga yang kamu bayar. Ketuk Tambah, atur jumlahnya di keranjang, lalu kirim pesananmu lewat WhatsApp.</p>
       </div>
-      <noscript><p class="noscript-note" data-i18n="noscript">Keranjang belanja butuh JavaScript. Tanpa itu, kamu tetap bisa melihat katalog ini dan memesan langsung lewat tombol WhatsApp.</p></noscript>
+      <noscript><p class="noscript-note" data-i18n="noscript">Keranjang belanja butuh JavaScript. Tanpa itu, kamu tetap bisa melihat katalog ini dan memesan langsung lewat tombol WhatsApp (nomor toko adalah contoh demo).</p></noscript>
       <div class="tabs" role="tablist" aria-label="Kategori produk" data-i18n-aria="tabsAria">
         <button class="tab" type="button" role="tab" data-tab="semua" aria-selected="true" data-i18n="tabAll">Semua</button>
         <button class="tab" type="button" role="tab" data-tab="sembako" aria-selected="false" data-i18n="catStaples">Sembako</button>
@@ -695,8 +708,8 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
           <div class="info-item"><span class="info-icon"><svg aria-hidden="true"><use href="#i-truck"/></svg></span><div><strong data-i18n="areaT">Area antar</strong><span data-i18n="areaD">Radius 3 km dari toko, setiap hari. Pesan sebelum 19.00 untuk antar hari yang sama.</span></div></div>
         </div>
         <div class="loc-cta">
-          <a class="btn btn-primary" href="#" data-link="maps" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="mapsBtn">Buka di Google Maps</span></a>
-          <a class="btn btn-wa" href="#" data-wa="Halo Toko Shiro, saya mau tanya alamat dan jam buka toko." data-wa-en="Hello Toko Shiro, I would like to ask about the store address and opening hours." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="askWa">Tanya via WhatsApp</span></a>
+          <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&amp;query=Jakarta" data-link="maps" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="mapsBtn">Buka di Google Maps</span></a>
+          <a class="btn btn-wa" href="https://wa.me/6281234567890?text=Halo%20Toko%20Shiro%2C%20saya%20mau%20tanya%20alamat%20dan%20jam%20buka%20toko." data-wa="Halo Toko Shiro, saya mau tanya alamat dan jam buka toko." data-wa-en="Hello Toko Shiro, I would like to ask about the store address and opening hours." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="askWa">Tanya via WhatsApp</span></a>
         </div>
       </div>
       <div class="loc-media reveal">
@@ -727,7 +740,7 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
       <div class="cta-band reveal">
         <h2 data-i18n="ctaH2">Stok dapur menipis? Pesan sekarang, diantar hari ini.</h2>
         <p data-i18n="ctaP">Pilih produknya di katalog, atau langsung chat kami — sebutkan saja kebutuhanmu, biar kami yang siapkan.</p>
-        <a class="btn btn-wa" href="#" data-wa="Halo Toko Shiro, saya mau pesan kebutuhan harian. Ini daftar saya:" data-wa-en="Hello Toko Shiro, I would like to order daily essentials. Here is my list:" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="ctaBtn">Chat Toko Sekarang</span></a>
+        <a class="btn btn-wa" href="https://wa.me/6281234567890?text=Halo%20Toko%20Shiro%2C%20saya%20mau%20pesan%20kebutuhan%20harian.%20Ini%20daftar%20saya%3A" data-wa="Halo Toko Shiro, saya mau pesan kebutuhan harian. Ini daftar saya:" data-wa-en="Hello Toko Shiro, I would like to order daily essentials. Here is my list:" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="ctaBtn">Chat Toko Sekarang</span></a>
       </div>
     </div>
   </section>
@@ -739,7 +752,7 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
       <span data-i18n="demoNote"><strong>Ini demo template oleh <a href="https://himitsu-portfolio.pages.dev/" target="_blank" rel="noopener">Himitsu</a>.</strong>
       Mau website seperti ini untuk toko, warung, atau usaha katalogmu? Nama, foto, produk, harga, warna, dan nomor WhatsApp tinggal diganti dengan milik bisnismu — lalu siap dibagikan ke pelanggan.</span>
       <div class="demo-row">
-        <a class="btn btn-wa" href="#" data-himitsu="Halo Himitsu, saya lihat demo template toko katalog (Toko Shiro) dan mau website seperti itu untuk toko saya. Boleh info harga dan prosesnya?" data-himitsu-en="Hello Himitsu, I saw the catalog shop template demo (Toko Shiro) and I want a website like that for my shop. Could you share the price and process?" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="demoCta">Mau website seperti ini? Chat Himitsu</span></a>
+        <a class="btn btn-wa" href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20saya%20lihat%20demo%20template%20toko%20katalog%20(Toko%20Shiro)%20dan%20mau%20website%20seperti%20itu%20untuk%20toko%20saya.%20Boleh%20info%20harga%20dan%20prosesnya%3F" data-himitsu="Halo Himitsu, saya lihat demo template toko katalog (Toko Shiro) dan mau website seperti itu untuk toko saya. Boleh info harga dan prosesnya?" data-himitsu-en="Hello Himitsu, I saw the catalog shop template demo (Toko Shiro) and I want a website like that for my shop. Could you share the price and process?" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="demoCta">Mau website seperti ini? Chat Himitsu</span></a>
         <div class="swatches" role="group" aria-label="Coba warna brand" data-i18n-aria="swatchAria">
           <span data-i18n="tryBrand">Coba warna brand:</span>
           <button class="swatch" type="button" data-brand="" style="background:#166534" aria-label="Hijau" data-i18n-aria="colorGreen" aria-pressed="true"></button>
@@ -769,8 +782,8 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
       <div>
         <h3 data-i18n="footContact">Hubungi Toko</h3>
         <div class="footer-links">
-          <a href="#" data-wa="Halo Toko Shiro, saya mau bertanya." data-wa-en="Hello Toko Shiro, I have a question." target="_blank" rel="noopener" data-i18n="footWa">WhatsApp Toko</a>
-          <a href="#" data-link="maps" target="_blank" rel="noopener">Google Maps</a>
+          <a href="https://wa.me/6281234567890?text=Halo%20Toko%20Shiro%2C%20saya%20mau%20bertanya." data-wa="Halo Toko Shiro, saya mau bertanya." data-wa-en="Hello Toko Shiro, I have a question." target="_blank" rel="noopener" data-i18n="footWa">WhatsApp Toko (contoh)</a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Jakarta" data-link="maps" target="_blank" rel="noopener">Google Maps</a>
           <a href="#lokasi" data-i18n="footAddr">Jl. Shiro Raya No. 12, Jakarta (contoh)</a>
         </div>
       </div>
@@ -781,11 +794,11 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
   </div>
 </footer>
 
-<a class="demo-fab" href="#" data-himitsu="Halo Himitsu, saya lihat demo template toko katalog (Toko Shiro) dan mau website seperti itu untuk toko saya. Boleh info harga dan prosesnya?" data-himitsu-en="Hello Himitsu, I saw the catalog shop template demo (Toko Shiro) and I want a website like that for my shop. Could you share the price and process?" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="fab">Mau website seperti ini?</span></a>
+<a class="demo-fab" href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20saya%20lihat%20demo%20template%20toko%20katalog%20(Toko%20Shiro)%20dan%20mau%20website%20seperti%20itu%20untuk%20toko%20saya.%20Boleh%20info%20harga%20dan%20prosesnya%3F" data-himitsu="Halo Himitsu, saya lihat demo template toko katalog (Toko Shiro) dan mau website seperti itu untuk toko saya. Boleh info harga dan prosesnya?" data-himitsu-en="Hello Himitsu, I saw the catalog shop template demo (Toko Shiro) and I want a website like that for my shop. Could you share the price and process?" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="fab">Mau website seperti ini?</span></a>
 
 <div class="sticky-bar" id="stickyBar">
-  <button class="btn btn-ghost" id="stickyCart" type="button" aria-label="Buka keranjang belanja" data-i18n-aria="cartAria"><svg aria-hidden="true"><use href="#i-cart"/></svg><span><span id="stickyCount">0</span> · <span id="stickyTotal">Rp0</span></span></button>
-  <a class="btn btn-wa" href="#" data-wa="Halo Toko Shiro, saya mau pesan kebutuhan harian." data-wa-en="Hello Toko Shiro, I would like to order daily essentials." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="chatStore">Chat Toko</span></a>
+  <button class="btn btn-ghost" id="stickyCart" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="drawer" aria-label="Buka keranjang belanja" data-i18n-aria="cartAria"><svg aria-hidden="true"><use href="#i-cart"/></svg><span><span id="stickyCount">0</span> · <span id="stickyTotal">Rp0</span></span></button>
+  <a class="btn btn-wa" href="https://wa.me/6281234567890?text=Halo%20Toko%20Shiro%2C%20saya%20mau%20pesan%20kebutuhan%20harian." data-wa="Halo Toko Shiro, saya mau pesan kebutuhan harian." data-wa-en="Hello Toko Shiro, I would like to order daily essentials." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="chatStore">Chat Toko</span></a>
 </div>
 
 <div class="scrim" id="scrim"></div>
@@ -853,7 +866,7 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
     cat1d:"Rice, oil, sugar, eggs", cat2d:"Coffee, tea, biscuits, chips", cat3d:"Detergent, soap, tissues",
     kickerCatalog:"Product Catalog", catalogH2:"This week\u2019s featured products",
     catalogP:"The price in the catalog is the price you pay. Tap Add, adjust quantities in the cart, then send your order via WhatsApp.",
-    noscript:"The shopping cart needs JavaScript. Without it, you can still browse this catalog and order directly with the WhatsApp button.",
+    noscript:"The shopping cart needs JavaScript. Without it, you can still browse this catalog and order directly with the WhatsApp button (the store number is a demo example).",
     tabAll:"All", badgePromo:"Promo", badgeLow:"Almost out", add:"Add",
     p_beras_name:"Premium Rice", p_beras_unit:"5 kg pack · fluffy, clean",
     p_minyak_name:"Cooking Oil", p_minyak_unit:"2 L bottle · clear",
@@ -912,7 +925,7 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
     demoCta:"Want a website like this? Chat Himitsu", tryBrand:"Try a brand color:",
     footAbout:"An example daily-essentials store for a template demo. In the real version, this section tells your store\u2019s short story.",
     footExplore:"Explore", footCat:"Product Catalog", footLoc:"Location & Opening Hours",
-    footContact:"Contact the Store", footWa:"Store WhatsApp", footAddr:"Jl. Shiro Raya No. 12, Jakarta (example)",
+    footContact:"Contact the Store", footWa:"Store WhatsApp (example)", footAddr:"Jl. Shiro Raya No. 12, Jakarta (example)",
     footCopy:"Toko Shiro (demo). Products and prices are examples.",
     footTemplate:'<span class="himitsu-mark" aria-hidden="true">秘</span><span>Made by <strong>Himitsu</strong></span>',
     fab:"Want a website like this?", drawerTitle:"Shopping Cart", subtotal:"Subtotal",
@@ -1103,6 +1116,15 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
     return {count:count, total:total};
   }
   function syncCart(){
+    /* Fokus keyboard di dalam drawer tidak boleh hilang saat innerHTML diganti:
+       catat tombol/field aktif, kembalikan ke padanannya setelah render. */
+    var ae = document.activeElement, focusKey = null;
+    if(ae && body.contains(ae)){
+      if(ae.id) focusKey = "#" + ae.id;
+      else if(ae.getAttribute("data-inc")) focusKey = '[data-inc="' + ae.getAttribute("data-inc") + '"]';
+      else if(ae.getAttribute("data-dec")) focusKey = '[data-dec="' + ae.getAttribute("data-dec") + '"]';
+      else if(ae.getAttribute("data-mode")) focusKey = '[data-mode="' + ae.getAttribute("data-mode") + '"]';
+    }
     var t = cartTotals(), ids = cartItems();
     var badge = document.getElementById("cartCount");
     badge.textContent = t.count; badge.classList.toggle("show", t.count>0);
@@ -1111,7 +1133,9 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
     if(!ids.length){
       body.innerHTML = '<div class="cart-empty"><svg aria-hidden="true"><use href="#i-cart"/></svg>'
         + '<p>' + tr("cartEmpty") + '</p></div>';
-      foot.hidden = true; return;
+      foot.hidden = true;
+      if(focusKey) document.getElementById("drawerClose").focus();
+      return;
     }
     foot.hidden = false;
     var saved = {};
@@ -1123,7 +1147,7 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
       return '<div class="cart-item" data-cart-id="'+id+'">'
         + '<div class="cart-item-main"><strong>'+pName(p)+'</strong><span>'+rp(p.price)+tr("perItem")+'</span>'
         + '<div class="qty"><button type="button" data-dec="'+id+'" aria-label="'+tr("dec")+pName(p)+'">−</button>'
-        + '<b>'+cart[id]+'</b>'
+        + '<b aria-live="polite">'+cart[id]+'</b>'
         + '<button type="button" data-inc="'+id+'" aria-label="'+tr("inc")+pName(p)+'">+</button></div></div>'
         + '<span class="cart-item-price">'+rp(p.price*cart[id])+'</span></div>';
     }).join("")
@@ -1166,6 +1190,12 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
         syncCart();
       });
     });
+    if(focusKey){
+      var target = body.querySelector(focusKey);
+      /* Item terhapus (qty 0): fokus ke tombol kurang item berikutnya, atau tutup. */
+      if(!target) target = body.querySelector("[data-dec]") || document.getElementById("drawerClose");
+      target.focus();
+    }
     document.getElementById("cartTotal").textContent = rp(t.total);
     var note = document.getElementById("ongkirNote");
     if(deliveryMode==="ambil"){
@@ -1194,18 +1224,25 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
     });
   });
 
+  function setExpanded(v){
+    document.getElementById("cartBtn").setAttribute("aria-expanded", v);
+    document.getElementById("stickyCart").setAttribute("aria-expanded", v);
+  }
   function openDrawer(){
     lastFocus = document.activeElement;
     drawer.removeAttribute("inert");
     drawer.classList.add("open"); scrim.classList.add("open");
     drawer.setAttribute("aria-hidden","false");
+    setExpanded("true");
     document.getElementById("drawerClose").focus();
   }
   function closeDrawer(){
+    var hadFocus = drawer.contains(document.activeElement);
     drawer.classList.remove("open"); scrim.classList.remove("open");
     drawer.setAttribute("aria-hidden","true");
     drawer.setAttribute("inert","");
-    if(lastFocus && lastFocus.focus) lastFocus.focus();
+    setExpanded("false");
+    if(hadFocus && lastFocus && lastFocus.focus) lastFocus.focus();
   }
   document.getElementById("cartBtn").addEventListener("click", openDrawer);
   document.getElementById("stickyCart").addEventListener("click", openDrawer);
@@ -1216,7 +1253,7 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
     if(e.key==="Escape"){ closeDrawer(); return; }
     if(e.key!=="Tab") return;
     var focusables = drawer.querySelectorAll("button:not([disabled]),input,textarea,a[href]");
-    var list = Array.prototype.filter.call(focusables, function(el){ return el.offsetParent!==null; });
+    var list = Array.prototype.filter.call(focusables, function(el){ return el.getClientRects().length && getComputedStyle(el).visibility!=="hidden"; });
     if(!list.length) return;
     var first = list[0], last = list[list.length-1];
     if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
@@ -1232,6 +1269,12 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
     if(!name || (deliveryMode==="antar" && !address)){
       err.textContent = deliveryMode==="antar" ? tr("errDeliver") : tr("errPickup");
       err.classList.add("show");
+      ["custName","custAddress"].forEach(function(id){
+        var el = document.getElementById(id);
+        var bad = id==="custName" ? !name : (deliveryMode==="antar" && !address);
+        if(bad){ el.setAttribute("aria-invalid","true"); el.setAttribute("aria-describedby","formError"); }
+        else{ el.removeAttribute("aria-invalid"); el.removeAttribute("aria-describedby"); }
+      });
       document.getElementById(!name ? "custName" : "custAddress").focus();
       return;
     }

@@ -25,4 +25,11 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://himitsu-portfolio.pages.dev/templates?lang=jp" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://himitsu-portfolio.pages.dev/templates" />
   </url>
+  <url>
+    <loc>https://himitsu-portfolio.pages.dev/templates/galeri/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="id" href="https://himitsu-portfolio.pages.dev/templates/galeri/?lang=id" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://himitsu-portfolio.pages.dev/templates/galeri/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://himitsu-portfolio.pages.dev/templates/galeri/" />
+  </url>
 </urlset>

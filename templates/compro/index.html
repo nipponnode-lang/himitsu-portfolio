@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#f7f9fc">
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Demo template company profile oleh Himitsu — contoh website perusahaan konstruksi dan teknik dengan layanan, proyek, tim, testimoni, FAQ, dan form enquiry WhatsApp.">
+<link rel="canonical" href="https://himitsu-portfolio.pages.dev/templates/compro/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="PT Shiro Karya — Demo Template Company Profile Himitsu">
 <meta property="og:description" content="Contoh website company profile: tentang perusahaan, bidang layanan, portofolio proyek, proses kerja, tim, dan enquiry WhatsApp.">
@@ -82,6 +83,13 @@ d.setAttribute("lang",l==="en"?"en":"id");})();
   --fab-bg:#f5f5f5;--fab-bg-hover:#ffffff;--fab-text:#111111;
   --border:#2b2b2b;--border-strong:#4a4a4a;
   --shadow:0 18px 44px rgba(0,0,0,.5);--shadow-sm:0 6px 20px rgba(0,0,0,.38)}
+
+/* BNW: danger dinetralkan ke hitam/putih-abu; error tetap terbaca lewat
+   garis bawah + border invalid 2px (bukan warna) */
+:root[data-brand="bnw"]{--danger:#111111;--danger-soft:#e8e8e8}
+:root[data-theme="dark"][data-brand="bnw"]{--danger:#f5f5f5;--danger-soft:#262626}
+:root[data-brand="bnw"] .error{text-decoration:underline;text-underline-offset:3px}
+:root[data-brand="bnw"] .field [aria-invalid="true"]{border-width:2px}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + var(--s-4))}
@@ -315,7 +323,7 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
   border-radius:var(--r-md);padding:var(--s-7)}
 .demo-note p{font-size:16px;max-width:52rem}
 .demo-note strong{color:var(--primary)}
-.demo-note a.himitsu-link{color:inherit;text-underline-offset:3px}
+.demo-note a.himitsu-link{color:inherit;text-underline-offset:3px;display:inline-block;padding:10px 2px;margin:-10px -2px}
 .demo-row{display:flex;align-items:center;gap:var(--s-6);flex-wrap:wrap;margin-top:var(--s-5)}
 .swatches{display:flex;align-items:center;gap:var(--s-2);flex-wrap:wrap;font-weight:700;font-size:15px}
 .swatch{width:44px;height:44px;border-radius:50%;border:3px solid var(--surface);cursor:pointer;padding:0;
@@ -324,6 +332,7 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
 .swatch[aria-pressed="true"]{box-shadow:0 0 0 2px var(--surface),0 0 0 5px var(--primary)}
 .footer-bottom{display:flex;justify-content:space-between;gap:var(--s-4);flex-wrap:wrap;
   border-top:1px solid var(--border);margin-top:var(--s-8);padding-top:var(--s-6);color:var(--muted);font-size:14px}
+.footer-bottom a:not(.himitsu-mark){display:inline-block;padding:11px 2px;margin:-11px -2px}
 /* Watermark pembuat: baris kredit halus di tengah, diapit garis, tepat di atas
    wordmark raksasa — terbaca di terang/gelap/BNW, target sentuh 44px */
 .himitsu-credit{display:flex;align-items:center;gap:var(--s-4);margin-top:var(--s-4)}
@@ -450,13 +459,13 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
 .lang-pill button[aria-pressed="true"]{background:var(--primary);color:var(--on-primary)}
 html.theme-anim .lang-pill{transition:background-color .22s ease,border-color .22s ease}
 @media (max-width:640px){
-  .header-in{gap:var(--s-2)}
-  .logo{gap:var(--s-2)}
+  .header-in{gap:0}
+  .logo{gap:6px}
   .logo-mark{width:38px;height:38px}
   .logo strong{font-size:16px}
   .header-actions{gap:var(--s-1)}
-  .lang-pill{height:48px;padding:2px}
-  .lang-pill button{min-width:40px;height:42px;font-size:13px;padding:0 var(--s-1)}
+  .lang-pill{height:50px;padding:2px}
+  .lang-pill button{min-width:44px;height:44px;font-size:13px;padding:0 var(--s-1)}
   .icon-btn{width:44px;height:44px}
 }
 @media (max-width:380px){
@@ -497,7 +506,7 @@ html.theme-anim .lang-pill{transition:background-color .22s ease,border-color .2
 .project-meta svg{width:16px;height:16px;color:var(--primary)}
 .project-note{color:var(--muted);font-size:14px;margin-top:var(--s-5)}
 .noscript-note{color:var(--muted);font-size:15px}
-.noscript-note a{color:var(--primary);font-weight:700;text-underline-offset:3px}
+.noscript-note a{color:var(--primary);font-weight:700;text-underline-offset:3px;display:inline-block;padding:10px 2px;margin:-10px -2px}
 .team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-5)}
 .member{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;box-shadow:var(--shadow-sm)}
 .member img{width:100%;height:260px;object-fit:cover;object-position:top}
@@ -832,7 +841,7 @@ html.theme-anim .lang-pill{transition:background-color .22s ease,border-color .2
           </div>
         </article>
       </div>
-      <p class="project-note">Foto contoh pada demo ini memakai gambar bebas lisensi dari Pexels. Pada website aslimu, bagian ini diisi foto proyek sendiri.</p>
+      <p class="project-note">Foto-foto proyek di bagian ini adalah foto contoh untuk demo. Pada website aslimu, bagian ini diisi foto proyek sendiri.</p>
     </div>
   </section>
 
@@ -1079,7 +1088,7 @@ html.theme-anim .lang-pill{transition:background-color .22s ease,border-color .2
 
     <div class="footer-bottom">
       <span>© <span id="year">2026</span> PT Shiro Karya — perusahaan fiktif untuk demo template.</span>
-      <span>Foto contoh dari Pexels</span>
+      <span>Foto contoh untuk demo</span>
     </div>
 
     <div class="himitsu-credit">
@@ -1243,7 +1252,7 @@ html.theme-anim .lang-pill{transition:background-color .22s ease,border-color .2
   "Pengecatan ulang, penggantian plafon dan pencahayaan, serta penataan lobi penerimaan tamu di gedung yang tetap beroperasi.": "Repainting, ceiling and lighting replacement, and a refreshed reception lobby in a building that stayed in operation.",
   "Jakarta Timur (contoh)": "East Jakarta (sample)",
   "2023 · 6 minggu": "2023 · 6 weeks",
-  "Foto contoh pada demo ini memakai gambar bebas lisensi dari Pexels. Pada website aslimu, bagian ini diisi foto proyek sendiri.": "The sample photos in this demo are royalty-free images from Pexels. On your real website, this section holds your own project photos.",
+  "Foto-foto proyek di bagian ini adalah foto contoh untuk demo. Pada website aslimu, bagian ini diisi foto proyek sendiri.": "The project photos in this section are sample photos for the demo. On your real website, this section holds your own project photos.",
   "Dari survei sampai serah terima, lima tahap": "From survey to handover, in five stages",
   "Kamu tahu sedang berada di tahap mana, dan apa yang terjadi berikutnya.": "You always know which stage you're at, and what happens next.",
   "Survei & konsultasi": "Survey & consultation",
@@ -1329,7 +1338,7 @@ html.theme-anim .lang-pill{transition:background-color .22s ease,border-color .2
   "Mau website seperti ini? Chat Himitsu": "Want a website like this? Chat with Himitsu",
   "Coba warna brand:": "Try a brand colour:",
   "PT Shiro Karya — perusahaan fiktif untuk demo template.": "PT Shiro Karya — a fictional company for this template demo.",
-  "Foto contoh dari Pexels": "Sample photos from Pexels",
+  "Foto contoh untuk demo": "Sample photos for the demo",
   "Dibuat oleh": "Made by",
   "Mau website seperti ini?": "Want a website like this?",
   "PT Shiro Karya — kembali ke atas": "PT Shiro Karya — back to top",
