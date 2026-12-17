@@ -65,6 +65,17 @@ d.setAttribute("lang",l==="en"?"en":"id");})();
 :root[data-theme="dark"][data-brand="oranye"]{--primary:#fb923c;--primary-hover:#fdba74;--primary-soft:#3a2415;--on-primary:#2a1503}
 :root[data-theme="dark"][data-brand="biru"]{--primary:#60a5fa;--primary-hover:#93c5fd;--primary-soft:#16283f;--on-primary:#041c33}
 :root[data-theme="dark"][data-brand="ungu"]{--primary:#a78bfa;--primary-hover:#c4b5fd;--primary-soft:#2b1d4d;--on-primary:#1e1040}
+/* Palet BNW (hitam-putih): seluruh aksen, partikel, dan glow jadi netral */
+:root[data-brand="bnw"]{
+  --bg:#f7f7f7;--surface:#ffffff;--surface-2:#ededed;--text:#111111;--muted:#4d4d4d;
+  --primary:#111111;--primary-hover:#000000;--primary-soft:#e6e6e6;--on-primary:#ffffff;
+  --border:#d9d9d9;--border-strong:#a8a8a8;
+  --shadow:0 18px 44px rgba(0,0,0,.14);--shadow-sm:0 6px 20px rgba(0,0,0,.09)}
+:root[data-theme="dark"][data-brand="bnw"]{
+  --bg:#0a0a0a;--surface:#141414;--surface-2:#1f1f1f;--text:#f5f5f5;--muted:#bdbdbd;
+  --primary:#f5f5f5;--primary-hover:#ffffff;--primary-soft:#262626;--on-primary:#111111;
+  --border:#2b2b2b;--border-strong:#4a4a4a;
+  --shadow:0 18px 44px rgba(0,0,0,.5);--shadow-sm:0 6px 20px rgba(0,0,0,.38)}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + var(--s-4))}
@@ -141,24 +152,33 @@ nav.main a:hover{background:var(--surface-2);color:var(--primary)}
 .hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
   background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);
   background-size:72px 72px;mask-image:linear-gradient(to bottom,black,transparent 78%)}
-.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:var(--s-10);align-items:center}
+/* Particle vortex sangat tipis di hero (canvas, di belakang konten) */
+.hero-vortex{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:var(--s-10);align-items:center}
 .hero-grid>*{min-width:0}
 .demo-pill{display:inline-flex;align-items:center;gap:var(--s-2);background:var(--surface);border:1px solid var(--border);
   border-radius:var(--r-pill);padding:var(--s-2) var(--s-4);font-size:14px;font-weight:700;box-shadow:var(--shadow-sm)}
 .demo-pill .dot{width:10px;height:10px;border-radius:50%;background:var(--primary);flex:none}
 
+/* Headline dua-tone ala Antigravity: hitam → aksen → abu (tetap AA) */
 .hero h1{font-size:clamp(2.5rem,5.6vw,4rem);font-weight:800;margin-top:var(--s-6);max-width:13ch}
 .hero h1 em{font-style:normal;color:var(--primary)}
+.hero h1 .tone-2{color:var(--muted)}
 .hero-lede{color:var(--muted);font-size:18px;line-height:1.65;margin-top:var(--s-5);max-width:34rem}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:var(--s-3);margin-top:var(--s-7)}
 .hero-points{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-6);margin:var(--s-7) 0 0;padding:0;list-style:none;color:var(--muted);font-size:15px;font-weight:600}
 .hero-points li{display:flex;align-items:center;gap:var(--s-2)}
 .hero-points svg{width:18px;height:18px;color:var(--primary);flex:none}
 .hero-media{position:relative}
-.hero-media>img{width:100%;height:560px;object-fit:cover;border-radius:var(--r-lg);box-shadow:var(--shadow)}
-.hero-card{position:absolute;left:var(--s-5);right:var(--s-5);bottom:var(--s-5);background:color-mix(in srgb,var(--surface) 94%,transparent);
+/* Crop-fade ala Codex: foto besar, tepi bawah memudar ke latar halaman */
+.hero-media>img{width:100%;height:560px;object-fit:cover;border-radius:var(--r-lg);box-shadow:var(--shadow);
+  -webkit-mask-image:linear-gradient(to bottom,black 72%,transparent 99%);
+  mask-image:linear-gradient(to bottom,black 72%,transparent 99%)}
+.hero-card{position:absolute;z-index:1;left:calc(-1*var(--s-6));right:var(--s-6);bottom:var(--s-7);background:color-mix(in srgb,var(--surface) 94%,transparent);
   backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:var(--r-md);padding:var(--s-4) var(--s-5);
-  display:flex;align-items:center;gap:var(--s-4);box-shadow:var(--shadow-sm)}
+  display:flex;align-items:center;gap:var(--s-4);
+  box-shadow:0 22px 48px color-mix(in srgb,var(--primary) 18%,transparent),var(--shadow-sm)}
+@media (max-width:960px){.hero-card{left:var(--s-5);right:var(--s-5)}}
 .hero-card .shield{width:48px;height:48px;border-radius:var(--r-sm);background:var(--primary-soft);color:var(--primary);
   display:grid;place-items:center;flex:none}
 .hero-card .shield svg{width:25px;height:25px}
@@ -263,13 +283,18 @@ figure{margin:0}
 .faq p{color:var(--muted);font-size:15px;padding:0 var(--s-5) var(--s-5)}
 
 /* CTA + footer + lapisan demo */
-.cta-band{background:var(--primary);color:var(--on-primary);border-radius:var(--r-lg);padding:var(--s-10);display:flex;align-items:center;justify-content:space-between;gap:var(--s-8);box-shadow:var(--shadow)}
+.cta-band{background:var(--primary);color:var(--on-primary);border-radius:var(--r-lg);padding:var(--s-10);display:flex;align-items:center;justify-content:space-between;gap:var(--s-8);
+  box-shadow:0 26px 60px color-mix(in srgb,var(--primary) 34%,transparent),var(--shadow)}
 .cta-band h2{font-size:clamp(1.75rem,4vw,2.625rem);font-weight:800;max-width:18ch}
 .cta-band p{opacity:.92;margin-top:var(--s-3);max-width:36rem}
 .cta-band .btn{flex:none;background:var(--surface);color:var(--text)}
 .cta-band .btn:hover{background:var(--surface-2)}
-footer{background:var(--surface);border-top:1px solid var(--border);padding:var(--s-11) 0 var(--s-8)}
-@media (min-width:961px){footer{padding-bottom:calc(var(--s-12) + var(--s-9))}}
+footer{background:var(--surface);border-top:1px solid var(--border);padding:var(--s-11) 0 0;overflow:hidden}
+/* Wordmark raksasa ala Antigravity: terpotong tepi bawah ±25%, tetap terbaca */
+.footer-wordmark{margin-top:var(--s-10);height:.64em;overflow:hidden;text-align:center;
+  font-family:var(--font-head);font-weight:800;font-size:clamp(3.2rem,10.6vw,10.5rem);
+  line-height:.78;letter-spacing:-.03em;white-space:nowrap;user-select:none;
+  color:color-mix(in srgb,var(--text) 13%,transparent)}
 .footer-grid{display:grid;grid-template-columns:1.3fr .7fr .8fr;gap:var(--s-9)}
 .footer-brand p{color:var(--muted);font-size:15px;margin-top:var(--s-4);max-width:24rem}
 footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
@@ -299,6 +324,18 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
 .demo-fab:hover{transform:translateY(-2px);background:#24314d}
 .demo-fab svg{width:20px;height:20px;color:var(--fab-icon)}
 .sticky-bar{display:none}
+
+/* Hover lift kartu (pakai properti translate agar tidak bentrok animasi reveal) */
+.service,.project,.benefit,.quote,.member,.step{transition:translate .2s ease,box-shadow .2s ease,border-color .2s ease}
+.service:hover,.project:hover,.benefit:hover,.quote:hover,.member:hover,.step:hover{
+  translate:0 -4px;box-shadow:0 20px 44px color-mix(in srgb,var(--primary) 16%,transparent),var(--shadow-sm);border-color:var(--border-strong)}
+.project-media{overflow:hidden}
+.project-media img{transition:transform .45s ease}
+.project:hover .project-media img{transform:scale(1.045)}
+@media (hover:none){
+  .service:hover,.project:hover,.benefit:hover,.quote:hover,.member:hover,.step:hover{translate:none}
+  .project:hover .project-media img{transform:none}
+}
 
 /* Reveal */
 .reveal.in{animation:rise .24s ease both;animation-delay:calc(var(--d,0)*55ms)}
@@ -538,10 +575,11 @@ html.theme-anim .lang-pill{transition:background-color .22s ease,border-color .2
 <main id="beranda">
   <!-- Hero -->
   <section class="hero">
+    <canvas class="hero-vortex" id="heroVortex" aria-hidden="true"></canvas>
     <div class="wrap hero-grid">
       <div>
         <span class="demo-pill"><span class="dot"></span>Demo template — perusahaan contoh</span>
-        <h1>Bangunan selesai <em>tepat waktu</em>, progresnya bisa kamu pantau.</h1>
+        <h1>Bangunan selesai <em>tepat waktu</em><span class="tone-2">, progresnya bisa kamu pantau.</span></h1>
         <p class="hero-lede">PT Shiro Karya mengerjakan konstruksi, renovasi, dan instalasi teknik untuk gedung kantor, gudang, dan pabrik. RAB dibuka di awal, laporan foto dikirim tiap minggu, dan satu penanggung jawab lapangan mendampingi proyekmu sampai serah terima.</p>
         <div class="hero-ctas">
           <a class="btn btn-wa" href="https://wa.me/6281234567890" target="_blank" rel="noopener"
@@ -1005,6 +1043,7 @@ html.theme-anim .lang-pill{transition:background-color .22s ease,border-color .2
           <button class="swatch" type="button" data-brand="teal" style="background:#0f766e" aria-label="Teal" aria-pressed="false"></button>
           <button class="swatch" type="button" data-brand="oranye" style="background:#c2410c" aria-label="Oranye" aria-pressed="false"></button>
           <button class="swatch" type="button" data-brand="ungu" style="background:#6d28d9" aria-label="Ungu" aria-pressed="false"></button>
+          <button class="swatch" type="button" data-brand="bnw" style="background:linear-gradient(135deg,#111 50%,#fff 50%)" aria-label="Hitam putih (BNW)" aria-pressed="false"></button>
         </div>
       </div>
     </div>
@@ -1014,6 +1053,7 @@ html.theme-anim .lang-pill{transition:background-color .22s ease,border-color .2
       <span>Foto contoh dari Pexels · Dibuat oleh <a href="https://himitsu-portfolio.pages.dev/" target="_blank" rel="noopener">Himitsu</a></span>
     </div>
   </div>
+  <div class="footer-wordmark" aria-hidden="true">SHIRO KARYA</div>
 </footer>
 
 <a class="demo-fab" id="demoFab" href="https://wa.me/6285123395842" target="_blank" rel="noopener"
@@ -1266,6 +1306,7 @@ html.theme-anim .lang-pill{transition:background-color .22s ease,border-color .2
   "Biru": "Blue",
   "Oranye": "Orange",
   "Ungu": "Purple",
+  "Hitam putih (BNW)": "Black & white (BNW)",
   "cth. Nadia": "e.g. Nadia",
   "cth. PT Arunika Logistik": "e.g. PT Arunika Logistik",
   "cth. Kawasan industri Cikarang": "e.g. Cikarang industrial estate",
@@ -1598,6 +1639,101 @@ html.theme-anim .lang-pill{transition:background-color .22s ease,border-color .2
   }
   window.addEventListener("scroll", syncFab, {passive:true});
   syncFab();
+
+  /* Particle vortex hero: sangat tipis, warna mengikuti aksen brand
+     (di palet BNW otomatis netral). Berhenti saat hero di luar layar,
+     tab tidak aktif, atau pengguna meminta reduced-motion. */
+  (function(){
+    var canvas = document.getElementById("heroVortex");
+    if(!canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext("2d");
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var W = 0, H = 0, parts = [], running = false, raf = 0, last = 0;
+    var color = "15,76,92";
+    function readColor(){
+      var v = getComputedStyle(root).getPropertyValue("--primary").trim();
+      var m = v.match(/^#([0-9a-f]{6})$/i);
+      if(m){
+        var n = parseInt(m[1], 16);
+        color = ((n >> 16) & 255) + "," + ((n >> 8) & 255) + "," + (n & 255);
+      }
+      if(reduce && W) draw(0);
+    }
+    function resize(){
+      var r = canvas.parentElement.getBoundingClientRect();
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      W = r.width; H = r.height;
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var count = W < 640 ? 34 : 62;
+      parts = [];
+      for(var i = 0; i < count; i++){
+        parts.push({
+          a: Math.random() * Math.PI * 2,
+          rad: 0.1 + Math.pow(Math.random(), 0.75) * 0.9,
+          sp: 0.0016 + Math.random() * 0.002,
+          size: 0.8 + Math.random() * 1.5,
+          alpha: 0.1 + Math.random() * 0.26
+        });
+      }
+      if(reduce) draw(0);
+    }
+    function draw(step){
+      ctx.clearRect(0, 0, W, H);
+      var cx = W < 640 ? W * 0.8 : W * 0.72;
+      var cy = W < 640 ? H * 0.26 : H * 0.44;
+      var maxR = Math.min(W, H) * 0.62;
+      for(var i = 0; i < parts.length; i++){
+        var p = parts[i];
+        p.a += step * p.sp / (0.35 + p.rad);
+        var r = p.rad * maxR;
+        var x = cx + Math.cos(p.a) * r;
+        var y = cy + Math.sin(p.a) * r * 0.62;
+        ctx.beginPath();
+        ctx.arc(x, y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(" + color + "," + (p.alpha * (1 - p.rad * 0.55)).toFixed(3) + ")";
+        ctx.fill();
+      }
+    }
+    function frame(t){
+      if(!running) return;
+      var step = last ? Math.min(t - last, 50) / 16.7 : 1;
+      last = t;
+      draw(step);
+      raf = requestAnimationFrame(frame);
+    }
+    function start(){
+      if(running || reduce || document.hidden) return;
+      var r = canvas.parentElement.getBoundingClientRect();
+      if(r.bottom <= 0 || r.top >= window.innerHeight) return;
+      running = true; last = 0;
+      raf = requestAnimationFrame(frame);
+    }
+    function stop(){
+      running = false;
+      cancelAnimationFrame(raf);
+    }
+    readColor();
+    resize();
+    new MutationObserver(readColor).observe(root,
+      {attributes:true, attributeFilter:["data-theme", "data-brand"]});
+    var rt;
+    window.addEventListener("resize", function(){
+      clearTimeout(rt);
+      rt = setTimeout(resize, 150);
+    });
+    if("IntersectionObserver" in window){
+      new IntersectionObserver(function(entries){
+        if(entries[0].isIntersecting) start(); else stop();
+      }, {threshold:0.02}).observe(canvas.parentElement);
+    } else {
+      start();
+    }
+    document.addEventListener("visibilitychange", function(){
+      if(document.hidden) stop(); else start();
+    });
+  })();
 
   /* Reveal sekali jalan, hormati reduced-motion */
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

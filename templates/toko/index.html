@@ -65,16 +65,31 @@ if(l==="en"||l==="id")document.documentElement.lang=l;}catch(e){}})();
 :root[data-brand="oranye"]{--primary:#c2410c;--primary-hover:#9a3412;--primary-soft:#ffedd5}
 :root[data-brand="merah"]{--primary:#b91c1c;--primary-hover:#991b1b;--primary-soft:#fee2e2}
 :root[data-brand="ungu"]{--primary:#6d28d9;--primary-hover:#5b21b6;--primary-soft:#ede9fe}
+/* Palet BNW: hitam-putih-abu netral penuh (aksen, badge, tombol ikut netral) */
+:root[data-brand="bnw"]{
+  --bg:#fafafa;--surface:#ffffff;--surface-2:#f0f0f0;--text:#111111;--muted:#525252;
+  --primary:#111111;--primary-hover:#000000;--primary-soft:#e8e8e8;--on-primary:#ffffff;
+  --wa:#111111;--wa-hover:#000000;--on-wa:#ffffff;--fab-icon:#d4d4d4;
+  --promo:#111111;--promo-soft:#ececec;--border:#e2e2e2;--border-strong:#a3a3a3;
+  --shadow:0 18px 44px rgba(0,0,0,.16);--shadow-sm:0 6px 20px rgba(0,0,0,.10);
+}
+:root[data-brand="bnw"] .stars{color:#404040}
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"])[data-brand="biru"]{--primary:#60a5fa;--primary-hover:#93c5fd;--primary-soft:#16283f;--on-primary:#041c33}
   :root:not([data-theme="light"])[data-brand="oranye"]{--primary:#fb923c;--primary-hover:#fdba74;--primary-soft:#3a2415;--on-primary:#2a1503}
   :root:not([data-theme="light"])[data-brand="merah"]{--primary:#f87171;--primary-hover:#fca5a5;--primary-soft:#3a1a1a;--on-primary:#2a0505}
   :root:not([data-theme="light"])[data-brand="ungu"]{--primary:#a78bfa;--primary-hover:#c4b5fd;--primary-soft:#2b1d4d;--on-primary:#1e1040}
+  :root:not([data-theme="light"])[data-brand="bnw"]{--bg:#0a0a0a;--surface:#171717;--surface-2:#262626;--text:#fafafa;--muted:#c4c4c4;--primary:#fafafa;--primary-hover:#ffffff;--primary-soft:#262626;--on-primary:#0a0a0a;--wa:#fafafa;--wa-hover:#ffffff;--on-wa:#0a0a0a;--fab-icon:#404040;--promo:#fafafa;--promo-soft:#262626;--border:#2a2a2a;--border-strong:#525252;--shadow:0 18px 44px rgba(0,0,0,.55);--shadow-sm:0 6px 20px rgba(0,0,0,.42)}
+  :root:not([data-theme="light"])[data-brand="bnw"] .stars{color:#e5e5e5}
+  :root:not([data-theme="light"])[data-brand="bnw"] .badge,:root:not([data-theme="light"])[data-brand="bnw"] .cart-badge{color:#0a0a0a}
 }
 :root[data-theme="dark"][data-brand="biru"]{--primary:#60a5fa;--primary-hover:#93c5fd;--primary-soft:#16283f;--on-primary:#041c33}
 :root[data-theme="dark"][data-brand="oranye"]{--primary:#fb923c;--primary-hover:#fdba74;--primary-soft:#3a2415;--on-primary:#2a1503}
 :root[data-theme="dark"][data-brand="merah"]{--primary:#f87171;--primary-hover:#fca5a5;--primary-soft:#3a1a1a;--on-primary:#2a0505}
 :root[data-theme="dark"][data-brand="ungu"]{--primary:#a78bfa;--primary-hover:#c4b5fd;--primary-soft:#2b1d4d;--on-primary:#1e1040}
+:root[data-theme="dark"][data-brand="bnw"]{--bg:#0a0a0a;--surface:#171717;--surface-2:#262626;--text:#fafafa;--muted:#c4c4c4;--primary:#fafafa;--primary-hover:#ffffff;--primary-soft:#262626;--on-primary:#0a0a0a;--wa:#fafafa;--wa-hover:#ffffff;--on-wa:#0a0a0a;--fab-icon:#404040;--promo:#fafafa;--promo-soft:#262626;--border:#2a2a2a;--border-strong:#525252;--shadow:0 18px 44px rgba(0,0,0,.55);--shadow-sm:0 6px 20px rgba(0,0,0,.42)}
+:root[data-theme="dark"][data-brand="bnw"] .stars{color:#e5e5e5}
+:root[data-theme="dark"][data-brand="bnw"] .badge,:root[data-theme="dark"][data-brand="bnw"] .cart-badge{color:#0a0a0a}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + var(--s-4))}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:16px;line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden}
@@ -143,16 +158,23 @@ nav.main + .header-actions{margin-left:0}
 .hero-chip{display:inline-flex;align-items:center;gap:var(--s-2);background:var(--primary-soft);color:var(--primary);font-weight:700;font-size:14px;padding:var(--s-2) var(--s-4);border-radius:var(--r-pill);margin-bottom:var(--s-5)}
 .hero-chip .dot{width:9px;height:9px;border-radius:var(--r-pill);background:var(--wa);flex:none}
 .hero-chip.closed .dot{background:var(--promo)}
-.hero h1{font-size:clamp(36px,5.4vw,56px);font-weight:800}
-.hero h1 em{font-style:normal;color:var(--primary)}
+.hero h1{font-size:clamp(38px,5.6vw,58px);font-weight:800;letter-spacing:-.03em}
+.hero h1 em{font-style:normal;color:var(--muted);display:block}
 .hero-lede{color:var(--muted);font-size:18px;margin-top:var(--s-5);max-width:540px}
 .hero-cta{display:flex;gap:var(--s-3);flex-wrap:wrap;margin-top:var(--s-7)}
 .hero-points{display:flex;gap:var(--s-5);flex-wrap:wrap;margin-top:var(--s-7);padding:0;list-style:none}
 .hero-points li{display:flex;align-items:center;gap:var(--s-2);font-weight:600;font-size:15px}
 .hero-points svg{width:20px;height:20px;color:var(--primary);flex:none}
 .hero-media{position:relative}
-.hero-media img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-lg);box-shadow:var(--shadow)}
-.hero-card{position:absolute;left:var(--s-5);bottom:var(--s-5);background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);box-shadow:var(--shadow-sm);padding:var(--s-4) var(--s-5);max-width:300px}
+.hero-media img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 38%;border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow)}
+.hero-media::after{content:"";position:absolute;z-index:1;left:0;right:0;bottom:0;height:42%;border-radius:0 0 var(--r-lg) var(--r-lg);background:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--bg) 90%,transparent));pointer-events:none}
+.float-card{position:absolute;z-index:3;top:var(--s-5);right:var(--s-5);display:flex;align-items:center;gap:var(--s-3);max-width:280px;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:var(--r-md);box-shadow:var(--shadow-sm);padding:var(--s-3) var(--s-4);animation:floaty 5s ease-in-out infinite}
+.float-icon{width:40px;height:40px;flex:none;border-radius:var(--r-pill);background:var(--primary);color:var(--on-primary);display:grid;place-items:center}
+.float-icon svg{width:20px;height:20px}
+.float-card strong{font-family:var(--font-head);font-size:15px;line-height:1.3;display:block}
+.float-card span{color:var(--muted);font-size:13px;line-height:1.4;display:block}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.hero-card{position:absolute;z-index:2;left:var(--s-5);bottom:var(--s-5);background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);box-shadow:var(--shadow-sm);padding:var(--s-4) var(--s-5);max-width:300px}
 .hero-card strong{font-family:var(--font-head);font-size:17px;display:block}
 .hero-card span{color:var(--muted);font-size:14px}
 .hero-card .price{color:var(--promo);font-weight:800}
@@ -172,9 +194,9 @@ nav.main + .header-actions{margin-left:0}
 .product{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;display:flex;flex-direction:column;transition:border-color .18s ease,transform .18s ease,opacity .22s ease}
 .product:hover{border-color:var(--border-strong);transform:translateY(-2px)}
 .product[hidden]{display:none}
-.product-media{position:relative}
-.product-media img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.badge{position:absolute;top:var(--s-3);left:var(--s-3);background:var(--promo);color:#fff;font-size:13px;font-weight:800;padding:var(--s-1) var(--s-3);border-radius:var(--r-pill)}
+.product-media{position:relative;overflow:hidden}
+.product-media img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.badge{position:absolute;top:var(--s-3);left:var(--s-3);background:var(--promo);color:#fff;font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;line-height:1.5;padding:3px 12px;border-radius:var(--r-pill);box-shadow:var(--shadow-sm)}
 :root[data-theme="dark"] .badge{color:#2a0505}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .badge{color:#2a0505}}
 .badge.stock{background:var(--surface);color:var(--primary);border:1px solid var(--border-strong)}
@@ -184,8 +206,8 @@ nav.main + .header-actions{margin-left:0}
 .product-unit{color:var(--muted);font-size:14px}
 .product-foot{margin-top:auto;padding-top:var(--s-3)}
 .price-row{display:flex;align-items:baseline;gap:var(--s-2);flex-wrap:wrap}
-.price{font-family:var(--font-head);font-size:19px;font-weight:800}
-.price-was{color:var(--muted);font-size:14px;text-decoration:line-through}
+.price{font-family:var(--font-head);font-size:21px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.price-was{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums;text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:color-mix(in srgb,var(--promo) 65%,transparent)}
 .add-btn{width:100%;min-height:48px;margin-top:var(--s-3);border-radius:var(--r-pill);border:1px solid var(--primary);background:var(--primary);color:var(--on-primary);font-weight:700;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);transition:background-color .18s ease,transform .18s ease}
 .add-btn svg{width:18px;height:18px}
 .add-btn:hover{background:var(--primary-hover)}
@@ -239,8 +261,8 @@ section.alt .faq{background:var(--bg)}
 .cta-band h2{font-size:clamp(28px,4vw,38px);font-weight:800;max-width:640px;margin-inline:auto}
 .cta-band p{margin:var(--s-4) auto var(--s-7);max-width:560px}
 .cta-band .btn-wa{background:var(--surface);color:var(--wa)}
-:root[data-theme="dark"] .cta-band .btn-wa{color:var(--on-wa)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cta-band .btn-wa{color:var(--on-wa)}}
+:root[data-theme="dark"] .cta-band .btn-wa{color:var(--wa)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cta-band .btn-wa{color:var(--wa)}}
 footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
 .demo-note{border:1px dashed var(--primary);background:var(--primary-soft);border-radius:var(--r-md);padding:var(--s-6);font-size:15px;margin-bottom:var(--s-8)}
 .demo-note a{font-weight:700}
@@ -300,8 +322,12 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
 .ongkir-note b{color:var(--primary)}
 .drawer-foot .btn{width:100%}
 .noscript-note{background:var(--promo-soft);color:var(--promo);padding:var(--s-4) var(--s-5);border-radius:var(--r-md);font-weight:600;margin-bottom:var(--s-6)}
-.reveal{transform:translateY(12px);transition:transform .5s ease}
+.reveal{transform:translateY(14px);transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .3s ease,border-color .3s ease}
 .reveal.in{transform:none}
+.product:hover,.product.reveal.in:hover{border-color:var(--border-strong);transform:translateY(-4px);box-shadow:var(--shadow-sm)}
+.product:hover .product-media img{transform:scale(1.04)}
+.cat-card.reveal.in:hover{border-color:var(--primary);transform:translateY(-3px);box-shadow:var(--shadow-sm)}
+.step.reveal.in:hover,.quote.reveal.in:hover,.perk.reveal.in:hover{transform:translateY(-3px);box-shadow:var(--shadow-sm)}
 @media (max-width:1020px){
   nav.main{display:none}
   .product-grid{grid-template-columns:repeat(3,1fr)}
@@ -318,12 +344,13 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
   .hero-cta{flex-direction:column}
   .hero-cta .btn{width:100%}
   .hero-card{left:var(--s-4);bottom:var(--s-4);right:var(--s-4);max-width:none}
+  .float-card{top:var(--s-4);right:var(--s-4);max-width:calc(100% - var(--s-8))}
   .cat-grid{grid-template-columns:1fr}
   .cats{padding-bottom:var(--s-10)}
   .product-grid{grid-template-columns:repeat(2,1fr);gap:var(--s-3)}
   .product-body{padding:var(--s-3)}
   .product h3{font-size:15px}
-  .price{font-size:17px}
+  .price{font-size:18px}
   .steps,.quotes{grid-template-columns:1fr}
   .perk-list{grid-template-columns:1fr}
   .faq-grid{grid-template-columns:1fr}
@@ -338,6 +365,8 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
   .reveal{transform:none}
+  .product:hover .product-media img{transform:none}
+  .float-card{animation:none}
 }
 </style>
 </head>
@@ -387,7 +416,7 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
     <div class="wrap hero-grid">
       <div>
         <span class="hero-chip" id="heroStatus"><span class="dot"></span><span id="heroStatusText">Memuat jam buka…</span></span>
-        <h1 data-i18n="heroH1">Belanja kebutuhan harian, <em>tinggal chat</em> dari rumah.</h1>
+        <h1 data-i18n="heroH1">Belanja kebutuhan harian, <em>tinggal chat dari rumah.</em></h1>
         <p class="hero-lede" data-i18n="heroLede">Beras, minyak, kopi, sampai deterjen — pilih dari katalog, masukkan ke keranjang, lalu checkout lewat WhatsApp. Pesananmu kami antar hari yang sama untuk area sekitar toko.</p>
         <div class="hero-cta">
           <a class="btn btn-wa" href="#produk"><svg aria-hidden="true"><use href="#i-cart"/></svg><span data-i18n="seeCatalog">Lihat Katalog</span></a>
@@ -401,6 +430,10 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
       </div>
       <div class="hero-media">
         <img src="assets/hero.jpg" srcset="assets/hero-480.jpg 640w, assets/hero.jpg 1080w" sizes="(max-width:1020px) 92vw, 540px" alt="Rak-rak toko kebutuhan harian yang terisi penuh" data-i18n-alt="altHero" fetchpriority="high">
+        <div class="float-card">
+          <span class="float-icon"><svg aria-hidden="true"><use href="#i-check"/></svg></span>
+          <span><strong data-i18n="floatTitle">Gratis ongkir tercapai</strong><span data-i18n="floatSub">Untuk belanja Rp100 ribu ke atas</span></span>
+        </div>
         <div class="hero-card">
           <strong data-i18n="heroCardTitle">Promo minggu ini (contoh)</strong>
           <span data-i18n="heroCardText">Beras premium 5 kg <span class="price">Rp74.500</span> dari Rp79.000. Selama stok masih ada.</span>
@@ -432,7 +465,7 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
         <button class="tab" type="button" role="tab" data-tab="rumah" aria-selected="false" data-i18n="catHousehold">Rumah Tangga</button>
       </div>
       <div class="product-grid" id="productGrid">
-        <article class="product" data-id="beras" data-cat="sembako" data-name="Beras Premium 5 kg" data-name-en="Premium Rice 5 kg" data-price="74500">
+        <article class="product reveal" data-id="beras" data-cat="sembako" data-name="Beras Premium 5 kg" data-name-en="Premium Rice 5 kg" data-price="74500">
           <div class="product-media"><img src="assets/beras.jpg" srcset="assets/beras-480.jpg 480w, assets/beras.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Beras putih di sendok kayu" data-i18n-alt="alt_beras" loading="lazy"><span class="badge" data-i18n="badgePromo">Promo</span></div>
           <div class="product-body">
             <span class="product-cat" data-i18n="catStaples">Sembako</span>
@@ -444,7 +477,7 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
             </div>
           </div>
         </article>
-        <article class="product" data-id="minyak" data-cat="sembako" data-name="Minyak Goreng 2 liter" data-name-en="Cooking Oil 2 L" data-price="42900">
+        <article class="product reveal" data-id="minyak" data-cat="sembako" data-name="Minyak Goreng 2 liter" data-name-en="Cooking Oil 2 L" data-price="42900">
           <div class="product-media"><img src="assets/minyak.jpg" srcset="assets/minyak-480.jpg 480w, assets/minyak.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Botol minyak goreng keemasan di dapur" data-i18n-alt="alt_minyak" loading="lazy"><span class="badge" data-i18n="badgePromo">Promo</span></div>
           <div class="product-body">
             <span class="product-cat" data-i18n="catStaples">Sembako</span>
@@ -456,7 +489,7 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
             </div>
           </div>
         </article>
-        <article class="product" data-id="gula" data-cat="sembako" data-name="Gula Pasir 1 kg" data-name-en="Granulated Sugar 1 kg" data-price="17500">
+        <article class="product reveal" data-id="gula" data-cat="sembako" data-name="Gula Pasir 1 kg" data-name-en="Granulated Sugar 1 kg" data-price="17500">
           <div class="product-media"><img src="assets/gula.jpg" srcset="assets/gula-480.jpg 480w, assets/gula.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Gula pasir putih dalam mangkuk" data-i18n-alt="alt_gula" loading="lazy"><span class="badge" data-i18n="badgePromo">Promo</span></div>
           <div class="product-body">
             <span class="product-cat" data-i18n="catStaples">Sembako</span>
@@ -468,7 +501,7 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
             </div>
           </div>
         </article>
-        <article class="product" data-id="telur" data-cat="sembako" data-name="Telur Ayam Negeri 1 kg" data-name-en="Chicken Eggs 1 kg" data-price="28500">
+        <article class="product reveal" data-id="telur" data-cat="sembako" data-name="Telur Ayam Negeri 1 kg" data-name-en="Chicken Eggs 1 kg" data-price="28500">
           <div class="product-media"><img src="assets/telur.jpg" srcset="assets/telur-480.jpg 480w, assets/telur.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Telur ayam dalam tray karton" data-i18n-alt="alt_telur" loading="lazy"><span class="badge stock" data-i18n="badgeLow">Sisa sedikit</span></div>
           <div class="product-body">
             <span class="product-cat" data-i18n="catStaples">Sembako</span>
@@ -480,7 +513,7 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
             </div>
           </div>
         </article>
-        <article class="product" data-id="kopi" data-cat="camilan" data-name="Kopi Bubuk Robusta 200 g" data-name-en="Robusta Ground Coffee 200 g" data-price="24000">
+        <article class="product reveal" data-id="kopi" data-cat="camilan" data-name="Kopi Bubuk Robusta 200 g" data-name-en="Robusta Ground Coffee 200 g" data-price="24000">
           <div class="product-media"><img src="assets/kopi.jpg" srcset="assets/kopi-480.jpg 480w, assets/kopi.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Biji kopi sangrai dalam kantong kain" data-i18n-alt="alt_kopi" loading="lazy"><span class="badge" data-i18n="badgePromo">Promo</span></div>
           <div class="product-body">
             <span class="product-cat" data-i18n="catSnacks">Minuman & Camilan</span>
@@ -492,7 +525,7 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
             </div>
           </div>
         </article>
-        <article class="product" data-id="teh" data-cat="camilan" data-name="Teh Celup Melati isi 25" data-name-en="Jasmine Tea Bags, 25 pcs" data-price="9500">
+        <article class="product reveal" data-id="teh" data-cat="camilan" data-name="Teh Celup Melati isi 25" data-name-en="Jasmine Tea Bags, 25 pcs" data-price="9500">
           <div class="product-media"><img src="assets/teh.jpg" srcset="assets/teh-480.jpg 480w, assets/teh.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Secangkir teh celup yang sedang diseduh" data-i18n-alt="alt_teh" loading="lazy"></div>
           <div class="product-body">
             <span class="product-cat" data-i18n="catSnacks">Minuman & Camilan</span>
@@ -504,7 +537,7 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
             </div>
           </div>
         </article>
-        <article class="product" data-id="biskuit" data-cat="camilan" data-name="Biskuit Cokelat 300 g" data-name-en="Chocolate Biscuits 300 g" data-price="12500">
+        <article class="product reveal" data-id="biskuit" data-cat="camilan" data-name="Biskuit Cokelat 300 g" data-name-en="Chocolate Biscuits 300 g" data-price="12500">
           <div class="product-media"><img src="assets/biskuit.jpg" srcset="assets/biskuit-480.jpg 480w, assets/biskuit.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Biskuit cokelat di atas piring" data-i18n-alt="alt_biskuit" loading="lazy"><span class="badge" data-i18n="badgePromo">Promo</span></div>
           <div class="product-body">
             <span class="product-cat" data-i18n="catSnacks">Minuman & Camilan</span>
@@ -516,7 +549,7 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
             </div>
           </div>
         </article>
-        <article class="product" data-id="keripik" data-cat="camilan" data-name="Keripik Singkong Balado 150 g" data-name-en="Balado Cassava Chips 150 g" data-price="14000">
+        <article class="product reveal" data-id="keripik" data-cat="camilan" data-name="Keripik Singkong Balado 150 g" data-name-en="Balado Cassava Chips 150 g" data-price="14000">
           <div class="product-media"><img src="assets/keripik.jpg" srcset="assets/keripik-480.jpg 480w, assets/keripik.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Keripik singkong dalam mangkuk" data-i18n-alt="alt_keripik" loading="lazy"></div>
           <div class="product-body">
             <span class="product-cat" data-i18n="catSnacks">Minuman & Camilan</span>
@@ -528,7 +561,7 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
             </div>
           </div>
         </article>
-        <article class="product" data-id="deterjen" data-cat="rumah" data-name="Deterjen Cair 800 ml" data-name-en="Liquid Detergent 800 ml" data-price="21900">
+        <article class="product reveal" data-id="deterjen" data-cat="rumah" data-name="Deterjen Cair 800 ml" data-name-en="Liquid Detergent 800 ml" data-price="21900">
           <div class="product-media"><img src="assets/deterjen.jpg" srcset="assets/deterjen-480.jpg 480w, assets/deterjen.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Menuang deterjen cair ke mesin cuci" data-i18n-alt="alt_deterjen" loading="lazy"><span class="badge" data-i18n="badgePromo">Promo</span></div>
           <div class="product-body">
             <span class="product-cat" data-i18n="catHousehold">Rumah Tangga</span>
@@ -540,7 +573,7 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
             </div>
           </div>
         </article>
-        <article class="product" data-id="sabun" data-cat="rumah" data-name="Sabun Mandi Batang isi 3" data-name-en="Bar Soap, 3-pack" data-price="13500">
+        <article class="product reveal" data-id="sabun" data-cat="rumah" data-name="Sabun Mandi Batang isi 3" data-name-en="Bar Soap, 3-pack" data-price="13500">
           <div class="product-media"><img src="assets/sabun.jpg" srcset="assets/sabun-480.jpg 480w, assets/sabun.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Sabun batang di tangan di wastafel" data-i18n-alt="alt_sabun" loading="lazy"></div>
           <div class="product-body">
             <span class="product-cat" data-i18n="catHousehold">Rumah Tangga</span>
@@ -552,7 +585,7 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
             </div>
           </div>
         </article>
-        <article class="product" data-id="tisu" data-cat="rumah" data-name="Tisu Gulung isi 4" data-name-en="Toilet Paper, 4 rolls" data-price="18900">
+        <article class="product reveal" data-id="tisu" data-cat="rumah" data-name="Tisu Gulung isi 4" data-name-en="Toilet Paper, 4 rolls" data-price="18900">
           <div class="product-media"><img src="assets/tisu.jpg" srcset="assets/tisu-480.jpg 480w, assets/tisu.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Gulungan tisu putih bertumpuk" data-i18n-alt="alt_tisu" loading="lazy"><span class="badge" data-i18n="badgePromo">Promo</span></div>
           <div class="product-body">
             <span class="product-cat" data-i18n="catHousehold">Rumah Tangga</span>
@@ -564,7 +597,7 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
             </div>
           </div>
         </article>
-        <article class="product" data-id="piring" data-cat="rumah" data-name="Sabun Cuci Piring 650 ml" data-name-en="Dish Soap 650 ml" data-price="14900">
+        <article class="product reveal" data-id="piring" data-cat="rumah" data-name="Sabun Cuci Piring 650 ml" data-name-en="Dish Soap 650 ml" data-price="14900">
           <div class="product-media"><img src="assets/piring.jpg" srcset="assets/piring-480.jpg 480w, assets/piring.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Mencuci piring dengan busa sabun" data-i18n-alt="alt_piring" loading="lazy"></div>
           <div class="product-body">
             <span class="product-cat" data-i18n="catHousehold">Rumah Tangga</span>
@@ -709,6 +742,7 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
           <button class="swatch" type="button" data-brand="oranye" style="background:#c2410c" aria-label="Oranye" data-i18n-aria="colorOrange" aria-pressed="false"></button>
           <button class="swatch" type="button" data-brand="merah" style="background:#b91c1c" aria-label="Merah" data-i18n-aria="colorRed" aria-pressed="false"></button>
           <button class="swatch" type="button" data-brand="ungu" style="background:#6d28d9" aria-label="Ungu" data-i18n-aria="colorPurple" aria-pressed="false"></button>
+          <button class="swatch" type="button" data-brand="bnw" style="background:linear-gradient(135deg,#111111 50%,#ffffff 50%)" aria-label="Hitam putih (BNW)" data-i18n-aria="colorBnw" aria-pressed="false"></button>
         </div>
       </div>
     </div>
@@ -803,12 +837,13 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
     skip:"Skip to the product catalog", logoTag:"Daily essentials, close to home",
     navProducts:"Products", navHow:"How to Shop", navPerks:"Why Us", navLoc:"Location",
     chatStore:"Chat the Store",
-    heroH1:"Daily essentials, <em>just a chat</em> away from home.",
+    heroH1:"Daily essentials, <em>just a chat away from home.</em>",
     heroLede:"Rice, cooking oil, coffee, all the way to detergent — pick from the catalog, add to your cart, then check out on WhatsApp. We deliver your order the same day around the store area.",
     seeCatalog:"Browse the Catalog", orderWa:"Order via WhatsApp",
     point1:"Same-day delivery", point2:"COD & QRIS", point3:"Free delivery over Rp100,000",
     heroCardTitle:"This week\u2019s promo (example)",
     heroCardText:'Premium rice 5 kg <span class="price">Rp74.500</span> down from Rp79.000. While stocks last.',
+    floatTitle:"Free delivery unlocked", floatSub:"On orders of Rp100,000 and up",
     catStaples:"Staples", catSnacks:"Drinks & Snacks", catHousehold:"Household",
     cat1d:"Rice, oil, sugar, eggs", cat2d:"Coffee, tea, biscuits, chips", cat3d:"Detergent, soap, tissues",
     kickerCatalog:"Product Catalog", catalogH2:"This week\u2019s featured products",
@@ -881,7 +916,7 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
     themeAria:"Switch dark or light mode", cartAria:"Open shopping cart",
     tabsAria:"Product categories", payAria:"Payment methods", starsAria:"5 out of 5 stars",
     swatchAria:"Try a brand color", colorGreen:"Green", colorBlue:"Blue", colorOrange:"Orange",
-    colorRed:"Red", colorPurple:"Purple", closeCartAria:"Close cart",
+    colorRed:"Red", colorPurple:"Purple", colorBnw:"Black and white (BNW)", closeCartAria:"Close cart",
     altHero:"Fully stocked shelves in a daily-essentials store",
     altAntar:"A bag of groceries handed to a customer",
     altToko:"Inside a daily-essentials store with a scale on the checkout counter",
