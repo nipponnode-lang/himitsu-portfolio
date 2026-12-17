@@ -1539,17 +1539,12 @@
       }
       .music-range:hover::-moz-range-thumb,
       .music-range:focus-visible::-moz-range-thumb { transform: scale(1.18); background: var(--ink); }
-      .music-source {
-        display: inline-flex; align-items: center; gap: var(--space-1);
-        margin-top: var(--space-3); min-height: 32px;
-        font-family: "IBM Plex Mono", "Noto Sans JP", monospace; font-size: 0.78rem;
-        color: var(--ink-2); text-decoration: none;
-        border-bottom: 1.5px solid transparent;
-        transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+      .music-error {
+        margin: var(--space-3) 0 0; padding: var(--space-2) var(--space-3);
+        border: 1.5px solid var(--ink); border-radius: var(--radius-md);
+        font-family: "IBM Plex Mono", "Noto Sans JP", monospace; font-size: 0.8rem;
+        color: var(--ink);
       }
-      .music-source:hover, .music-source:focus-visible { color: var(--ink); border-bottom-color: var(--ink); }
-      .music-source .icon { width: 13px; height: 13px; }
-      .music-source:hover .icon, .music-source:focus-visible .icon { transform: translate(2px, -2px); }
 
       .share-btn { margin-left: var(--space-2); }
       .work-head .share-btn { flex: 0 0 auto; }
@@ -1903,7 +1898,7 @@
         html.js .section-head .rule, html.js .section-head.armed .rule { transform: scaleX(1) !important; }
         .hero::before, .hero::after, .hero-kanji, .hero-glyph { display: none !important; }
         .stage, .sheet, .playtest-route, .gallery-item, .music-card, .open-badge { box-shadow: none !important; }
-        .ascii-layer, .ascii-hint, .music-viz, .music-controls, .music-source { display: none !important; }
+        .ascii-layer, .ascii-hint, .music-viz, .music-controls, .music-error { display: none !important; }
         .work, .section { break-inside: avoid-page; }
         body { padding-bottom: 0; }
       }
@@ -2437,12 +2432,12 @@
                 <span class="row-status" data-id-text="Bisa diputar di sini" data-en-text="Playable here" data-ja-text="ここで再生可能">Playable here</span>
                 <button type="button" class="btn btn-ghost btn-small share-btn" data-share="music" data-id-aria="Bagikan tautan SAMPLE PHONK DRIFT" data-en-aria="Share a link to SAMPLE PHONK DRIFT" data-ja-aria="SAMPLE PHONK DRIFTのリンクを共有" aria-label="Share a link to SAMPLE PHONK DRIFT"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-share"></use></svg><span data-id-text="Bagikan" data-en-text="Share" data-ja-text="共有">Share</span></button>
               </div>
-              <p class="work-meta" data-id-text="FL Studio 2025 · sample phonk drift · 2:48 · Ratanz" data-en-text="FL Studio 2025 · phonk drift sample · 2:48 · Ratanz" data-ja-text="FL Studio 2025 · フォンク・ドリフトのサンプル · 2:48 · Ratanz">FL Studio 2025 · phonk drift sample · 2:48 · Ratanz</p>
+              <p class="work-meta" data-id-text="FL Studio 2025 · sample phonk drift · 2:48" data-en-text="FL Studio 2025 · phonk drift sample · 2:48" data-ja-text="FL Studio 2025 · フォンク・ドリフトのサンプル · 2:48">FL Studio 2025 · phonk drift sample · 2:48</p>
               <div class="music-card" data-music-player data-state="idle" data-muted="false">
                 <div class="music-head">
                   <div>
                     <p class="music-title">SAMPLE PHONK DRIFT</p>
-                    <p class="music-meta">Ratanz · Phonk Drift · 2:48</p>
+                    <p class="music-meta">Phonk Drift · 2:48</p>
                   </div>
                   <span class="music-state"><span class="music-state-dot" aria-hidden="true"></span><span data-music-state data-id-text="Siap" data-en-text="Ready" data-ja-text="準備完了">Ready</span></span>
                 </div>
@@ -2481,10 +2476,10 @@
                       data-id-aria="Volume" data-en-aria="Volume" data-ja-aria="音量" aria-label="Volume" />
                   </div>
                 </div>
-                <a class="music-source" href="https://on.soundcloud.com/3lUt72zHKE1oKoUg9e" target="_blank" rel="noopener"><span data-id-text="Sumber: SoundCloud" data-en-text="Source: SoundCloud" data-ja-text="出典：SoundCloud">Source: SoundCloud</span><svg class="icon icon-ext" aria-hidden="true"><use href="#icon-external-link"></use></svg></a>
-                <audio data-music-audio preload="none" src="assets/sample-phonk-drift.mp3"></audio>
+                <p class="music-error" data-music-error role="alert" hidden data-id-text="Lagunya gagal dimuat. Periksa koneksi, lalu tekan Play lagi." data-en-text="The track couldn’t load. Check your connection, then press Play again." data-ja-text="音楽を読み込めませんでした。接続を確認して、もう一度再生を押してください。">The track couldn’t load. Check your connection, then press Play again.</p>
+                <audio data-music-audio preload="none" crossorigin="anonymous" src="assets/sample-phonk-drift.mp3"></audio>
               </div>
-              <p class="work-desc" data-id-text="Sample phonk drift dari FL Studio (Ratanz), di-master khusus untuk halaman ini dengan vokal, treble, dan bass yang seimbang. Diputar langsung dari web ini — tanpa autoplay — dan gelombang ASCII-nya bergerak mengikuti musiknya." data-en-text="A phonk drift sample from FL Studio (Ratanz), mastered for this page with the vocal, treble, and bass balanced. It plays right here on the site — no autoplay — and the ASCII wave moves with the music." data-ja-text="FL Studioで作ったフォンク・ドリフトのサンプル（Ratanz）。ボーカル、高音、低音のバランスを整え、このページ用にマスタリングしました。自動再生はなく、このサイト上でそのまま再生でき、ASCIIの波が音楽に合わせて動きます。">A phonk drift sample from FL Studio (Ratanz), mastered for this page with the vocal, treble, and bass balanced. It plays right here on the site — no autoplay — and the ASCII wave moves with the music.</p>
+              <p class="work-desc" data-id-text="Sample phonk drift dari FL Studio, di-master khusus untuk halaman ini dengan vokal, treble, dan bass yang seimbang. Diputar langsung dari web ini — tanpa autoplay — dan gelombang ASCII-nya bergerak mengikuti musiknya." data-en-text="A phonk drift sample from FL Studio, mastered for this page with the vocal, treble, and bass balanced. It plays right here on the site — no autoplay — and the ASCII wave moves with the music." data-ja-text="FL Studioで作ったフォンク・ドリフトのサンプル。ボーカル、高音、低音のバランスを整え、このページ用にマスタリングしました。自動再生はなく、このサイト上でそのまま再生でき、ASCIIの波が音楽に合わせて動きます。">A phonk drift sample from FL Studio, mastered for this page with the vocal, treble, and bass balanced. It plays right here on the site — no autoplay — and the ASCII wave moves with the music.</p>
               <dl class="spec-list">
                 <div><dt data-id-text="Format" data-en-text="Format" data-ja-text="形式">Format</dt><dd data-id-text="Sample track FL Studio · MP3 320" data-en-text="FL Studio track sample · MP3 320" data-ja-text="FL Studioトラックのサンプル · MP3 320">FL Studio track sample · MP3 320</dd></div>
                 <div><dt data-id-text="Genre" data-en-text="Genre" data-ja-text="ジャンル">Genre</dt><dd>Phonk Drift</dd></div>
@@ -4075,6 +4070,7 @@
           var muteBtn = card.querySelector("[data-music-mute]");
           var volRange = card.querySelector("[data-music-volume]");
           var ascii = card.querySelector("[data-music-ascii]");
+          var errorLine = card.querySelector("[data-music-error]");
           var viz = card.querySelector(".music-viz");
           var DURATION_FALLBACK = 168.86;
           var ROWS = 11;
@@ -4094,6 +4090,20 @@
           var seeking = false;
           var pendingSeek = null;
           var loadStarted = false;
+          /* File HTML tunggal (dibuka dari Downloads, file://) tidak
+             punya folder assets/ di sebelahnya, jadi path relatif
+             gagal. Cadangannya file yang sama di situs live; servernya
+             mengirim Access-Control-Allow-Origin: * sehingga mode CORS
+             (crossorigin="anonymous") membuat AnalyserNode tetap
+             menerima suara asli, bukan senyap. */
+          var FALLBACK_SRC = "https://himitsu-portfolio.pages.dev/assets/sample-phonk-drift.mp3";
+          var triedFallback = false;
+          var wantPlay = false;
+          var errorShown = false;
+          if (window.location.protocol === "file:") {
+            audio.src = FALLBACK_SRC;
+            triedFallback = true;
+          }
           var volume = 0.9;
           var muted = false;
           var audioCtx = null;
@@ -4360,7 +4370,30 @@
             }
           }
 
+          function hideError() {
+            errorShown = false;
+            if (errorLine) errorLine.hidden = true;
+          }
+          function showError() {
+            wantPlay = false;
+            stopViz(false);
+            setState("error");
+            if (errorLine) errorLine.hidden = false;
+            if (!errorShown) {
+              errorShown = true;
+              showToast(currentLang === "ja" ? "音楽を読み込めませんでした"
+                : currentLang === "en" ? "The track couldn't load"
+                : "Lagunya gagal dimuat");
+            }
+          }
+          function switchToFallback() {
+            triedFallback = true;
+            audio.src = FALLBACK_SRC;
+            audio.load();
+          }
           function play() {
+            wantPlay = true;
+            hideError();
             stopOtherMedia("music");
             ensureGraph();
             loadStarted = true;
@@ -4369,7 +4402,10 @@
             if (promise && promise.catch) {
               promise.catch(function (err) {
                 if (err && err.name === "AbortError") return;
-                setState(audio.currentTime > 0.05 ? "paused" : "idle");
+                /* Gagal memuat bukan berarti kembali diam ke "Ready":
+                   coba sumber cadangan sekali, lalu tampilkan error. */
+                if (!triedFallback) { switchToFallback(); play(); }
+                else showError();
               });
             }
           }
@@ -4378,10 +4414,11 @@
               if (audio.ended) audio.currentTime = 0;
               play();
             } else {
+              wantPlay = false;
               audio.pause();
             }
           });
-          audio.addEventListener("playing", function () { setState("playing"); startViz(); });
+          audio.addEventListener("playing", function () { hideError(); setState("playing"); startViz(); });
           audio.addEventListener("waiting", function () { if (!audio.paused) setState("loading"); });
           audio.addEventListener("pause", function () {
             if (!audio.ended) { setState("paused"); stopViz(true); syncProgress(); }
@@ -4397,18 +4434,20 @@
               pendingSeek = null;
             }
             syncProgress();
-            if (audio.paused) setState("idle");
+            if (audio.paused && !wantPlay) setState("idle");
           });
           audio.addEventListener("timeupdate", function () {
             syncProgress();
             if (!audio.paused && !motionReduced() && analyser && rafId === null && !document.hidden) startViz();
           });
           audio.addEventListener("error", function () {
-            stopViz(false);
-            setState("error");
-            showToast(currentLang === "ja" ? "音楽を読み込めませんでした"
-              : currentLang === "en" ? "The track couldn't load"
-              : "Lagunya gagal dimuat");
+            if (!loadStarted) return;
+            if (!triedFallback) {
+              switchToFallback();
+              if (wantPlay) play();
+            } else {
+              showError();
+            }
           }, true);
           document.addEventListener("visibilitychange", function () {
             if (!document.hidden && !audio.paused) startViz();
@@ -4448,11 +4487,11 @@
             try {
               navigator.mediaSession.metadata = new MediaMetadata({
                 title: "SAMPLE PHONK DRIFT",
-                artist: "Ratanz",
+                artist: "Himitsu",
                 album: "Himitsu 秘密"
               });
               navigator.mediaSession.setActionHandler("play", play);
-              navigator.mediaSession.setActionHandler("pause", function () { audio.pause(); });
+              navigator.mediaSession.setActionHandler("pause", function () { wantPlay = false; audio.pause(); });
               navigator.mediaSession.setActionHandler("seekto", function (details) {
                 if (details && typeof details.seekTime === "number") audio.currentTime = details.seekTime;
               });
