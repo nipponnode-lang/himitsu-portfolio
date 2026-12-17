@@ -152,7 +152,7 @@
       /* Gutter scrollbar selalu dipesan: layout desktop tidak bergeser
          selebar scrollbar saat intro mengunci scroll lalu melepasnya
          (juga saat dialog modal membuka/menutup). */
-      html { scroll-behavior: smooth; scrollbar-gutter: stable; }
+      html { scroll-behavior: smooth; scrollbar-gutter: stable; overflow-x: clip; }
       body {
         margin: 0;
         background: var(--paper);
@@ -891,16 +891,15 @@
         display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5) var(--space-8);
         scroll-margin-top: calc(var(--header-h) + 16px);
       }
-      .repair-strip > div { flex: 1 1 420px; min-width: 0; }
+      .repair-copy { flex: 1 1 420px; min-width: 0; }
       .repair-strip h3 { display: flex; align-items: center; gap: var(--space-3); }
       .repair-strip p { margin: 0; color: var(--paper); max-width: 62ch; }
       .repair-strip .btn { background: var(--paper); color: var(--ink); border-color: var(--paper); flex: 0 0 auto; }
       .repair-strip .btn::before { background: var(--ink); }
       .repair-strip .btn:hover, .repair-strip .btn:focus-visible { color: var(--paper); box-shadow: 4px 4px 0 var(--paper); }
-      .repair-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); flex: 0 0 auto; }
-      .repair-strip .btn-remote { background: transparent; color: var(--paper); border-color: var(--paper); }
-      .repair-strip .btn-remote::before { background: var(--paper); }
-      .repair-strip .btn-remote:hover, .repair-strip .btn-remote:focus-visible { color: var(--ink); }
+      /* Satu tombol WhatsApp (repair + remote): menempel ke tepi kanan,
+         jaraknya dari tepi = padding kiri teks (32px desktop, 20px mobile). */
+      .repair-actions { display: flex; flex: 0 0 auto; justify-content: flex-end; margin-left: auto; }
       .repair-strip :focus-visible { outline-color: var(--paper); }
       .site-footer {
         border-top: 1.5px solid var(--ink); padding-block: var(--space-6) var(--space-10);
@@ -1301,6 +1300,7 @@
          saat tirai membuka; JS melepas .done setelah tirai selesai. */
       html.preloading #preloader, #preloader.done {
         display: block; position: fixed; inset: 0; z-index: 200; cursor: pointer;
+        overflow: clip;
       }
       html.preloading #preloader { animation: preFailsafe 500ms var(--ease) 3200ms forwards; }
       #preloader.done { pointer-events: none; cursor: default; }
@@ -1881,14 +1881,19 @@
           padding: var(--space-2);
           background: var(--paper); border: 1.5px solid var(--ink); border-radius: var(--radius-lg);
           box-shadow: 6px 6px 0 var(--ink);
-          opacity: 0; visibility: hidden; pointer-events: none;
+          display: none;
+          opacity: 0; pointer-events: none;
           transform: translateY(-8px) scale(0.98); transform-origin: calc(100% - 22px) 0;
           transition: opacity var(--dur) var(--ease), transform var(--dur-slow) var(--ease-out),
-            visibility var(--dur);
+            display var(--dur) allow-discrete;
         }
         .header-controls.open {
-          opacity: 1; visibility: visible; pointer-events: auto;
+          display: flex;
+          opacity: 1; pointer-events: auto;
           transform: translateY(0) scale(1);
+        }
+        @starting-style {
+          .header-controls.open { opacity: 0; transform: translateY(-8px) scale(0.98); }
         }
         .control-row {
           display: flex; align-items: center; justify-content: space-between;
@@ -1963,6 +1968,7 @@
         .stage-bar .btn { flex: 1 1 calc(50% - var(--space-2)); padding-inline: var(--space-2); font-size: 0.9rem; white-space: normal; text-align: center; line-height: 1.2; padding-block: 6px; }
         .stage-status { flex: 1 1 100%; margin-right: 0; }
         .repair-strip { padding: var(--space-6) var(--space-5); }
+        .repair-actions { flex: 1 1 100%; margin-left: 0; }
         .repair-strip .btn { width: 100%; }
         .site-nav { gap: 2px; }
         .site-nav a { padding-inline: 5px; font-size: 0.84rem; }
@@ -2893,7 +2899,7 @@
         </div>
 
         <section class="repair-strip" id="repair" data-reveal>
-          <div>
+          <div class="repair-copy">
             <h3><svg class="icon" aria-hidden="true"><use href="#icon-wrench"></use></svg><span data-id-text="Perbaikan perangkat — Dwi Komputer" data-en-text="Device repair — Dwi Komputer" data-ja-text="デバイス修理 — Dwi Komputer">Device repair — Dwi Komputer</span></h3>
             <p data-id-text="Di luar karya kreatif, Himitsu menjalankan Dwi Komputer: servis komputer, laptop, dan smartphone di Tangerang Selatan, Banten. Untuk laptop dan komputer, perbaikan juga bisa dilakukan jarak jauh secara remote, dari mana pun kamu berada." data-en-text="Beyond the creative work, Himitsu runs Dwi Komputer: computer, laptop, and smartphone service in South Tangerang, Banten. For laptops and computers, repair can also be done remotely, wherever you are." data-ja-text="創作活動のほかに、HimitsuはDwi Komputerを運営しています。バンテン州南タンゲランでパ⁠ソ⁠コ⁠ン、ノ⁠ー⁠ト⁠パ⁠ソ⁠コ⁠ン、ス⁠マ⁠ー⁠ト⁠フ⁠ォ⁠ンの修理を行っています。ノートPCとPCは、どこからでもリモート修理に対応できます。">Beyond the creative work, Himitsu runs Dwi Komputer: computer, laptop, and smartphone service in South Tangerang, Banten. For laptops and computers, repair can also be done remotely, wherever you are.</p>
             <div class="repair-facts">
@@ -2905,8 +2911,7 @@
             </div>
           </div>
           <div class="repair-actions">
-            <a class="btn" target="_blank" rel="noopener" data-wa="repair" href="https://wa.me/6285123395842?text=Hi%20Himitsu%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20ask%20about%20your%20work."><svg class="icon icon-sm icon-chat icon-wa" aria-hidden="true"><use href="#icon-whatsapp"></use></svg><span data-id-text="Chat WhatsApp" data-en-text="Chat on WhatsApp" data-ja-text="WhatsAppでチャット">Chat on WhatsApp</span></a>
-            <a class="btn btn-remote" target="_blank" rel="noopener" data-wa="svc-remote" href="https://wa.me/6285123395842?text=Hi%20Himitsu%2C%20I%20would%20like%20to%20ask%20about%20remote%20repair%20for%20my%20laptop%20%2F%20computer."><svg class="icon icon-sm icon-chat icon-wa" aria-hidden="true"><use href="#icon-whatsapp"></use></svg><span data-id-text="Perbaikan remote" data-en-text="Remote repair" data-ja-text="リモート修理">Remote repair</span></a>
+            <a class="btn" target="_blank" rel="noopener" data-wa="repair" href="https://wa.me/6285123395842?text=Hi%20Himitsu%2C%20I%20would%20like%20to%20ask%20about%20device%20repair%20%28computer%2C%20laptop%2C%20or%20phone%29%20%E2%80%94%20including%20remote%20repair%20for%20a%20laptop%2Fcomputer%20if%20possible.%20Here%20is%20the%20problem%3A%20"><svg class="icon icon-sm icon-chat icon-wa" aria-hidden="true"><use href="#icon-whatsapp"></use></svg><span data-id-text="Chat WhatsApp" data-en-text="Chat on WhatsApp" data-ja-text="WhatsAppでチャット">Chat on WhatsApp</span></a>
           </div>
         </section>
       </section>
@@ -3097,11 +3102,12 @@
             labelEn: "Chat on WhatsApp", labelId: "Chat WhatsApp", labelJa: "WhatsAppでチャット"
           },
           repair: {
-            en: "Hi Himitsu, I would like to ask about device repair (computer, laptop, or phone). Could you share the details?",
-            id: "Halo Himitsu, saya ingin bertanya soal perbaikan perangkat (komputer, laptop, atau HP). Boleh info detailnya?",
-            ja: "こんにちは、Himitsuさん。デバイス修理（パ⁠ソ⁠コ⁠ン・ノ⁠ー⁠ト⁠パ⁠ソ⁠コ⁠ン・ス⁠マ⁠ー⁠ト⁠フ⁠ォ⁠ン）について相談したいです。詳細を教えてください。",
-            labelEn: "Chat on WhatsApp about device repair", labelId: "Chat WhatsApp soal perbaikan perangkat",
-            labelJa: "デバイス修理についてWhatsAppでチャット"
+            en: "Hi Himitsu, I would like to ask about device repair (computer, laptop, or phone) — including remote repair for a laptop/computer if possible. Here is the problem: ",
+            id: "Halo Himitsu, saya ingin bertanya soal perbaikan perangkat (komputer, laptop, atau HP) — termasuk perbaikan remote jarak jauh untuk laptop/komputer bila memungkinkan. Kendalanya: ",
+            ja: "こんにちは、Himitsuさん。デバイス修理（パ⁠ソ⁠コ⁠ン・ノ⁠ー⁠ト⁠パ⁠ソ⁠コ⁠ン・ス⁠マ⁠ー⁠ト⁠フ⁠ォ⁠ン）について相談したいです。ノートPC／PCのリモート修理も可能でしょうか。症状は：",
+            labelEn: "Chat on WhatsApp about device repair, including remote repair",
+            labelId: "Chat WhatsApp soal perbaikan perangkat, termasuk perbaikan remote",
+            labelJa: "デバイス修理（リモート修理含む）についてWhatsAppでチャット"
           },
           room13: {
             en: "Hi Himitsu, I played the Faded Within: Room 13 Day 0 prototype and would like to share playtest feedback.",

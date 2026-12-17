@@ -288,6 +288,46 @@
         color: var(--ink); -webkit-text-fill-color: transparent; -webkit-text-stroke: 1.5px var(--line); opacity: 0.62;
         pointer-events: none; user-select: none;
       }
+      /* Latar hero hidup — sama seperti beranda: dot halftone dua
+         lapis melayang + kanji outline float/breathe, parallax
+         pointer (--mx/--my) dan scroll (--hero-scroll). Pause saat
+         hero di luar layar / tab disembunyikan; reduced-motion
+         (sistem maupun toggle) mematikan semuanya. */
+      .about-hero { --mx: 0; --my: 0; --hero-scroll: 0px; }
+      .about-hero::before {
+        inset: -72px;
+        animation: dotDrift 26s ease-in-out infinite alternate;
+        translate: calc(var(--mx) * 10px) calc(var(--my) * 8px);
+        will-change: transform;
+      }
+      .about-hero::after {
+        content: ""; position: absolute; inset: -96px; z-index: 0; pointer-events: none;
+        background-image: radial-gradient(circle, var(--dot) 2.4px, transparent 3.2px);
+        background-size: 56px 56px; background-position: 14px 22px;
+        -webkit-mask-image: radial-gradient(ellipse 70% 80% at 82% 8%, #000 0%, transparent 72%);
+        mask-image: radial-gradient(ellipse 70% 80% at 82% 8%, #000 0%, transparent 72%);
+        opacity: 0.55;
+        animation: dotDriftRev 34s ease-in-out infinite alternate, dotBreathe 7s ease-in-out infinite;
+        translate: calc(var(--mx) * -16px) calc(var(--my) * -12px);
+        will-change: transform, opacity;
+      }
+      @keyframes dotDrift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(40px, 28px, 0); } }
+      @keyframes dotDriftRev { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-56px, 36px, 0); } }
+      @keyframes dotBreathe { 0%, 100% { opacity: 0.38; } 50% { opacity: 0.72; } }
+      .about-hero .hero-kanji {
+        transform: translate3d(calc(var(--mx) * -22px), calc(var(--my) * -14px + var(--hero-scroll) * 0.16), 0);
+        animation: kanjiFloat 11s ease-in-out infinite alternate, kanjiBreathe 8s ease-in-out infinite;
+        will-change: transform, opacity;
+      }
+      @keyframes kanjiFloat { from { translate: 0 -10px; rotate: -0.6deg; } to { translate: 0 14px; rotate: 0.6deg; } }
+      @keyframes kanjiBreathe { 0%, 100% { opacity: 0.45; } 50% { opacity: 0.78; } }
+      :root[data-theme="dark"] .about-hero .hero-kanji { -webkit-text-stroke-color: rgba(255,255,255,0.44); }
+      html.js .about-hero:not(.is-live)::before, html.js .about-hero:not(.is-live)::after,
+      html.js .about-hero:not(.is-live) .hero-kanji,
+      body.tab-hidden .about-hero::before, body.tab-hidden .about-hero::after,
+      body.tab-hidden .about-hero .hero-kanji { animation-play-state: paused; }
+      :root[data-motion="reduce"] .about-hero::before, :root[data-motion="reduce"] .about-hero::after,
+      :root[data-motion="reduce"] .about-hero .hero-kanji { animation: none; }
       .about-hero-inner {
         position: relative; z-index: 1;
         display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
@@ -523,11 +563,16 @@
           padding: var(--space-2);
           background: var(--paper); border: 1.5px solid var(--ink); border-radius: var(--radius-lg);
           box-shadow: 6px 6px 0 var(--ink);
-          opacity: 0; visibility: hidden; pointer-events: none;
+          display: none;
+          opacity: 0; pointer-events: none;
           transform: translateY(-8px) scale(0.98); transform-origin: calc(100% - 22px) 0;
-          transition: opacity var(--dur) var(--ease), transform var(--dur-slow) var(--ease-out), visibility var(--dur);
+          transition: opacity var(--dur) var(--ease), transform var(--dur-slow) var(--ease-out),
+            display var(--dur) allow-discrete;
         }
-        .header-controls.open { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0) scale(1); }
+        .header-controls.open { display: flex; opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
+        @starting-style {
+          .header-controls.open { opacity: 0; transform: translateY(-8px) scale(0.98); }
+        }
         .control-row {
           display: flex; align-items: center; justify-content: space-between;
           gap: var(--space-4); min-height: 56px; padding-inline: var(--space-3);
@@ -597,7 +642,7 @@
         .site-header, .skip-link, .back-link, .hero-ctas, .cta-strip { display: none !important; }
         *, *::before, *::after { animation: none !important; transition: none !important; }
         html.js [data-reveal] { opacity: 1 !important; transform: none !important; }
-        .hero-kanji { display: none !important; }
+        .hero-kanji, .about-hero::before, .about-hero::after { display: none !important; }
         .sheet, .panel, .org-row { box-shadow: none !important; }
         .job, .panel { break-inside: avoid-page; }
       }
@@ -1110,6 +1155,63 @@
           window.setTimeout(function () {
             revealEls.forEach(function (el) { el.classList.add("in"); });
           }, 30000);
+        }
+
+        /* Latar hero hidup (dot + kanji) — parallax sama seperti
+           beranda: pointer halus lerp via rAF, scroll menggeser
+           kanji, pause di luar layar / tab tersembunyi, dan
+           reduced-motion (toggle maupun sistem) menghentikannya. */
+        var heroEl = document.querySelector(".about-hero");
+        if (heroEl) {
+          var heroVisible = true;
+          document.addEventListener("visibilitychange", function () {
+            document.body.classList.toggle("tab-hidden", document.hidden);
+          });
+          if (window.IntersectionObserver) {
+            new IntersectionObserver(function (entries) {
+              entries.forEach(function (entry) {
+                entry.target.classList.toggle("is-live", entry.isIntersecting);
+                heroVisible = entry.isIntersecting;
+              });
+            }, { threshold: 0.04 }).observe(heroEl);
+          } else {
+            heroEl.classList.add("is-live");
+          }
+          var heroTicking = false;
+          function syncHeroScroll() {
+            if (heroTicking) return;
+            heroTicking = true;
+            window.requestAnimationFrame(function () {
+              heroEl.style.setProperty("--hero-scroll",
+                (reduceMotion ? 0 : Math.min(window.scrollY, window.innerHeight)) + "px");
+              heroTicking = false;
+            });
+          }
+          window.addEventListener("scroll", syncHeroScroll, { passive: true });
+          syncHeroScroll();
+          if (window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+            var targetX = 0, targetY = 0, curX = 0, curY = 0, parallaxRaf = null;
+            function parallaxStep() {
+              curX += (targetX - curX) * 0.07;
+              curY += (targetY - curY) * 0.07;
+              heroEl.style.setProperty("--mx", curX.toFixed(4));
+              heroEl.style.setProperty("--my", curY.toFixed(4));
+              if (Math.abs(targetX - curX) > 0.001 || Math.abs(targetY - curY) > 0.001) {
+                parallaxRaf = window.requestAnimationFrame(parallaxStep);
+              } else { parallaxRaf = null; }
+            }
+            heroEl.addEventListener("pointermove", function (event) {
+              if (!heroVisible || document.hidden || reduceMotion) return;
+              var rect = heroEl.getBoundingClientRect();
+              targetX = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+              targetY = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+              if (!parallaxRaf) parallaxRaf = window.requestAnimationFrame(parallaxStep);
+            }, { passive: true });
+            heroEl.addEventListener("pointerleave", function () {
+              targetX = 0; targetY = 0;
+              if (!parallaxRaf) parallaxRaf = window.requestAnimationFrame(parallaxStep);
+            });
+          }
         }
 
         setLang(currentLang, false, false);
