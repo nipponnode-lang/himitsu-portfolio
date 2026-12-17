@@ -201,7 +201,7 @@ section.alt .perk{background:var(--bg)}
 .perk h3{font-size:17px;margin-bottom:var(--s-1)}
 .perk p{color:var(--muted);font-size:15px}
 .pay-row{display:flex;gap:var(--s-2);flex-wrap:wrap;margin-top:var(--s-6)}
-.pay-chip{border:1px solid var(--border-strong);background:var(--surface);border-radius:var(--r-pill);padding:var(--s-2) var(--s-4);font-weight:700;font-size:14px;min-height:40px;display:inline-flex;align-items:center}
+.pay-chip{border:1px solid var(--border-strong);background:var(--surface);border-radius:var(--r-pill);padding:var(--s-2) var(--s-4);font-weight:700;font-size:14px;min-height:44px;display:inline-flex;align-items:center}
 .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-5)}
 .quote{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);padding:var(--s-6);display:flex;flex-direction:column;gap:var(--s-3)}
 .stars{display:flex;gap:var(--s-1);color:#b45309}
@@ -302,6 +302,7 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
   .hero-grid,.perks-grid,.loc-grid{grid-template-columns:1fr;gap:var(--s-8)}
   .hero{padding-top:var(--s-9)}
 }
+@media (min-width:761px) and (max-width:1020px){.product.orphan{grid-column:2}}
 @media (max-width:760px){
   section{padding:var(--s-11) 0}
   .wrap{width:calc(100% - var(--s-8))}
@@ -392,7 +393,7 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
         </ul>
       </div>
       <div class="hero-media">
-        <img src="assets/hero.jpg" srcset="assets/hero-480.jpg 640w, assets/hero.jpg 1200w" sizes="(max-width:1020px) 92vw, 540px" alt="Rak-rak toko kebutuhan harian yang terisi penuh" fetchpriority="high">
+        <img src="assets/hero.jpg" srcset="assets/hero-480.jpg 640w, assets/hero.jpg 1080w" sizes="(max-width:1020px) 92vw, 540px" alt="Rak-rak toko kebutuhan harian yang terisi penuh" fetchpriority="high">
         <div class="hero-card">
           <strong>Promo minggu ini (contoh)</strong>
           <span>Beras premium 5 kg <span class="price">Rp74.500</span> dari Rp79.000. Selama stok masih ada.</span>
@@ -424,7 +425,7 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
         <button class="tab" type="button" role="tab" data-tab="rumah" aria-selected="false">Rumah Tangga</button>
       </div>
       <div class="product-grid" id="productGrid">
-        <article class="product" data-id="beras" data-cat="sembako">
+        <article class="product" data-id="beras" data-cat="sembako" data-name="Beras Premium 5 kg" data-price="74500">
           <div class="product-media"><img src="assets/beras.jpg" srcset="assets/beras-480.jpg 480w, assets/beras.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Beras putih di sendok kayu" loading="lazy"><span class="badge">Promo</span></div>
           <div class="product-body">
             <span class="product-cat">Sembako</span>
@@ -436,7 +437,7 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
             </div>
           </div>
         </article>
-        <article class="product" data-id="minyak" data-cat="sembako">
+        <article class="product" data-id="minyak" data-cat="sembako" data-name="Minyak Goreng 2 liter" data-price="42900">
           <div class="product-media"><img src="assets/minyak.jpg" srcset="assets/minyak-480.jpg 480w, assets/minyak.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Botol minyak goreng keemasan di dapur" loading="lazy"><span class="badge">Promo</span></div>
           <div class="product-body">
             <span class="product-cat">Sembako</span>
@@ -448,8 +449,8 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
             </div>
           </div>
         </article>
-        <article class="product" data-id="gula" data-cat="sembako">
-          <div class="product-media"><img src="assets/gula.jpg" srcset="assets/gula-480.jpg 480w, assets/gula.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Gula pasir putih dalam mangkuk" loading="lazy"></div>
+        <article class="product" data-id="gula" data-cat="sembako" data-name="Gula Pasir 1 kg" data-price="17500">
+          <div class="product-media"><img src="assets/gula.jpg" srcset="assets/gula-480.jpg 480w, assets/gula.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Gula pasir putih dalam mangkuk" loading="lazy"><span class="badge">Promo</span></div>
           <div class="product-body">
             <span class="product-cat">Sembako</span>
             <h3>Gula Pasir</h3>
@@ -460,7 +461,7 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
             </div>
           </div>
         </article>
-        <article class="product" data-id="telur" data-cat="sembako">
+        <article class="product" data-id="telur" data-cat="sembako" data-name="Telur Ayam Negeri 1 kg" data-price="28500">
           <div class="product-media"><img src="assets/telur.jpg" srcset="assets/telur-480.jpg 480w, assets/telur.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Telur ayam dalam tray karton" loading="lazy"><span class="badge stock">Sisa sedikit</span></div>
           <div class="product-body">
             <span class="product-cat">Sembako</span>
@@ -472,7 +473,7 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
             </div>
           </div>
         </article>
-        <article class="product" data-id="kopi" data-cat="camilan">
+        <article class="product" data-id="kopi" data-cat="camilan" data-name="Kopi Bubuk Robusta 200 g" data-price="24000">
           <div class="product-media"><img src="assets/kopi.jpg" srcset="assets/kopi-480.jpg 480w, assets/kopi.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Biji kopi sangrai dalam kantong kain" loading="lazy"><span class="badge">Promo</span></div>
           <div class="product-body">
             <span class="product-cat">Minuman & Camilan</span>
@@ -484,7 +485,7 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
             </div>
           </div>
         </article>
-        <article class="product" data-id="teh" data-cat="camilan">
+        <article class="product" data-id="teh" data-cat="camilan" data-name="Teh Celup Melati isi 25" data-price="9500">
           <div class="product-media"><img src="assets/teh.jpg" srcset="assets/teh-480.jpg 480w, assets/teh.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Secangkir teh celup yang sedang diseduh" loading="lazy"></div>
           <div class="product-body">
             <span class="product-cat">Minuman & Camilan</span>
@@ -496,8 +497,8 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
             </div>
           </div>
         </article>
-        <article class="product" data-id="biskuit" data-cat="camilan">
-          <div class="product-media"><img src="assets/biskuit.jpg" srcset="assets/biskuit-480.jpg 480w, assets/biskuit.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Biskuit cokelat di atas piring" loading="lazy"></div>
+        <article class="product" data-id="biskuit" data-cat="camilan" data-name="Biskuit Cokelat 300 g" data-price="12500">
+          <div class="product-media"><img src="assets/biskuit.jpg" srcset="assets/biskuit-480.jpg 480w, assets/biskuit.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Biskuit cokelat di atas piring" loading="lazy"><span class="badge">Promo</span></div>
           <div class="product-body">
             <span class="product-cat">Minuman & Camilan</span>
             <h3>Biskuit Cokelat</h3>
@@ -508,8 +509,8 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
             </div>
           </div>
         </article>
-        <article class="product" data-id="keripik" data-cat="camilan">
-          <div class="product-media"><img src="assets/keripik.jpg" srcset="assets/keripik-480.jpg 480w, assets/keripik.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Keripik singkong dalam mangkuk" loading="lazy"><span class="badge stock">Terlaris</span></div>
+        <article class="product" data-id="keripik" data-cat="camilan" data-name="Keripik Singkong Balado 150 g" data-price="14000">
+          <div class="product-media"><img src="assets/keripik.jpg" srcset="assets/keripik-480.jpg 480w, assets/keripik.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Keripik singkong dalam mangkuk" loading="lazy"></div>
           <div class="product-body">
             <span class="product-cat">Minuman & Camilan</span>
             <h3>Keripik Singkong Balado</h3>
@@ -520,7 +521,7 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
             </div>
           </div>
         </article>
-        <article class="product" data-id="deterjen" data-cat="rumah">
+        <article class="product" data-id="deterjen" data-cat="rumah" data-name="Deterjen Cair 800 ml" data-price="21900">
           <div class="product-media"><img src="assets/deterjen.jpg" srcset="assets/deterjen-480.jpg 480w, assets/deterjen.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Menuang deterjen cair ke mesin cuci" loading="lazy"><span class="badge">Promo</span></div>
           <div class="product-body">
             <span class="product-cat">Rumah Tangga</span>
@@ -532,7 +533,7 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
             </div>
           </div>
         </article>
-        <article class="product" data-id="sabun" data-cat="rumah">
+        <article class="product" data-id="sabun" data-cat="rumah" data-name="Sabun Mandi Batang isi 3" data-price="13500">
           <div class="product-media"><img src="assets/sabun.jpg" srcset="assets/sabun-480.jpg 480w, assets/sabun.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Sabun batang di tangan di wastafel" loading="lazy"></div>
           <div class="product-body">
             <span class="product-cat">Rumah Tangga</span>
@@ -544,8 +545,8 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
             </div>
           </div>
         </article>
-        <article class="product" data-id="tisu" data-cat="rumah">
-          <div class="product-media"><img src="assets/tisu.jpg" srcset="assets/tisu-480.jpg 480w, assets/tisu.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Gulungan tisu putih bertumpuk" loading="lazy"></div>
+        <article class="product" data-id="tisu" data-cat="rumah" data-name="Tisu Gulung isi 4" data-price="18900">
+          <div class="product-media"><img src="assets/tisu.jpg" srcset="assets/tisu-480.jpg 480w, assets/tisu.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Gulungan tisu putih bertumpuk" loading="lazy"><span class="badge">Promo</span></div>
           <div class="product-body">
             <span class="product-cat">Rumah Tangga</span>
             <h3>Tisu Gulung</h3>
@@ -556,8 +557,8 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
             </div>
           </div>
         </article>
-        <article class="product" data-id="piring" data-cat="rumah">
-          <div class="product-media"><img src="assets/piring.jpg" srcset="assets/piring-480.jpg 480w, assets/piring.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Mencuci piring dengan busa sabun" loading="lazy"><span class="badge stock">Tersedia</span></div>
+        <article class="product" data-id="piring" data-cat="rumah" data-name="Sabun Cuci Piring 650 ml" data-price="14900">
+          <div class="product-media"><img src="assets/piring.jpg" srcset="assets/piring-480.jpg 480w, assets/piring.jpg 800w" sizes="(max-width:760px) 46vw, (max-width:1020px) 30vw, 270px" alt="Mencuci piring dengan busa sabun" loading="lazy"></div>
           <div class="product-body">
             <span class="product-cat">Rumah Tangga</span>
             <h3>Sabun Cuci Piring</h3>
@@ -770,23 +771,19 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
     freeOngkirMin: 100000,            /* gratis ongkir mulai belanja segini */
     ongkirFlat: 5000,
     /* jam buka per hari: [buka, tutup] format 24 jam desimal; 0=Minggu */
-    hours: {0:[7,21],1:[6.5,21.5],2:[6.5,21.5],3:[6.5,21.5],4:[6.5,21.5],5:[6.5,21.5],6:[6.5,21.5]},
-    products: [
-      {id:"beras",   name:"Beras Premium 5 kg",        price:74500},
-      {id:"minyak",  name:"Minyak Goreng 2 liter",     price:42900},
-      {id:"gula",    name:"Gula Pasir 1 kg",           price:17500},
-      {id:"telur",   name:"Telur Ayam Negeri 1 kg",    price:28500},
-      {id:"kopi",    name:"Kopi Bubuk Robusta 200 g",  price:24000},
-      {id:"teh",     name:"Teh Celup Melati isi 25",   price:9500},
-      {id:"biskuit", name:"Biskuit Cokelat 300 g",     price:12500},
-      {id:"keripik", name:"Keripik Singkong Balado 150 g", price:14000},
-      {id:"deterjen",name:"Deterjen Cair 800 ml",      price:21900},
-      {id:"sabun",   name:"Sabun Mandi Batang isi 3",  price:13500},
-      {id:"tisu",    name:"Tisu Gulung isi 4",         price:18900},
-      {id:"piring",  name:"Sabun Cuci Piring 650 ml",  price:14900}
-    ]
+    hours: {0:[7,21],1:[6.5,21.5],2:[6.5,21.5],3:[6.5,21.5],4:[6.5,21.5],5:[6.5,21.5],6:[6.5,21.5]}
   };
-  var PRODUCTS = CONFIG.products;
+  /* Satu sumber data produk: kartu katalog statis di HTML.
+     Nama lengkap di data-name, harga di data-price — keranjang membaca
+     dari kartu, jadi harga tampil dan harga keranjang tidak bisa beda.
+     Ganti produk/harga klien cukup di kartu katalog. */
+  var PRODUCTS = Array.prototype.map.call(document.querySelectorAll(".product"), function(card){
+    return {
+      id: card.getAttribute("data-id"),
+      name: card.getAttribute("data-name"),
+      price: parseInt(card.getAttribute("data-price"), 10)
+    };
+  });
   var cart = {};
   var deliveryMode = "antar";
   var rp = function(n){ return "Rp" + n.toLocaleString("id-ID"); };
@@ -833,9 +830,14 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
   var cards = document.querySelectorAll(".product");
   function setTab(cat){
     tabs.forEach(function(t){ t.setAttribute("aria-selected", t.getAttribute("data-tab")===cat ? "true" : "false"); });
+    var visible = [];
     cards.forEach(function(c){
       c.hidden = !(cat==="semua" || c.getAttribute("data-cat")===cat);
+      c.classList.remove("orphan");
+      if(!c.hidden) visible.push(c);
     });
+    /* Grid tablet 3 kolom: kartu terakhir yang yatim ditaruh di tengah */
+    if(visible.length % 3 === 1) visible[visible.length-1].classList.add("orphan");
   }
   tabs.forEach(function(t){ t.addEventListener("click", function(){ setTab(t.getAttribute("data-tab")); }); });
   document.querySelectorAll("[data-cat-link]").forEach(function(a){
