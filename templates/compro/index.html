@@ -10,12 +10,13 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="PT Shiro Karya — Demo Template Company Profile Himitsu">
 <meta property="og:description" content="Contoh website company profile: tentang perusahaan, bidang layanan, portofolio proyek, proses kerja, tim, dan enquiry WhatsApp.">
-<meta property="og:image" content="assets/og.jpg">
+<meta property="og:url" content="https://himitsu-portfolio.pages.dev/templates/compro/">
+<meta property="og:image" content="https://himitsu-portfolio.pages.dev/templates/compro/assets/og.jpg">
 <meta property="og:locale" content="id_ID">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="PT Shiro Karya — Demo Template Company Profile Himitsu">
 <meta name="twitter:description" content="Contoh website company profile perusahaan konstruksi dan teknik dengan enquiry WhatsApp.">
-<meta name="twitter:image" content="assets/og.jpg">
+<meta name="twitter:image" content="https://himitsu-portfolio.pages.dev/templates/compro/assets/og.jpg">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <title>PT Shiro Karya — Demo Template Company Profile Himitsu</title>
 <link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -40,6 +41,7 @@ d.setAttribute("lang",l==="en"?"en":"id");})();
   --bg:#f7f9fc;--surface:#ffffff;--surface-2:#eef3f9;--text:#172033;--muted:#526174;
   --primary:#0f4c5c;--primary-hover:#0a3a47;--primary-soft:#d9edf2;--on-primary:#ffffff;
   --wa:#0f7f42;--wa-hover:#0c6b38;--on-wa:#ffffff;--fab-icon:#4ade80;
+  --fab-bg:#172033;--fab-bg-hover:#24314d;--fab-text:#ffffff;
   --border:#d8e1ec;--border-strong:#b9c7d8;--danger:#b42318;--danger-soft:#fef3f2;
   --shadow:0 18px 44px rgba(23,43,77,.12);--shadow-sm:0 6px 20px rgba(23,43,77,.08);
   --r-sm:12px;--r-md:18px;--r-lg:26px;--r-pill:999px;--header-h:68px;
@@ -69,11 +71,15 @@ d.setAttribute("lang",l==="en"?"en":"id");})();
 :root[data-brand="bnw"]{
   --bg:#f7f7f7;--surface:#ffffff;--surface-2:#ededed;--text:#111111;--muted:#4d4d4d;
   --primary:#111111;--primary-hover:#000000;--primary-soft:#e6e6e6;--on-primary:#ffffff;
+  --wa:#111111;--wa-hover:#000000;--on-wa:#ffffff;--fab-icon:#ffffff;
+  --fab-bg:#111111;--fab-bg-hover:#000000;--fab-text:#ffffff;
   --border:#d9d9d9;--border-strong:#a8a8a8;
   --shadow:0 18px 44px rgba(0,0,0,.14);--shadow-sm:0 6px 20px rgba(0,0,0,.09)}
 :root[data-theme="dark"][data-brand="bnw"]{
   --bg:#0a0a0a;--surface:#141414;--surface-2:#1f1f1f;--text:#f5f5f5;--muted:#bdbdbd;
   --primary:#f5f5f5;--primary-hover:#ffffff;--primary-soft:#262626;--on-primary:#111111;
+  --wa:#f5f5f5;--wa-hover:#ffffff;--on-wa:#111111;--fab-icon:#111111;
+  --fab-bg:#f5f5f5;--fab-bg-hover:#ffffff;--fab-text:#111111;
   --border:#2b2b2b;--border-strong:#4a4a4a;
   --shadow:0 18px 44px rgba(0,0,0,.5);--shadow-sm:0 6px 20px rgba(0,0,0,.38)}
 
@@ -293,7 +299,7 @@ figure{margin:0}
 .cta-band .btn:hover{background:var(--surface-2)}
 footer{background:var(--surface);border-top:1px solid var(--border);padding:var(--s-11) 0 0;overflow:hidden}
 /* Wordmark raksasa ala Antigravity: terpotong tepi bawah ±25%, tetap terbaca */
-.footer-wordmark{margin-top:var(--s-10);height:.64em;overflow:hidden;text-align:center;
+.footer-wordmark{margin-top:var(--s-4);height:.64em;overflow:hidden;text-align:center;
   font-family:var(--font-head);font-weight:800;font-size:clamp(3.2rem,10.6vw,10.5rem);
   line-height:.78;letter-spacing:-.03em;white-space:nowrap;user-select:none;
   color:color-mix(in srgb,var(--text) 13%,transparent)}
@@ -318,12 +324,29 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
 .swatch[aria-pressed="true"]{box-shadow:0 0 0 2px var(--surface),0 0 0 5px var(--primary)}
 .footer-bottom{display:flex;justify-content:space-between;gap:var(--s-4);flex-wrap:wrap;
   border-top:1px solid var(--border);margin-top:var(--s-8);padding-top:var(--s-6);color:var(--muted);font-size:14px}
+/* Watermark pembuat: baris kredit halus di tengah, diapit garis, tepat di atas
+   wordmark raksasa — terbaca di terang/gelap/BNW, target sentuh 44px */
+.himitsu-credit{display:flex;align-items:center;gap:var(--s-4);margin-top:var(--s-4)}
+.himitsu-credit::before,.himitsu-credit::after{content:"";flex:1;height:1px;background:var(--border)}
+.himitsu-credit a{display:inline-flex;align-items:center;gap:var(--s-3);min-height:44px;padding:0 var(--s-2);
+  color:var(--muted);text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.12em;
+  text-transform:uppercase;white-space:nowrap;
+  transition:color .18s ease,transform .18s ease}
+.himitsu-credit a:hover{color:var(--primary);transform:translateY(-1px)}
+.himitsu-credit a:active{transform:scale(.98)}
+.himitsu-credit .credit-mark{width:26px;height:26px;border-radius:50%;background:var(--primary-soft);
+  color:var(--primary);display:grid;place-items:center;font-size:13px;font-weight:700;
+  letter-spacing:0;flex:none;transition:background-color .18s ease,color .18s ease}
+.himitsu-credit a:hover .credit-mark{background:var(--primary);color:var(--on-primary)}
+.himitsu-credit .credit-text{margin-right:-.12em}
+.himitsu-credit strong{color:var(--text);font-weight:800;transition:color .18s ease}
+.himitsu-credit a:hover strong{color:var(--primary)}
 .demo-fab{position:fixed;right:var(--s-5);bottom:calc(var(--s-5) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   z-index:55;display:inline-flex;align-items:center;gap:var(--s-2);min-height:52px;padding:0 var(--s-5);border-radius:var(--r-pill);
-  background:#172033;color:#fff;text-decoration:none;font-weight:800;font-size:15px;box-shadow:var(--shadow);
+  background:var(--fab-bg);color:var(--fab-text);text-decoration:none;font-weight:800;font-size:15px;box-shadow:var(--shadow);
   opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .22s ease,transform .22s ease,background-color .18s ease}
 .demo-fab.show{opacity:1;transform:none;pointer-events:auto}
-.demo-fab:hover{transform:translateY(-2px);background:#24314d}
+.demo-fab:hover{transform:translateY(-2px);background:var(--fab-bg-hover)}
 .demo-fab svg{width:20px;height:20px;color:var(--fab-icon)}
 .sticky-bar{display:none}
 
@@ -403,19 +426,23 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
   .sticky-bar .btn{min-height:52px;padding:0 var(--s-3);font-size:15px;white-space:nowrap;min-width:0}
   body{padding-bottom:calc(var(--s-12) + var(--s-2) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 }
+@media (max-width:420px){
+  /* Tab kategori 2×2: label terpanjang ("Construction" EN) tidak terpotong
+     di ponsel kecil, font tetap 13px utuh */
+  .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
 @media (max-width:380px){
   .hero-ctas{grid-template-columns:minmax(0,1fr)}
-  .tab{font-size:12.5px;gap:var(--s-1)}
   }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   }
 
 /* Toggle bahasa ID|EN */
-.lang-pill{display:inline-flex;align-items:center;gap:2px;height:46px;padding:3px;border:1px solid var(--border);
+.lang-pill{display:inline-flex;align-items:center;gap:2px;height:52px;padding:3px;border:1px solid var(--border);
   border-radius:var(--r-pill);background:var(--surface);flex:none;
   transition:border-color .18s ease,background-color .18s ease}
-.lang-pill button{min-width:40px;height:38px;padding:0 var(--s-2);border:0;border-radius:var(--r-pill);
+.lang-pill button{min-width:44px;height:44px;padding:0 var(--s-2);border:0;border-radius:var(--r-pill);
   background:transparent;color:var(--muted);font-weight:800;font-size:14px;letter-spacing:.04em;cursor:pointer;
   transition:background-color .18s ease,color .18s ease,transform .18s ease}
 .lang-pill button:hover{color:var(--primary)}
@@ -428,9 +455,9 @@ html.theme-anim .lang-pill{transition:background-color .22s ease,border-color .2
   .logo-mark{width:38px;height:38px}
   .logo strong{font-size:16px}
   .header-actions{gap:var(--s-1)}
-  .lang-pill{height:42px;padding:2px}
-  .lang-pill button{min-width:34px;height:36px;font-size:13px;padding:0 var(--s-1)}
-  .icon-btn{width:42px;height:42px}
+  .lang-pill{height:48px;padding:2px}
+  .lang-pill button{min-width:40px;height:42px;font-size:13px;padding:0 var(--s-1)}
+  .icon-btn{width:44px;height:44px}
 }
 @media (max-width:380px){
   .logo span:last-child{display:none}
@@ -1052,7 +1079,14 @@ html.theme-anim .lang-pill{transition:background-color .22s ease,border-color .2
 
     <div class="footer-bottom">
       <span>© <span id="year">2026</span> PT Shiro Karya — perusahaan fiktif untuk demo template.</span>
-      <span>Foto contoh dari Pexels · Dibuat oleh <a href="https://himitsu-portfolio.pages.dev/" target="_blank" rel="noopener">Himitsu</a></span>
+      <span>Foto contoh dari Pexels</span>
+    </div>
+
+    <div class="himitsu-credit">
+      <a href="https://himitsu-portfolio.pages.dev/" target="_blank" rel="noopener">
+        <span class="credit-mark" aria-hidden="true">秘</span>
+        <span class="credit-text">Dibuat oleh <strong>Himitsu</strong></span>
+      </a>
     </div>
   </div>
   <div class="footer-wordmark" aria-hidden="true">SHIRO KARYA</div>
@@ -1295,7 +1329,8 @@ html.theme-anim .lang-pill{transition:background-color .22s ease,border-color .2
   "Mau website seperti ini? Chat Himitsu": "Want a website like this? Chat with Himitsu",
   "Coba warna brand:": "Try a brand colour:",
   "PT Shiro Karya — perusahaan fiktif untuk demo template.": "PT Shiro Karya — a fictional company for this template demo.",
-  "Foto contoh dari Pexels · Dibuat oleh": "Sample photos from Pexels · Made by",
+  "Foto contoh dari Pexels": "Sample photos from Pexels",
+  "Dibuat oleh": "Made by",
   "Mau website seperti ini?": "Want a website like this?",
   "PT Shiro Karya — kembali ke atas": "PT Shiro Karya — back to top",
   "Navigasi utama": "Main navigation",

@@ -8,12 +8,14 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Dapur Shiro — Demo Template F&B Himitsu">
 <meta property="og:description" content="Contoh website kuliner: menu dengan harga, keranjang pesanan checkout WhatsApp, galeri, testimoni, lokasi, dan FAQ.">
-<meta property="og:image" content="assets/og.jpg">
+<meta property="og:url" content="https://himitsu-portfolio.pages.dev/templates/fnb/">
+<meta property="og:image" content="https://himitsu-portfolio.pages.dev/templates/fnb/assets/og.jpg">
 <meta property="og:locale" content="id_ID">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Dapur Shiro — Demo Template F&B Himitsu">
 <meta name="twitter:description" content="Contoh website kuliner dengan menu, keranjang WhatsApp, dan info lokasi.">
-<meta name="twitter:image" content="assets/og.jpg">
+<meta name="twitter:image" content="https://himitsu-portfolio.pages.dev/templates/fnb/assets/og.jpg">
+<link rel="canonical" href="https://himitsu-portfolio.pages.dev/templates/fnb/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <title>Dapur Shiro — Demo Template F&amp;B Himitsu</title>
 <link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -170,9 +172,9 @@ nav.main + .header-actions{margin-left:var(--s-2)}
 .float-icon svg{width:17px;height:17px}
 .float-head strong{display:block;font-family:var(--font-head);font-size:14px;line-height:1.3}
 .float-head div span{color:var(--muted);font-size:12px}
-.float-lines{list-style:none;margin:0;padding:0;font-size:13.5px;line-height:1.55;color:var(--muted)}
+.float-lines{list-style:none;margin:0;padding:0;font-size:14px;line-height:1.55;color:var(--muted)}
 .float-total{display:flex;justify-content:space-between;gap:var(--s-3);margin-top:var(--s-3);padding-top:var(--s-3);
-  border-top:1px solid var(--border);font-family:var(--font-head);font-weight:800;font-size:14.5px}
+  border-top:1px solid var(--border);font-family:var(--font-head);font-weight:800;font-size:15px}
 .hero-badge{z-index:2;position:absolute;left:var(--s-5);bottom:var(--s-5);background:var(--surface);border:1px solid var(--border);
   border-radius:var(--r-md);padding:var(--s-4) var(--s-5);box-shadow:var(--shadow-sm);display:flex;gap:var(--s-3);align-items:center}
 .hero-badge .dot{width:10px;height:10px;border-radius:var(--r-pill);background:var(--wa);flex:none;animation:pulse 2s infinite}
@@ -193,7 +195,7 @@ nav.main + .header-actions{margin-left:var(--s-2)}
 .tab{min-height:44px;padding:0 var(--s-5);border-radius:var(--r-pill);border:1px solid var(--border);background:var(--surface);
   color:var(--muted);font:600 15px var(--font-body);cursor:pointer;transition:all .16s ease}
 .tab:hover{border-color:var(--primary);color:var(--primary)}
-.tab[aria-selected="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.tab[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
 .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-6)}
 .dish{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;
   display:flex;flex-direction:column;transition:transform .2s ease,box-shadow .2s ease;
@@ -293,13 +295,13 @@ nav.main + .header-actions{margin-left:var(--s-2)}
 /* CTA + footer */
 .cta-band{background:var(--primary);color:var(--on-primary);border-radius:var(--r-lg);padding:var(--s-10) var(--s-9);text-align:center}
 .cta-band h2{font-size:clamp(1.75rem,4vw,2.5rem);font-weight:800;letter-spacing:-.02em;margin-bottom:var(--s-4)}
-.cta-band p{opacity:.88;max-width:520px;margin:0 auto var(--s-7)}
+.cta-band p{opacity:.95;max-width:520px;margin:0 auto var(--s-7)}
 .cta-band .btn-wa{background:var(--cta-wa-bg);color:var(--cta-wa-text)}
 .cta-band .btn-wa:hover{background:var(--cta-wa-hover)}
 footer{border-top:1px solid var(--border);padding:var(--s-11) 0 var(--s-8)}
 .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:var(--s-9);margin-bottom:var(--s-9)}
 footer p,footer a{color:var(--muted);font-size:15px}
-footer a{display:flex;align-items:center;gap:var(--s-2);text-decoration:none;padding:var(--s-1) 0;transition:color .16s}
+footer a{display:flex;align-items:center;gap:var(--s-2);min-height:44px;text-decoration:none;padding:var(--s-1) 0;transition:color .16s}
 footer a:hover{color:var(--primary)}
 footer a svg{width:16px;height:16px;flex:none}
 footer h3{font-size:15px;margin-bottom:var(--s-4)}
@@ -315,17 +317,29 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
 .swatch:hover{transform:scale(1.12)}
 .swatch[aria-pressed="true"]{box-shadow:0 0 0 2px var(--text);transform:scale(1.08)}
 .swatch-bnw{width:auto;height:44px;border-radius:var(--r-pill);display:inline-flex;align-items:center;gap:var(--s-2);
-  padding:0 var(--s-4) 0 6px;background:var(--surface);color:var(--text);font:700 13.5px var(--font-body)}
+  padding:0 var(--s-4) 0 6px;background:var(--surface);color:var(--text);font:700 14px var(--font-body)}
 .swatch-bnw i{width:30px;height:30px;border-radius:var(--r-pill);flex:none;
   background:linear-gradient(135deg,#0a0a0a 50%,#ffffff 50%);box-shadow:inset 0 0 0 1px var(--border)}
-.footer-bottom{border-top:1px solid var(--border);padding-top:var(--s-6);display:flex;justify-content:space-between;gap:var(--s-4);flex-wrap:wrap;color:var(--muted);font-size:14px}
+.footer-bottom{border-top:1px solid var(--border);padding-top:var(--s-6);display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);flex-wrap:wrap;color:var(--muted);font-size:14px}
 .himitsu-link{display:inline;padding:0;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;transition:color .16s}
 .himitsu-link:hover{color:var(--primary)}
 .demo-note strong .himitsu-link{color:inherit}
+/* Watermark pembuat: credit halus di bawah footer, bukan elemen melayang */
+.himitsu-credit{display:flex;justify-content:center;margin-top:var(--s-6)}
+.himitsu-credit a{display:inline-flex;align-items:center;gap:var(--s-2);min-height:44px;padding:0 var(--s-5) 0 var(--s-2);
+  border:1px solid var(--border);border-radius:var(--r-pill);background:var(--surface);color:var(--muted);
+  font-size:13px;font-weight:600;letter-spacing:.02em;text-decoration:none;
+  transition:color .16s ease,border-color .16s ease,background-color .16s ease,transform .16s ease}
+.himitsu-credit a:hover{color:var(--primary);border-color:var(--primary);transform:translateY(-1px)}
+.himitsu-credit a:active{transform:scale(.98)}
+.himitsu-mark{width:28px;height:28px;border-radius:var(--r-pill);background:var(--text);color:var(--bg);
+  display:grid;place-items:center;flex:none;font-size:13px;font-weight:700;line-height:1;
+  transition:background-color .16s ease,color .16s ease}
+.himitsu-credit a:hover .himitsu-mark{background:var(--primary);color:var(--on-primary)}
 
 /* Tombol demo melayang (desktop) */
 .demo-fab{position:fixed;right:var(--s-5);bottom:calc(var(--s-5) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:55;
-  display:inline-flex;align-items:center;gap:var(--s-3);min-height:52px;padding:0 var(--s-6);border-radius:var(--r-pill);
+  align-items:center;gap:var(--s-3);min-height:52px;padding:0 var(--s-6);border-radius:var(--r-pill);
   background:var(--text);color:var(--bg);font:600 15px var(--font-body);text-decoration:none;box-shadow:var(--shadow);
   display:none}
 .demo-fab.show{display:inline-flex;animation:fabIn .28s ease both}
@@ -396,8 +410,8 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
   header .logo-mark{width:36px;height:36px}
   .header-actions{gap:6px}
   .icon-btn{width:40px;height:40px}
-  .lang-pill{height:40px}
-  .lang-pill button{min-width:30px;height:32px;padding:0 6px;font-size:12px}
+  .lang-pill{height:44px}
+  .lang-pill button{min-width:30px;height:36px;padding:0 6px;font-size:12px}
   .logo small{display:none}
   .hero-badge{left:var(--s-4);right:var(--s-4);bottom:var(--s-4)}
   .float-card{top:var(--s-4);right:var(--s-4);width:228px;padding:var(--s-3) var(--s-4)}
@@ -423,11 +437,16 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
   header .logo-mark{width:34px;height:34px}
   .header-actions{gap:5px}
   .icon-btn{width:38px;height:38px}
-  .lang-pill{height:38px}
-  .lang-pill button{min-width:26px;height:30px;padding:0 5px}
+  .lang-pill{height:42px}
+  .lang-pill button{min-width:26px;height:34px;padding:0 5px}
 }
 @media (max-width:350px){ header .logo-text{display:none} }
+@media (max-width:420px){
+  .sticky-bar{gap:var(--s-2);padding-left:var(--s-3);padding-right:var(--s-3)}
+  .sticky-bar.has-cart .sticky-cart{padding:0 var(--s-3)}
+}
 @media (max-width:380px){
+  .sticky-sep,#stickyTotal{display:none}
   .hero-ctas{flex-direction:column}
   .hero-ctas .btn{width:100%}
   .tab{padding:0 var(--s-3);font-size:14px}
@@ -537,15 +556,15 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
         <h2>Menu dan harganya</h2>
         <p>Harga contoh dalam Rupiah. Tekan “+ Keranjang” di menu yang kamu mau, atur jumlahnya, lalu checkout lewat WhatsApp.</p>
       </div>
-      <div class="tabs" role="tablist" aria-label="Kategori menu">
-        <button class="tab" role="tab" aria-selected="true" data-cat="semua" type="button">Semua</button>
-        <button class="tab" role="tab" aria-selected="false" data-cat="berat" type="button">Makanan Berat</button>
-        <button class="tab" role="tab" aria-selected="false" data-cat="mie-lauk" type="button">Mie &amp; Lauk</button>
-        <button class="tab" role="tab" aria-selected="false" data-cat="camilan-minuman" type="button">Camilan &amp; Minuman</button>
+      <div class="tabs" role="group" aria-label="Kategori menu">
+        <button class="tab" aria-pressed="true" data-cat="semua" type="button">Semua</button>
+        <button class="tab" aria-pressed="false" data-cat="berat" type="button">Makanan Berat</button>
+        <button class="tab" aria-pressed="false" data-cat="mie-lauk" type="button">Mie &amp; Lauk</button>
+        <button class="tab" aria-pressed="false" data-cat="camilan-minuman" type="button">Camilan &amp; Minuman</button>
       </div>
       <div class="menu-grid" id="menuGrid">
         <article class="dish" style="--i:0" data-cat="berat" data-id="nasi-campur">
-          <div class="dish-media"><img src="assets/campur.jpg" srcset="assets/campur-480.jpg 480w, assets/campur.jpg 900w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" alt="Nasi campur dengan aneka lauk di tampah bambu" loading="lazy">
+          <div class="dish-media"><img src="assets/campur.jpg" srcset="assets/campur-480.jpg 480w, assets/campur.jpg 600w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" alt="Nasi campur dengan aneka lauk di tampah bambu" loading="lazy">
             <span class="dish-tag">Terlaris</span>
           </div>
           <div class="dish-body"><h3>Nasi Campur Spesial</h3><p>Nasi pulen dengan aneka lauk rumahan, sambal segar, dan sayuran di atas tampah.</p>
@@ -555,7 +574,7 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
           </div>
         </article>
         <article class="dish" style="--i:1" data-cat="berat" data-id="ayam-bakar">
-          <div class="dish-media"><img src="assets/ayambakar.jpg" srcset="assets/ayambakar-480.jpg 480w, assets/ayambakar.jpg 900w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" alt="Ayam bakar sambal dengan nasi dan lalapan" loading="lazy">
+          <div class="dish-media"><img src="assets/ayambakar.jpg" srcset="assets/ayambakar-480.jpg 384w, assets/ayambakar.jpg 720w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" alt="Ayam bakar sambal dengan nasi dan lalapan" loading="lazy">
             <span class="dish-tag">Favorit</span>
           </div>
           <div class="dish-body"><h3>Ayam Bakar Sambal</h3><p>Ayam bakar bumbu rempah dengan sambal, lalapan, dan nasi hangat.</p>
@@ -565,7 +584,7 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
           </div>
         </article>
         <article class="dish" style="--i:2" data-cat="berat" data-id="nasgor">
-          <div class="dish-media"><img src="assets/nasgor.jpg" srcset="assets/nasgor-480.jpg 480w, assets/nasgor.jpg 900w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" alt="Nasi goreng dengan telur mata sapi" loading="lazy">
+          <div class="dish-media"><img src="assets/nasgor.jpg" srcset="assets/nasgor-480.jpg 384w, assets/nasgor.jpg 768w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" alt="Nasi goreng dengan telur mata sapi" loading="lazy">
           </div>
           <div class="dish-body"><h3>Nasi Goreng Spesial</h3><p>Nasi goreng smoky dengan telur mata sapi, ayam suwir, dan kerupuk.</p>
             <div class="dish-foot"><span class="price">Rp25.000</span>
@@ -574,7 +593,7 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
           </div>
         </article>
         <article class="dish" style="--i:3" data-cat="mie-lauk" data-id="mie-goreng">
-          <div class="dish-media"><img src="assets/mie.jpg" srcset="assets/mie-480.jpg 480w, assets/mie.jpg 900w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" alt="Mie goreng dengan telur dan sambal" loading="lazy">
+          <div class="dish-media"><img src="assets/mie.jpg" srcset="assets/mie-480.jpg 320w, assets/mie.jpg 600w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" alt="Mie goreng dengan telur dan sambal" loading="lazy">
           </div>
           <div class="dish-body"><h3>Mie Goreng Jawa</h3><p>Mie goreng manis-gurih khas Jawa, telur, sayuran, dan acar segar.</p>
             <div class="dish-foot"><span class="price">Rp24.000</span>
@@ -583,7 +602,7 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
           </div>
         </article>
         <article class="dish" style="--i:4" data-cat="mie-lauk" data-id="mie-ayam">
-          <div class="dish-media"><img src="assets/mieayam.jpg" srcset="assets/mieayam-480.jpg 480w, assets/mieayam.jpg 900w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" alt="Semangkuk mie ayam kuah dengan sawi" loading="lazy">
+          <div class="dish-media"><img src="assets/mieayam.jpg" srcset="assets/mieayam-480.jpg 480w, assets/mieayam.jpg 768w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" alt="Semangkuk mie ayam kuah dengan sawi" loading="lazy">
           </div>
           <div class="dish-body"><h3>Mie Ayam Kuah</h3><p>Mie kuah kaldu ayam dengan ayam cincang berbumbu dan sawi segar.</p>
             <div class="dish-foot"><span class="price">Rp22.000</span>
@@ -592,7 +611,7 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
           </div>
         </article>
         <article class="dish" style="--i:5" data-cat="mie-lauk" data-id="sate">
-          <div class="dish-media"><img src="assets/sate.jpg" srcset="assets/sate-480.jpg 480w, assets/sate.jpg 900w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" alt="Sate ayam dengan bumbu kacang" loading="lazy">
+          <div class="dish-media"><img src="assets/sate.jpg" srcset="assets/sate-480.jpg 360w, assets/sate.jpg 600w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" alt="Sate ayam dengan bumbu kacang" loading="lazy">
           </div>
           <div class="dish-body"><h3>Sate Ayam (10 tusuk)</h3><p>Sate ayam dibakar di atas arang, bumbu kacang kental dan lontong.</p>
             <div class="dish-foot"><span class="price">Rp30.000</span>
@@ -610,7 +629,7 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
           </div>
         </article>
         <article class="dish" style="--i:7" data-cat="camilan-minuman" data-id="kopi">
-          <div class="dish-media"><img src="assets/kopi.jpg" srcset="assets/kopi-480.jpg 480w, assets/kopi.jpg 900w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" alt="Es kopi susu dalam gelas" loading="lazy">
+          <div class="dish-media"><img src="assets/kopi.jpg" srcset="assets/kopi-480.jpg 480w, assets/kopi.jpg 1000w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" alt="Es kopi susu dalam gelas" loading="lazy">
             <span class="dish-tag">Terlaris</span>
           </div>
           <div class="dish-body"><h3>Es Kopi Susu Gula Aren</h3><p>Kopi susu gula aren disajikan dingin, manisnya nggak berlebihan.</p>
@@ -708,9 +727,9 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
       </div>
       <div class="gallery-grid">
         <figure class="reveal"><img src="assets/ikan.jpg" srcset="assets/ikan-480.jpg 480w, assets/ikan.jpg 800w" sizes="(max-width:640px) 50vw, 280px" alt="Ikan bakar dengan sambal dan irisan jeruk nipis" loading="lazy"><figcaption>Ikan Bakar Sambal</figcaption></figure>
-        <figure class="reveal"><img src="assets/spread.jpg" srcset="assets/spread-480.jpg 480w, assets/spread.jpg 500w" sizes="(max-width:640px) 50vw, 280px" alt="Aneka hidangan Indonesia di atas nampan kayu" loading="lazy"><figcaption>Paket Keluarga</figcaption></figure>
-        <figure class="reveal"><img src="assets/interior-detail.jpg" srcset="assets/interior-detail-480.jpg 480w, assets/interior-detail.jpg 330w" sizes="(max-width:640px) 50vw, 280px" alt="Sudut ruang makan dengan meja kayu dekat jendela" loading="lazy"><figcaption>Area Duduk</figcaption></figure>
-        <figure class="reveal"><img src="assets/esteh.jpg" srcset="assets/esteh-480.jpg 480w, assets/esteh.jpg 900w" sizes="(max-width:640px) 50vw, 280px" alt="Segelas es teh manis di meja warung" loading="lazy"><figcaption>Es Teh Manis</figcaption></figure>
+        <figure class="reveal"><img src="assets/spread.jpg" srcset="assets/spread-480.jpg 320w, assets/spread.jpg 500w" sizes="(max-width:640px) 50vw, 280px" alt="Aneka hidangan Indonesia di atas nampan kayu" loading="lazy"><figcaption>Paket Keluarga</figcaption></figure>
+        <figure class="reveal"><img src="assets/interior-detail.jpg" alt="Sudut ruang makan dengan meja kayu dekat jendela" loading="lazy"><figcaption>Area Duduk</figcaption></figure>
+        <figure class="reveal"><img src="assets/esteh.jpg" srcset="assets/esteh-480.jpg 360w, assets/esteh.jpg 750w" sizes="(max-width:640px) 50vw, 280px" alt="Segelas es teh manis di meja warung" loading="lazy"><figcaption>Es Teh Manis</figcaption></figure>
       </div>
     </div>
   </section>
@@ -844,8 +863,11 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© <span id="year">2026</span> Dapur Shiro (fiktif) · Demo Template F&amp;B — <a class="himitsu-link" href="https://himitsu-portfolio.pages.dev/" target="_blank" rel="noopener">Himitsu</a></span>
+      <span>© <span id="year">2026</span> Dapur Shiro (fiktif) · Demo Template F&amp;B</span>
       <span>Foto contoh dari sumber publik · Template kategori: Kuliner / F&amp;B</span>
+    </div>
+    <div class="himitsu-credit">
+      <a href="https://himitsu-portfolio.pages.dev/" target="_blank" rel="noopener"><span class="himitsu-mark" aria-hidden="true">秘</span>Dibuat oleh Himitsu</a>
     </div>
   </div>
 </footer>
@@ -854,7 +876,7 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
 
 <!-- Sticky mobile bar -->
 <div class="sticky-bar" id="stickyBar">
-  <button class="btn btn-ghost sticky-cart" id="stickyCart" type="button" aria-label="Buka keranjang pesanan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span id="stickyCount">0</span> · <span id="stickyTotal">Rp0</span></button>
+  <button class="btn btn-ghost sticky-cart" id="stickyCart" type="button" aria-label="Buka keranjang pesanan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span id="stickyCount">0</span><span class="sticky-sep"> · </span><span id="stickyTotal">Rp0</span></button>
   <a class="btn btn-wa sticky-wa" href="#" data-wa="Halo Dapur Shiro, saya mau pesan makanan. Boleh info menu hari ini?" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pesan via WhatsApp</a>
 </div>
 
@@ -1033,7 +1055,8 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
     "Mau website seperti ini untuk kafe, resto, warung, atau cateringmu? Nama, foto, menu, harga, warna, dan nomor WhatsApp tinggal diganti dengan milik bisnismu — lalu siap dibagikan ke pelanggan.":"Want a website like this for your café, restaurant, warung, or catering business? Just swap in your own name, photos, menu, prices, colors, and WhatsApp number — then it's ready to share with customers.",
     "Mau website seperti ini? Chat Himitsu":"Want a website like this? Chat with Himitsu",
     "Coba warna brand:":"Try a brand color:",
-    "Dapur Shiro (fiktif) · Demo Template F&B —":"Dapur Shiro (fictional) · F&B Template Demo —",
+    "Dapur Shiro (fiktif) · Demo Template F&B":"Dapur Shiro (fictional) · F&B Template Demo",
+    "Dibuat oleh Himitsu":"Made by Himitsu",
     "Foto contoh dari sumber publik · Template kategori: Kuliner / F&B":"Sample photos from public sources · Template category: Food & Beverage",
     "Mau website seperti ini?":"Want a website like this?",
     "Keranjang Pesanan":"Your Cart","Nama kamu":"Your name","Catatan (opsional)":"Notes (optional)",
@@ -1100,7 +1123,8 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
     while((n = walker.nextNode())){
       var tag = n.parentElement ? n.parentElement.tagName : "";
       if(tag==="SCRIPT" || tag==="STYLE" || tag==="NOSCRIPT") continue;
-      if(EN_TEXT[n.nodeValue.trim()]) textNodes.push({node:n, id:n.nodeValue});
+      var key = n.nodeValue.trim().replace(/\s+/g," ");
+      if(EN_TEXT[key]) textNodes.push({node:n, id:n.nodeValue, key:key});
     }
     document.querySelectorAll("[aria-label],[alt],[placeholder]").forEach(function(el){
       ["aria-label","alt","placeholder"].forEach(function(a){
@@ -1116,7 +1140,7 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
     textNodes.forEach(function(item){
       if(lang==="en"){
         var raw = item.id, lead = raw.match(/^\s*/)[0], trail = raw.match(/\s*$/)[0];
-        item.node.nodeValue = lead + EN_TEXT[raw.trim()] + trail;
+        item.node.nodeValue = lead + EN_TEXT[item.key] + trail;
       } else { item.node.nodeValue = item.id; }
     });
     attrNodes.forEach(function(item){
@@ -1176,8 +1200,8 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
   });
   document.querySelectorAll(".tab").forEach(function(tab){
     tab.addEventListener("click", function(){
-      document.querySelectorAll(".tab").forEach(function(t){ t.setAttribute("aria-selected","false"); });
-      tab.setAttribute("aria-selected","true");
+      document.querySelectorAll(".tab").forEach(function(t){ t.setAttribute("aria-pressed","false"); });
+      tab.setAttribute("aria-pressed","true");
       filterMenu(tab.getAttribute("data-cat"));
     });
   });
