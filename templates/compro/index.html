@@ -293,7 +293,7 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
 .demo-note a.himitsu-link{color:inherit;text-underline-offset:3px}
 .demo-row{display:flex;align-items:center;gap:var(--s-6);flex-wrap:wrap;margin-top:var(--s-5)}
 .swatches{display:flex;align-items:center;gap:var(--s-2);flex-wrap:wrap;font-weight:700;font-size:15px}
-.swatch{width:42px;height:42px;border-radius:50%;border:3px solid var(--surface);cursor:pointer;padding:0;
+.swatch{width:44px;height:44px;border-radius:50%;border:3px solid var(--surface);cursor:pointer;padding:0;
   box-shadow:0 0 0 1px var(--border-strong);transition:transform .18s ease,box-shadow .18s ease}
 .swatch:hover{transform:translateY(-2px)}
 .swatch[aria-pressed="true"]{box-shadow:0 0 0 2px var(--surface),0 0 0 5px var(--primary)}
@@ -412,6 +412,8 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
 .project-meta span{display:inline-flex;align-items:center;gap:var(--s-2)}
 .project-meta svg{width:16px;height:16px;color:var(--primary)}
 .project-note{color:var(--muted);font-size:14px;margin-top:var(--s-5)}
+.noscript-note{color:var(--muted);font-size:15px}
+.noscript-note a{color:var(--primary);font-weight:700;text-underline-offset:3px}
 .team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-5)}
 .member{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;box-shadow:var(--shadow-sm)}
 .member img{width:100%;height:260px;object-fit:cover;object-position:top}
@@ -531,8 +533,8 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
         </ul>
       </div>
       <div class="hero-media">
-        <img src="assets/hero.jpg" srcset="assets/hero-480.jpg 480w, assets/hero.jpg 1600w"
-             sizes="(max-width:960px) 100vw, 560px" width="1600" height="1200" fetchpriority="high"
+        <img src="assets/hero.jpg" srcset="assets/hero-480.jpg 480w, assets/hero.jpg 1200w"
+             sizes="(max-width:960px) 100vw, 560px" width="1200" height="900" fetchpriority="high"
              alt="Tim engineer berhelm dan rompi keselamatan meninjau dokumen proyek bersama">
         <div class="hero-card">
           <span class="shield"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>
@@ -595,6 +597,7 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
         <p>Setiap bidang ditangani tim inti kami. Kalau kebutuhanmu di luar daftar ini, tanya saja — kami jawab jujur bisa atau tidak, bukan asal sanggup.</p>
       </div>
       <div class="service-grid" id="serviceGrid"></div>
+      <noscript><p class="noscript-note">Aktifkan JavaScript untuk melihat daftar layanan, atau langsung <a href="https://wa.me/6281234567890?text=Halo%20PT%20Shiro%20Karya%2C%20saya%20mau%20tanya%20layanan%20untuk%20perusahaan%20kami." target="_blank" rel="noopener">chat WhatsApp</a> untuk tanya kebutuhan proyekmu.</p></noscript>
     </div>
   </section>
 
@@ -652,6 +655,7 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
         <button class="tab" role="tab" id="tab-mep" data-cat="mep" aria-selected="false" aria-controls="projectGrid" tabindex="-1">MEP</button>
       </div>
       <div class="project-grid" id="projectGrid" role="tabpanel" aria-labelledby="tab-semua"></div>
+      <noscript><p class="noscript-note" style="margin-top:var(--s-5)">Aktifkan JavaScript untuk melihat portofolio proyek, atau langsung <a href="https://wa.me/6281234567890?text=Halo%20PT%20Shiro%20Karya%2C%20saya%20mau%20tanya%20soal%20proyek%20yang%20pernah%20dikerjakan." target="_blank" rel="noopener">chat WhatsApp</a> untuk minta contoh pekerjaan kami.</p></noscript>
       <p class="project-note">Foto contoh pada demo ini memakai gambar bebas lisensi dari Pexels. Pada website aslimu, bagian ini diisi foto proyek sendiri.</p>
     </div>
   </section>
@@ -687,7 +691,7 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
           <div class="member-body"><h3>Andra Wijaya</h3><span class="role">Direktur Utama</span><p>18 tahun di konstruksi komersial; menandatangani sendiri setiap kontrak dan ikut rapat progres proyek besar.</p></div>
         </article>
         <article class="member reveal">
-          <img src="assets/team-2.jpg" srcset="assets/team-2-400.jpg 400w, assets/team-2.jpg 800w" sizes="(max-width:640px) 50vw, 270px" width="800" height="533" loading="lazy" alt="Foto contoh manajer proyek">
+          <img src="assets/team-2.jpg" srcset="assets/team-2-400.jpg 400w, assets/team-2.jpg 600w" sizes="(max-width:640px) 50vw, 270px" width="600" height="900" loading="lazy" alt="Foto contoh manajer proyek">
           <div class="member-body"><h3>Sari Maheswari</h3><span class="role">Manajer Proyek</span><p>Mengatur jadwal dan laporan mingguan. Orang yang mengabarimu sebelum kamu sempat bertanya.</p></div>
         </article>
         <article class="member reveal">
@@ -942,22 +946,22 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
        points:["Estimasi per item","Jadwal pelaksanaan awal"]}
     ],
     projects: [
-      {cat:"konstruksi",catLabel:"Konstruksi",img:"proj-gudang",name:"Gudang logistik 4.800 m²",
+      {cat:"konstruksi",catLabel:"Konstruksi",img:"proj-gudang",imgW:960,imgH:540,name:"Gudang logistik 4.800 m²",
        desc:"Bangun baru gudang distribusi dengan rangka baja bentang lebar, loading dock, dan kantor operasional dua lantai.",
        location:"Cikarang (contoh)",year:"2025",duration:"7 bulan"},
-      {cat:"interior",catLabel:"Interior",img:"proj-kantor",name:"Fit-out kantor pusat 3 lantai",
+      {cat:"interior",catLabel:"Interior",img:"proj-kantor",imgW:1200,imgH:801,name:"Fit-out kantor pusat 3 lantai",
        desc:"Renovasi ruang kerja terbuka, ruang rapat kaca, dan area pantry untuk 180 karyawan, dikerjakan bertahap per lantai.",
        location:"Jakarta Selatan (contoh)",year:"2025",duration:"4 bulan"},
-      {cat:"mep",catLabel:"MEP",img:"proj-pabrik",name:"Instalasi utilitas area produksi",
+      {cat:"mep",catLabel:"MEP",img:"proj-pabrik",imgW:960,imgH:640,name:"Instalasi utilitas area produksi",
        desc:"Penataan ulang jalur listrik dan udara tekan di area produksi pabrik kemasan tanpa menghentikan lini yang berjalan.",
        location:"Karawang (contoh)",year:"2024",duration:"3 bulan"},
-      {cat:"konstruksi",catLabel:"Konstruksi",img:"proj-gedung",name:"Gedung perkantoran 6 lantai",
+      {cat:"konstruksi",catLabel:"Konstruksi",img:"proj-gedung",imgW:960,imgH:719,name:"Gedung perkantoran 6 lantai",
        desc:"Struktur, fasad kaca, dan finishing gedung perkantoran sewa, termasuk basement parkir dan genset cadangan.",
        location:"Tangerang (contoh)",year:"2024",duration:"14 bulan"},
-      {cat:"mep",catLabel:"MEP",img:"proj-panel",name:"Upgrade panel listrik pabrik",
+      {cat:"mep",catLabel:"MEP",img:"proj-panel",imgW:1200,imgH:900,name:"Upgrade panel listrik pabrik",
        desc:"Penggantian panel distribusi utama dan penyeimbangan beban, dikerjakan saat libur panjang agar produksi tidak terganggu.",
        location:"Bekasi (contoh)",year:"2025",duration:"5 hari"},
-      {cat:"interior",catLabel:"Interior",img:"proj-renovasi",name:"Renovasi ruang kerja & lobi",
+      {cat:"interior",catLabel:"Interior",img:"proj-renovasi",imgW:1200,imgH:627,name:"Renovasi ruang kerja & lobi",
        desc:"Pengecatan ulang, penggantian plafon dan pencahayaan, serta penataan lobi penerimaan tamu di gedung yang tetap beroperasi.",
        location:"Jakarta Timur (contoh)",year:"2023",duration:"6 minggu"}
     ]
@@ -996,8 +1000,8 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
     var list = CONFIG.projects.filter(function(p){ return cat === "semua" || p.cat === cat; });
     grid.innerHTML = list.map(function(p,i){
       return '<article class="project" style="--i:'+i+'">'
-        + '<div class="project-media"><img src="assets/'+p.img+'.jpg" srcset="assets/'+p.img+'-480.jpg 480w, assets/'+p.img+'.jpg 1200w"'
-        + ' sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" width="1200" height="800" loading="lazy"'
+        + '<div class="project-media"><img src="assets/'+p.img+'.jpg" srcset="assets/'+p.img+'-480.jpg 480w, assets/'+p.img+'.jpg '+p.imgW+'w"'
+        + ' sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" width="'+p.imgW+'" height="'+p.imgH+'" loading="lazy"'
         + ' alt="Foto contoh proyek '+p.name+'">'
         + '<span class="project-cat">'+p.catLabel+'</span></div>'
         + '<div class="project-body"><h3>'+p.name+'</h3><p>'+p.desc+'</p>'
