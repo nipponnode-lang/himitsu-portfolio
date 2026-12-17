@@ -1907,6 +1907,14 @@
         .work, .section { break-inside: avoid-page; }
         body { padding-bottom: 0; }
       }
+      /* Ganti tema tanpa transisi warna sesaat: latar elemen terbalik
+         (tombol solid, pil bahasa aktif) berubah seketika sedangkan
+         warna teksnya bertransisi, sehingga teks sempat putih-di-atas-
+         putih / gelap-di-atas-gelap dan kontrasnya jatuh sesaat.
+         Kelas ini hanya hidup dua frame saat tema berganti; semua
+         animasi hover/entrance lain tidak berubah. */
+      html.theme-switching *, html.theme-switching *::before,
+      html.theme-switching *::after { transition: none !important; }
     </style>
   </head>
   <body>
@@ -2674,7 +2682,17 @@
           if (link) link.setAttribute("href", theme === "dark"
             ? "assets/manifest-dark.webmanifest" : "assets/manifest.webmanifest");
         }
+        function suppressThemeTransitions() {
+          var root = document.documentElement;
+          root.classList.add("theme-switching");
+          window.requestAnimationFrame(function () {
+            window.requestAnimationFrame(function () {
+              root.classList.remove("theme-switching");
+            });
+          });
+        }
         function setTheme(theme, persist) {
+          suppressThemeTransitions();
           document.documentElement.setAttribute("data-theme", theme);
           syncManifest(theme);
           document.documentElement.style.colorScheme = theme;
@@ -2690,6 +2708,13 @@
         });
         /* Splash PWA sesuai tema awal (manifest gelap/terang). */
         syncManifest(currentTheme());
+        if (window.MutationObserver) {
+          new MutationObserver(function () {
+            if (!document.documentElement.classList.contains("theme-switching")) {
+              suppressThemeTransitions();
+            }
+          }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+        }
         if (window.matchMedia) {
           var systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
           var onSystemTheme = function (event) {
