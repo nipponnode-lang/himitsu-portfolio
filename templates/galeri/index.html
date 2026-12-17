@@ -155,12 +155,6 @@ footer{border-top:1px solid var(--border);padding:var(--s-8) 0}
 .footer-links a{text-decoration:none;font-weight:600;font-size:15px;padding:var(--s-3);border-radius:var(--r-pill);min-height:44px;display:inline-flex;align-items:center}
 .footer-links a:hover{background:var(--surface-2)}
 .sticky-bar{display:none}
-dialog{border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);color:var(--text);padding:var(--s-8);max-width:420px;width:calc(100% - 40px);margin:auto;box-shadow:var(--shadow)}
-dialog::backdrop{background:rgba(0,0,0,.55)}
-dialog h3{font-size:22px;font-weight:800;margin-bottom:var(--s-3)}
-dialog p{color:var(--muted);margin-bottom:var(--s-6)}
-.dialog-actions{display:flex;gap:var(--s-3);flex-wrap:wrap}
-.dialog-actions .btn{flex:1;padding:0 var(--s-4)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (max-width:900px){
   .hero-grid{grid-template-columns:1fr;gap:var(--s-9)}
@@ -199,14 +193,13 @@ dialog p{color:var(--muted);margin-bottom:var(--s-6)}
   .btn{padding:0 var(--s-5)}
   .hero-media{gap:var(--s-2)}
   .hero-media figcaption{left:var(--s-2);bottom:var(--s-2);font-size:11px;padding:2px var(--s-2)}
-  dialog{padding:var(--s-6)}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *{transition:none!important}
 }
 </style>
-<noscript><style>#themeToggle,[data-demo]{display:none}</style></noscript>
+<noscript><style>#themeToggle{display:none}</style></noscript>
 </head>
 <body>
 
@@ -281,7 +274,7 @@ dialog p{color:var(--muted);margin-bottom:var(--s-6)}
       <div class="sec-head">
         <span class="kicker">Pilih template</span>
         <h2>Empat template, satu standar presisi</h2>
-        <p>Nama dan isi di bawah ini contoh demo. Saat dipasang untuk bisnismu, semuanya diganti: nama usaha, foto, menu atau produk, harga, alamat, dan nomor WhatsApp kamu.</p>
+        <p>Nama dan isi di bawah ini contoh demo — klik “Lihat demo” untuk mencobanya langsung. Saat dipasang untuk bisnismu, semuanya diganti: nama usaha, foto, menu atau produk, harga, alamat, dan nomor WhatsApp kamu.</p>
       </div>
       <div class="tpl-grid">
 
@@ -300,7 +293,7 @@ dialog p{color:var(--muted);margin-bottom:var(--s-6)}
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Lokasi, jam buka, dan testimoni pelanggan</li>
             </ul>
             <div class="tpl-actions">
-              <button class="btn btn-ghost" type="button" data-demo="Dapur Shiro (kuliner / F&amp;B)">Lihat demo</button>
+              <a class="btn btn-ghost" href="https://himitsu-portfolio.pages.dev/templates/fnb/" target="_blank" rel="noopener">Lihat demo</a>
               <a class="btn btn-wa" href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20aku%20mau%20template%20Dapur%20Shiro%20(kuliner%20%2F%20F%26B)%20buat%20bisnisku.%20Boleh%20info%20detailnya%3F" target="_blank" rel="noopener">Mau yang ini</a>
             </div>
           </div>
@@ -321,7 +314,7 @@ dialog p{color:var(--muted);margin-bottom:var(--s-6)}
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>FAQ kerusakan umum biar chat lebih singkat</li>
             </ul>
             <div class="tpl-actions">
-              <button class="btn btn-ghost" type="button" data-demo="Servis Shiro (jasa servis)">Lihat demo</button>
+              <a class="btn btn-ghost" href="https://himitsu-portfolio.pages.dev/templates/jasa/" target="_blank" rel="noopener">Lihat demo</a>
               <a class="btn btn-wa" href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20aku%20mau%20template%20Servis%20Shiro%20(jasa%20servis)%20buat%20bisnisku.%20Boleh%20info%20detailnya%3F" target="_blank" rel="noopener">Mau yang ini</a>
             </div>
           </div>
@@ -342,7 +335,7 @@ dialog p{color:var(--muted);margin-bottom:var(--s-6)}
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Form permintaan penawaran ke WhatsApp (email bisa ditambahkan bila perlu)</li>
             </ul>
             <div class="tpl-actions">
-              <button class="btn btn-ghost" type="button" data-demo="PT Shiro Karya (company profile)">Lihat demo</button>
+              <a class="btn btn-ghost" href="https://himitsu-portfolio.pages.dev/templates/compro/" target="_blank" rel="noopener">Lihat demo</a>
               <a class="btn btn-wa" href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20aku%20mau%20template%20PT%20Shiro%20Karya%20(company%20profile)%20buat%20perusahaanku.%20Boleh%20info%20detailnya%3F" target="_blank" rel="noopener">Mau yang ini</a>
             </div>
           </div>
@@ -363,7 +356,7 @@ dialog p{color:var(--muted);margin-bottom:var(--s-6)}
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Checkout WhatsApp terformat, siap diproses</li>
             </ul>
             <div class="tpl-actions">
-              <button class="btn btn-ghost" type="button" data-demo="Toko Shiro (toko katalog)">Lihat demo</button>
+              <a class="btn btn-ghost" href="https://himitsu-portfolio.pages.dev/templates/toko/" target="_blank" rel="noopener">Lihat demo</a>
               <a class="btn btn-wa" href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20aku%20mau%20template%20Toko%20Shiro%20(toko%20katalog)%20buat%20tokoku.%20Boleh%20info%20detailnya%3F" target="_blank" rel="noopener">Mau yang ini</a>
             </div>
           </div>
@@ -441,7 +434,7 @@ dialog p{color:var(--muted);margin-bottom:var(--s-6)}
         <div class="step">
           <p class="num">Langkah 1</p>
           <h3>Pilih template &amp; konsultasi</h3>
-          <p>Chat WhatsApp, ceritakan bisnismu. Aku bukakan demo template yang cocok dan kita sepakati isi serta harga finalnya.</p>
+          <p>Klik “Lihat demo” dan coba sendiri template yang cocok, lalu chat WhatsApp ceritakan bisnismu. Kita sepakati isi serta harga finalnya.</p>
         </div>
         <div class="step">
           <p class="num">Langkah 2</p>
@@ -500,7 +493,7 @@ dialog p{color:var(--muted);margin-bottom:var(--s-6)}
     <div class="wrap">
       <div class="closing">
         <h2>Bisnismu sudah siap tampil online?</h2>
-        <p>Ceritakan kebutuhanmu lewat WhatsApp. Konsultasi dan lihat demo gratis — keputusan tetap di tanganmu.</p>
+        <p>Lihat demonya langsung dari halaman ini, lalu ceritakan kebutuhanmu lewat WhatsApp. Konsultasi gratis — keputusan tetap di tanganmu.</p>
         <a class="btn btn-wa" href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20aku%20mau%20konsultasi%20website%20buat%20bisnisku." target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
           Mulai konsultasi gratis
@@ -524,18 +517,10 @@ dialog p{color:var(--muted);margin-bottom:var(--s-6)}
 <div class="sticky-bar">
   <a class="btn btn-wa" href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20aku%20mau%20tanya-tanya%20soal%20website%20bisnis." target="_blank" rel="noopener">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
-    Chat WhatsApp — tanya &amp; lihat demo
+    Chat WhatsApp — tanya-tanya dulu
   </a>
 </div>
 
-<dialog id="demoDialog" aria-labelledby="demoTitle">
-  <h3 id="demoTitle">Demo dibuka saat konsultasi</h3>
-  <p id="demoText">Demo lengkapnya kubukakan langsung saat kita chat, biar kamu bisa coba keranjang, booking, dan checkout-nya sambil kutemani. Gratis, tanpa kewajiban beli.</p>
-  <div class="dialog-actions">
-    <button class="btn btn-ghost" type="button" id="demoClose">Nanti saja</button>
-    <a class="btn btn-wa" id="demoWa" href="https://wa.me/6285123395842" target="_blank" rel="noopener">Minta demo via WhatsApp</a>
-  </div>
-</dialog>
 
 <script>
 (function(){
@@ -548,20 +533,6 @@ dialog p{color:var(--muted);margin-bottom:var(--s-6)}
     root.setAttribute("data-theme", next);
     try{ localStorage.setItem("galeri-himitsu-theme", next); }catch(e){}
   });
-  var dialog = document.getElementById("demoDialog");
-  var demoWa = document.getElementById("demoWa");
-  var demoText = document.getElementById("demoText");
-  document.querySelectorAll("[data-demo]").forEach(function(btn){
-    btn.addEventListener("click", function(){
-      var name = btn.getAttribute("data-demo");
-      demoText.textContent = "Demo " + name + " kubukakan langsung saat kita chat, biar kamu bisa coba semua fiturnya sambil kutemani. Gratis, tanpa kewajiban beli.";
-      demoWa.href = "https://wa.me/6285123395842?text=" + encodeURIComponent("Halo Himitsu, aku mau lihat demo template " + name + ". Boleh dibukakan?");
-      if (typeof dialog.showModal === "function") dialog.showModal();
-      else window.open(demoWa.href, "_blank");
-    });
-  });
-  document.getElementById("demoClose").addEventListener("click", function(){ dialog.close(); });
-  dialog.addEventListener("click", function(e){ if (e.target === dialog) dialog.close(); });
 })();
 </script>
 </body>
