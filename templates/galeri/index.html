@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a">
 <meta name="description" content="Galeri demo template website bisnis oleh Himitsu — F&B, jasa servis, company profile, dan toko katalog WhatsApp. Tinggal ganti isi, langsung online.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Galeri Template Himitsu — Website Bisnis Siap Pakai">
@@ -33,11 +35,11 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
   --bg:#ffffff;--surface:#ffffff;--surface-2:#f4f4f4;--surface-3:#e9e9e9;
   --ink:#0a0a0a;--text:#171717;--muted:#4a4a4a;--faint:#595959;
   --on-ink:#ffffff;--on-ink-muted:#d4d4d4;
-  --border:#e5e5e5;--border-strong:#a3a3a3;--hairline:#d4d4d4;
+  --border:#e5e5e5;--border-strong:#8c8c8c;--hairline:#d4d4d4;
   --shadow:0 24px 48px rgba(0,0,0,.10);--shadow-sm:0 10px 28px rgba(0,0,0,.08);
-  --r-sm:10px;--r-md:16px;--r-lg:24px;--r-pill:999px;--header-h:68px;
+  --r-sm:12px;--r-md:18px;--r-lg:26px;--r-pill:999px;--header-h:68px;
   --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:20px;--s-6:24px;
-  --s-7:28px;--s-8:32px;--s-9:40px;--s-10:48px;--s-11:64px;--s-12:80px;
+  --s-7:28px;--s-8:32px;--s-9:40px;--s-10:48px;--s-11:64px;--s-12:72px;
   --font-head:"Plus Jakarta Sans",system-ui,sans-serif;--font-body:"Inter",system-ui,sans-serif;
   --ease:cubic-bezier(.22,.61,.21,1);
 }
@@ -68,6 +70,10 @@ h1,h2,h3{font-family:var(--font-head);line-height:1.12;letter-spacing:-.022em}
 section{padding:var(--s-12) 0}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:var(--s-1)}
 .no-trans *{transition:none!important}
+
+/* Scroll-reveal halus di bawah hero — kelas ditambah JS, tanpa JS konten tetap tampil */
+.reveal{opacity:0;transform:translateY(16px)}
+.reveal.in{opacity:1;transform:none;transition:opacity .7s var(--ease),transform .7s var(--ease),border-color .35s var(--ease),box-shadow .35s var(--ease)}
 
 /* Kepala section editorial: indeks + garis + judul / deskripsi */
 .sec-head{display:grid;grid-template-columns:1.15fr .85fr;gap:var(--s-6) var(--s-10);align-items:end;margin-bottom:var(--s-10)}
@@ -134,8 +140,8 @@ header.scrolled{border-bottom-color:var(--hairline);box-shadow:0 8px 32px rgba(0
 .hero-points{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-6);list-style:none;color:var(--muted);font-size:14px;font-weight:600}
 .hero-points li,.tpl-feats li,.price-card li{display:flex;align-items:flex-start;gap:var(--s-3)}
 .hero-points li{align-items:center}
-.check{width:20px;height:20px;flex:none;background:var(--ink);color:var(--on-ink);border-radius:50%;padding:4px}
-.tpl-feats .check,.price-card .check{margin-top:2px}
+.check{width:20px;height:20px;flex:none;background:var(--ink);color:var(--on-ink);border-radius:50%;padding:var(--s-1)}
+.tpl-feats .check,.price-card .check{margin-top:calc(var(--s-1)/2)}
 
 /* Foto pratinjau: grayscale saat diam, berwarna saat hover/focus/sentuh */
 .hero-media{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-3)}
@@ -209,7 +215,7 @@ details:first-child{border-top:1px solid var(--border)}
 summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:var(--s-4);padding:var(--s-5) 0;font-family:var(--font-head);font-weight:700;font-size:17px;letter-spacing:-.01em;min-height:44px;transition:padding-left .3s var(--ease)}
 summary:hover{padding-left:var(--s-2)}
 summary::-webkit-details-marker{display:none}
-summary .chev{width:34px;height:34px;flex:none;border:1px solid var(--border-strong);border-radius:50%;padding:7px;transition:transform .35s var(--ease),background .25s var(--ease),color .25s var(--ease)}
+summary .chev{width:34px;height:34px;flex:none;border:1px solid var(--border-strong);border-radius:50%;padding:calc(var(--s-2) - 1px);transition:transform .35s var(--ease),background .25s var(--ease),color .25s var(--ease)}
 details[open] summary .chev{transform:rotate(180deg);background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
 details p{color:var(--muted);padding-bottom:var(--s-5);max-width:520px;animation:rise .45s var(--ease) both}
 
@@ -266,7 +272,7 @@ footer{border-top:1px solid var(--border);padding:var(--s-8) 0}
   .header-cta{display:none}
   .sticky-bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:60;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px) saturate(0);-webkit-backdrop-filter:blur(14px) saturate(0);border-top:1px solid var(--hairline);padding:var(--s-3) var(--s-4);padding-bottom:calc(var(--s-3) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .sticky-bar .btn{width:100%}
-  footer{padding-bottom:calc(var(--s-8) + 76px)}
+  footer{padding-bottom:calc(var(--s-8) + var(--s-11) + var(--s-3))}
 }
 @media (max-width:380px){
   .wrap{padding:0 var(--s-4)}
@@ -281,7 +287,7 @@ footer{border-top:1px solid var(--border);padding:var(--s-8) 0}
   .closing h2{font-size:25px}
   .btn{padding:0 var(--s-5)}
   .hero-media{gap:var(--s-2)}
-  .hero-media figcaption{left:var(--s-2);bottom:var(--s-2);font-size:11px;padding:2px var(--s-2)}
+  .hero-media figcaption{left:var(--s-2);bottom:var(--s-2);font-size:11px;padding:calc(var(--s-1)/2) var(--s-2)}
   .proof div{padding:var(--s-5) var(--s-4)}
   .proof strong{font-size:23px}
 }
@@ -643,7 +649,12 @@ footer{border-top:1px solid var(--border);padding:var(--s-8) 0}
     var t = root.getAttribute("data-theme");
     return t === "dark" || (!t && window.matchMedia("(prefers-color-scheme: dark)").matches);
   }
-  function syncToggle(){ toggle.setAttribute("aria-pressed", isDark() ? "true" : "false"); }
+  var themeMetas = document.querySelectorAll('meta[name="theme-color"]');
+  function syncToggle(){
+    var dark = isDark();
+    toggle.setAttribute("aria-pressed", dark ? "true" : "false");
+    themeMetas.forEach(function(m){ m.setAttribute("content", dark ? "#0a0a0a" : "#ffffff"); });
+  }
   syncToggle();
   toggle.addEventListener("click", function(){
     var next = isDark() ? "light" : "dark";
@@ -653,6 +664,30 @@ footer{border-top:1px solid var(--border);padding:var(--s-8) 0}
     syncToggle();
     requestAnimationFrame(function(){ requestAnimationFrame(function(){ root.classList.remove("no-trans"); }); });
   });
+
+  /* Scroll-reveal section di bawah hero */
+  var revealEls = document.querySelectorAll(".sec-head, .tpl, .price-card, .care-note, .step, .faq-grid > div, .closing");
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)){
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var stagger = {".tpl":0, ".price-card":0, ".step":0};
+    revealEls.forEach(function(el){
+      el.classList.add("reveal");
+      for(var sel in stagger){
+        if(el.matches(sel)){ el.style.transitionDelay = (stagger[sel]++ % 3) * 80 + "ms"; }
+      }
+    });
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(!entry.isIntersecting) return;
+        var el = entry.target;
+        el.classList.add("in");
+        io.unobserve(el);
+        setTimeout(function(){ el.style.transitionDelay = ""; }, 1000);
+      });
+    }, {threshold:.12, rootMargin:"0px 0px -8% 0px"});
+    revealEls.forEach(function(el){ io.observe(el); });
+  }
 
   var header = document.getElementById("siteHeader");
   function onScroll(){ header.classList.toggle("scrolled", window.scrollY > 8); }
