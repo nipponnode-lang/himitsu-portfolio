@@ -8,7 +8,13 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Galeri Template Himitsu — Website Bisnis Siap Pakai">
 <meta property="og:description" content="Empat template website bisnis siap pakai: kuliner, jasa servis, company profile, toko katalog. Dipasang dan disesuaikan untuk bisnismu.">
-<meta property="og:image" content="assets/dapur.jpg">
+<meta property="og:url" content="https://himitsu-portfolio.pages.dev/templates/galeri/">
+<meta property="og:image" content="https://himitsu-portfolio.pages.dev/templates/galeri/assets/dapur.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Galeri Template Himitsu — Website Bisnis Siap Pakai">
+<meta name="twitter:description" content="Empat template website bisnis siap pakai: kuliner, jasa servis, company profile, toko katalog. Dipasang dan disesuaikan untuk bisnismu.">
+<meta name="twitter:image" content="https://himitsu-portfolio.pages.dev/templates/galeri/assets/dapur.jpg">
+<link rel="canonical" href="https://himitsu-portfolio.pages.dev/templates/galeri/">
 <meta property="og:locale" content="id_ID">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111111'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='700'%3E%E7%A7%98%3C/text%3E%3C/svg%3E">
 <title>Galeri Template Himitsu — Website Bisnis Siap Pakai</title>
@@ -90,9 +96,11 @@ header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 8
 .hero-points li{display:flex;align-items:center;gap:var(--s-2)}
 .hero-points svg{width:18px;height:18px;color:var(--accent);flex:none}
 .hero-visual{position:relative}
-.hero-visual .frame{border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow)}
-.hero-visual .frame img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.hero-chip{position:absolute;left:var(--s-4);bottom:var(--s-4);background:var(--surface);border:1px solid var(--border);border-radius:var(--r-pill);padding:var(--s-2) var(--s-4);font-family:var(--font-head);font-weight:700;font-size:13px;box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:var(--s-2)}
+.hero-media{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-3)}
+.hero-media figure{position:relative;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow-sm)}
+.hero-media img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.hero-media figcaption{position:absolute;left:var(--s-3);bottom:var(--s-3);background:var(--ink);color:var(--bg);font-family:var(--font-head);font-weight:700;font-size:12px;letter-spacing:.02em;padding:var(--s-1) var(--s-3);border-radius:var(--r-pill)}
+.hero-chip{margin-top:var(--s-4);background:var(--surface);border:1px solid var(--border);border-radius:var(--r-pill);padding:var(--s-2) var(--s-4);font-family:var(--font-head);font-weight:700;font-size:13px;box-shadow:var(--shadow-sm);display:inline-flex;align-items:center;gap:var(--s-2)}
 .hero-chip .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none}
 .tpl-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-6)}
 .tpl{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;transition:border-color .18s ease,box-shadow .18s ease}
@@ -140,7 +148,7 @@ details p{color:var(--muted);padding-bottom:var(--s-5);max-width:520px}
 .closing{background:var(--ink);color:var(--bg);border-radius:var(--r-lg);padding:var(--s-11) var(--s-8);text-align:center}
 .closing h2{font-size:34px;font-weight:800;margin-bottom:var(--s-4)}
 .closing p{opacity:.78;max-width:520px;margin:0 auto var(--s-7)}
-footer{border-top:1px solid var(--border);padding:var(--s-8) 0 calc(var(--s-8) + 76px)}
+footer{border-top:1px solid var(--border);padding:var(--s-8) 0}
 .footer-in{display:flex;flex-wrap:wrap;gap:var(--s-4) var(--s-8);align-items:center;justify-content:space-between}
 .footer-in p{color:var(--muted);font-size:14px}
 .footer-links{display:flex;gap:var(--s-2);flex-wrap:wrap}
@@ -175,12 +183,30 @@ dialog p{color:var(--muted);margin-bottom:var(--s-6)}
   .header-cta{display:none}
   .sticky-bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:60;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--border);padding:var(--s-3) var(--s-4);padding-bottom:calc(var(--s-3) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .sticky-bar .btn{width:100%}
+  footer{padding-bottom:calc(var(--s-8) + 76px)}
+}
+@media (max-width:380px){
+  .wrap{padding:0 var(--s-4)}
+  .brand{font-size:16px}
+  .brand small{display:none}
+  .hero h1{font-size:29px}
+  .hero p.lede{font-size:16px}
+  .sec-head h2{font-size:24px}
+  .tpl-body{padding:var(--s-5)}
+  .price-card{padding:var(--s-5)}
+  .closing{padding:var(--s-8) var(--s-4)}
+  .closing h2{font-size:24px}
+  .btn{padding:0 var(--s-5)}
+  .hero-media{gap:var(--s-2)}
+  .hero-media figcaption{left:var(--s-2);bottom:var(--s-2);font-size:11px;padding:2px var(--s-2)}
+  dialog{padding:var(--s-6)}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *{transition:none!important}
 }
 </style>
+<noscript><style>#themeToggle,[data-demo]{display:none}</style></noscript>
 </head>
 <body>
 
@@ -227,8 +253,23 @@ dialog p{color:var(--muted);margin-bottom:var(--s-6)}
         </ul>
       </div>
       <div class="hero-visual">
-        <div class="frame">
-          <img src="assets/dapur.jpg" srcset="assets/dapur-480.jpg 480w, assets/dapur.jpg 1200w" sizes="(max-width:900px) 100vw, 540px" alt="Pratinjau template Dapur Shiro — foto hidangan kuliner Nusantara" fetchpriority="high">
+        <div class="hero-media">
+          <figure>
+            <img src="assets/dapur-480.jpg" srcset="assets/dapur-480.jpg 480w, assets/dapur.jpg 937w" sizes="(max-width:900px) 50vw, 264px" alt="Pratinjau template Dapur Shiro untuk bisnis kuliner" fetchpriority="high">
+            <figcaption>Dapur Shiro</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/servis-720.jpg" srcset="assets/servis-720.jpg 720w, assets/servis.jpg 1120w" sizes="(max-width:900px) 50vw, 264px" alt="Pratinjau template Servis Shiro untuk jasa perbaikan">
+            <figcaption>Servis Shiro</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/karya-480.jpg" srcset="assets/karya-480.jpg 480w, assets/karya.jpg 1200w" sizes="(max-width:900px) 50vw, 264px" alt="Pratinjau template PT Shiro Karya untuk company profile">
+            <figcaption>PT Shiro Karya</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/toko-480.jpg" srcset="assets/toko-480.jpg 640w, assets/toko.jpg 1080w" sizes="(max-width:900px) 50vw, 264px" alt="Pratinjau template Toko Shiro untuk toko katalog WhatsApp">
+            <figcaption>Toko Shiro</figcaption>
+          </figure>
         </div>
         <span class="hero-chip"><span class="dot" aria-hidden="true"></span>4 template siap dipasang</span>
       </div>
@@ -246,7 +287,7 @@ dialog p{color:var(--muted);margin-bottom:var(--s-6)}
 
         <article class="tpl">
           <div class="tpl-media">
-            <img src="assets/dapur.jpg" srcset="assets/dapur-480.jpg 480w, assets/dapur.jpg 1200w" sizes="(max-width:640px) 100vw, 560px" alt="Pratinjau template Dapur Shiro untuk bisnis kuliner" loading="lazy">
+            <img src="assets/dapur.jpg" srcset="assets/dapur-480.jpg 480w, assets/dapur.jpg 937w" sizes="(max-width:640px) 100vw, 560px" alt="Pratinjau template Dapur Shiro untuk bisnis kuliner" loading="lazy">
             <span class="tpl-badge">KULINER / F&amp;B</span>
           </div>
           <div class="tpl-body">
@@ -267,12 +308,12 @@ dialog p{color:var(--muted);margin-bottom:var(--s-6)}
 
         <article class="tpl">
           <div class="tpl-media">
-            <img src="assets/servis.jpg" srcset="assets/servis-720.jpg 720w, assets/servis.jpg 1200w" sizes="(max-width:640px) 100vw, 560px" alt="Pratinjau template Servis Shiro untuk jasa perbaikan" loading="lazy">
+            <img src="assets/servis.jpg" srcset="assets/servis-720.jpg 720w, assets/servis.jpg 1120w" sizes="(max-width:640px) 100vw, 560px" alt="Pratinjau template Servis Shiro untuk jasa perbaikan" loading="lazy">
             <span class="tpl-badge">JASA SERVIS</span>
           </div>
           <div class="tpl-body">
             <h3>Servis Shiro</h3>
-            <p class="desc">Untuk servis HP, laptop, elektronik, AC, dan jasa perbaikan lain. Pelanggan cek layanan dan kisaran harga, lalu booking langsung dari halaman.</p>
+            <p class="desc">Untuk servis HP, laptop, dan elektronik — bisa disesuaikan untuk AC dan jasa perbaikan lain. Pelanggan cek layanan dan kisaran harga, lalu booking langsung dari halaman.</p>
             <ul class="tpl-feats">
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Daftar layanan dengan kisaran harga jujur</li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Form booking servis terkirim ke WhatsApp</li>
@@ -298,7 +339,7 @@ dialog p{color:var(--muted);margin-bottom:var(--s-6)}
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Portofolio proyek berkategori dengan foto</li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Profil perusahaan, layanan, dan tim</li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Legalitas, klien, dan testimoni</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Form permintaan penawaran ke WhatsApp/email</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Form permintaan penawaran ke WhatsApp (email bisa ditambahkan bila perlu)</li>
             </ul>
             <div class="tpl-actions">
               <button class="btn btn-ghost" type="button" data-demo="PT Shiro Karya (company profile)">Lihat demo</button>
@@ -309,12 +350,12 @@ dialog p{color:var(--muted);margin-bottom:var(--s-6)}
 
         <article class="tpl">
           <div class="tpl-media">
-            <img src="assets/toko.jpg" srcset="assets/toko-480.jpg 480w, assets/toko.jpg 1200w" sizes="(max-width:640px) 100vw, 560px" alt="Pratinjau template Toko Shiro untuk toko katalog WhatsApp" loading="lazy">
+            <img src="assets/toko.jpg" srcset="assets/toko-480.jpg 640w, assets/toko.jpg 1080w" sizes="(max-width:640px) 100vw, 560px" alt="Pratinjau template Toko Shiro untuk toko katalog WhatsApp" loading="lazy">
             <span class="tpl-badge">TOKO KATALOG</span>
           </div>
           <div class="tpl-body">
             <h3>Toko Shiro</h3>
-            <p class="desc">Untuk toko kelontong, sembako, fashion, dan jualan online rumahan. Katalog produk dengan keranjang dan ongkir otomatis, checkout ke WhatsApp.</p>
+            <p class="desc">Untuk toko kelontong dan sembako — bisa disesuaikan untuk fashion dan jualan online rumahan lainnya. Katalog produk dengan keranjang dan ongkir otomatis, checkout ke WhatsApp.</p>
             <ul class="tpl-feats">
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Katalog berkategori, harga coret promo, badge stok</li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Keranjang + hitung ongkir dan gratis ongkir otomatis</li>
@@ -416,7 +457,7 @@ dialog p{color:var(--muted);margin-bottom:var(--s-6)}
     </div>
   </section>
 
-  <section id="faq" style="padding-top:0">
+  <section id="faq">
     <div class="wrap">
       <div class="sec-head">
         <span class="kicker">FAQ</span>
@@ -455,7 +496,7 @@ dialog p{color:var(--muted);margin-bottom:var(--s-6)}
     </div>
   </section>
 
-  <section style="padding-top:0">
+  <section>
     <div class="wrap">
       <div class="closing">
         <h2>Bisnismu sudah siap tampil online?</h2>
