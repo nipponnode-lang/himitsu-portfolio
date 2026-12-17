@@ -248,7 +248,7 @@ details p{color:var(--muted);padding:0 2px 26px;max-width:480px;line-height:1.65
 
 /* ——— Penutup ——— */
 .closing{position:relative;text-align:center;padding:128px 0 112px;overflow:hidden}
-.closing::before{content:"";position:absolute;width:820px;height:520px;left:50%;top:38%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(174,191,255,.5),rgba(205,188,245,.3) 52%,transparent 72%);filter:blur(46px);pointer-events:none}
+.closing::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 46% 46% at 50% 50%,rgba(174,191,255,.5),rgba(205,188,245,.3) 48%,transparent 74%);filter:blur(36px);-webkit-mask-image:radial-gradient(ellipse 58% 58% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 58% 58% at 50% 50%,#000 55%,transparent 100%);pointer-events:none}
 .closing .wrap{position:relative}
 .closing .kanji{font-family:var(--font-head);font-weight:600;font-size:15px;letter-spacing:.5em;color:var(--gray);margin-bottom:24px}
 .closing h2{font-size:clamp(38px,5.6vw,68px);max-width:820px;margin:0 auto 22px}
