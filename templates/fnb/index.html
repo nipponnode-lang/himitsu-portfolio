@@ -165,6 +165,7 @@ nav.main + .header-actions{margin-left:8px}
   animation:dishIn .32s ease both;animation-delay:calc(var(--i,0)*45ms)}
 @keyframes dishIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .dish:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.dish[hidden]{display:none}
 .dish-media{position:relative}
 .dish-media img{width:100%;height:210px;object-fit:cover}
 .dish-tag{position:absolute;top:14px;left:14px;background:var(--primary);color:var(--on-primary);
@@ -460,7 +461,92 @@ footer h3{font-size:15px;margin-bottom:14px}
         <button class="tab" role="tab" aria-selected="false" data-cat="mie-lauk" type="button">Mie &amp; Lauk</button>
         <button class="tab" role="tab" aria-selected="false" data-cat="camilan-minuman" type="button">Camilan &amp; Minuman</button>
       </div>
-      <div class="menu-grid" id="menuGrid"></div>
+      <div class="menu-grid" id="menuGrid">
+        <article class="dish" style="--i:0" data-cat="berat" data-id="nasi-campur">
+          <div class="dish-media"><img src="assets/campur.jpg" srcset="assets/campur-480.jpg 480w, assets/campur.jpg 900w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" alt="Nasi campur dengan aneka lauk di tampah bambu" loading="lazy">
+            <span class="dish-tag">Terlaris</span>
+          </div>
+          <div class="dish-body"><h3>Nasi Campur Spesial</h3><p>Nasi pulen dengan aneka lauk rumahan, sambal segar, dan sayuran di atas tampah.</p>
+            <div class="dish-foot"><span class="price">Rp32.000</span>
+              <button class="add-btn" type="button" data-add="nasi-campur">+ Keranjang</button>
+            </div>
+          </div>
+        </article>
+        <article class="dish" style="--i:1" data-cat="berat" data-id="ayam-bakar">
+          <div class="dish-media"><img src="assets/ayambakar.jpg" srcset="assets/ayambakar-480.jpg 480w, assets/ayambakar.jpg 900w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" alt="Ayam bakar sambal dengan nasi dan lalapan" loading="lazy">
+            <span class="dish-tag">Favorit</span>
+          </div>
+          <div class="dish-body"><h3>Ayam Bakar Sambal</h3><p>Ayam bakar bumbu rempah dengan sambal, lalapan, dan nasi hangat.</p>
+            <div class="dish-foot"><span class="price">Rp28.000</span>
+              <button class="add-btn" type="button" data-add="ayam-bakar">+ Keranjang</button>
+            </div>
+          </div>
+        </article>
+        <article class="dish" style="--i:2" data-cat="berat" data-id="nasgor">
+          <div class="dish-media"><img src="assets/nasgor.jpg" srcset="assets/nasgor-480.jpg 480w, assets/nasgor.jpg 900w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" alt="Nasi goreng dengan telur mata sapi" loading="lazy">
+          </div>
+          <div class="dish-body"><h3>Nasi Goreng Spesial</h3><p>Nasi goreng smoky dengan telur mata sapi, ayam suwir, dan kerupuk.</p>
+            <div class="dish-foot"><span class="price">Rp25.000</span>
+              <button class="add-btn" type="button" data-add="nasgor">+ Keranjang</button>
+            </div>
+          </div>
+        </article>
+        <article class="dish" style="--i:3" data-cat="mie-lauk" data-id="mie-goreng">
+          <div class="dish-media"><img src="assets/mie.jpg" srcset="assets/mie-480.jpg 480w, assets/mie.jpg 900w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" alt="Mie goreng dengan telur dan sambal" loading="lazy">
+          </div>
+          <div class="dish-body"><h3>Mie Goreng Jawa</h3><p>Mie goreng manis-gurih khas Jawa, telur, sayuran, dan acar segar.</p>
+            <div class="dish-foot"><span class="price">Rp24.000</span>
+              <button class="add-btn" type="button" data-add="mie-goreng">+ Keranjang</button>
+            </div>
+          </div>
+        </article>
+        <article class="dish" style="--i:4" data-cat="mie-lauk" data-id="mie-ayam">
+          <div class="dish-media"><img src="assets/mieayam.jpg" srcset="assets/mieayam-480.jpg 480w, assets/mieayam.jpg 900w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" alt="Semangkuk mie ayam kuah dengan sawi" loading="lazy">
+          </div>
+          <div class="dish-body"><h3>Mie Ayam Kuah</h3><p>Mie kuah kaldu ayam dengan ayam cincang berbumbu dan sawi segar.</p>
+            <div class="dish-foot"><span class="price">Rp22.000</span>
+              <button class="add-btn" type="button" data-add="mie-ayam">+ Keranjang</button>
+            </div>
+          </div>
+        </article>
+        <article class="dish" style="--i:5" data-cat="mie-lauk" data-id="sate">
+          <div class="dish-media"><img src="assets/sate.jpg" srcset="assets/sate-480.jpg 480w, assets/sate.jpg 900w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" alt="Sate ayam dengan bumbu kacang" loading="lazy">
+          </div>
+          <div class="dish-body"><h3>Sate Ayam (10 tusuk)</h3><p>Sate ayam dibakar di atas arang, bumbu kacang kental dan lontong.</p>
+            <div class="dish-foot"><span class="price">Rp30.000</span>
+              <button class="add-btn" type="button" data-add="sate">+ Keranjang</button>
+            </div>
+          </div>
+        </article>
+        <article class="dish" style="--i:6" data-cat="camilan-minuman" data-id="pisang">
+          <div class="dish-media"><img src="assets/pisang.jpg" srcset="assets/pisang-480.jpg 480w, assets/pisang.jpg 900w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" alt="Pisang goreng keemasan di tampah bambu" loading="lazy">
+          </div>
+          <div class="dish-body"><h3>Pisang Goreng</h3><p>Pisang goreng tepung renyah, digoreng dadakan pas kamu pesan.</p>
+            <div class="dish-foot"><span class="price">Rp15.000</span>
+              <button class="add-btn" type="button" data-add="pisang">+ Keranjang</button>
+            </div>
+          </div>
+        </article>
+        <article class="dish" style="--i:7" data-cat="camilan-minuman" data-id="kopi">
+          <div class="dish-media"><img src="assets/kopi.jpg" srcset="assets/kopi-480.jpg 480w, assets/kopi.jpg 900w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" alt="Es kopi susu dalam gelas" loading="lazy">
+            <span class="dish-tag">Terlaris</span>
+          </div>
+          <div class="dish-body"><h3>Es Kopi Susu Gula Aren</h3><p>Kopi susu gula aren disajikan dingin, manisnya nggak berlebihan.</p>
+            <div class="dish-foot"><span class="price">Rp18.000</span>
+              <button class="add-btn" type="button" data-add="kopi">+ Keranjang</button>
+            </div>
+          </div>
+        </article>
+        <article class="dish" style="--i:8" data-cat="camilan-minuman" data-id="jus">
+          <div class="dish-media"><img src="assets/jus.jpg" srcset="assets/jus-480.jpg 480w, assets/jus.jpg 900w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" alt="Jus alpukat segar dalam gelas" loading="lazy">
+          </div>
+          <div class="dish-body"><h3>Jus Alpukat Segar</h3><p>Alpukat mentega diblender kental, manisnya pas, disajikan dingin.</p>
+            <div class="dish-foot"><span class="price">Rp20.000</span>
+              <button class="add-btn" type="button" data-add="jus">+ Keranjang</button>
+            </div>
+          </div>
+        </article>
+      </div>
       <p class="menu-note">Menu hari ini bisa berubah tergantung bahan di pasar. Tanya dulu lewat WhatsApp juga boleh.</p>
     </div>
   </section>
@@ -726,23 +812,23 @@ footer h3{font-size:15px;margin-bottom:14px}
     /* jam buka per hari: [buka, tutup] format 24 jam desimal; 0=Minggu */
     hours: {0:[8,21],1:[9,21],2:[9,21],3:[9,21],4:[9,21],5:[9,21.5],6:[8,22]},
     menu: [
-      {id:"nasi-campur", cat:"berat", name:"Nasi Campur Spesial", price:32000, tag:"Terlaris", img:"assets/campur.jpg",
+      {id:"nasi-campur", cat:"berat", name:"Nasi Campur Spesial", price:32000, tag:"Terlaris",
        desc:"Nasi pulen dengan aneka lauk rumahan, sambal segar, dan sayuran di atas tampah.", alt:"Nasi campur dengan aneka lauk di tampah bambu"},
-      {id:"ayam-bakar", cat:"berat", name:"Ayam Bakar Sambal", price:28000, tag:"Favorit", img:"assets/ayambakar.jpg",
+      {id:"ayam-bakar", cat:"berat", name:"Ayam Bakar Sambal", price:28000, tag:"Favorit",
        desc:"Ayam bakar bumbu rempah dengan sambal, lalapan, dan nasi hangat.", alt:"Ayam bakar sambal dengan nasi dan lalapan"},
-      {id:"nasgor", cat:"berat", name:"Nasi Goreng Spesial", price:25000, tag:"", img:"assets/nasgor.jpg",
+      {id:"nasgor", cat:"berat", name:"Nasi Goreng Spesial", price:25000, tag:"",
        desc:"Nasi goreng smoky dengan telur mata sapi, ayam suwir, dan kerupuk.", alt:"Nasi goreng dengan telur mata sapi"},
-      {id:"mie-goreng", cat:"mie-lauk", name:"Mie Goreng Jawa", price:24000, tag:"", img:"assets/mie.jpg",
+      {id:"mie-goreng", cat:"mie-lauk", name:"Mie Goreng Jawa", price:24000, tag:"",
        desc:"Mie goreng manis-gurih khas Jawa, telur, sayuran, dan acar segar.", alt:"Mie goreng dengan telur dan sambal"},
-      {id:"mie-ayam", cat:"mie-lauk", name:"Mie Ayam Kuah", price:22000, tag:"", img:"assets/mieayam.jpg",
+      {id:"mie-ayam", cat:"mie-lauk", name:"Mie Ayam Kuah", price:22000, tag:"",
        desc:"Mie kuah kaldu ayam dengan ayam cincang berbumbu dan sawi segar.", alt:"Semangkuk mie ayam kuah dengan sawi"},
-      {id:"sate", cat:"mie-lauk", name:"Sate Ayam (10 tusuk)", price:30000, tag:"", img:"assets/sate.jpg",
+      {id:"sate", cat:"mie-lauk", name:"Sate Ayam (10 tusuk)", price:30000, tag:"",
        desc:"Sate ayam dibakar di atas arang, bumbu kacang kental dan lontong.", alt:"Sate ayam dengan bumbu kacang"},
-      {id:"pisang", cat:"camilan-minuman", name:"Pisang Goreng", price:15000, tag:"", img:"assets/pisang.jpg",
+      {id:"pisang", cat:"camilan-minuman", name:"Pisang Goreng", price:15000, tag:"",
        desc:"Pisang goreng tepung renyah, digoreng dadakan pas kamu pesan.", alt:"Pisang goreng keemasan di tampah bambu"},
-      {id:"kopi", cat:"camilan-minuman", name:"Es Kopi Susu Gula Aren", price:18000, tag:"Terlaris", img:"assets/kopi.jpg",
+      {id:"kopi", cat:"camilan-minuman", name:"Es Kopi Susu Gula Aren", price:18000, tag:"Terlaris",
        desc:"Kopi susu gula aren disajikan dingin, manisnya nggak berlebihan.", alt:"Es kopi susu dalam gelas"},
-      {id:"jus", cat:"camilan-minuman", name:"Jus Alpukat Segar", price:20000, tag:"", img:"assets/jus.jpg",
+      {id:"jus", cat:"camilan-minuman", name:"Jus Alpukat Segar", price:20000, tag:"",
        desc:"Alpukat mentega diblender kental, manisnya pas, disajikan dingin.", alt:"Jus alpukat segar dalam gelas"}
     ]
   };
@@ -750,7 +836,6 @@ footer h3{font-size:15px;margin-bottom:14px}
   var cart = {};
   var rp = function(n){ return "Rp" + n.toLocaleString("id-ID"); };
   var byId = function(id){ return MENU.filter(function(m){return m.id===id;})[0]; };
-  var small = function(img){ return img.replace(/\.jpg$/, "-480.jpg"); };
 
   /* Tautan WhatsApp bisnis, CTA Himitsu, dan tautan eksternal */
   document.querySelectorAll("[data-wa]").forEach(function(a){
@@ -763,35 +848,38 @@ footer h3{font-size:15px;margin-bottom:14px}
     a.href = CONFIG.links[a.getAttribute("data-link")] || "#";
   });
 
-  /* Menu + tab kategori (fade + stagger) */
+  /* Menu + tab kategori (fade + stagger): kartu statis di HTML, filter tampil/sembunyi */
   var grid = document.getElementById("menuGrid");
-  function renderMenu(cat){
-    grid.innerHTML = MENU.filter(function(m){ return cat==="semua" || m.cat===cat; }).map(function(m,i){
-      return '<article class="dish" style="--i:'+i+'">'
-        + '<div class="dish-media"><img src="'+m.img+'" srcset="'+small(m.img)+' 480w, '+m.img+' 900w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" alt="'+m.alt+'" loading="lazy">'
-        + (m.tag ? '<span class="dish-tag">'+m.tag+'</span>' : '') + '</div>'
-        + '<div class="dish-body"><h3>'+m.name+'</h3><p>'+m.desc+'</p>'
-        + '<div class="dish-foot"><span class="price">'+rp(m.price)+'</span>'
-        + '<button class="add-btn" type="button" data-add="'+m.id+'">+ Keranjang</button>'
-        + '</div></div></article>';
-    }).join("");
-    grid.querySelectorAll("[data-add]").forEach(function(btn){
-      btn.addEventListener("click", function(){
-        var id = btn.getAttribute("data-add");
-        cart[id] = (cart[id]||0) + 1;
-        syncCart();
-        var old = btn.textContent;
-        btn.textContent = "✓ Masuk"; btn.classList.add("added");
-        setTimeout(function(){ btn.textContent = old; btn.classList.remove("added"); }, 900);
-      });
+  var dishCards = Array.prototype.slice.call(grid.querySelectorAll(".dish"));
+  function filterMenu(cat){
+    var visible = 0;
+    dishCards.forEach(function(card){
+      var show = cat==="semua" || card.getAttribute("data-cat")===cat;
+      card.hidden = !show;
+      if(show){
+        card.style.setProperty("--i", visible++);
+        /* restart animasi dishIn persis seperti render ulang sebelumnya */
+        card.style.animation = "none";
+        void card.offsetWidth;
+        card.style.animation = "";
+      }
     });
   }
-  renderMenu("semua");
+  grid.querySelectorAll("[data-add]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var id = btn.getAttribute("data-add");
+      cart[id] = (cart[id]||0) + 1;
+      syncCart();
+      var old = btn.textContent;
+      btn.textContent = "✓ Masuk"; btn.classList.add("added");
+      setTimeout(function(){ btn.textContent = old; btn.classList.remove("added"); }, 900);
+    });
+  });
   document.querySelectorAll(".tab").forEach(function(tab){
     tab.addEventListener("click", function(){
       document.querySelectorAll(".tab").forEach(function(t){ t.setAttribute("aria-selected","false"); });
       tab.setAttribute("aria-selected","true");
-      renderMenu(tab.getAttribute("data-cat"));
+      filterMenu(tab.getAttribute("data-cat"));
     });
   });
 
@@ -815,13 +903,22 @@ footer h3{font-size:15px;margin-bottom:14px}
     foot.hidden = false;
     body.innerHTML = ids.map(function(id){
       var m = byId(id);
-      return '<div class="cart-item"><img src="'+small(m.img)+'" alt="'+m.alt+'">'
+      return '<div class="cart-item" data-cart-id="'+id+'">'
         + '<div class="cart-item-main"><strong>'+m.name+'</strong><span>'+rp(m.price)+' / porsi</span>'
         + '<div class="qty"><button type="button" data-dec="'+id+'" aria-label="Kurangi '+m.name+'">−</button>'
         + '<b>'+cart[id]+'</b>'
         + '<button type="button" data-inc="'+id+'" aria-label="Tambah '+m.name+'">+</button></div></div>'
         + '<span class="cart-item-price">'+rp(m.price*cart[id])+'</span></div>';
     }).join("");
+    body.querySelectorAll(".cart-item").forEach(function(el){
+      var cardImg = grid.querySelector('.dish[data-id="'+el.getAttribute("data-cart-id")+'"] img');
+      if(cardImg){
+        var thumb = cardImg.cloneNode(false);
+        thumb.removeAttribute("loading");
+        thumb.setAttribute("sizes", "64px");
+        el.insertBefore(thumb, el.firstChild);
+      }
+    });
     document.getElementById("cartTotal").textContent = rp(total);
     body.querySelectorAll("[data-inc]").forEach(function(b){ b.addEventListener("click",function(){ cart[b.getAttribute("data-inc")]++; syncCart(); }); });
     body.querySelectorAll("[data-dec]").forEach(function(b){ b.addEventListener("click",function(){ var id=b.getAttribute("data-dec"); cart[id]--; if(cart[id]<=0) delete cart[id]; syncCart(); }); });
