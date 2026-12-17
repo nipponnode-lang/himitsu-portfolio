@@ -47,25 +47,37 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;ba
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .card{transition:transform .2s ease,border-color .2s ease}.card:hover{transform:translateY(-3px);border-color:var(--fg)}
 @media(prefers-reduced-motion:reduce){.reveal{animation:none}.cta,.card{transition:none}}
+
+.kanji{position:absolute;top:70px;right:8px;font-size:clamp(90px,22vw,190px);line-height:1;font-weight:800;color:transparent;-webkit-text-stroke:1.5px var(--line);pointer-events:none;user-select:none}
+.marquee{overflow:hidden;border-block:1px solid var(--line);margin:34px -20px 0;padding:10px 0;white-space:nowrap;font-weight:700;letter-spacing:.14em;font-size:13px}
+.marquee span{display:inline-block;animation:slide 22s linear infinite}
+@keyframes slide{to{transform:translateX(-50%)}}
+.sticky-wa{display:none}
+@media(max-width:680px){.sticky-wa{display:block;position:fixed;left:14px;right:14px;bottom:max(14px,env(safe-area-inset-bottom));background:var(--fg);color:var(--bg);text-align:center;padding:15px;border-radius:999px;font-weight:800;text-decoration:none;z-index:20;box-shadow:0 10px 30px rgba(0,0,0,.25)}body{padding-bottom:76px}.kanji{top:96px;opacity:.7}}
+.io{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.22,1,.36,1)}
+.io.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.marquee span{animation:none}.io{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header><a class="logo" href="/">HIMITSU 秘密</a><nav><a href="/">Portofolio</a><a href="/templates">Template</a><a href="/about">Tentang</a></nav></header>
+<div class="kanji" aria-hidden="true">秘密</div>
 <span class="badge reveal">Dwi Komputer · Pondok Aren, Tangerang Selatan · ★ 5.0 (26 review Google)</span>
 <h1 class="reveal">Servis laptop, komputer &amp; HP — konsultasi dulu, gratis.</h1>
 <p class="lede">Berpengalaman lebih dari 12 tahun menangani kerusakan hardware dan software. Ceritakan kendalanya lewat WhatsApp, kami bantu diagnosa dan estimasi biayanya sebelum unit dikerjakan. Buka setiap hari pukul 09.00–21.00.</p>
 <a class="cta" href="https://wa.me/6285123395842?text=Halo%20Dwi%20Komputer%2C%20saya%20mau%20konsultasi%20servis.">Chat WhatsApp</a>
 <a class="cta ghost" href="https://www.google.com/maps/search/Dwi+Komputer+Pondok+Aren">Lihat di Google Maps</a>
 
-<h2>Layanan</h2>
+<div class="marquee" aria-hidden="true"><span>SERVIS LAPTOP · SERVIS KOMPUTER · SERVIS HP · UPGRADE SSD · INSTALL ULANG · SERVIS REMOTE ·&nbsp;</span><span>SERVIS LAPTOP · SERVIS KOMPUTER · SERVIS HP · UPGRADE SSD · INSTALL ULANG · SERVIS REMOTE ·&nbsp;</span></div>
+<h2 class="io">Layanan</h2>
 <div class="grid">
-<div class="card"><h3>Laptop &amp; Komputer</h3><ul><li>Servis laptop mati total</li><li>Ganti LCD, keyboard, baterai</li><li>Upgrade SSD &amp; RAM</li><li>Install ulang Windows</li><li>Bersihkan virus &amp; malware</li><li>Laptop lemot / optimasi performa</li><li>Perbaikan motherboard</li><li>Rakit &amp; upgrade PC</li></ul></div>
-<div class="card"><h3>Smartphone</h3><ul><li>Ganti LCD smartphone</li><li>Ganti baterai smartphone</li><li>Perbaikan software</li><li>Diagnosa kerusakan</li></ul></div>
-<div class="card"><h3>Servis Jarak Jauh (Remote)</h3><ul><li>Kendala software laptop &amp; komputer</li><li>Install &amp; konfigurasi aplikasi</li><li>Optimasi dan bersih-bersih sistem</li><li>Tanpa perlu datang — cukup koneksi internet</li></ul></div>
+<div class="card io"><h3>Laptop &amp; Komputer</h3><ul><li>Servis laptop mati total</li><li>Ganti LCD, keyboard, baterai</li><li>Upgrade SSD &amp; RAM</li><li>Install ulang Windows</li><li>Bersihkan virus &amp; malware</li><li>Laptop lemot / optimasi performa</li><li>Perbaikan motherboard</li><li>Rakit &amp; upgrade PC</li></ul></div>
+<div class="card io"><h3>Smartphone</h3><ul><li>Ganti LCD smartphone</li><li>Ganti baterai smartphone</li><li>Perbaikan software</li><li>Diagnosa kerusakan</li></ul></div>
+<div class="card io"><h3>Servis Jarak Jauh (Remote)</h3><ul><li>Kendala software laptop &amp; komputer</li><li>Install &amp; konfigurasi aplikasi</li><li>Optimasi dan bersih-bersih sistem</li><li>Tanpa perlu datang — cukup koneksi internet</li></ul></div>
 </div>
 
-<h2>Cara kerja</h2>
+<h2 class="io">Cara kerja</h2>
 <div class="steps">
 <div class="step"><b>1. Chat WhatsApp</b>Ceritakan kendala unit kamu, foto/video kalau ada.</div>
 <div class="step"><b>2. Diagnosa &amp; estimasi</b>Kami bantu analisa dan sampaikan estimasi biaya sebelum pengerjaan.</div>
@@ -73,7 +85,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;ba
 <div class="step"><b>4. Selesai</b>Unit dites bersama dan siap dipakai lagi.</div>
 </div>
 
-<h2>Tanya jawab</h2>
+<h2 class="io">Tanya jawab</h2>
 <div class="faq">
 <details><summary>Di mana lokasinya?</summary><p>Di Pondok Aren, Tangerang Selatan. Detail lokasi dan rute bisa dilihat di Google Maps lewat tombol di atas, atau tanyakan langsung via WhatsApp.</p></details>
 <details><summary>Jam bukanya?</summary><p>Setiap hari pukul 09.00–21.00 WIB.</p></details>
@@ -83,5 +95,12 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;ba
 
 <footer><span>Dwi Komputer — bagian dari Himitsu 秘密</span><span><a href="/">himitsu.web.id</a> · <a href="https://wa.me/6285123395842">WhatsApp</a></span></footer>
 </div>
+<a class="sticky-wa" href="https://wa.me/6285123395842?text=Halo%20Dwi%20Komputer%2C%20saya%20mau%20konsultasi%20servis.">Chat WhatsApp — konsultasi gratis</a>
+<script>
+(function(){var els=document.querySelectorAll('.io');
+if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return}
+var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
+els.forEach(function(e){io.observe(e)})})();
+</script>
 </body>
 </html>
