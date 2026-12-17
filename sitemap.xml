@@ -32,4 +32,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://himitsu.web.id/templates/galeri/?lang=en" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://himitsu.web.id/templates/galeri/" />
   </url>
+  <url>
+    <loc>https://himitsu.web.id/servis</loc>
+  </url>
 </urlset>
