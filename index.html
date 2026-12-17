@@ -33,7 +33,7 @@
     <script type="application/ld+json">
       {"@context":"https://schema.org","@graph":[
         {"@type":"WebSite","name":"Himitsu 秘密 — Games, Music & Stories","url":"https://himitsu-portfolio.pages.dev/","inLanguage":["id","en","ja"],"author":{"@id":"https://himitsu-portfolio.pages.dev/#himitsu"}},
-        {"@type":"Person","@id":"https://himitsu-portfolio.pages.dev/#himitsu","name":"Himitsu","alternateName":"秘密","url":"https://himitsu-portfolio.pages.dev/","description":"Game concepts and prototypes, music, fiction and game scripts, faceless video concepts, and device repair from Indonesia.","knowsLanguage":["id","en","ja"]}
+        {"@type":"Person","@id":"https://himitsu-portfolio.pages.dev/#himitsu","name":"Himitsu","alternateName":"秘密","url":"https://himitsu-portfolio.pages.dev/","description":"Game concepts and prototypes, music, fiction and game scripts, faceless video concepts, and device repair (including remote laptop/PC repair) from Indonesia.","knowsLanguage":["id","en","ja"]}
       ]}
     </script>
     <script>
@@ -738,6 +738,10 @@
       .repair-strip .btn { background: var(--paper); color: var(--ink); border-color: var(--paper); flex: 0 0 auto; }
       .repair-strip .btn::before { background: var(--ink); }
       .repair-strip .btn:hover, .repair-strip .btn:focus-visible { color: var(--paper); box-shadow: 4px 4px 0 var(--paper); }
+      .repair-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); flex: 0 0 auto; }
+      .repair-strip .btn-remote { background: transparent; color: var(--paper); border-color: var(--paper); }
+      .repair-strip .btn-remote::before { background: var(--paper); }
+      .repair-strip .btn-remote:hover, .repair-strip .btn-remote:focus-visible { color: var(--ink); }
       .repair-strip :focus-visible { outline-color: var(--paper); }
       .site-footer {
         border-top: 1.5px solid var(--ink); padding-block: var(--space-6) var(--space-10);
@@ -1426,6 +1430,32 @@
         border: 1.5px solid var(--ink); background: transparent;
         transition: background-color var(--dur) var(--ease);
       }
+      /* Tombol kecil ganti style wave: sejajar persis dengan pill
+         status (tinggi 32px sama), di samping kirinya. */
+      .music-head-actions { flex: 0 0 auto; display: flex; align-items: center; gap: var(--space-2); }
+      .music-style-btn {
+        flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px;
+        min-height: 32px; padding: 0 var(--space-3);
+        border: 1.5px solid var(--line-strong); border-radius: 999px;
+        background: transparent; color: var(--ink); cursor: pointer;
+        font-family: "IBM Plex Mono", "Noto Sans JP", monospace; font-size: 0.78rem; font-weight: 500;
+        white-space: nowrap;
+        transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease),
+          border-color var(--dur) var(--ease), transform var(--dur-fast) var(--ease),
+          box-shadow var(--dur) var(--ease);
+      }
+      .music-style-btn:hover, .music-style-btn:focus-visible {
+        background: var(--ink); color: var(--paper); border-color: var(--ink);
+        transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink);
+      }
+      .music-style-btn:active { transform: scale(0.95); box-shadow: 0 0 0 var(--ink); }
+      .music-style-glyph { display: inline-block; width: 1ch; text-align: center; font-weight: 700; }
+      .music-style-btn.pop .music-style-glyph { animation: stylePop 340ms var(--ease-out); }
+      @keyframes stylePop {
+        0% { transform: translateY(5px) scale(0.5); opacity: 0; }
+        55% { transform: translateY(-2px) scale(1.3); opacity: 1; }
+        100% { transform: translateY(0) scale(1); opacity: 1; }
+      }
       .music-card[data-state="playing"] .music-state { border-color: var(--ink); }
       .music-card[data-state="playing"] .music-state-dot { background: var(--ink); animation: pulseDot 1.6s var(--ease) infinite; }
       .music-card[data-state="loading"] .music-state-dot { border-top-color: transparent; animation: spin 0.8s linear infinite; }
@@ -1806,7 +1836,7 @@
         .service-list .btn { flex: 1 1 100%; }
         .music-card { padding: var(--space-4); }
         .music-head { flex-direction: column; gap: var(--space-3); }
-        .music-state { align-self: flex-start; }
+        .music-head-actions { align-self: flex-start; }
         .music-ascii { font-size: 11px; letter-spacing: 0.42em; }
         .music-viz { padding: var(--space-3); }
         .music-controls { gap: var(--space-2) var(--space-3); }
@@ -1917,6 +1947,7 @@
       <symbol id="icon-volume-x" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5Z"></path><line x1="22" x2="16" y1="9" y2="15"></line><line x1="16" x2="22" y1="9" y2="15"></line></symbol>
       <symbol id="icon-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></symbol>
       <symbol id="icon-clapperboard" viewBox="0 0 24 24"><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"></path><path d="m6.2 5.3 3.1 3.9"></path><path d="m12.4 3.4 3.1 4"></path><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"></path></symbol>
+      <symbol id="icon-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"></rect><path d="M8 21h8"></path><path d="M12 17v4"></path></symbol>
       <symbol id="icon-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></symbol>
       <symbol id="icon-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.59 13.51 6.83 3.98"></path><path d="m15.41 6.51-6.82 3.98"></path></symbol>
       <symbol id="icon-motion-on" viewBox="0 0 24 24"><path d="M2 12c2.5 0 2.5-6 5-6s2.5 12 5 12 2.5-12 5-12 2.5 6 5 6"></path></symbol>
@@ -2432,7 +2463,12 @@
                     <p class="music-title">SAMPLE PHONK DRIFT</p>
                     <p class="music-meta">Phonk Drift · 2:48</p>
                   </div>
-                  <span class="music-state"><span class="music-state-dot" aria-hidden="true"></span><span data-music-state data-id-text="Siap" data-en-text="Ready" data-ja-text="準備完了">Ready</span></span>
+                  <div class="music-head-actions">
+                    <button type="button" class="music-style-btn" data-music-style
+                      data-id-aria="Ganti style wave: Gelombang" data-en-aria="Change wave style: Wave" data-ja-aria="波のスタイルを変更：ウェーブ"
+                      aria-label="Change wave style: Wave"><span class="music-style-glyph" data-music-style-glyph aria-hidden="true">~</span><span data-music-style-label data-id-text="Gelombang" data-en-text="Wave" data-ja-text="ウェーブ">Wave</span></button>
+                    <span class="music-state"><span class="music-state-dot" aria-hidden="true"></span><span data-music-state data-id-text="Siap" data-en-text="Ready" data-ja-text="準備完了">Ready</span></span>
+                  </div>
                 </div>
                 <div class="music-viz">
                   <pre class="music-ascii" data-music-ascii aria-hidden="true">          .. .. .
@@ -2472,7 +2508,7 @@
                 <p class="music-error" data-music-error role="alert" hidden data-id-text="Lagunya gagal dimuat. Periksa koneksi, lalu tekan Play lagi." data-en-text="The track couldn’t load. Check your connection, then press Play again." data-ja-text="音楽を読み込めませんでした。接続を確認して、もう一度再生を押してください。">The track couldn’t load. Check your connection, then press Play again.</p>
                 <audio data-music-audio preload="none" crossorigin="anonymous" src="assets/sample-phonk-drift.mp3"></audio>
               </div>
-              <p class="work-desc" data-id-text="Sample phonk drift dari FL Studio, di-master khusus untuk halaman ini dengan vokal, treble, dan bass yang seimbang. Diputar langsung dari web ini — tanpa autoplay — dan gelombang ASCII-nya bergerak mengikuti musiknya." data-en-text="A phonk drift sample from FL Studio, mastered for this page with the vocal, treble, and bass balanced. It plays right here on the site — no autoplay — and the ASCII wave moves with the music." data-ja-text="FL Studioで作ったフォンク・ドリフトのサンプル。ボーカル、高音、低音のバランスを整え、このページ用にマスタリングしました。自動再生はなく、このサイト上でそのまま再生でき、ASCIIの波が音楽に合わせて動きます。">A phonk drift sample from FL Studio, mastered for this page with the vocal, treble, and bass balanced. It plays right here on the site — no autoplay — and the ASCII wave moves with the music.</p>
+              <p class="work-desc" data-id-text="Sample phonk drift dari FL Studio, di-master khusus untuk halaman ini dengan vokal, treble, dan bass yang seimbang. Diputar langsung dari web ini — tanpa autoplay — dan gelombang ASCII-nya bergerak mengikuti musiknya. Style wave-nya bisa diganti lewat tombol kecil di samping status Ready — Gelombang, Bar, Hujan, Scope, atau Pulse." data-en-text="A phonk drift sample from FL Studio, mastered for this page with the vocal, treble, and bass balanced. It plays right here on the site — no autoplay — and the ASCII wave moves with the music. Switch its style with the small button beside the Ready pill — Wave, Bars, Rain, Scope, or Pulse." data-ja-text="FL Studioで作ったフォンク・ドリフトのサンプル。ボーカル、高音、低音のバランスを整え、このページ用にマスタリングしました。自動再生はなく、このサイト上でそのまま再生でき、ASCIIの波が音楽に合わせて動きます。Readyの横の小さなボタンでスタイルを変更できます——ウェーブ、バー、レイン、スコープ、パルス。">A phonk drift sample from FL Studio, mastered for this page with the vocal, treble, and bass balanced. It plays right here on the site — no autoplay — and the ASCII wave moves with the music. Switch its style with the small button beside the Ready pill — Wave, Bars, Rain, Scope, or Pulse.</p>
               <dl class="spec-list">
                 <div><dt data-id-text="Format" data-en-text="Format" data-ja-text="形式">Format</dt><dd data-id-text="Sample track FL Studio · MP3 320" data-en-text="FL Studio track sample · MP3 320" data-ja-text="FL Studioトラックのサンプル · MP3 320">FL Studio track sample · MP3 320</dd></div>
                 <div><dt data-id-text="Genre" data-en-text="Genre" data-ja-text="ジャンル">Genre</dt><dd>Phonk Drift</dd></div>
@@ -2500,6 +2536,7 @@
               <li><span class="tick">—</span><span data-id-text="Membuat musik di FL Studio" data-en-text="Making music in FL Studio" data-ja-text="FL Studioでの音楽制作">Making music in FL Studio</span></li>
               <li><span class="tick">—</span><span data-id-text="Menulis naskah fiksi dan naskah game" data-en-text="Writing fiction and game scripts" data-ja-text="小説とゲーム脚本の執筆">Writing fiction and game scripts</span></li>
               <li><span class="tick">—</span><span data-id-text="Menyusun konsep video faceless content" data-en-text="Designing faceless video content concepts" data-ja-text="フェイスレス動画コンテンツの企画">Designing faceless video content concepts</span></li>
+              <li><span class="tick">—</span><span data-id-text="Memperbaiki komputer, laptop, dan HP — termasuk perbaikan remote jarak jauh untuk laptop/komputer" data-en-text="Repairing computers, laptops, and phones — including remote repair for laptops/computers" data-ja-text="パ⁠ソ⁠コ⁠ン・ノ⁠ー⁠ト⁠パ⁠ソ⁠コ⁠ン・ス⁠マ⁠ー⁠ト⁠フ⁠ォ⁠ンの修理——ノートPC／PCのリモート修理も対応">Repairing computers, laptops, and phones — including remote repair for laptops/computers</span></li>
               <li><span class="tick">—</span><span data-id-text="Memahami logika pemrograman; sedang belajar menulis kode dari awal" data-en-text="Understands programming logic; still learning to write code from scratch" data-ja-text="プログラミングの論理を理解している。コードをゼロから書くことは現在学習中">Understands programming logic; still learning to write code from scratch</span></li>
             </ul>
           </div>
@@ -2554,21 +2591,32 @@
               </span></span>
               <a class="btn btn-ghost btn-small" target="_blank" rel="noopener" data-wa="repair" href="https://wa.me/6285123395842?text=Hi%20Himitsu%2C%20I%20would%20like%20to%20ask%20about%20device%20repair."><svg class="icon icon-sm icon-chat icon-wa" aria-hidden="true"><use href="#icon-whatsapp"></use></svg><span data-id-text="Tanya perbaikan via WhatsApp" data-en-text="Ask about repair on WhatsApp" data-ja-text="修理についてWhatsAppで相談">Ask about repair on WhatsApp</span></a>
             </li>
+            <li>
+              <span class="service-main"><svg class="icon" aria-hidden="true"><use href="#icon-monitor"></use></svg><span>
+                <span class="service-name" data-id-text="Perbaikan remote laptop &amp; komputer" data-en-text="Remote laptop &amp; computer repair" data-ja-text="ノートPC／PCのリモート修理">Remote laptop &amp; computer repair</span>
+                <span class="service-desc" data-id-text="Laptop atau komputer bermasalah tapi jauh dari Tangerang Selatan? Himitsu bisa membantu perbaikan jarak jauh secara remote — ceritakan kendalanya lewat WhatsApp, lalu sesi remote-nya dijadwalkan." data-en-text="Laptop or computer trouble but far from South Tangerang? Himitsu can help with remote repair from a distance — describe the problem on WhatsApp and a remote session will be scheduled." data-ja-text="南タンゲランから遠くても大丈夫。ノ⁠ー⁠ト⁠パ⁠ソ⁠コ⁠ン／パ⁠ソ⁠コ⁠ンの不具合はリモート修理で対応できます。WhatsAppで症状を教えてください。リモートセッションの日程を調整します。">Laptop or computer trouble but far from South Tangerang? Himitsu can help with remote repair from a distance — describe the problem on WhatsApp and a remote session will be scheduled.</span>
+              </span></span>
+              <a class="btn btn-ghost btn-small" target="_blank" rel="noopener" data-wa="svc-remote" href="https://wa.me/6285123395842?text=Hi%20Himitsu%2C%20I%20would%20like%20to%20ask%20about%20remote%20repair%20for%20my%20laptop%20%2F%20computer."><svg class="icon icon-sm icon-chat icon-wa" aria-hidden="true"><use href="#icon-whatsapp"></use></svg><span data-id-text="Tanya perbaikan remote via WhatsApp" data-en-text="Ask about remote repair on WhatsApp" data-ja-text="リモート修理をWhatsAppで相談">Ask about remote repair on WhatsApp</span></a>
+            </li>
           </ul>
         </div>
 
         <section class="repair-strip" id="repair" data-reveal>
           <div>
             <h3><svg class="icon" aria-hidden="true"><use href="#icon-wrench"></use></svg><span data-id-text="Perbaikan perangkat — Dwi Komputer" data-en-text="Device repair — Dwi Komputer" data-ja-text="デバイス修理 — Dwi Komputer">Device repair — Dwi Komputer</span></h3>
-            <p data-id-text="Di luar karya kreatif, Himitsu menjalankan Dwi Komputer: servis komputer, laptop, dan smartphone di Tangerang Selatan, Banten." data-en-text="Beyond the creative work, Himitsu runs Dwi Komputer: computer, laptop, and smartphone service in South Tangerang, Banten." data-ja-text="創作活動のほかに、HimitsuはDwi Komputerを運営しています。バンテン州南タンゲランでパ⁠ソ⁠コ⁠ン、ノ⁠ー⁠ト⁠パ⁠ソ⁠コ⁠ン、ス⁠マ⁠ー⁠ト⁠フ⁠ォ⁠ンの修理を行っています。">Beyond the creative work, Himitsu runs Dwi Komputer: computer, laptop, and smartphone service in South Tangerang, Banten.</p>
+            <p data-id-text="Di luar karya kreatif, Himitsu menjalankan Dwi Komputer: servis komputer, laptop, dan smartphone di Tangerang Selatan, Banten. Untuk laptop dan komputer, perbaikan juga bisa dilakukan jarak jauh secara remote, dari mana pun kamu berada." data-en-text="Beyond the creative work, Himitsu runs Dwi Komputer: computer, laptop, and smartphone service in South Tangerang, Banten. For laptops and computers, repair can also be done remotely, wherever you are." data-ja-text="創作活動のほかに、HimitsuはDwi Komputerを運営しています。バンテン州南タンゲランでパ⁠ソ⁠コ⁠ン、ノ⁠ー⁠ト⁠パ⁠ソ⁠コ⁠ン、ス⁠マ⁠ー⁠ト⁠フ⁠ォ⁠ンの修理を行っています。ノートPCとPCは、どこからでもリモート修理に対応できます。">Beyond the creative work, Himitsu runs Dwi Komputer: computer, laptop, and smartphone service in South Tangerang, Banten. For laptops and computers, repair can also be done remotely, wherever you are.</p>
             <div class="repair-facts">
               <span><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-star"></use></svg><span data-id-text="5.0 · 26 ulasan Google" data-en-text="5.0 · 26 Google reviews" data-ja-text="5.0 · Googleレビュー26件">5.0 · 26 Google reviews</span></span>
               <span><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-clock"></use></svg><span data-id-text="Buka tiap hari 09.00–21.00" data-en-text="Open daily 09.00–21.00" data-ja-text="毎日09.00–21.00営業">Open daily 09.00–21.00</span></span>
               <span><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-map-pin"></use></svg><span data-id-text="Tangerang Selatan, Banten" data-en-text="South Tangerang, Banten" data-ja-text="バンテン州南タンゲラン">South Tangerang, Banten</span></span>
+              <span><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-monitor"></use></svg><span data-id-text="Perbaikan remote laptop/PC" data-en-text="Remote laptop/PC repair" data-ja-text="ノートPC／PCリモート修理">Remote laptop/PC repair</span></span>
               <span><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-phone"></use></svg><span>0851-2339-5842</span></span>
             </div>
           </div>
-          <a class="btn" target="_blank" rel="noopener" data-wa="repair" href="https://wa.me/6285123395842?text=Hi%20Himitsu%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20ask%20about%20your%20work."><svg class="icon icon-sm icon-chat icon-wa" aria-hidden="true"><use href="#icon-whatsapp"></use></svg><span data-id-text="Chat WhatsApp" data-en-text="Chat on WhatsApp" data-ja-text="WhatsAppでチャット">Chat on WhatsApp</span></a>
+          <div class="repair-actions">
+            <a class="btn" target="_blank" rel="noopener" data-wa="repair" href="https://wa.me/6285123395842?text=Hi%20Himitsu%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20ask%20about%20your%20work."><svg class="icon icon-sm icon-chat icon-wa" aria-hidden="true"><use href="#icon-whatsapp"></use></svg><span data-id-text="Chat WhatsApp" data-en-text="Chat on WhatsApp" data-ja-text="WhatsAppでチャット">Chat on WhatsApp</span></a>
+            <a class="btn btn-remote" target="_blank" rel="noopener" data-wa="svc-remote" href="https://wa.me/6285123395842?text=Hi%20Himitsu%2C%20I%20would%20like%20to%20ask%20about%20remote%20repair%20for%20my%20laptop%20%2F%20computer."><svg class="icon icon-sm icon-chat icon-wa" aria-hidden="true"><use href="#icon-whatsapp"></use></svg><span data-id-text="Perbaikan remote" data-en-text="Remote repair" data-ja-text="リモート修理">Remote repair</span></a>
+          </div>
         </section>
       </section>
     </main>
@@ -2827,6 +2875,14 @@
             labelEn: "Discuss a script commission or collaboration on WhatsApp",
             labelId: "Bahas komisi atau kolaborasi naskah via WhatsApp",
             labelJa: "脚本の依頼／コラボレーションをWhatsAppで相談"
+          },
+          "svc-remote": {
+            en: "Hi Himitsu, I would like to ask about remote repair for my laptop / computer. Here is the problem: ",
+            id: "Halo Himitsu, saya ingin bertanya soal perbaikan jarak jauh (remote) untuk laptop/komputer saya. Kendalanya: ",
+            ja: "こんにちは、Himitsuさん。ノ⁠ー⁠ト⁠パ⁠ソ⁠コ⁠ン／パ⁠ソ⁠コ⁠ンのリモート修理について相談したいです。症状は：",
+            labelEn: "Ask about remote laptop / computer repair on WhatsApp",
+            labelId: "Tanya perbaikan remote laptop/komputer via WhatsApp",
+            labelJa: "ノートPC／PCのリモート修理をWhatsAppで相談"
           }
         };
         var META = {
@@ -4004,7 +4060,12 @@
            amplitudo kecil ke besar. Animasi rAF penuh (~60fps) dengan
            interpolasi lerp antar-frame. Reduced-motion: wave statis,
            tanpa rAF. Volume lewat GainNode agar slider bekerja juga
-           di iOS. */
+           di iOS. Style wave bisa diganti lewat tombol kecil di kiri
+           pill status — Wave (siluet cermin), Bars (kolom dari bawah),
+           Rain (hujan karakter jatuh), Scope (osiloskop time-domain),
+           Pulse (cincin dari tengah mengikuti bass) — semuanya ASCII
+           B/W renggang dari data analyser yang sama; ganti style tidak
+           menghentikan musik dan pilihan diingat di localStorage. */
         (function () {
           var card = document.querySelector("[data-music-player]");
           if (!card) return;
@@ -4016,6 +4077,9 @@
           var muteBtn = card.querySelector("[data-music-mute]");
           var volRange = card.querySelector("[data-music-volume]");
           var ascii = card.querySelector("[data-music-ascii]");
+          var styleBtn = card.querySelector("[data-music-style]");
+          var styleLabel = card.querySelector("[data-music-style-label]");
+          var styleGlyph = card.querySelector("[data-music-style-glyph]");
           var errorLine = card.querySelector("[data-music-error]");
           var viz = card.querySelector(".music-viz");
           var DURATION_FALLBACK = 168.86;
@@ -4025,9 +4089,19 @@
              jadi besar-kecilnya gelombang kelihatan dari karakternya. */
           var RAMP = [".", "'", '"', ":", ";", "!", "?", "*", "#"];
           var RAMP_TH = [0.07, 0.14, 0.21, 0.32, 0.45, 0.58, 0.71, 0.85];
+          var WAVE_STYLES = [
+            { id: "wave", glyph: "~", idName: "Gelombang", enName: "Wave", jaName: "ウェーブ" },
+            { id: "bars", glyph: "|", idName: "Bar", enName: "Bars", jaName: "バー" },
+            { id: "rain", glyph: ":", idName: "Hujan", enName: "Rain", jaName: "レイン" },
+            { id: "scope", glyph: "-", idName: "Scope", enName: "Scope", jaName: "スコープ" },
+            { id: "pulse", glyph: "o", idName: "Pulse", enName: "Pulse", jaName: "パルス" }
+          ];
+          var waveStyle = "wave";
+          var vizPhase = 0;
           var cols = 44;
           var levels = [];
           var targets = [];
+          var scopeLevels = [];
           var peakLevel = 0.4;
           var agcGain = 1;
           var rafId = null;
@@ -4056,6 +4130,7 @@
           var analyser = null;
           var gainNode = null;
           var freqData = null;
+          var timeData = null;
 
           function duration() {
             return (audio.duration && isFinite(audio.duration)) ? audio.duration : DURATION_FALLBACK;
@@ -4128,11 +4203,13 @@
                  tidak runtuh saat panel berubah ukuran di tengah lagu. */
               var old = levels, oldCols = cols;
               cols = next;
-              levels = []; targets = [];
+              var oldScope = scopeLevels;
+              levels = []; targets = []; scopeLevels = [];
               for (var i = 0; i < cols; i++) {
                 var src = oldCols > 1 ? Math.round(i * (oldCols - 1) / Math.max(1, cols - 1)) : 0;
                 levels.push(old[src] || 0);
                 targets.push(old[src] || 0);
+                scopeLevels.push(oldScope[src] || 0);
               }
             }
           }
@@ -4142,21 +4219,123 @@
             }
             return RAMP[RAMP.length - 1];
           }
-          function drawWave(values) {
+          function hash01(n) {
+            var h = Math.sin(n * 12.9898) * 43758.5453;
+            return h - Math.floor(h);
+          }
+          function blankGrid() {
+            var grid = [];
+            for (var r = 0; r < ROWS; r++) {
+              var row = [];
+              for (var i = 0; i < cols; i++) row.push(" ");
+              grid.push(row);
+            }
+            return grid;
+          }
+          /* Wave: siluet dicerminkan dari garis tengah; karakter
+             dipilih dari kedalaman sel di dalam siluet, jadi
+             ujungnya kecil (. ' ") dan intinya besar (#). */
+          function drawWaveInto(grid, values) {
             var half = (ROWS - 1) / 2;
-            var lines = [];
             for (var r = 0; r < ROWS; r++) {
               var d = Math.abs(r - half) / half;
-              var line = "";
               for (var i = 0; i < cols; i++) {
                 var v = values[i] || 0;
-                /* Siluet dicerminkan dari garis tengah; karakter
-                   dipilih dari kedalaman sel di dalam siluet, jadi
-                   ujungnya kecil (. ' ") dan intinya besar (#). */
-                line += d <= v ? glyphFor(v - d) : " ";
+                if (d <= v) grid[r][i] = glyphFor(v - d);
               }
-              lines.push(line);
             }
+          }
+          /* Bars: kolom vertikal dari garis bawah, puncak kolom
+             memakai karakter besar, kaki kolom mengecil. */
+          function drawBarsInto(grid, values) {
+            for (var i = 0; i < cols; i++) {
+              var v = values[i] || 0;
+              var h = Math.max(0.6, v * ROWS);
+              for (var r = 0; r < ROWS; r++) {
+                var fromBottom = ROWS - 1 - r;
+                if (fromBottom < h) {
+                  grid[r][i] = glyphFor(Math.max(0.02, v - (fromBottom / ROWS) * 0.55));
+                }
+              }
+            }
+          }
+          /* Rain: tiap kolom adalah tetesan yang jatuh; kecepatan
+             dan panjang ekornya mengikuti level frekuensi kolom itu,
+             kepala tetesan paling besar (# saat keras). */
+          function drawRainInto(grid, values, phase) {
+            for (var i = 0; i < cols; i++) {
+              if (hash01(i * 3 + 7) < 0.16) continue;
+              var v = values[i] || 0;
+              var trail = 1.6 + v * 6.4;
+              var span = ROWS + trail;
+              var speed = 1.5 + hash01(i + 31) * 2.1 + v * 5.2;
+              var head = (hash01(i * 5 + 13) * span + phase * speed) % span;
+              for (var r = 0; r < ROWS; r++) {
+                var d = head - r;
+                if (d < 0 || d >= trail) continue;
+                var intensity = (1 - d / trail) * (0.16 + v * 0.95);
+                if (intensity < 0.06) continue;
+                grid[r][i] = (d < 0.7 && v > 0.34) ? "#" : glyphFor(intensity * 0.85);
+              }
+            }
+          }
+          /* Scope: garis osiloskop dari time-domain asli lagu,
+             disambung vertikal antar-kolom, garis tengah bertitik
+             renggang sebagai kisi. */
+          function drawScopeInto(grid, amps) {
+            var half = (ROWS - 1) / 2;
+            var prevRow = null;
+            for (var i = 0; i < cols; i++) {
+              if (i % 4 === 0) grid[half][i] = ".";
+              var amp = Math.max(-1, Math.min(1, amps[i] || 0));
+              var row = Math.round(half - amp * half * 0.94);
+              if (prevRow !== null && Math.abs(row - prevRow) > 1) {
+                var step = row > prevRow ? 1 : -1;
+                for (var r = prevRow + step; r !== row; r += step) grid[r][i] = ":";
+              }
+              grid[row][i] = glyphFor(0.22 + Math.abs(amp) * 0.78);
+              prevRow = row;
+            }
+          }
+          /* Pulse: cincin ASCII mengembang dari tengah panel;
+             kecepatan dan terangnya dipompa level bass, inti di
+             tengah membesar mengikuti bass. Kolom diskalakan agar
+             cincin terbaca elips lebar mengisi panel. */
+          function drawPulseInto(grid, values, phase) {
+            var half = (ROWS - 1) / 2;
+            var bassCols = Math.max(3, Math.floor(cols / 6));
+            var bass = 0;
+            for (var b = 0; b < bassCols; b++) bass += values[b] || 0;
+            bass = Math.min(1, bass / bassCols);
+            var cx = (cols - 1) / 2;
+            var core = 0.55 + bass * 1.9;
+            for (var r = 0; r < ROWS; r++) {
+              for (var i = 0; i < cols; i++) {
+                var dx = (i - cx) * 0.6;
+                var dy = r - half;
+                var dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < core) {
+                  grid[r][i] = bass > 0.45 ? "#" : "*";
+                  continue;
+                }
+                var ring = dist / 2.35 - phase * (0.5 + bass * 0.95);
+                var frac = ring - Math.floor(ring);
+                if (frac >= 0.3) continue;
+                var intensity = (1 - frac / 0.3) * (0.22 + bass * 0.9) *
+                  Math.exp(-dist / (cols * 0.3));
+                if (intensity > 0.07) grid[r][i] = glyphFor(intensity * 0.9);
+              }
+            }
+          }
+          function drawFrame(values, phase, amps) {
+            var grid = blankGrid();
+            if (waveStyle === "bars") drawBarsInto(grid, values);
+            else if (waveStyle === "rain") drawRainInto(grid, values, phase);
+            else if (waveStyle === "scope") drawScopeInto(grid, amps || staticScopeValues());
+            else if (waveStyle === "pulse") drawPulseInto(grid, values, phase);
+            else drawWaveInto(grid, values);
+            var lines = [];
+            for (var r = 0; r < ROWS; r++) lines.push(grid[r].join(""));
             ascii.textContent = lines.join("\n");
           }
           function envelope(x) {
@@ -4170,8 +4349,7 @@
             var values = [];
             for (var i = 0; i < cols; i++) {
               var x = cols > 1 ? i / (cols - 1) : 0;
-              var h = Math.sin(i * 12.9898) * 43758.5453;
-              h -= Math.floor(h);
+              var h = hash01(i);
               var spike = 0.25 + 0.75 * Math.pow(h, 1.25);
               var v = 0.05 + 0.95 * envelope(x) * spike +
                       0.28 * Math.exp(-Math.pow((x - 0.2) * 4.2, 2));
@@ -4179,7 +4357,63 @@
             }
             return values;
           }
-          function drawStatic() { measureCols(); drawWave(staticValues()); }
+          function staticScopeValues() {
+            var values = [];
+            for (var i = 0; i < cols; i++) {
+              var x = cols > 1 ? i / (cols - 1) : 0;
+              values.push(Math.max(-1, Math.min(1,
+                Math.sin(i * 0.52) * envelope(x) * 0.92 + Math.sin(i * 1.71) * 0.16)));
+            }
+            return values;
+          }
+          /* Statis (idle / reduced-motion): potret diam style aktif
+             pada fase tetap, bukan panel kosong. */
+          function drawStatic() { measureCols(); drawFrame(staticValues(), 2.3, null); }
+
+          /* ----- Ganti style wave ----- */
+          function applyWaveStyle(id, pop) {
+            var style = WAVE_STYLES[0];
+            for (var i = 0; i < WAVE_STYLES.length; i++) {
+              if (WAVE_STYLES[i].id === id) style = WAVE_STYLES[i];
+            }
+            waveStyle = style.id;
+            card.setAttribute("data-wave-style", style.id);
+            if (styleGlyph) styleGlyph.textContent = style.glyph;
+            if (styleLabel) setDynText(styleLabel, style.idName, style.enName, style.jaName);
+            if (styleBtn) setDynAria(styleBtn,
+              "Ganti style wave: " + style.idName,
+              "Change wave style: " + style.enName,
+              "波のスタイルを変更：" + style.jaName);
+            store("himitsu:wave-style", style.id);
+            if (pop && styleBtn) {
+              styleBtn.classList.remove("pop");
+              void styleBtn.offsetWidth;
+              styleBtn.classList.add("pop");
+            }
+            /* Musik yang sedang jalan tidak disentuh: frame rAF
+               berikutnya langsung menggambar style baru. Saat jeda,
+               level beku digambar ulang dalam style baru; saat idle
+               atau reduced-motion, potret statis style baru. */
+            if (audio.paused || motionReduced() || !analyser) {
+              if (audio.currentTime > 0.05 && !audio.ended && levels.length && !motionReduced()) {
+                measureCols();
+                drawFrame(levels, vizPhase || 2.3, scopeLevels.length ? scopeLevels : null);
+              } else {
+                drawStatic();
+              }
+            }
+          }
+          if (styleBtn) {
+            styleBtn.addEventListener("click", function () {
+              var next = WAVE_STYLES[0];
+              for (var i = 0; i < WAVE_STYLES.length; i++) {
+                if (WAVE_STYLES[i].id === waveStyle) {
+                  next = WAVE_STYLES[(i + 1) % WAVE_STYLES.length];
+                }
+              }
+              applyWaveStyle(next.id, true);
+            });
+          }
           function liveTargets() {
             analyser.getByteFrequencyData(freqData);
             var nyquist = audioCtx.sampleRate / 2;
@@ -4224,6 +4458,7 @@
                dari dt asli, jadi tetap mulus di layar 120Hz juga. */
             var dtMs = lastFrame ? Math.min(50, now - lastFrame) : 16.7;
             lastFrame = now;
+            vizPhase += dtMs / 1000;
             measureCols();
             liveTargets();
             /* AGC halus: intro pelan diangkat, drop keras ditahan,
@@ -4244,7 +4479,19 @@
               var goal = targets[i] || 0;
               levels[i] = cur + (goal - cur) * (goal > cur ? kAttack : kRelease);
             }
-            drawWave(levels);
+            if (waveStyle === "scope" && timeData) {
+              /* Scope membaca gelombang waktu asli; lerp cepat
+                 menjaga garisnya alus tanpa mengaburkan beat. */
+              analyser.getByteTimeDomainData(timeData);
+              var kScope = 1 - Math.exp(-dtMs / 24);
+              for (var q = 0; q < cols; q++) {
+                var idx = Math.min(timeData.length - 1,
+                  Math.floor(q / cols * timeData.length));
+                var amp = Math.max(-1, Math.min(1, ((timeData[idx] - 128) / 128) * 1.35));
+                scopeLevels[q] = (scopeLevels[q] || 0) + (amp - (scopeLevels[q] || 0)) * kScope;
+              }
+            }
+            drawFrame(levels, vizPhase, scopeLevels);
             if (now - lastProgress >= 120) {
               lastProgress = now;
               syncProgress();
@@ -4309,10 +4556,11 @@
               analyser.connect(gainNode);
               gainNode.connect(audioCtx.destination);
               freqData = new Uint8Array(analyser.frequencyBinCount);
+              timeData = new Uint8Array(analyser.fftSize);
               applyVolume();
               if (audioCtx.state === "suspended") audioCtx.resume();
             } catch (e) {
-              audioCtx = null; analyser = null; gainNode = null;
+              audioCtx = null; analyser = null; gainNode = null; timeData = null;
             }
           }
 
@@ -4455,7 +4703,7 @@
           if (document.fonts && document.fonts.ready) {
             document.fonts.ready.then(function () { if (audio.paused) drawStatic(); });
           }
-          drawStatic();
+          applyWaveStyle(stored("himitsu:wave-style") || "wave", false);
           applyVolume();
           syncProgress();
           setState("idle");
