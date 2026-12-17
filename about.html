@@ -286,10 +286,9 @@
       .wa-circle:hover::before, .wa-circle:focus-visible::before { transform: scaleX(1); }
       .wa-circle:active { transform: scale(0.94); box-shadow: 0 0 0 var(--ink); }
       .wa-circle:hover .icon-chat, .wa-circle:focus-visible .icon-chat { transform: rotate(-8deg) scale(1.1); }
-      .site-nav a.wa-circle--nav { display: none; margin-left: var(--space-2); }
-      .site-nav a.wa-circle { padding: 0; width: var(--control-h-sm); height: var(--control-h-sm); border-radius: 999px; }
-      .site-nav a.wa-circle::after { display: none; }
-      .site-nav a.wa-circle:hover { background: var(--ink); }
+      /* Versi mobile hanya hidup ≤1020px: baris atas, tepat di kiri
+         hamburger. Di desktop versi .header-controls yang tampil. */
+      .wa-circle--mobile { display: none; }
 
       /* Hero About */
       .about-hero { position: relative; overflow: clip; border-bottom: 1.5px solid var(--ink); }
@@ -545,13 +544,14 @@
         .header-inner {
           --pad-l: max(var(--space-4), env(safe-area-inset-left, 0px));
           --pad-r: max(var(--space-4), env(safe-area-inset-right, 0px));
-          grid-template-columns: 1fr auto;
+          grid-template-columns: 1fr auto auto;
           padding-inline: var(--pad-l) var(--pad-r);
-          row-gap: 0; min-height: 0; padding-block: var(--space-2) 0;
+          row-gap: 0; column-gap: var(--space-2); min-height: 0; padding-block: var(--space-2) 0;
         }
         .brand { grid-column: 1; grid-row: 1; }
+        .wa-circle--mobile { grid-column: 2; grid-row: 1; justify-self: end; display: inline-flex; }
         .menu-toggle {
-          grid-column: 2; grid-row: 1; justify-self: end;
+          grid-column: 3; grid-row: 1; justify-self: end;
           position: relative; width: var(--control-h-sm); height: var(--control-h-sm);
           display: inline-flex; align-items: center; justify-content: center;
           border: 1.5px solid var(--line-strong); border-radius: 999px; overflow: hidden;
@@ -573,7 +573,6 @@
           padding-block: 3px var(--space-1);
         }
         .site-nav a { padding-inline: var(--space-3); min-height: var(--control-h-sm); }
-        .site-nav a.wa-circle--nav { display: inline-flex; }
         .wa-circle--controls { display: none; }
         .header-controls {
           position: absolute; top: calc(100% + var(--space-2)); right: max(var(--space-4), env(safe-area-inset-right, 0px)); z-index: 85;
@@ -624,21 +623,19 @@
         .site-nav a { padding-inline: 5px; font-size: 0.84rem; }
         .nav-label-full { display: none; }
         .nav-label-short { display: inline; }
-        .wa-circle--nav { margin-left: var(--space-1); }
         .brand { font-size: 1.08rem; }
       }
       @media (max-width: 380px) {
         .site-nav { gap: 0; }
         .site-nav a { padding-inline: 4px; font-size: 0.78rem; }
-        .wa-circle--nav { margin-left: 2px; }
       }
       @media (max-width: 1020px) and (max-height: 500px) and (orientation: landscape) {
-        .header-inner { grid-template-columns: auto 1fr auto; align-items: center; padding-block: 6px; }
+        .header-inner { grid-template-columns: auto 1fr auto auto; align-items: center; padding-block: 6px; }
         .brand { grid-column: 1; grid-row: 1; font-size: 1.05rem; }
         .site-nav { grid-column: 2; grid-row: 1; justify-content: center; border-top: 0; margin: 0; padding: 0; }
         .site-nav a { padding-inline: var(--space-2); font-size: 0.9rem; }
-        .menu-toggle { grid-column: 3; grid-row: 1; }
-        .wa-circle--nav { margin-left: var(--space-1); }
+        .wa-circle--mobile { grid-column: 3; grid-row: 1; }
+        .menu-toggle { grid-column: 4; grid-row: 1; }
         .about-hero-inner { padding-block: var(--space-8); }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -691,15 +688,15 @@
     <header class="site-header" id="site-header">
       <div class="header-inner">
         <a class="brand" href="/" data-id-aria="Himitsu — beranda" data-en-aria="Himitsu — home" data-ja-aria="Himitsu — ホーム" aria-label="Himitsu — home">Himitsu <span class="kanji">秘密</span></a>
+        <a class="wa-circle wa-circle--mobile" target="_blank" rel="noopener" data-wa="general" aria-label="Chat on WhatsApp"
+           href="https://wa.me/6285123395842?text=Hi%20Himitsu%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20ask%20about%20your%20work.">
+          <svg class="icon icon-chat icon-wa" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
+        </a>
         <nav class="site-nav" data-id-aria="Navigasi utama" data-en-aria="Main navigation" data-ja-aria="メインナビゲーション" aria-label="Main navigation">
           <a href="/#archive" data-id-aria="Arsip karya" data-en-aria="Archive" data-ja-aria="アーカイブ" aria-label="Archive"><span class="nav-label-full" data-id-text="Arsip karya" data-en-text="Archive" data-ja-text="アーカイブ">Archive</span><span class="nav-label-short" aria-hidden="true" data-id-text="Arsip" data-en-text="Archive" data-ja-text="アーカイブ">Archive</span></a>
           <a href="/#abilities" data-id-text="Kemampuan" data-en-text="What I do" data-ja-text="できること">What I do</a>
           <a href="/about" class="active" aria-current="page" data-id-text="Tentang" data-en-text="About" data-ja-text="プロフィール">About</a>
           <a href="/#repair" data-id-text="Perbaikan" data-en-text="Repair" data-ja-text="修理">Repair</a>
-          <a class="wa-circle wa-circle--nav" target="_blank" rel="noopener" data-wa="general" aria-label="Chat on WhatsApp"
-             href="https://wa.me/6285123395842?text=Hi%20Himitsu%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20ask%20about%20your%20work.">
-            <svg class="icon icon-chat icon-wa" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
-          </a>
         </nav>
         <div class="header-controls" id="header-controls">
           <div class="control-row">
