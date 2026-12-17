@@ -263,11 +263,14 @@ footer{border-top:1px solid var(--line);padding-top:64px;overflow:hidden}
 .footer-col a{display:flex;align-items:center;text-decoration:none;font-size:15px;font-weight:500;color:var(--text);padding:6px 0;min-height:44px;transition:color .2s var(--ease),padding-left .25s var(--ease)}
 .footer-col a:hover{color:var(--ink);padding-left:5px}
 .footer-meta{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;color:var(--gray);font-size:14px;padding-bottom:8px}
-.wordmark{position:relative;font-family:var(--font-head);font-weight:700;font-size:clamp(84px,17.5vw,252px);line-height:.82;letter-spacing:-.045em;text-align:center;color:var(--ink);transform:translateY(.16em);user-select:none;white-space:nowrap}
+.wordmark{position:relative;font-family:var(--font-head);font-weight:700;font-size:clamp(84px,17.5vw,252px);line-height:.82;letter-spacing:-.045em;text-align:center;color:var(--ink);transform:translateY(.105em);user-select:none;white-space:nowrap}
 .wordmark .tone{color:var(--surface-2)}
 /* Transformasi wordmark: HIMITSU ⇄ SECRET ARCHIVE, loop lambat per huruf.
    Lapisan B absolut & diskalakan JS (--wm-scale) selebar lapisan A persis,
-   baseline sama (origin 100% ≈ baseline font ini) — tanpa layout shift. */
+   baseline sama (origin 100% ≈ baseline font ini) — tanpa layout shift.
+   Geseran .105em di atas: baseline font ini persis di tepi bawah box
+   (cap-height .745em), jadi potongan tepi bawah ≈27% tinggi huruf
+   SECRET ARCHIVE (skala ±.5) dan ≈14% HIMITSU — monumental tapi terbaca. */
 .wordmark .wm{white-space:nowrap;letter-spacing:0}
 .wordmark .wm-a{display:inline-block}
 .wordmark .wm-b{position:absolute;left:50%;top:0;transform:translateX(-50%) scale(var(--wm-scale,.504));transform-origin:50% 100%}
