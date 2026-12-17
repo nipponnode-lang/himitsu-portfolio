@@ -212,6 +212,13 @@
       .icon-fill { fill: currentColor; }
       .icon-wa .wa-phone { fill: currentColor; stroke: none; }
       .nav-label-short { display: none; }
+      /* Nav 5 item: label pendek + padding ringkas di desktop sempit
+         supaya header tetap satu baris presisi tanpa tumpang tindih. */
+      @media (min-width: 1021px) and (max-width: 1200px) {
+        .site-nav a { padding-inline: 6px; font-size: 0.88rem; }
+        .nav-label-full { display: none; }
+        .nav-label-short { display: inline; }
+      }
 
       /* ---------- Tombol: satu bahasa gerak ---------- */
       .btn, .play-btn {
@@ -1973,8 +1980,10 @@
         .repair-strip { padding: var(--space-6) var(--space-5); }
         .repair-actions { flex: 1 1 100%; margin-left: 0; }
         .repair-strip .btn { width: 100%; }
-        .site-nav { gap: 2px; }
-        .site-nav a { padding-inline: 5px; font-size: 0.84rem; }
+        /* Nav 5 teks: space-between, tepi kiri-kanan simetris
+           sejajar padding header di semua lebar HP. */
+        .site-nav { gap: 0; justify-content: space-between; }
+        .site-nav a { padding-inline: 6px; font-size: 0.84rem; }
         .nav-label-full { display: none; }
         .nav-label-short { display: inline; }
         .sheet { margin-right: var(--space-1); }
@@ -1994,7 +2003,7 @@
          pembatas. */
       @media (max-width: 380px) {
         .site-nav { gap: 0; }
-        .site-nav a { padding-inline: 4px; font-size: 0.78rem; }
+        .site-nav a { padding-inline: 3px; font-size: 0.76rem; }
         .archive-index a { padding-inline: var(--space-3); font-size: 0.86rem; }
         .poster-chip { font-size: 0.7rem; }
       }
@@ -2026,7 +2035,9 @@
           grid-column: 2; grid-row: 1; justify-content: center;
           border-top: 0; margin: 0; padding: 0;
         }
-        .site-nav a { padding-inline: var(--space-2); font-size: 0.9rem; }
+        .site-nav a { padding-inline: 6px; font-size: 0.88rem; }
+        .nav-label-full { display: none; }
+        .nav-label-short { display: inline; }
         .wa-circle--mobile { grid-column: 3; grid-row: 1; }
         .menu-toggle { grid-column: 4; grid-row: 1; }
         .hero-inner { padding-block: var(--space-8); }
@@ -2152,9 +2163,10 @@
         </a>
         <nav class="site-nav" data-id-aria="Navigasi utama" data-en-aria="Main navigation" data-ja-aria="メインナビゲーション" aria-label="Main navigation">
           <a href="#archive" data-nav="archive" data-id-aria="Arsip karya" data-en-aria="Archive" data-ja-aria="アーカイブ" aria-label="Archive"><span class="nav-label-full" data-id-text="Arsip karya" data-en-text="Archive" data-ja-text="アーカイブ">Archive</span><span class="nav-label-short" aria-hidden="true" data-id-text="Arsip" data-en-text="Archive" data-ja-text="アーカイブ">Archive</span></a>
-          <a href="#abilities" data-nav="abilities" data-id-text="Kemampuan" data-en-text="What I do" data-ja-text="できること">What I do</a>
-          <a href="/about" data-id-text="Tentang" data-en-text="About" data-ja-text="プロフィール">About</a>
-          <a href="#repair" data-nav="repair" data-id-text="Perbaikan" data-en-text="Repair" data-ja-text="修理">Repair</a>
+          <a href="#abilities" data-nav="abilities"><span class="nav-label-full" data-id-text="Kemampuan" data-en-text="What I do" data-ja-text="できること">What I do</span><span class="nav-label-short" aria-hidden="true" data-id-text="Jasa" data-en-text="What I do" data-ja-text="できること">What I do</span></a>
+          <a href="/templates"><span class="nav-label-full" data-id-text="Template" data-en-text="Templates" data-ja-text="テンプレート">Templates</span><span class="nav-label-short" aria-hidden="true" data-id-text="Template" data-en-text="Templates" data-ja-text="テンプレ">Templates</span></a>
+          <a href="/about"><span class="nav-label-full" data-id-text="Tentang" data-en-text="About" data-ja-text="プロフィール">About</span><span class="nav-label-short" aria-hidden="true" data-id-text="Tentang" data-en-text="About" data-ja-text="紹介">About</span></a>
+          <a href="#repair" data-nav="repair"><span class="nav-label-full" data-id-text="Perbaikan" data-en-text="Repair" data-ja-text="修理">Repair</span><span class="nav-label-short" aria-hidden="true" data-id-text="Servis" data-en-text="Repair" data-ja-text="修理">Repair</span></a>
         </nav>
         <div class="header-controls" id="header-controls">
           <div class="control-row">

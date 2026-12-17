@@ -1,0 +1,1355 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Business website templates by Himitsu 秘密 — four ready-made demos for F&B, repair services, company profiles, and catalog shops. Pick a demo, Himitsu installs and customizes it for your business." />
+    <meta name="theme-color" id="theme-color-meta" content="#ffffff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Templates — Himitsu 秘密" />
+    <meta property="og:description" content="Four ready-made business website templates: F&B, repair services, company profile, and catalog shop. See the live demos, then Himitsu installs yours." />
+    <link rel="alternate" hreflang="id" href="https://himitsu-portfolio.pages.dev/templates?lang=id" />
+    <link rel="alternate" hreflang="en" href="https://himitsu-portfolio.pages.dev/templates?lang=en" />
+    <link rel="alternate" hreflang="ja" href="https://himitsu-portfolio.pages.dev/templates?lang=jp" />
+    <link rel="alternate" hreflang="x-default" href="https://himitsu-portfolio.pages.dev/templates" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="id_ID" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+    <meta property="og:image" content="https://himitsu-portfolio.pages.dev/assets/og-room13.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Faded Within: Room 13 — black-and-white screenshot of the Kos Putri Melati gate, Himitsu 秘密" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Templates — Himitsu 秘密" />
+    <meta name="twitter:description" content="Four ready-made business website templates: F&B, repair services, company profile, and catalog shop. See the live demos, then Himitsu installs yours." />
+    <meta name="twitter:image" content="https://himitsu-portfolio.pages.dev/assets/og-room13.jpg" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Himitsu 秘密" />
+    <meta property="og:url" content="https://himitsu-portfolio.pages.dev/templates" />
+    <link rel="canonical" href="https://himitsu-portfolio.pages.dev/templates" />
+    <script>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add("js");
+        var storedLang = null, storedTheme = null, storedMotion = null;
+        try {
+          storedLang = window.localStorage.getItem("himitsu:lang");
+          storedTheme = window.localStorage.getItem("himitsu:theme");
+          storedMotion = window.localStorage.getItem("himitsu:motion");
+        } catch (e) {}
+        var paramLang = null;
+        try {
+          var q = new URLSearchParams(window.location.search).get("lang");
+          if (q === "jp") q = "ja";
+          if (q === "id" || q === "en" || q === "ja") paramLang = q;
+        } catch (e) {}
+        var lang = paramLang || storedLang;
+        if (lang !== "id" && lang !== "en" && lang !== "ja") lang = "en";
+        var systemReduce = false;
+        try { systemReduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) {}
+        var motionReduced = storedMotion === "reduce" || (storedMotion !== "full" && systemReduce);
+        root.setAttribute("data-motion", motionReduced ? "reduce" : "full");
+        root.setAttribute("lang", lang);
+        root.setAttribute("data-lang", lang);
+        var theme = storedTheme;
+        if (theme !== "dark" && theme !== "light") {
+          theme = "light";
+          try {
+            if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) theme = "dark";
+          } catch (e) {}
+        }
+        root.setAttribute("data-theme", theme);
+        root.style.colorScheme = theme;
+        var themeMeta = document.getElementById("theme-color-meta");
+        if (themeMeta) themeMeta.setAttribute("content", theme === "dark" ? "#000000" : "#ffffff");
+        /* Splash PWA mengikuti tema: manifest gelap dipilih sebelum
+           tautan manifest ter-parse (ditulis tepat sesudah skrip ini
+           lewat atribut data pada <html> yang dibaca skrip utama
+           sebelum instalasi; theme-color di atas sudah benar). */
+        root.setAttribute("data-manifest-theme", theme);
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png" />
+    <link rel="manifest" id="manifest-link" href="assets/manifest.webmanifest" />
+    <title>Templates — Himitsu 秘密</title>
+    <link rel="preload" href="assets/fonts/ibm-plex-sans-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      @font-face { font-family: "Archivo"; font-style: normal; font-weight: 700 800; font-display: swap; src: url("assets/fonts/archivo-var.woff2") format("woff2"); }
+      @font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("assets/fonts/ibm-plex-sans-var.woff2") format("woff2"); }
+      @font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("assets/fonts/ibm-plex-mono-400.woff2") format("woff2"); }
+      @font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("assets/fonts/ibm-plex-mono-500.woff2") format("woff2"); }
+      @font-face { font-family: "Noto Sans JP"; font-style: normal; font-weight: 400; font-display: swap; src: url("assets/fonts/noto-sans-jp-400.woff2") format("woff2"); }
+      @font-face { font-family: "Noto Sans JP"; font-style: normal; font-weight: 700; font-display: swap; src: url("assets/fonts/noto-sans-jp-700.woff2") format("woff2"); }
+      :root {
+        color-scheme: light;
+        --paper: #fff;
+        --paper-2: rgba(0, 0, 0, 0.045);
+        --paper-3: rgba(0, 0, 0, 0.09);
+        --ink: #000;
+        --ink-2: rgba(0, 0, 0, 0.86);
+        --line: rgba(0, 0, 0, 0.2);
+        --line-strong: rgba(0, 0, 0, 0.62);
+        --dot: rgba(0, 0, 0, 0.16);
+        --header-bg: rgba(255, 255, 255, 0.88);
+        --shadow: 8px 8px 0 #000;
+        --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+        --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px;
+        --space-12: 48px; --space-14: 56px; --space-16: 64px;
+        --radius-sm: 4px; --radius-md: 8px; --radius-lg: 12px;
+        --control-h: 48px; --control-h-sm: 44px;
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+        --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+        --dur-fast: 180ms; --dur: 220ms; --dur-slow: 320ms;
+        --wrap: 1180px;
+        --safe-top: env(safe-area-inset-top, 0px);
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --paper: #000;
+        --paper-2: rgba(255, 255, 255, 0.07);
+        --paper-3: rgba(255, 255, 255, 0.13);
+        --ink: #fff;
+        --ink-2: rgba(255, 255, 255, 0.9);
+        --line: rgba(255, 255, 255, 0.26);
+        --line-strong: rgba(255, 255, 255, 0.66);
+        --dot: rgba(255, 255, 255, 0.2);
+        --header-bg: rgba(0, 0, 0, 0.88);
+        --shadow: 8px 8px 0 #fff;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; scrollbar-gutter: stable; }
+      body {
+        margin: 0; background: var(--paper); color: var(--ink);
+        font-family: "IBM Plex Sans", "Noto Sans JP", system-ui, sans-serif;
+        font-size: 16px; line-height: 1.55; overflow-x: clip;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        -webkit-tap-highlight-color: transparent;
+      }
+      ::selection { background: var(--ink); color: var(--paper); }
+      ::-webkit-scrollbar { width: 10px; height: 10px; }
+      ::-webkit-scrollbar-track { background: var(--paper); }
+      ::-webkit-scrollbar-thumb { background: var(--ink); border: 2px solid var(--paper); border-radius: 999px; }
+      button { font: inherit; cursor: pointer; color: inherit; background: none; border: 0; }
+      a { color: inherit; }
+      :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: var(--radius-sm); }
+      .kanji { font-family: "Noto Sans JP", sans-serif; }
+      .mono { font-family: "IBM Plex Mono", "Noto Sans JP", monospace; }
+      .wrap { max-width: var(--wrap); margin: 0 auto; padding-inline: var(--space-6); }
+      .skip-link {
+        position: fixed; top: -64px; left: var(--space-4); z-index: 100;
+        background: var(--ink); color: var(--paper); padding: var(--space-3) var(--space-4);
+        border-radius: var(--radius-md); font-weight: 600; text-decoration: none;
+        transition: top var(--dur) var(--ease);
+      }
+      .skip-link:focus { top: var(--space-4); }
+
+      .icon-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+      .icon {
+        width: 20px; height: 20px; flex: 0 0 auto;
+        fill: none; stroke: currentColor; stroke-width: 2;
+        stroke-linecap: round; stroke-linejoin: round; vertical-align: -4px;
+        transition: transform var(--dur) var(--ease);
+      }
+      .icon-sm { width: 16px; height: 16px; }
+      .icon-wa .wa-phone { fill: currentColor; stroke: none; }
+      .nav-label-short { display: none; }
+      /* Nav 5 item: label pendek + padding ringkas di desktop sempit
+         supaya header tetap satu baris presisi tanpa tumpang tindih. */
+      @media (min-width: 1021px) and (max-width: 1200px) {
+        .site-nav a { padding-inline: 6px; font-size: 0.88rem; }
+        .nav-label-full { display: none; }
+        .nav-label-short { display: inline; }
+      }
+
+      .btn {
+        position: relative; isolation: isolate; overflow: hidden;
+        display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+        min-height: var(--control-h); padding: 0 var(--space-5);
+        border: 1.5px solid var(--ink); border-radius: var(--radius-md);
+        font-weight: 600; font-size: 0.98rem; line-height: 1.2; text-decoration: none;
+        white-space: nowrap;
+        transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease),
+          transform var(--dur-fast) var(--ease), box-shadow var(--dur) var(--ease);
+      }
+      .btn::before {
+        content: ""; position: absolute; inset: 0; z-index: -1;
+        transform: scaleX(0); transform-origin: 0 50%;
+        transition: transform var(--dur-slow) var(--ease-out);
+      }
+      .btn:hover::before, .btn:focus-visible::before { transform: scaleX(1); }
+      .btn:active { transform: scale(0.97); }
+      .btn-primary { background: var(--ink); color: var(--paper); }
+      .btn-primary::before { background: var(--paper); }
+      .btn-primary:hover, .btn-primary:focus-visible { color: var(--ink); box-shadow: 4px 4px 0 var(--ink); transform: translate(-2px, -2px); }
+      .btn-primary:active { transform: translate(0, 0) scale(0.97); box-shadow: 0 0 0 var(--ink); }
+      .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+      .btn-ghost::before { background: var(--ink); }
+      .btn-ghost:hover, .btn-ghost:focus-visible { color: var(--paper); border-color: var(--ink); }
+      .btn:hover .icon-arrow, .btn:focus-visible .icon-arrow { transform: translateX(3px); }
+      .btn:hover .icon-back, .btn:focus-visible .icon-back { transform: translateX(-3px); }
+      .btn:hover .icon-chat, .btn:focus-visible .icon-chat { transform: rotate(-8deg) scale(1.1); }
+
+      /* Header: sama persis dengan beranda */
+      .site-header {
+        position: sticky; top: 0; z-index: 80; padding-top: var(--safe-top);
+        background: var(--header-bg);
+        -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+        border-bottom: 1.5px solid var(--line);
+        transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+      }
+      .site-header.scrolled { border-bottom-color: var(--ink); box-shadow: 0 1px 0 var(--ink); }
+      .header-inner {
+        max-width: var(--wrap); margin: 0 auto; padding: var(--space-2) var(--space-6);
+        min-height: 64px;
+        display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--space-2) var(--space-5);
+      }
+      .brand {
+        justify-self: start;
+        font-family: "Archivo", "Noto Sans JP", sans-serif; font-weight: 800; font-size: 1.22rem;
+        letter-spacing: -0.01em; text-decoration: none; white-space: nowrap;
+        display: inline-flex; align-items: center; gap: var(--space-2);
+        min-height: var(--control-h-sm);
+      }
+      .brand .kanji { font-size: 0.98rem; font-weight: 700; transition: transform var(--dur) var(--ease); }
+      .brand:hover .kanji { transform: translateY(-2px); }
+      .site-nav {
+        justify-self: center; display: flex; align-items: center; justify-content: center; gap: var(--space-1);
+      }
+      .site-nav a {
+        position: relative; display: inline-flex; align-items: center; white-space: nowrap;
+        min-height: var(--control-h-sm); padding: 0 var(--space-3);
+        font-weight: 600; font-size: 0.95rem; text-decoration: none; border-radius: var(--radius-md);
+        transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+      }
+      .site-nav a::after {
+        content: ""; position: absolute; left: var(--space-3); right: var(--space-3); bottom: 6px; height: 2px;
+        background: currentColor; transform: scaleX(0); transform-origin: 0 50%;
+        transition: transform var(--dur-slow) var(--ease-out);
+      }
+      .site-nav a:hover::after, .site-nav a:focus-visible::after, .site-nav a.active::after { transform: scaleX(1); }
+      .site-nav a:hover { background: var(--paper-3); }
+      .site-nav a:active { transform: scale(0.97); }
+      .header-controls { justify-self: end; display: flex; align-items: center; gap: var(--space-2); }
+      .control-row { display: contents; }
+      .control-label { display: none; }
+      .menu-toggle { display: none; }
+      .lang-toggle {
+        position: relative; display: inline-flex; align-items: center;
+        border: 1.5px solid var(--line-strong); border-radius: 999px; padding: 3px;
+      }
+      .lang-thumb {
+        position: absolute; top: 3px; bottom: 3px; left: 0; width: var(--thumb-w, 44px);
+        background: var(--ink); border-radius: 999px;
+        transform: translateX(var(--thumb-x, 3px));
+        transition: transform var(--dur-slow) var(--ease-out), width var(--dur-slow) var(--ease-out);
+      }
+      .lang-toggle button {
+        position: relative; z-index: 1; min-width: 44px; min-height: 44px; padding: 0 var(--space-3);
+        border-radius: 999px; font-family: "IBM Plex Mono", "Noto Sans JP", monospace; font-size: 0.85rem; font-weight: 500;
+        transition: color var(--dur) var(--ease), background-color 0ms linear 0ms, transform var(--dur-fast) var(--ease);
+      }
+      .lang-toggle button[aria-pressed="true"] {
+        color: var(--paper); background: var(--ink);
+        transition: color var(--dur) var(--ease), background-color 0ms linear 320ms, transform var(--dur-fast) var(--ease);
+      }
+      .lang-toggle button:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 4px var(--ink); }
+      .lang-toggle button:active { transform: scale(0.94); }
+      .theme-toggle {
+        position: relative; width: var(--control-h-sm); height: var(--control-h-sm);
+        display: inline-flex; align-items: center; justify-content: center;
+        border: 1.5px solid var(--line-strong); border-radius: 999px; overflow: hidden;
+        transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease),
+          border-color var(--dur) var(--ease), transform var(--dur-fast) var(--ease);
+      }
+      .theme-toggle:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+      .theme-toggle:active { transform: scale(0.94); }
+      .theme-toggle .icon { position: absolute; transition: opacity var(--dur) var(--ease), transform var(--dur-slow) var(--ease-out); }
+      .theme-toggle .icon-sun { opacity: 0; transform: rotate(-50deg) scale(0.6); }
+      .theme-toggle .icon-moon { opacity: 1; transform: rotate(0) scale(1); }
+      :root[data-theme="dark"] .theme-toggle .icon-sun { opacity: 1; transform: rotate(0) scale(1); }
+      :root[data-theme="dark"] .theme-toggle .icon-moon { opacity: 0; transform: rotate(50deg) scale(0.6); }
+      .motion-toggle .icon-motion-off { opacity: 0; transform: rotate(-40deg) scale(0.6); }
+      .motion-toggle .icon-motion-on { opacity: 1; transform: rotate(0) scale(1); }
+      :root[data-motion="reduce"] .motion-toggle .icon-motion-on { opacity: 0; transform: rotate(40deg) scale(0.6); }
+      :root[data-motion="reduce"] .motion-toggle .icon-motion-off { opacity: 1; transform: rotate(0) scale(1); }
+      .wa-circle {
+        position: relative; isolation: isolate; overflow: hidden; flex: 0 0 auto;
+        width: var(--control-h-sm); height: var(--control-h-sm);
+        display: inline-flex; align-items: center; justify-content: center;
+        border: 1.5px solid var(--ink); border-radius: 999px;
+        background: var(--ink); color: var(--paper); text-decoration: none;
+        transition: color var(--dur) var(--ease), transform var(--dur-fast) var(--ease),
+          box-shadow var(--dur) var(--ease);
+      }
+      .wa-circle::before {
+        content: ""; position: absolute; inset: 0; z-index: -1;
+        background: var(--paper); transform: scaleX(0); transform-origin: 0 50%;
+        transition: transform var(--dur-slow) var(--ease-out);
+      }
+      .wa-circle:hover, .wa-circle:focus-visible {
+        color: var(--ink); box-shadow: 4px 4px 0 var(--ink); transform: translate(-2px, -2px);
+      }
+      .wa-circle:hover::before, .wa-circle:focus-visible::before { transform: scaleX(1); }
+      .wa-circle:active { transform: scale(0.94); box-shadow: 0 0 0 var(--ink); }
+      .wa-circle:hover .icon-chat, .wa-circle:focus-visible .icon-chat { transform: rotate(-8deg) scale(1.1); }
+      /* Versi mobile hanya hidup ≤1020px: baris atas, tepat di kiri
+         hamburger. Di desktop versi .header-controls yang tampil. */
+      .wa-circle--mobile { display: none; }
+
+      /* Hero About */
+      .about-hero { position: relative; overflow: clip; border-bottom: 1.5px solid var(--ink); }
+      .about-hero::before {
+        content: ""; position: absolute; inset: 0; pointer-events: none;
+        background-image: radial-gradient(circle, var(--dot) 1.2px, transparent 1.7px);
+        background-size: 20px 20px;
+        -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 78%);
+        mask-image: linear-gradient(to bottom, #000 0%, transparent 78%);
+      }
+      .hero-kanji {
+        position: absolute; right: -0.12em; top: -0.24em; z-index: 0;
+        font-family: "Noto Sans JP", sans-serif; font-weight: 700;
+        font-size: clamp(190px, 30vw, 380px); line-height: 1; letter-spacing: -0.08em;
+        color: var(--ink); -webkit-text-fill-color: transparent; -webkit-text-stroke: 1.5px var(--line); opacity: 0.62;
+        pointer-events: none; user-select: none;
+      }
+      /* Latar hero hidup — sama seperti beranda: dot halftone dua
+         lapis melayang + kanji outline float/breathe, parallax
+         pointer (--mx/--my) dan scroll (--hero-scroll). Pause saat
+         hero di luar layar / tab disembunyikan; reduced-motion
+         (sistem maupun toggle) mematikan semuanya. */
+      .about-hero { --mx: 0; --my: 0; --hero-scroll: 0px; }
+      .about-hero::before {
+        inset: -72px;
+        animation: dotDrift 26s ease-in-out infinite alternate;
+        translate: calc(var(--mx) * 10px) calc(var(--my) * 8px);
+        will-change: transform;
+      }
+      .about-hero::after {
+        content: ""; position: absolute; inset: -96px; z-index: 0; pointer-events: none;
+        background-image: radial-gradient(circle, var(--dot) 2.4px, transparent 3.2px);
+        background-size: 56px 56px; background-position: 14px 22px;
+        -webkit-mask-image: radial-gradient(ellipse 70% 80% at 82% 8%, #000 0%, transparent 72%);
+        mask-image: radial-gradient(ellipse 70% 80% at 82% 8%, #000 0%, transparent 72%);
+        opacity: 0.55;
+        animation: dotDriftRev 34s ease-in-out infinite alternate, dotBreathe 7s ease-in-out infinite;
+        translate: calc(var(--mx) * -16px) calc(var(--my) * -12px);
+        will-change: transform, opacity;
+      }
+      @keyframes dotDrift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(40px, 28px, 0); } }
+      @keyframes dotDriftRev { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-56px, 36px, 0); } }
+      @keyframes dotBreathe { 0%, 100% { opacity: 0.38; } 50% { opacity: 0.72; } }
+      .about-hero .hero-kanji {
+        transform: translate3d(calc(var(--mx) * -22px), calc(var(--my) * -14px + var(--hero-scroll) * 0.16), 0);
+        animation: kanjiFloat 11s ease-in-out infinite alternate, kanjiBreathe 8s ease-in-out infinite;
+        will-change: transform, opacity;
+      }
+      @keyframes kanjiFloat { from { translate: 0 -10px; rotate: -0.6deg; } to { translate: 0 14px; rotate: 0.6deg; } }
+      @keyframes kanjiBreathe { 0%, 100% { opacity: 0.45; } 50% { opacity: 0.78; } }
+      :root[data-theme="dark"] .about-hero .hero-kanji { -webkit-text-stroke-color: rgba(255,255,255,0.44); }
+      html.js .about-hero:not(.is-live)::before, html.js .about-hero:not(.is-live)::after,
+      html.js .about-hero:not(.is-live) .hero-kanji,
+      body.tab-hidden .about-hero::before, body.tab-hidden .about-hero::after,
+      body.tab-hidden .about-hero .hero-kanji { animation-play-state: paused; }
+      :root[data-motion="reduce"] .about-hero::before, :root[data-motion="reduce"] .about-hero::after,
+      :root[data-motion="reduce"] .about-hero .hero-kanji { animation: none; }
+      .about-hero-inner {
+        position: relative; z-index: 1;
+        display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+        gap: var(--space-10) var(--space-12); align-items: center;
+        padding-block: var(--space-12) var(--space-12);
+      }
+      .back-link {
+        display: inline-flex; align-items: center; gap: var(--space-2);
+        font-family: "IBM Plex Mono", "Noto Sans JP", monospace; font-size: 0.85rem; font-weight: 500;
+        text-decoration: none; min-height: var(--control-h-sm); margin-bottom: var(--space-4);
+        border: 1.5px solid var(--line-strong); border-radius: 999px; padding: 0 var(--space-4);
+        transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease),
+          border-color var(--dur) var(--ease), transform var(--dur-fast) var(--ease);
+      }
+      .back-link:hover, .back-link:focus-visible { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+      .back-link:active { transform: scale(0.97); }
+      .back-link:hover .icon, .back-link:focus-visible .icon { transform: translateX(-3px); }
+      .spec-line {
+        display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center;
+        font-family: "IBM Plex Mono", "Noto Sans JP", monospace; font-size: 0.85rem; color: var(--ink-2);
+        margin: 0 0 var(--space-5);
+      }
+      h1 {
+        font-family: "Archivo", "Noto Sans JP", sans-serif; font-weight: 800;
+        font-size: clamp(2.35rem, 5.6vw, 4.1rem); line-height: 1.04; letter-spacing: -0.022em;
+        margin: 0 0 var(--space-5); text-wrap: balance;
+      }
+      h1 .hl {
+        background: var(--ink); color: var(--paper);
+        padding: 0 0.14em; box-decoration-break: clone; -webkit-box-decoration-break: clone;
+      }
+      .lede { font-size: 1.13rem; line-height: 1.6; color: var(--ink-2); max-width: 56ch; margin: 0 0 var(--space-8); }
+      .hero-ctas { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+      .sheet {
+        background: var(--paper); border: 1.5px solid var(--ink); border-radius: var(--radius-lg);
+        box-shadow: var(--shadow); padding: var(--space-5);
+        transition: transform var(--dur-slow) var(--ease-out), box-shadow var(--dur-slow) var(--ease-out);
+      }
+      .sheet:hover { transform: translate(-3px, -3px); box-shadow: 12px 12px 0 var(--ink); }
+      .sheet-head {
+        display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3);
+        font-family: "IBM Plex Mono", "Noto Sans JP", monospace; font-size: 0.82rem; margin-bottom: var(--space-4);
+      }
+      .sheet-title { font-weight: 500; }
+      .sheet-id { color: var(--ink-2); white-space: nowrap; }
+      .spec-rows { margin: 0; }
+      .spec-row {
+        display: grid; grid-template-columns: 118px 1fr; gap: var(--space-3);
+        padding: var(--space-2) 0; border-top: 1px solid var(--line); font-size: 0.94rem;
+      }
+      .spec-row:first-child { border-top: 0; padding-top: 0; }
+      .spec-row dt { font-family: "IBM Plex Mono", "Noto Sans JP", monospace; font-size: 0.8rem; color: var(--ink-2); padding-top: 2px; }
+      .spec-row dd { margin: 0; font-weight: 500; }
+
+      /* Seksi isi */
+      .section { padding-block: var(--space-14) var(--space-6); }
+      .section-head { display: flex; align-items: center; gap: var(--space-4); margin-bottom: var(--space-8); }
+      .section-head h2 {
+        font-family: "Archivo", "Noto Sans JP", sans-serif; font-weight: 800;
+        font-size: clamp(1.7rem, 3.6vw, 2.4rem); letter-spacing: -0.02em; line-height: 1.1;
+        margin: 0; white-space: nowrap;
+      }
+      .section-head .rule { flex: 1; height: 1.5px; background: var(--ink); }
+      .kanji-tag { font-family: "Noto Sans JP", sans-serif; font-weight: 700; font-size: 1rem; }
+
+      .timeline { display: grid; gap: 0; }
+      .job {
+        display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: var(--space-6);
+        padding-block: var(--space-6); border-top: 1.5px solid var(--line);
+      }
+      .job:first-child { border-top: 0; padding-top: 0; }
+      .job-years {
+        font-family: "IBM Plex Mono", "Noto Sans JP", monospace; font-size: 0.85rem; font-weight: 500;
+        padding-top: 6px; white-space: nowrap;
+      }
+      .job-years .job-dot {
+        display: inline-block; width: 9px; height: 9px; border-radius: 50%;
+        background: var(--ink); margin-right: var(--space-2); vertical-align: 1px;
+      }
+      .job h3 {
+        font-family: "Archivo", "Noto Sans JP", sans-serif; font-weight: 800;
+        font-size: 1.35rem; letter-spacing: -0.015em; line-height: 1.15; margin: 0 0 var(--space-1);
+      }
+      .job-org { margin: 0 0 var(--space-3); color: var(--ink-2); font-weight: 500; }
+      .job ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+      .job li { position: relative; padding-left: 22px; color: var(--ink-2); }
+      .job li::before {
+        content: ""; position: absolute; left: 2px; top: 0.52em;
+        width: 8px; height: 8px; border: 1.5px solid var(--ink); border-radius: 2px;
+      }
+
+      .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-8) var(--space-12); }
+      .panel {
+        border: 1.5px solid var(--ink); border-radius: var(--radius-lg);
+        padding: var(--space-6); background: var(--paper);
+        box-shadow: 6px 6px 0 var(--ink);
+        transition: transform var(--dur-slow) var(--ease-out), box-shadow var(--dur-slow) var(--ease-out);
+      }
+      .panel:hover { transform: translate(-2px, -2px); box-shadow: 9px 9px 0 var(--ink); }
+      .panel h3 {
+        display: flex; align-items: center; gap: var(--space-2);
+        font-family: "IBM Plex Mono", "Noto Sans JP", monospace; font-size: 0.85rem; font-weight: 500;
+        letter-spacing: 0.05em; margin: 0 0 var(--space-4); text-transform: uppercase;
+      }
+      .panel ul { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-3); }
+      .panel li { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4); }
+      .panel li + li { border-top: 1px solid var(--line); padding-top: var(--space-3); }
+      .panel .item-name { font-weight: 600; }
+      .panel .item-sub { display: block; font-weight: 400; color: var(--ink-2); font-size: 0.92rem; }
+      .panel .item-year { font-family: "IBM Plex Mono", monospace; font-size: 0.85rem; color: var(--ink-2); white-space: nowrap; }
+
+      .skill-group { margin-bottom: var(--space-8); }
+      .skill-group:last-child { margin-bottom: 0; }
+      .skill-group h3 {
+        font-family: "IBM Plex Mono", "Noto Sans JP", monospace; font-size: 0.85rem; font-weight: 500;
+        letter-spacing: 0.05em; margin: 0 0 var(--space-4); text-transform: uppercase;
+      }
+      .chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+      .chips li {
+        border: 1.5px solid var(--line-strong); border-radius: 999px;
+        padding: 8px var(--space-4); font-weight: 500; font-size: 0.95rem;
+        transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease),
+          border-color var(--dur) var(--ease), transform var(--dur-fast) var(--ease);
+      }
+      .chips li:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); transform: translateY(-2px); }
+
+      .lang-rows { display: grid; gap: 0; }
+      .lang-row {
+        display: grid; grid-template-columns: 230px auto minmax(0, 1fr); align-items: center;
+        gap: var(--space-4) var(--space-6); padding-block: var(--space-4);
+        border-top: 1px solid var(--line);
+      }
+      .lang-row:first-child { border-top: 0; padding-top: 0; }
+      .lang-name { font-family: "Archivo", "Noto Sans JP", sans-serif; font-weight: 800; font-size: 1.15rem; letter-spacing: -0.01em; }
+      .lang-level {
+        justify-self: end;
+        font-family: "IBM Plex Mono", "Noto Sans JP", monospace; font-size: 0.8rem; font-weight: 500;
+        border: 1.5px solid var(--ink); border-radius: 999px; padding: 4px 12px; white-space: nowrap;
+      }
+      .lang-segs { display: inline-flex; gap: 4px; }
+      .lang-segs span { width: 26px; height: 10px; border: 1.5px solid var(--ink); border-radius: 3px; }
+      .lang-segs span.on { background: var(--ink); }
+
+      .org-row {
+        display: flex; align-items: center; gap: var(--space-4);
+        border: 1.5px solid var(--ink); border-radius: var(--radius-lg);
+        padding: var(--space-5) var(--space-6); box-shadow: 6px 6px 0 var(--ink);
+        transition: transform var(--dur-slow) var(--ease-out), box-shadow var(--dur-slow) var(--ease-out);
+      }
+      .org-row:hover { transform: translate(-2px, -2px); box-shadow: 9px 9px 0 var(--ink); }
+      .org-row .icon { width: 26px; height: 26px; }
+      .org-row p { margin: 0; font-size: 1.05rem; }
+      .org-row .org-years { font-family: "IBM Plex Mono", "Noto Sans JP", monospace; font-size: 0.85rem; color: var(--ink-2); white-space: nowrap; margin-left: auto; }
+
+      .cta-strip {
+        margin-block: var(--space-14) var(--space-16);
+        background: var(--ink); color: var(--paper);
+        border: 1.5px solid var(--ink); border-radius: var(--radius-lg);
+        box-shadow: var(--shadow); padding: var(--space-10) var(--space-8);
+        display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-6) var(--space-8);
+      }
+      .cta-strip h2 {
+        font-family: "Archivo", "Noto Sans JP", sans-serif; font-weight: 800;
+        font-size: clamp(1.5rem, 3.4vw, 2.1rem); letter-spacing: -0.02em; line-height: 1.15;
+        margin: 0; flex: 1 1 320px; text-wrap: balance;
+      }
+      .cta-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+      .cta-strip .btn-primary { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+      .cta-strip .btn-primary::before { background: var(--ink); }
+      .cta-strip .btn-primary:hover, .cta-strip .btn-primary:focus-visible { color: var(--paper); box-shadow: 4px 4px 0 var(--paper); }
+      .cta-strip .btn-ghost { color: var(--paper); border-color: var(--paper); }
+      .cta-strip .btn-ghost::before { background: var(--paper); }
+      .cta-strip .btn-ghost:hover, .cta-strip .btn-ghost:focus-visible { color: var(--ink); border-color: var(--paper); }
+
+      .site-footer {
+        border-top: 1.5px solid var(--ink); padding-block: var(--space-8);
+        display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-6);
+        font-family: "IBM Plex Mono", "Noto Sans JP", monospace; font-size: 0.85rem; color: var(--ink-2);
+      }
+      .site-footer .foot-brand { font-family: "Archivo", "Noto Sans JP", sans-serif; font-weight: 800; font-size: 1.05rem; color: var(--ink); }
+      .site-footer a { text-decoration: none; font-weight: 500; }
+      .site-footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
+      .site-footer .foot-right { margin-left: auto; display: inline-flex; gap: var(--space-5); align-items: center; }
+
+      html.js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity 560ms var(--ease-out), transform 560ms var(--ease-out); transition-delay: var(--reveal-delay, 0ms); }
+      html.js [data-reveal].in { opacity: 1; transform: none; }
+      main.lang-switching { opacity: 0.35; transition: opacity 160ms var(--ease); }
+      main { transition: opacity 160ms var(--ease); }
+
+      @media (max-width: 980px) {
+        .about-hero-inner { grid-template-columns: 1fr; padding-block: var(--space-10); }
+        .sheet { max-width: 560px; }
+        .split { grid-template-columns: minmax(0, 1fr); }
+      }
+      @media (max-width: 1020px) {
+        .header-inner {
+          --pad-l: max(var(--space-4), env(safe-area-inset-left, 0px));
+          --pad-r: max(var(--space-4), env(safe-area-inset-right, 0px));
+          grid-template-columns: 1fr auto auto;
+          padding-inline: var(--pad-l) var(--pad-r);
+          row-gap: 0; column-gap: var(--space-2); min-height: 0; padding-block: var(--space-2) 0;
+        }
+        .brand { grid-column: 1; grid-row: 1; }
+        .wa-circle--mobile { grid-column: 2; grid-row: 1; justify-self: end; display: inline-flex; }
+        .menu-toggle {
+          grid-column: 3; grid-row: 1; justify-self: end;
+          position: relative; width: var(--control-h-sm); height: var(--control-h-sm);
+          display: inline-flex; align-items: center; justify-content: center;
+          border: 1.5px solid var(--line-strong); border-radius: 999px; overflow: hidden;
+          transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease),
+            border-color var(--dur) var(--ease), transform var(--dur-fast) var(--ease);
+        }
+        .menu-toggle:active { transform: scale(0.94); }
+        .menu-toggle[aria-expanded="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+        .menu-toggle .icon { position: absolute; transition: opacity var(--dur) var(--ease), transform var(--dur-slow) var(--ease-out); }
+        .menu-toggle .icon-menu-close { opacity: 0; transform: rotate(-50deg) scale(0.6); }
+        .menu-toggle[aria-expanded="true"] .icon-menu-open { opacity: 0; transform: rotate(50deg) scale(0.6); }
+        .menu-toggle[aria-expanded="true"] .icon-menu-close { opacity: 1; transform: rotate(0) scale(1); }
+        .site-nav {
+          grid-column: 1 / -1; grid-row: 2; justify-self: stretch;
+          justify-content: center; flex-wrap: nowrap;
+          border-top: 1px solid var(--line); margin-top: var(--space-2);
+          margin-inline: calc(-1 * var(--pad-l)) calc(-1 * var(--pad-r));
+          padding-inline: var(--pad-l) var(--pad-r);
+          padding-block: 3px var(--space-1);
+        }
+        .site-nav a { padding-inline: var(--space-3); min-height: var(--control-h-sm); }
+        .wa-circle--controls { display: none; }
+        .header-controls {
+          position: absolute; top: calc(100% + var(--space-2)); right: max(var(--space-4), env(safe-area-inset-right, 0px)); z-index: 85;
+          width: min(320px, calc(100vw - 2 * var(--space-4)));
+          flex-direction: column; align-items: stretch; gap: 0;
+          padding: var(--space-2);
+          background: var(--paper); border: 1.5px solid var(--ink); border-radius: var(--radius-lg);
+          box-shadow: 6px 6px 0 var(--ink);
+          display: none;
+          opacity: 0; pointer-events: none;
+          transform: translateY(-8px) scale(0.98); transform-origin: calc(100% - 22px) 0;
+          transition: opacity var(--dur) var(--ease), transform var(--dur-slow) var(--ease-out),
+            display var(--dur) allow-discrete;
+        }
+        .header-controls.open { display: flex; opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
+        @starting-style {
+          .header-controls.open { opacity: 0; transform: translateY(-8px) scale(0.98); }
+        }
+        .control-row {
+          display: flex; align-items: center; justify-content: space-between;
+          gap: var(--space-4); min-height: 56px; padding-inline: var(--space-3);
+        }
+        .control-row + .control-row { border-top: 1px solid var(--line); }
+        .control-label { display: block; font-weight: 600; font-size: 0.95rem; white-space: nowrap; }
+        .header-controls .lang-toggle button { min-width: 48px; min-height: var(--control-h-sm); padding-inline: var(--space-3); font-size: 0.85rem; }
+        .header-controls .theme-toggle, .header-controls .motion-toggle { width: var(--control-h-sm); height: var(--control-h-sm); }
+      }
+      @media (max-width: 640px) {
+        .wrap { padding-inline: var(--space-4); }
+        .about-hero-inner { padding-block: var(--space-8); gap: var(--space-8); }
+        .lede { font-size: 1.05rem; }
+        .hero-ctas .btn { flex: 1 1 100%; }
+        .sheet { padding: var(--space-4); box-shadow: 6px 6px 0 var(--ink); margin-right: var(--space-1); }
+        .spec-row { grid-template-columns: 104px 1fr; }
+        .section { padding-block: var(--space-10) var(--space-4); }
+        .section-head h2 { white-space: normal; }
+        .job { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+        .job-years { padding-top: 0; }
+        .panel { padding: var(--space-5); }
+        .lang-row { grid-template-columns: minmax(0, 1fr) auto; }
+        .lang-segs { grid-column: 1 / -1; }
+        .lang-segs span { flex: 1; width: auto; }
+        .org-row { flex-wrap: wrap; padding: var(--space-5); }
+        .org-row .org-years { margin-left: 0; }
+        .cta-strip { padding: var(--space-8) var(--space-5); margin-block: var(--space-10) var(--space-12); }
+        .cta-actions .btn { flex: 1 1 100%; }
+        /* Nav 5 teks: space-between, tepi kiri-kanan simetris
+           sejajar padding header di semua lebar HP. */
+        .site-nav { gap: 0; justify-content: space-between; }
+        .site-nav a { padding-inline: 6px; font-size: 0.84rem; }
+        .nav-label-full { display: none; }
+        .nav-label-short { display: inline; }
+        .brand { font-size: 1.08rem; }
+      }
+      @media (max-width: 380px) {
+        .site-nav { gap: 0; }
+        .site-nav a { padding-inline: 3px; font-size: 0.76rem; }
+      }
+      @media (max-width: 1020px) and (max-height: 500px) and (orientation: landscape) {
+        .header-inner { grid-template-columns: auto 1fr auto auto; align-items: center; padding-block: 6px; }
+        .brand { grid-column: 1; grid-row: 1; font-size: 1.05rem; }
+        .site-nav { grid-column: 2; grid-row: 1; justify-content: center; border-top: 0; margin: 0; padding: 0; }
+        .site-nav a { padding-inline: 6px; font-size: 0.88rem; }
+        .nav-label-full { display: none; }
+        .nav-label-short { display: inline; }
+        .wa-circle--mobile { grid-column: 3; grid-row: 1; }
+        .menu-toggle { grid-column: 4; grid-row: 1; }
+        .about-hero-inner { padding-block: var(--space-8); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+        html.js [data-reveal] { opacity: 1 !important; transform: none; }
+      }
+      :root[data-motion="reduce"] { scroll-behavior: auto; }
+      :root[data-motion="reduce"] *, :root[data-motion="reduce"] *::before, :root[data-motion="reduce"] *::after {
+        animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      :root[data-motion="reduce"] [data-reveal] { opacity: 1 !important; transform: none !important; }
+      html.theme-switching *, html.theme-switching *::before,
+      html.theme-switching *::after { transition: none !important; }
+
+      /* ---------- Templates: entri arsip ---------- */
+      .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
+      .step { border: 1.5px solid var(--ink); border-radius: var(--radius-lg); padding: var(--space-5); background: var(--paper);
+        transition: transform var(--dur-slow) var(--ease-out), box-shadow var(--dur-slow) var(--ease-out); }
+      .step:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+      .step-num { font-family: "IBM Plex Mono", monospace; font-size: 0.82rem; font-weight: 500; margin: 0 0 var(--space-3); }
+      .step h3 { font-family: "Archivo", "Noto Sans JP", sans-serif; font-weight: 800; font-size: 1.08rem; margin: 0 0 var(--space-2); }
+      .step p { margin: 0; color: var(--ink-2); font-size: 0.95rem; }
+      .tpl-note { color: var(--ink-2); max-width: 68ch; margin: 0 0 var(--space-8); }
+      .tpl-list { display: grid; }
+      .tpl { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: var(--space-6) var(--space-10);
+        padding-block: var(--space-8); border-top: 1.5px solid var(--line); align-items: center; }
+      .tpl:first-child { border-top: 0; padding-top: 0; }
+      .tpl-poster { display: block; border: 1.5px solid var(--ink); border-radius: var(--radius-lg); overflow: hidden;
+        box-shadow: 6px 6px 0 var(--ink); background: var(--paper-2);
+        transition: transform var(--dur-slow) var(--ease-out), box-shadow var(--dur-slow) var(--ease-out); }
+      .tpl-poster img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover;
+        filter: grayscale(1) contrast(1.04); transform: scale(1.001);
+        transition: filter var(--dur-slow) var(--ease), transform 700ms var(--ease-out); }
+      .tpl:hover .tpl-poster, .tpl:focus-within .tpl-poster { transform: translate(-2px, -2px); box-shadow: 9px 9px 0 var(--ink); }
+      .tpl:hover .tpl-poster img, .tpl:focus-within .tpl-poster img { filter: grayscale(0); transform: scale(1.035); }
+      .tpl-meta { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); align-items: baseline;
+        font-family: "IBM Plex Mono", "Noto Sans JP", monospace; font-size: 0.82rem; color: var(--ink-2); margin: 0 0 var(--space-3); }
+      .tpl-cat { color: var(--ink); font-weight: 500; letter-spacing: 0.04em; }
+      .tpl h3 { font-family: "Archivo", "Noto Sans JP", sans-serif; font-weight: 800;
+        font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -0.018em; line-height: 1.1; margin: 0 0 var(--space-3); }
+      .tpl-desc { color: var(--ink-2); margin: 0 0 var(--space-4); max-width: 54ch; }
+      .tpl-feats { margin: 0 0 var(--space-5); padding: 0; list-style: none; display: grid; gap: 6px; }
+      .tpl-feats li { position: relative; padding-left: 22px; color: var(--ink-2); }
+      .tpl-feats li::before { content: ""; position: absolute; left: 2px; top: 0.52em; width: 8px; height: 8px;
+        border: 1.5px solid var(--ink); border-radius: 2px; }
+      .tpl-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); }
+      .tpl-price { font-family: "IBM Plex Mono", "Noto Sans JP", monospace; font-weight: 500; font-size: 0.95rem; margin: 0; white-space: nowrap; }
+      .tpl-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-left: auto; }
+      .packs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); align-items: stretch; }
+      .pack { display: flex; flex-direction: column; }
+      .pack .pack-price { font-family: "Archivo", "Noto Sans JP", sans-serif; font-weight: 800;
+        font-size: 1.45rem; letter-spacing: -0.015em; margin: 0 0 var(--space-1); }
+      .pack .pack-sub { font-family: "IBM Plex Mono", "Noto Sans JP", monospace; font-size: 0.8rem; color: var(--ink-2); margin: 0 0 var(--space-4); }
+      .pack .pack-desc { color: var(--ink-2); margin: 0 0 var(--space-4); }
+      .pack ul { margin-bottom: var(--space-6); }
+      .pack .btn { margin-top: auto; align-self: flex-start; }
+      .care-row { margin-top: var(--space-5); }
+      .care-row .btn { margin-left: auto; flex: 0 0 auto; }
+      @media (max-width: 980px) {
+        .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .packs { grid-template-columns: minmax(0, 1fr); }
+        .pack .btn { align-self: stretch; }
+      }
+      @media (max-width: 760px) {
+        .tpl { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+        .tpl-actions { margin-left: 0; width: 100%; }
+        .tpl-actions .btn { flex: 1 1 0; }
+        .care-row .btn { margin-left: 0; width: 100%; }
+      }
+      @media (max-width: 480px) {
+        .steps { grid-template-columns: minmax(0, 1fr); }
+      }
+      @media print {
+        .site-header, .skip-link, .back-link, .hero-ctas, .cta-strip, .tpl-actions, .pack .btn, .care-row .btn { display: none !important; }
+        *, *::before, *::after { animation: none !important; transition: none !important; }
+        html.js [data-reveal] { opacity: 1 !important; transform: none !important; }
+        .hero-kanji, .about-hero::before, .about-hero::after { display: none !important; }
+        .sheet, .panel, .org-row, .tpl-poster, .step { box-shadow: none !important; }
+        .job, .panel, .tpl, .step { break-inside: avoid-page; }
+      }
+    </style>
+  </head>
+  <body>
+    <svg class="icon-sprite" aria-hidden="true" focusable="false">
+      <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 6h16"></path><path d="M4 12h16"></path><path d="M4 18h16"></path></symbol>
+      <symbol id="icon-x" viewBox="0 0 24 24"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></symbol>
+      <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></symbol>
+      <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></symbol>
+      <symbol id="icon-whatsapp" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path><path class="wa-phone" transform="translate(6.4 5.6) scale(0.47)" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></symbol>
+      <symbol id="icon-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></symbol>
+      <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></symbol>
+      <symbol id="icon-motion-on" viewBox="0 0 24 24"><path d="M2 12c2.5 0 2.5-6 5-6s2.5 12 5 12 2.5-12 5-12 2.5 6 5 6"></path></symbol>
+      <symbol id="icon-motion-off" viewBox="0 0 24 24"><path d="M2 12h20"></path><path d="m4 4 16 16"></path></symbol>
+      <symbol id="icon-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path><rect width="20" height="14" x="2" y="6" rx="2"></rect></symbol>
+      <symbol id="icon-graduation-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path><path d="M22 10v6"></path><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path></symbol>
+      <symbol id="icon-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"></circle><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path></symbol>
+      <symbol id="icon-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></symbol>
+      <symbol id="icon-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></symbol>
+      <symbol id="icon-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></symbol>
+    </svg>
+
+    <a class="skip-link" href="#templates" data-id-text="Lompat ke template" data-en-text="Skip to templates" data-ja-text="テンプレートへスキップ">Skip to templates</a>
+
+    <header class="site-header" id="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" data-id-aria="Himitsu — beranda" data-en-aria="Himitsu — home" data-ja-aria="Himitsu — ホーム" aria-label="Himitsu — home">Himitsu <span class="kanji">秘密</span></a>
+        <a class="wa-circle wa-circle--mobile" target="_blank" rel="noopener" data-wa="general" aria-label="Chat on WhatsApp"
+           href="https://wa.me/6285123395842?text=Hi%20Himitsu%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20ask%20about%20your%20work.">
+          <svg class="icon icon-chat icon-wa" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
+        </a>
+        <nav class="site-nav" data-id-aria="Navigasi utama" data-en-aria="Main navigation" data-ja-aria="メインナビゲーション" aria-label="Main navigation">
+          <a href="/#archive" data-id-aria="Arsip karya" data-en-aria="Archive" data-ja-aria="アーカイブ" aria-label="Archive"><span class="nav-label-full" data-id-text="Arsip karya" data-en-text="Archive" data-ja-text="アーカイブ">Archive</span><span class="nav-label-short" aria-hidden="true" data-id-text="Arsip" data-en-text="Archive" data-ja-text="アーカイブ">Archive</span></a>
+          <a href="/#abilities"><span class="nav-label-full" data-id-text="Kemampuan" data-en-text="What I do" data-ja-text="できること">What I do</span><span class="nav-label-short" aria-hidden="true" data-id-text="Jasa" data-en-text="What I do" data-ja-text="できること">What I do</span></a>
+          <a href="/templates" class="active" aria-current="page"><span class="nav-label-full" data-id-text="Template" data-en-text="Templates" data-ja-text="テンプレート">Templates</span><span class="nav-label-short" aria-hidden="true" data-id-text="Template" data-en-text="Templates" data-ja-text="テンプレ">Templates</span></a>
+          <a href="/about"><span class="nav-label-full" data-id-text="Tentang" data-en-text="About" data-ja-text="プロフィール">About</span><span class="nav-label-short" aria-hidden="true" data-id-text="Tentang" data-en-text="About" data-ja-text="紹介">About</span></a>
+          <a href="/#repair"><span class="nav-label-full" data-id-text="Perbaikan" data-en-text="Repair" data-ja-text="修理">Repair</span><span class="nav-label-short" aria-hidden="true" data-id-text="Servis" data-en-text="Repair" data-ja-text="修理">Repair</span></a>
+        </nav>
+        <div class="header-controls" id="header-controls">
+          <div class="control-row">
+            <span class="control-label" data-id-text="Bahasa" data-en-text="Language" data-ja-text="言語">Language</span>
+            <div class="lang-toggle" role="group" aria-label="Bahasa / Language / 言語">
+              <span class="lang-thumb" aria-hidden="true"></span>
+              <button type="button" data-lang="id" aria-pressed="false" aria-label="Bahasa Indonesia">ID</button>
+              <button type="button" data-lang="en" aria-pressed="true" aria-label="English">EN</button>
+              <button type="button" data-lang="ja" aria-pressed="false" aria-label="日本語">JP</button>
+            </div>
+          </div>
+          <a class="wa-circle wa-circle--controls" target="_blank" rel="noopener" data-wa="general" aria-label="Chat on WhatsApp"
+             href="https://wa.me/6285123395842?text=Hi%20Himitsu%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20ask%20about%20your%20work.">
+            <svg class="icon icon-chat icon-wa" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
+          </a>
+          <div class="control-row">
+            <span class="control-label" data-id-text="Animasi" data-en-text="Animation" data-ja-text="アニメーション">Animation</span>
+            <button type="button" class="theme-toggle motion-toggle" data-motion-toggle aria-pressed="false" aria-label="Reduce animation" title="Reduce animation">
+              <svg class="icon icon-motion-on" aria-hidden="true"><use href="#icon-motion-on"></use></svg>
+              <svg class="icon icon-motion-off" aria-hidden="true"><use href="#icon-motion-off"></use></svg>
+            </button>
+          </div>
+          <div class="control-row">
+            <span class="control-label" data-id-text="Tema" data-en-text="Theme" data-ja-text="テーマ">Theme</span>
+            <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode" title="Dark mode">
+              <svg class="icon icon-moon" aria-hidden="true"><use href="#icon-moon"></use></svg>
+              <svg class="icon icon-sun" aria-hidden="true"><use href="#icon-sun"></use></svg>
+            </button>
+          </div>
+        </div>
+        <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="header-controls"
+                data-id-aria="Menu bahasa, animasi, dan tema" data-en-aria="Language, animation and theme menu" data-ja-aria="言語・アニメーション・テーマのメニュー" aria-label="Language, animation and theme menu">
+          <svg class="icon icon-menu-open" aria-hidden="true"><use href="#icon-menu"></use></svg>
+          <svg class="icon icon-menu-close" aria-hidden="true"><use href="#icon-x"></use></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="top" tabindex="-1">
+      <section class="about-hero">
+        <span class="hero-kanji" aria-hidden="true">秘密</span>
+        <div class="wrap about-hero-inner">
+          <div data-reveal>
+            <a class="back-link" href="/"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-arrow-left"></use></svg><span data-id-text="Kembali ke beranda" data-en-text="Back to home" data-ja-text="ホームへ戻る">Back to home</span></a>
+            <p class="spec-line">
+              <span data-id-text="Website bisnis siap pakai" data-en-text="Ready-made business websites" data-ja-text="すぐ使えるビジネスサイト">Ready-made business websites</span><span aria-hidden="true">·</span>
+              <span data-id-text="4 template" data-en-text="4 templates" data-ja-text="テンプレート4種">4 templates</span><span aria-hidden="true">·</span>
+              <span>ID / EN / JP</span>
+            </p>
+            <h1><span data-id-text="Template" data-en-text="Business" data-ja-text="ビジネス">Business</span> <span class="hl" data-id-text="bisnis" data-en-text="templates" data-ja-text="テンプレート">templates</span></h1>
+            <p class="lede" data-id-text="Empat template website bisnis yang sudah jadi dan bisa kamu coba langsung lewat demo-nya. Kamu pilih yang cocok, aku pasang nama, foto, harga, dan nomor WhatsApp bisnismu — lalu website-nya online. Nama “Shiro” di demo hanya contoh; yang terpasang nanti nama usahamu sendiri." data-en-text="Four finished business website templates you can try right away through their live demos. Pick the one that fits, and I install your business name, photos, prices, and WhatsApp number — then your website goes online. The “Shiro” names in the demos are just examples; yours will carry your own business name." data-ja-text="完成済みのビジネスサイト用テンプレート4種。ライブデモですぐ試せます。合うものを選べば、屋号・写真・価格・WhatsApp番号を設置して公開します。デモの「Shiro」は例で、実際はあなたの屋号になります。">Four finished business website templates you can try right away through their live demos. Pick the one that fits, and I install your business name, photos, prices, and WhatsApp number — then your website goes online. The “Shiro” names in the demos are just examples; yours will carry your own business name.</p>
+            <div class="hero-ctas">
+              <a class="btn btn-primary" href="#templates"><span data-id-text="Lihat template" data-en-text="See the templates" data-ja-text="テンプレートを見る">See the templates</span><svg class="icon icon-sm icon-arrow" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+              <a class="btn btn-ghost" target="_blank" rel="noopener" data-wa="general" aria-label="Chat on WhatsApp" href="https://wa.me/6285123395842?text=Hi%20Himitsu%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20ask%20about%20your%20work."><svg class="icon icon-sm icon-chat icon-wa" aria-hidden="true"><use href="#icon-whatsapp"></use></svg><span data-id-text="Chat WhatsApp" data-en-text="Chat on WhatsApp" data-ja-text="WhatsAppでチャット">Chat on WhatsApp</span></a>
+            </div>
+          </div>
+          <aside class="sheet" data-reveal style="--reveal-delay:120ms" data-id-aria="Ringkasan template" data-en-aria="Template summary" data-ja-aria="テンプレート概要" aria-label="Template summary">
+            <div class="sheet-head">
+              <span class="sheet-title" data-id-text="Arsip template" data-en-text="Template archive" data-ja-text="テンプレートアーカイブ">Template archive</span>
+              <span class="sheet-id">HMT-秘密</span>
+            </div>
+            <dl class="spec-rows">
+              <div class="spec-row"><dt data-id-text="Koleksi" data-en-text="Collection" data-ja-text="コレクション">Collection</dt><dd data-id-text="4 template bisnis" data-en-text="4 business templates" data-ja-text="ビジネス用4種">4 business templates</dd></div>
+              <div class="spec-row"><dt data-id-text="Model" data-en-text="Model" data-ja-text="モデル">Model</dt><dd data-id-text="Demo → pasang → sesuaikan → publish" data-en-text="Demo → install → customize → publish" data-ja-text="デモ → 設置 → 調整 → 公開">Demo → install → customize → publish</dd></div>
+              <div class="spec-row"><dt data-id-text="Harga" data-en-text="Price" data-ja-text="価格">Price</dt><dd data-id-text="Mulai Rp750rb, sekali bayar" data-en-text="From Rp 750,000, one-time" data-ja-text="Rp750,000〜、一回払い">From Rp 750,000, one-time</dd></div>
+              <div class="spec-row"><dt data-id-text="Pemesanan" data-en-text="Ordering" data-ja-text="注文">Ordering</dt><dd>WhatsApp</dd></div>
+            </dl>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section wrap" id="how">
+        <div class="section-head" data-reveal>
+          <h2 data-id-text="Cara kerja" data-en-text="How it works" data-ja-text="進め方">How it works</h2>
+          <span class="rule" aria-hidden="true"></span>
+          <span class="kanji-tag" aria-hidden="true">手順</span>
+        </div>
+        <div class="steps">
+          <article class="step" data-reveal>
+            <p class="step-num">01 / 04</p>
+            <h3 data-id-text="Lihat demo" data-en-text="See the demo" data-ja-text="デモを見る">See the demo</h3>
+            <p data-id-text="Klik “Lihat demo” dan coba sendiri template yang cocok di HP kamu — persis seperti yang akan dilihat pelangganmu." data-en-text="Tap “See demo” and try the template that fits on your own phone — exactly as your customers will see it." data-ja-text="「デモを見る」を押して、合うテンプレートを自分のスマホで試してください。お客さんが見るとおりの姿です。">Tap “See demo” and try the template that fits on your own phone — exactly as your customers will see it.</p>
+          </article>
+          <article class="step" data-reveal>
+            <p class="step-num">02 / 04</p>
+            <h3 data-id-text="Pasang" data-en-text="Install" data-ja-text="設置">Install</h3>
+            <p data-id-text="Chat WhatsApp dan ceritakan bisnismu. Kita sepakati isi dan harga finalnya di awal, tertulis, sebelum pengerjaan dimulai." data-en-text="Chat on WhatsApp and tell me about your business. We agree on the content and final price up front, in writing, before work starts." data-ja-text="WhatsAppでビジネスのことを聞かせてください。内容と最終価格は、作業開始前に書面で合意します。">Chat on WhatsApp and tell me about your business. We agree on the content and final price up front, in writing, before work starts.</p>
+          </article>
+          <article class="step" data-reveal>
+            <p class="step-num">03 / 04</p>
+            <h3 data-id-text="Sesuaikan" data-en-text="Customize" data-ja-text="カスタマイズ">Customize</h3>
+            <p data-id-text="Kirim nama usaha, foto, daftar menu/produk/layanan, harga, dan alamat. Semua isi demo diganti jadi milik bisnismu." data-en-text="Send your business name, photos, menu/product/service list, prices, and address. Every demo content becomes your business’s own." data-ja-text="屋号・写真・メニュー／商品／サービス一覧・価格・住所を送ってください。デモの内容はすべてあなたのビジネスのものに置き換わります。">Send your business name, photos, menu/product/service list, prices, and address. Every demo content becomes your business’s own.</p>
+          </article>
+          <article class="step" data-reveal>
+            <p class="step-num">04 / 04</p>
+            <h3 data-id-text="Publish" data-en-text="Publish" data-ja-text="公開">Publish</h3>
+            <p data-id-text="Kamu periksa hasilnya di HP. Setelah beres, website online dan siap dibagikan ke pelanggan." data-en-text="You check the result on your phone. Once it’s right, the website goes online, ready to share with customers." data-ja-text="スマホで結果を確認してください。問題なければ公開され、お客さんに共有できるようになります。">You check the result on your phone. Once it’s right, the website goes online, ready to share with customers.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section wrap" id="templates">
+        <div class="section-head" data-reveal>
+          <h2 data-id-text="Empat template" data-en-text="The four templates" data-ja-text="4つのテンプレート">The four templates</h2>
+          <span class="rule" aria-hidden="true"></span>
+          <span class="kanji-tag" aria-hidden="true">型録</span>
+        </div>
+        <p class="tpl-note" data-reveal data-id-text="Nama dan isi di bawah ini contoh demo — klik “Lihat demo” untuk mencobanya langsung. Saat dipasang untuk bisnismu, semuanya diganti: nama usaha, foto, menu atau produk, harga, alamat, dan nomor WhatsApp kamu." data-en-text="The names and content below are demo examples — tap “See demo” to try them live. When installed for your business, everything is replaced: business name, photos, menu or products, prices, address, and your WhatsApp number." data-ja-text="以下の名前と内容はデモの例です。「デモを見る」で実際に試せます。あなたのビジネス用に設置する際は、屋号・写真・メニューや商品・価格・住所・WhatsApp番号まですべて置き換わります。">The names and content below are demo examples — tap “See demo” to try them live. When installed for your business, everything is replaced: business name, photos, menu or products, prices, address, and your WhatsApp number.</p>
+        <div class="tpl-list">
+          <article class="tpl" data-reveal>
+            <a class="tpl-poster" href="https://himitsu-portfolio.pages.dev/templates/fnb/" target="_blank" rel="noopener" data-id-aria="Lihat demo Dapur Shiro" data-en-aria="See the Dapur Shiro demo" data-ja-aria="Dapur Shiroのデモを見る" aria-label="See the Dapur Shiro demo">
+              <img src="assets/template-dapur.jpg" srcset="assets/template-dapur-480.jpg 480w, assets/template-dapur.jpg 937w" sizes="(max-width: 760px) calc(100vw - 32px), 520px" width="800" height="600" loading="lazy" decoding="async" data-id-alt="Foto makanan demo template Dapur Shiro" data-en-alt="Food photo from the Dapur Shiro template demo" data-ja-alt="Dapur Shiroテンプレートデモの料理写真" alt="Food photo from the Dapur Shiro template demo" />
+            </a>
+            <div>
+              <p class="tpl-meta"><span>TPL-01</span><span class="tpl-cat" data-id-text="KULINER / F&amp;B" data-en-text="FOOD &amp; BEVERAGE" data-ja-text="飲食 / F&amp;B">FOOD & BEVERAGE</span></p>
+              <h3>Dapur Shiro</h3>
+              <p class="tpl-desc" data-id-text="Untuk warung, rumah makan, kafe, dan katering. Pelanggan lihat menu, pilih, lalu pesan — pesanan masuk ke WhatsApp kamu sudah terformat rapi." data-en-text="For eateries, restaurants, cafés, and catering. Customers browse the menu, pick, and order — the order lands in your WhatsApp neatly formatted." data-ja-text="食堂・レストラン・カフェ・ケータリング向け。お客さんがメニューを見て選んで注文すると、注文が整った形式でWhatsAppに届きます。">For eateries, restaurants, cafés, and catering. Customers browse the menu, pick, and order — the order lands in your WhatsApp neatly formatted.</p>
+              <ul class="tpl-feats">
+                <li data-id-text="Menu berkategori dengan foto dan harga" data-en-text="Categorized menu with photos and prices" data-ja-text="写真と価格つきのカテゴリ別メニュー">Categorized menu with photos and prices</li>
+                <li data-id-text="Keranjang + checkout WhatsApp terformat" data-en-text="Cart + formatted WhatsApp checkout" data-ja-text="カート＋整形されたWhatsApp注文">Cart + formatted WhatsApp checkout</li>
+                <li data-id-text="Status buka/tutup mengikuti jam operasional" data-en-text="Open/closed status follows your hours" data-ja-text="営業時間に連動する開店・閉店表示">Open/closed status follows your hours</li>
+                <li data-id-text="Lokasi, jam buka, dan testimoni pelanggan" data-en-text="Location, hours, and customer testimonials" data-ja-text="場所・営業時間・お客さんの声">Location, hours, and customer testimonials</li>
+              </ul>
+              <div class="tpl-foot">
+                <p class="tpl-price" data-id-text="Mulai Rp750rb" data-en-text="From Rp 750,000" data-ja-text="Rp750,000〜">From Rp 750,000</p>
+                <div class="tpl-actions">
+                  <a class="btn btn-primary" href="https://himitsu-portfolio.pages.dev/templates/fnb/" target="_blank" rel="noopener"><span data-id-text="Lihat demo" data-en-text="See demo" data-ja-text="デモを見る">See demo</span><svg class="icon icon-sm icon-arrow" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+                  <a class="btn btn-ghost" target="_blank" rel="noopener" data-wa-name="template Dapur Shiro" data-wa-name-en="the Dapur Shiro template" href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20saya%20tertarik%20dengan%20template%20Dapur%20Shiro.%20Boleh%20info%20pemasangannya%3F"><svg class="icon icon-sm icon-chat icon-wa" aria-hidden="true"><use href="#icon-whatsapp"></use></svg><span data-id-text="Mau yang ini" data-en-text="I want this one" data-ja-text="これが欲しい">I want this one</span></a>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="tpl" data-reveal>
+            <a class="tpl-poster" href="https://himitsu-portfolio.pages.dev/templates/jasa/" target="_blank" rel="noopener" data-id-aria="Lihat demo Servis Shiro" data-en-aria="See the Servis Shiro demo" data-ja-aria="Servis Shiroのデモを見る" aria-label="See the Servis Shiro demo">
+              <img src="assets/template-servis.jpg" srcset="assets/template-servis-720.jpg 720w, assets/template-servis.jpg 1120w" sizes="(max-width: 760px) calc(100vw - 32px), 520px" width="800" height="600" loading="lazy" decoding="async" data-id-alt="Foto teknisi demo template Servis Shiro" data-en-alt="Technician photo from the Servis Shiro template demo" data-ja-alt="Servis Shiroテンプレートデモの技術者の写真" alt="Technician photo from the Servis Shiro template demo" />
+            </a>
+            <div>
+              <p class="tpl-meta"><span>TPL-02</span><span class="tpl-cat" data-id-text="JASA SERVIS" data-en-text="REPAIR SERVICES" data-ja-text="修理サービス">REPAIR SERVICES</span></p>
+              <h3>Servis Shiro</h3>
+              <p class="tpl-desc" data-id-text="Untuk servis HP, laptop, dan elektronik — bisa disesuaikan untuk AC dan jasa perbaikan lain. Pelanggan cek layanan dan kisaran harga, lalu booking langsung dari halaman." data-en-text="For phone, laptop, and electronics repair — adaptable to AC and other repair services. Customers check services and price ranges, then book right from the page." data-ja-text="スマホ・ノートPC・家電修理向け。エアコンなど他の修理業にも調整できます。お客さんがサービスと価格帯を確認して、そのまま予約できます。">For phone, laptop, and electronics repair — adaptable to AC and other repair services. Customers check services and price ranges, then book right from the page.</p>
+              <ul class="tpl-feats">
+                <li data-id-text="Daftar layanan dengan kisaran harga jujur" data-en-text="Service list with honest price ranges" data-ja-text="正直な価格帯つきのサービス一覧">Service list with honest price ranges</li>
+                <li data-id-text="Form booking servis terkirim ke WhatsApp" data-en-text="Repair booking form sent to WhatsApp" data-ja-text="WhatsAppへ送られる修理予約フォーム">Repair booking form sent to WhatsApp</li>
+                <li data-id-text="Garansi, proses pengerjaan, dan testimoni" data-en-text="Warranty, work process, and testimonials" data-ja-text="保証・作業の流れ・お客さんの声">Warranty, work process, and testimonials</li>
+                <li data-id-text="FAQ kerusakan umum biar chat lebih singkat" data-en-text="Common-damage FAQ to shorten chats" data-ja-text="チャットを短くするよくある故障FAQ">Common-damage FAQ to shorten chats</li>
+              </ul>
+              <div class="tpl-foot">
+                <p class="tpl-price" data-id-text="Mulai Rp750rb" data-en-text="From Rp 750,000" data-ja-text="Rp750,000〜">From Rp 750,000</p>
+                <div class="tpl-actions">
+                  <a class="btn btn-primary" href="https://himitsu-portfolio.pages.dev/templates/jasa/" target="_blank" rel="noopener"><span data-id-text="Lihat demo" data-en-text="See demo" data-ja-text="デモを見る">See demo</span><svg class="icon icon-sm icon-arrow" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+                  <a class="btn btn-ghost" target="_blank" rel="noopener" data-wa-name="template Servis Shiro" data-wa-name-en="the Servis Shiro template" href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20saya%20tertarik%20dengan%20template%20Servis%20Shiro.%20Boleh%20info%20pemasangannya%3F"><svg class="icon icon-sm icon-chat icon-wa" aria-hidden="true"><use href="#icon-whatsapp"></use></svg><span data-id-text="Mau yang ini" data-en-text="I want this one" data-ja-text="これが欲しい">I want this one</span></a>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="tpl" data-reveal>
+            <a class="tpl-poster" href="https://himitsu-portfolio.pages.dev/templates/compro/" target="_blank" rel="noopener" data-id-aria="Lihat demo PT Shiro Karya" data-en-aria="See the PT Shiro Karya demo" data-ja-aria="PT Shiro Karyaのデモを見る" aria-label="See the PT Shiro Karya demo">
+              <img src="assets/template-karya.jpg" srcset="assets/template-karya-480.jpg 480w, assets/template-karya.jpg 1200w" sizes="(max-width: 760px) calc(100vw - 32px), 520px" width="800" height="600" loading="lazy" decoding="async" data-id-alt="Foto proyek demo template PT Shiro Karya" data-en-alt="Project photo from the PT Shiro Karya template demo" data-ja-alt="PT Shiro Karyaテンプレートデモのプロジェクト写真" alt="Project photo from the PT Shiro Karya template demo" />
+            </a>
+            <div>
+              <p class="tpl-meta"><span>TPL-03</span><span class="tpl-cat" data-id-text="COMPANY PROFILE" data-en-text="COMPANY PROFILE" data-ja-text="会社概要">COMPANY PROFILE</span></p>
+              <h3>PT Shiro Karya</h3>
+              <p class="tpl-desc" data-id-text="Untuk kontraktor, supplier, konsultan, dan perusahaan jasa B2B. Calon klien menilai kredibilitasmu dari proyek, tim, dan legalitas — semuanya tertata." data-en-text="For contractors, suppliers, consultants, and B2B service companies. Prospects judge your credibility from projects, team, and legal standing — all in order." data-ja-text="建設・サプライヤー・コンサルタント・B2Bサービス企業向け。見込み客がプロジェクト・チーム・法的情報から信頼性を判断できるよう、すべて整えてあります。">For contractors, suppliers, consultants, and B2B service companies. Prospects judge your credibility from projects, team, and legal standing — all in order.</p>
+              <ul class="tpl-feats">
+                <li data-id-text="Portofolio proyek berkategori dengan foto" data-en-text="Categorized project portfolio with photos" data-ja-text="写真つきカテゴリ別プロジェクト実績">Categorized project portfolio with photos</li>
+                <li data-id-text="Profil perusahaan, layanan, dan tim" data-en-text="Company profile, services, and team" data-ja-text="会社概要・サービス・チーム">Company profile, services, and team</li>
+                <li data-id-text="Legalitas, klien, dan testimoni" data-en-text="Legal standing, clients, and testimonials" data-ja-text="法的情報・取引先・お客さんの声">Legal standing, clients, and testimonials</li>
+                <li data-id-text="Form permintaan penawaran ke WhatsApp" data-en-text="Quote-request form to WhatsApp" data-ja-text="WhatsAppへの見積もり依頼フォーム">Quote-request form to WhatsApp</li>
+              </ul>
+              <div class="tpl-foot">
+                <p class="tpl-price" data-id-text="Mulai Rp2,75jt" data-en-text="From Rp 2,750,000" data-ja-text="Rp2,750,000〜">From Rp 2,750,000</p>
+                <div class="tpl-actions">
+                  <a class="btn btn-primary" href="https://himitsu-portfolio.pages.dev/templates/compro/" target="_blank" rel="noopener"><span data-id-text="Lihat demo" data-en-text="See demo" data-ja-text="デモを見る">See demo</span><svg class="icon icon-sm icon-arrow" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+                  <a class="btn btn-ghost" target="_blank" rel="noopener" data-wa-name="template PT Shiro Karya" data-wa-name-en="the PT Shiro Karya template" href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20saya%20tertarik%20dengan%20template%20PT%20Shiro%20Karya.%20Boleh%20info%20pemasangannya%3F"><svg class="icon icon-sm icon-chat icon-wa" aria-hidden="true"><use href="#icon-whatsapp"></use></svg><span data-id-text="Mau yang ini" data-en-text="I want this one" data-ja-text="これが欲しい">I want this one</span></a>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="tpl" data-reveal>
+            <a class="tpl-poster" href="https://himitsu-portfolio.pages.dev/templates/toko/" target="_blank" rel="noopener" data-id-aria="Lihat demo Toko Shiro" data-en-aria="See the Toko Shiro demo" data-ja-aria="Toko Shiroのデモを見る" aria-label="See the Toko Shiro demo">
+              <img src="assets/template-toko.jpg" srcset="assets/template-toko-480.jpg 480w, assets/template-toko.jpg 1080w" sizes="(max-width: 760px) calc(100vw - 32px), 520px" width="800" height="600" loading="lazy" decoding="async" data-id-alt="Foto produk demo template Toko Shiro" data-en-alt="Product photo from the Toko Shiro template demo" data-ja-alt="Toko Shiroテンプレートデモの商品写真" alt="Product photo from the Toko Shiro template demo" />
+            </a>
+            <div>
+              <p class="tpl-meta"><span>TPL-04</span><span class="tpl-cat" data-id-text="TOKO KATALOG" data-en-text="CATALOG SHOP" data-ja-text="カタログショップ">CATALOG SHOP</span></p>
+              <h3>Toko Shiro</h3>
+              <p class="tpl-desc" data-id-text="Untuk toko kelontong dan sembako — bisa disesuaikan untuk fashion dan jualan online rumahan lainnya. Katalog produk dengan keranjang dan ongkir otomatis, checkout ke WhatsApp." data-en-text="For grocery and staple-goods shops — adaptable to fashion and other home online selling. Product catalog with cart and automatic shipping, checkout via WhatsApp." data-ja-text="食料品・日用品店向け。ファッションなど自宅オンライン販売にも調整できます。カートと送料自動計算つき商品カタログ、注文はWhatsAppへ。">For grocery and staple-goods shops — adaptable to fashion and other home online selling. Product catalog with cart and automatic shipping, checkout via WhatsApp.</p>
+              <ul class="tpl-feats">
+                <li data-id-text="Katalog berkategori, harga coret promo, badge stok" data-en-text="Categorized catalog, promo strikethrough prices, stock badges" data-ja-text="カテゴリ別カタログ・セール価格・在庫バッジ">Categorized catalog, promo strikethrough prices, stock badges</li>
+                <li data-id-text="Keranjang + hitung ongkir dan gratis ongkir otomatis" data-en-text="Cart + automatic shipping and free-shipping calculation" data-ja-text="カート＋送料・送料無料の自動計算">Cart + automatic shipping and free-shipping calculation</li>
+                <li data-id-text="Status buka/tutup asli mengikuti jam toko" data-en-text="Real open/closed status following shop hours" data-ja-text="店舗時間に連動する開店・閉店表示">Real open/closed status following shop hours</li>
+                <li data-id-text="Checkout WhatsApp terformat, siap diproses" data-en-text="Formatted WhatsApp checkout, ready to process" data-ja-text="処理しやすい整形済みWhatsApp注文">Formatted WhatsApp checkout, ready to process</li>
+              </ul>
+              <div class="tpl-foot">
+                <p class="tpl-price" data-id-text="Mulai Rp1,5jt" data-en-text="From Rp 1,500,000" data-ja-text="Rp1,500,000〜">From Rp 1,500,000</p>
+                <div class="tpl-actions">
+                  <a class="btn btn-primary" href="https://himitsu-portfolio.pages.dev/templates/toko/" target="_blank" rel="noopener"><span data-id-text="Lihat demo" data-en-text="See demo" data-ja-text="デモを見る">See demo</span><svg class="icon icon-sm icon-arrow" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+                  <a class="btn btn-ghost" target="_blank" rel="noopener" data-wa-name="template Toko Shiro" data-wa-name-en="the Toko Shiro template" href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20saya%20tertarik%20dengan%20template%20Toko%20Shiro.%20Boleh%20info%20pemasangannya%3F"><svg class="icon icon-sm icon-chat icon-wa" aria-hidden="true"><use href="#icon-whatsapp"></use></svg><span data-id-text="Mau yang ini" data-en-text="I want this one" data-ja-text="これが欲しい">I want this one</span></a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section wrap" id="pricing">
+        <div class="section-head" data-reveal>
+          <h2 data-id-text="Paket harga" data-en-text="Packages" data-ja-text="パッケージ">Packages</h2>
+          <span class="rule" aria-hidden="true"></span>
+          <span class="kanji-tag" aria-hidden="true">価格</span>
+        </div>
+        <p class="tpl-note" data-reveal data-id-text="Harga di bawah kisaran mulai dari, tergantung jumlah isi dan penyesuaian. Angka pastinya disepakati di awal sebelum pengerjaan — detail seperti alamat website dan kebutuhan khusus dibicarakan saat konsultasi." data-en-text="The prices below are starting ranges, depending on content volume and customization. The exact figure is agreed up front before work begins — details such as the website address and special needs are discussed during consultation." data-ja-text="以下の価格は開始価格の目安で、内容量と調整範囲により変わります。正確な金額は作業開始前に合意します。サイトアドレスや特別な要望などの詳細は相談時に話し合います。">The prices below are starting ranges, depending on content volume and customization. The exact figure is agreed up front before work begins — details such as the website address and special needs are discussed during consultation.</p>
+        <div class="packs">
+          <article class="panel pack" data-reveal>
+            <h3 data-id-text="Pasang Cepat" data-en-text="Quick Install" data-ja-text="クイック設置">Quick Install</h3>
+            <p class="pack-price" data-id-text="Rp750rb – 1,25jt" data-en-text="Rp 750,000 – 1,250,000" data-ja-text="Rp750,000〜1,250,000">Rp 750,000 – 1,250,000</p>
+            <p class="pack-sub" data-id-text="sekali bayar · harga mulai dari" data-en-text="one-time · starting price" data-ja-text="一回払い・開始価格">one-time · starting price</p>
+            <p class="pack-desc" data-id-text="Satu template, isi standar, online cepat. Cocok buat yang baru mulai." data-en-text="One template, standard content, online fast. Good for getting started." data-ja-text="テンプレート1つ、標準内容、すぐに公開。始めたばかりの方に。">One template, standard content, online fast. Good for getting started.</p>
+            <ul>
+              <li><span class="item-name" data-id-text="1 template pilihanmu" data-en-text="1 template of your choice" data-ja-text="お好みのテンプレート1つ">1 template of your choice</span></li>
+              <li><span class="item-name" data-id-text="Nama, warna brand, foto &amp; isi dari kamu" data-en-text="Your name, brand color, photos &amp; content" data-ja-text="屋号・ブランドカラー・写真・内容はあなたのもの">Your name, brand color, photos &amp; content</span></li>
+              <li><span class="item-name" data-id-text="Tombol &amp; checkout WhatsApp nomor kamu" data-en-text="WhatsApp buttons &amp; checkout on your number" data-ja-text="あなたの番号へのWhatsAppボタンと注文">WhatsApp buttons &amp; checkout on your number</span></li>
+              <li><span class="item-name" data-id-text="Online di alamat yang disepakati" data-en-text="Online at an address we agree on" data-ja-text="合意したアドレスで公開">Online at an address we agree on</span></li>
+            </ul>
+            <a class="btn btn-ghost" target="_blank" rel="noopener" data-wa-name="paket Pasang Cepat" data-wa-name-en="the Pasang Cepat package" href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20saya%20tertarik%20dengan%20paket%20Pasang%20Cepat.%20Boleh%20info%20pemasangannya%3F"><svg class="icon icon-sm icon-chat icon-wa" aria-hidden="true"><use href="#icon-whatsapp"></use></svg><span data-id-text="Ambil paket ini" data-en-text="Take this package" data-ja-text="このパッケージにする">Take this package</span></a>
+          </article>
+          <article class="panel pack" data-reveal>
+            <h3 data-id-text="Bisnis Premium" data-en-text="Business Premium" data-ja-text="ビジネスプレミアム">Business Premium</h3>
+            <p class="pack-price" data-id-text="Rp1,5jt – 2,75jt" data-en-text="Rp 1,500,000 – 2,750,000" data-ja-text="Rp1,500,000〜2,750,000">Rp 1,500,000 – 2,750,000</p>
+            <p class="pack-sub" data-id-text="sekali bayar · harga mulai dari" data-en-text="one-time · starting price" data-ja-text="一回払い・開始価格">one-time · starting price</p>
+            <p class="pack-desc" data-id-text="Template disesuaikan lebih penuh dengan bisnismu, siap dipromosikan." data-en-text="The template customized more fully to your business, ready to promote." data-ja-text="ビジネスに合わせてより深く調整し、宣伝できる状態に。">The template customized more fully to your business, ready to promote.</p>
+            <ul>
+              <li><span class="item-name" data-id-text="Semua isi Pasang Cepat" data-en-text="Everything in Quick Install" data-ja-text="クイック設置のすべて">Everything in Quick Install</span></li>
+              <li><span class="item-name" data-id-text="Isi lebih lengkap: menu/produk/layanan menyeluruh" data-en-text="More complete content: full menu/products/services" data-ja-text="より充実した内容：メニュー／商品／サービス全般">More complete content: full menu/products/services</span></li>
+              <li><span class="item-name" data-id-text="Penyesuaian tampilan mengikuti identitas bisnismu" data-en-text="Look adjusted to your business identity" data-ja-text="ビジネスの個性に合わせた見た目の調整">Look adjusted to your business identity</span></li>
+              <li><span class="item-name" data-id-text="Siap dibagikan ke pelanggan" data-en-text="Ready to share with customers" data-ja-text="お客さんに共有できる状態">Ready to share with customers</span></li>
+            </ul>
+            <a class="btn btn-ghost" target="_blank" rel="noopener" data-wa-name="paket Bisnis Premium" data-wa-name-en="the Bisnis Premium package" href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20saya%20tertarik%20dengan%20paket%20Bisnis%20Premium.%20Boleh%20info%20pemasangannya%3F"><svg class="icon icon-sm icon-chat icon-wa" aria-hidden="true"><use href="#icon-whatsapp"></use></svg><span data-id-text="Ambil paket ini" data-en-text="Take this package" data-ja-text="このパッケージにする">Take this package</span></a>
+          </article>
+          <article class="panel pack" data-reveal>
+            <h3 data-id-text="Company / Proyek" data-en-text="Company / Project" data-ja-text="カンパニー／プロジェクト">Company / Project</h3>
+            <p class="pack-price" data-id-text="Rp2,75jt – 5jt" data-en-text="Rp 2,750,000 – 5,000,000" data-ja-text="Rp2,750,000〜5,000,000">Rp 2,750,000 – 5,000,000</p>
+            <p class="pack-sub" data-id-text="sekali bayar · harga mulai dari" data-en-text="one-time · starting price" data-ja-text="一回払い・開始価格">one-time · starting price</p>
+            <p class="pack-desc" data-id-text="Company profile dan kebutuhan khusus dengan isi proyek, tim, dan legalitas." data-en-text="Company profiles and special needs with projects, team, and legal content." data-ja-text="プロジェクト・チーム・法的情報を含む会社概要と特別な要望に。">Company profiles and special needs with projects, team, and legal content.</p>
+            <ul>
+              <li><span class="item-name" data-id-text="Template company profile / penyesuaian khusus" data-en-text="Company-profile template / custom adjustment" data-ja-text="会社概要テンプレート／特別調整">Company-profile template / custom adjustment</span></li>
+              <li><span class="item-name" data-id-text="Portofolio proyek, tim, legalitas, klien" data-en-text="Project portfolio, team, legal standing, clients" data-ja-text="プロジェクト実績・チーム・法的情報・取引先">Project portfolio, team, legal standing, clients</span></li>
+              <li><span class="item-name" data-id-text="Form permintaan penawaran ke WhatsApp" data-en-text="Quote-request form to WhatsApp" data-ja-text="WhatsAppへの見積もり依頼フォーム">Quote-request form to WhatsApp</span></li>
+              <li><span class="item-name" data-id-text="Struktur isi disusun bersama kebutuhanmu" data-en-text="Content structure planned around your needs" data-ja-text="要望に合わせて構成を一緒に設計">Content structure planned around your needs</span></li>
+            </ul>
+            <a class="btn btn-ghost" target="_blank" rel="noopener" data-wa-name="paket Company / Proyek" data-wa-name-en="the Company / Proyek package" href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20saya%20tertarik%20dengan%20paket%20Company%20/%20Proyek.%20Boleh%20info%20pemasangannya%3F"><svg class="icon icon-sm icon-chat icon-wa" aria-hidden="true"><use href="#icon-whatsapp"></use></svg><span data-id-text="Ambil paket ini" data-en-text="Take this package" data-ja-text="このパッケージにする">Take this package</span></a>
+          </article>
+        </div>
+        <div class="org-row care-row" data-reveal>
+          <svg class="icon" aria-hidden="true"><use href="#icon-wrench"></use></svg>
+          <p><strong data-id-text="Perawatan tahunan — Rp495rb – 900rb/tahun" data-en-text="Annual care — Rp 495,000 – 900,000/year" data-ja-text="年間ケア — Rp495,000〜900,000／年">Annual care — Rp 495,000 – 900,000/year</strong><br /><span data-id-text="Opsional. Bantuan ganti harga/menu/produk berkala dan bantuan teknis kalau ada yang perlu diubah. Tanpa paket ini website tetap jalan." data-en-text="Optional. Help with periodic price/menu/product updates and technical assistance when something needs changing. Without it, your website keeps running." data-ja-text="任意です。価格・メニュー・商品の定期更新や、変更が必要なときの技術サポート。なくてもサイトは動き続けます。">Optional. Help with periodic price/menu/product updates and technical assistance when something needs changing. Without it, your website keeps running.</span></p>
+          <a class="btn btn-ghost" target="_blank" rel="noopener" data-wa-name="paket perawatan tahunan" data-wa-name-en="the perawatan tahunan package" href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20saya%20tertarik%20dengan%20paket%20perawatan%20tahunan.%20Boleh%20info%20pemasangannya%3F"><svg class="icon icon-sm icon-chat icon-wa" aria-hidden="true"><use href="#icon-whatsapp"></use></svg><span data-id-text="Tanya perawatan" data-en-text="Ask about care" data-ja-text="ケアについて聞く">Ask about care</span></a>
+        </div>
+      </section>
+
+      <section class="wrap">
+        <div class="cta-strip" data-reveal>
+          <h2 data-id-text="Bisnismu sudah siap tampil online?" data-en-text="Is your business ready to be online?" data-ja-text="あなたのビジネスはオンラインの準備ができていますか？">Is your business ready to be online?</h2>
+          <div class="cta-actions">
+            <a class="btn btn-primary" target="_blank" rel="noopener" data-wa="general" aria-label="Chat on WhatsApp" href="https://wa.me/6285123395842?text=Hi%20Himitsu%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20ask%20about%20your%20work."><svg class="icon icon-sm icon-chat icon-wa" aria-hidden="true"><use href="#icon-whatsapp"></use></svg><span data-id-text="Chat WhatsApp" data-en-text="Chat on WhatsApp" data-ja-text="WhatsAppでチャット">Chat on WhatsApp</span></a>
+            <a class="btn btn-ghost" href="/"><svg class="icon icon-sm icon-back" aria-hidden="true"><use href="#icon-arrow-left"></use></svg><span data-id-text="Kembali ke beranda" data-en-text="Back to home" data-ja-text="ホームへ戻る">Back to home</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      <div class="site-footer">
+        <span class="foot-brand">Himitsu <span class="kanji">秘密</span></span>
+        <span data-id-text="Game · Musik · Cerita · Template" data-en-text="Games · Music · Stories · Templates" data-ja-text="ゲーム · 音楽 · 物語 · テンプレート">Games · Music · Stories · Templates</span>
+        <span class="foot-right">
+          <a href="/" data-id-text="Beranda" data-en-text="Home" data-ja-text="ホーム">Home</a>
+          <a href="#top" data-id-text="Kembali ke atas" data-en-text="Back to top" data-ja-text="トップへ戻る">Back to top</a>
+        </span>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var reduceMotion = document.documentElement.getAttribute("data-motion") === "reduce";
+        var main = document.querySelector("main");
+        var langAttr = document.documentElement.getAttribute("data-lang");
+        var currentLang = (langAttr === "en" || langAttr === "ja") ? langAttr : "id";
+
+        function store(key, value) {
+          try { window.localStorage.setItem(key, value); } catch (e) {}
+        }
+        function stored(key) {
+          try { return window.localStorage.getItem(key); } catch (e) { return null; }
+        }
+
+        /* Tema: kunci localStorage sama dengan beranda */
+        var themeToggle = document.querySelector("[data-theme-toggle]");
+        var themeChosen = stored("himitsu:theme") === "dark" || stored("himitsu:theme") === "light";
+        function currentTheme() {
+          return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+        }
+        function syncThemeToggle() {
+          var dark = currentTheme() === "dark";
+          themeToggle.setAttribute("aria-pressed", dark ? "true" : "false");
+          themeToggle.setAttribute("aria-label", currentLang === "ja"
+            ? (dark ? "ライトモードに切り替え" : "ダークモードに切り替え")
+            : currentLang === "en"
+            ? (dark ? "Switch to light mode" : "Switch to dark mode")
+            : (dark ? "Aktifkan mode terang" : "Aktifkan mode gelap"));
+          themeToggle.setAttribute("title", currentLang === "ja"
+            ? (dark ? "ライトモード" : "ダークモード")
+            : currentLang === "en"
+            ? (dark ? "Light mode" : "Dark mode")
+            : (dark ? "Mode terang" : "Mode gelap"));
+        }
+        function syncManifest(theme) {
+          var link = document.getElementById("manifest-link");
+          if (link) link.setAttribute("href", theme === "dark"
+            ? "assets/manifest-dark.webmanifest" : "assets/manifest.webmanifest");
+        }
+        function setTheme(theme, persist) {
+          var root = document.documentElement;
+          root.classList.add("theme-switching");
+          window.requestAnimationFrame(function () {
+            window.requestAnimationFrame(function () { root.classList.remove("theme-switching"); });
+          });
+          root.setAttribute("data-theme", theme);
+          syncManifest(theme);
+          root.style.colorScheme = theme;
+          var themeMeta = document.getElementById("theme-color-meta");
+          if (themeMeta) themeMeta.setAttribute("content", theme === "dark" ? "#000000" : "#ffffff");
+          if (persist) { themeChosen = true; store("himitsu:theme", theme); }
+          syncThemeToggle();
+        }
+        themeToggle.addEventListener("click", function () {
+          setTheme(currentTheme() === "dark" ? "light" : "dark", true);
+        });
+        /* Splash PWA sesuai tema awal (manifest gelap/terang). */
+        syncManifest(currentTheme());
+        if (window.matchMedia) {
+          var systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+          var onSystemTheme = function (event) {
+            if (!themeChosen) setTheme(event.matches ? "dark" : "light", false);
+          };
+          if (systemTheme.addEventListener) systemTheme.addEventListener("change", onSystemTheme);
+        }
+
+        /* Toggle kurangi animasi */
+        var motionToggle = document.querySelector("[data-motion-toggle]");
+        function syncMotionToggle() {
+          if (!motionToggle) return;
+          motionToggle.setAttribute("aria-pressed", reduceMotion ? "true" : "false");
+          var label = currentLang === "ja"
+            ? (reduceMotion ? "アニメーションを有効にする" : "アニメーションを減らす")
+            : currentLang === "en"
+            ? (reduceMotion ? "Enable animation" : "Reduce animation")
+            : (reduceMotion ? "Aktifkan animasi" : "Kurangi animasi");
+          motionToggle.setAttribute("aria-label", label);
+          motionToggle.setAttribute("title", label);
+        }
+        if (motionToggle) {
+          motionToggle.addEventListener("click", function () {
+            reduceMotion = !reduceMotion;
+            document.documentElement.setAttribute("data-motion", reduceMotion ? "reduce" : "full");
+            store("himitsu:motion", reduceMotion ? "reduce" : "full");
+            if (reduceMotion) {
+              document.querySelectorAll("[data-reveal]").forEach(function (el) { el.classList.add("in"); });
+            }
+            syncMotionToggle();
+          });
+        }
+
+        /* Bahasa ID/EN/JP + WhatsApp bisnis */
+        var langToggle = document.querySelector(".lang-toggle");
+        function syncLangThumb() {
+          var active = langToggle.querySelector('[aria-pressed="true"]');
+          if (!active || !active.offsetWidth) return;
+          langToggle.style.setProperty("--thumb-x", active.offsetLeft + "px");
+          langToggle.style.setProperty("--thumb-w", active.offsetWidth + "px");
+        }
+        window.addEventListener("resize", syncLangThumb);
+
+        var WA_GENERAL = {
+          en: "Hi Himitsu, I saw your portfolio and would like to ask about your work.",
+          id: "Halo Himitsu, saya melihat portofolio Anda dan ingin bertanya soal karya atau layanan Anda.",
+          ja: "こんにちは、Himitsuさん。ポートフォリオを拝見しました。作品について相談したいです。",
+          labelEn: "Chat on WhatsApp", labelId: "Chat WhatsApp", labelJa: "WhatsAppでチャット"
+        };
+        var META = {
+          en: {
+            title: "Templates — Himitsu 秘密",
+            desc: "Business website templates by Himitsu 秘密 — four ready-made demos for F&B, repair services, company profiles, and catalog shops. Pick a demo, Himitsu installs and customizes it for your business."
+          },
+          id: {
+            title: "Template Bisnis — Himitsu 秘密",
+            desc: "Template website bisnis Himitsu 秘密 — empat demo siap pakai untuk kuliner, jasa servis, company profile, dan toko katalog. Pilih demo-nya, Himitsu pasang dan sesuaikan untuk bisnismu."
+          },
+          ja: {
+            title: "テンプレート — Himitsu 秘密",
+            desc: "Himitsu 秘密のビジネスサイト用テンプレート——飲食、修理サービス、会社概要、カタログショップのデモ4種。デモを選べば、あなたのビジネス用に設置・調整します。"
+          }
+        };
+        function setLang(lang, animate, persist) {
+          currentLang = lang;
+          document.documentElement.setAttribute("lang", lang);
+          document.documentElement.setAttribute("data-lang", lang);
+          if (persist) store("himitsu:lang", lang);
+          if (animate && !reduceMotion) {
+            main.classList.add("lang-switching");
+            window.setTimeout(function () { main.classList.remove("lang-switching"); }, 170);
+          }
+          document.querySelectorAll("[data-id-text]").forEach(function (node) {
+            var text = node.getAttribute("data-" + lang + "-text");
+            if (text === null) text = node.getAttribute("data-en-text");
+            if (text !== null) node.textContent = text;
+          });
+          document.querySelectorAll("[data-id-aria]").forEach(function (node) {
+            var label = node.getAttribute("data-" + lang + "-aria");
+            if (label === null) label = node.getAttribute("data-en-aria");
+            if (label !== null) node.setAttribute("aria-label", label);
+          });
+          document.querySelectorAll("[data-wa]").forEach(function (a) {
+            a.href = "https://wa.me/6285123395842?text=" + encodeURIComponent(WA_GENERAL[lang]);
+            a.setAttribute("aria-label", lang === "ja" ? WA_GENERAL.labelJa : lang === "en" ? WA_GENERAL.labelEn : WA_GENERAL.labelId);
+          });
+          document.querySelectorAll("[data-wa-name]").forEach(function (a) {
+            var name = a.getAttribute("data-wa-name");
+            var nameEn = a.getAttribute("data-wa-name-en") || name;
+            var msg = lang === "ja"
+              ? "こんにちは、Himitsuさん。「" + name.replace(/^(template|paket) /, "") + "」に興味があります。設置について教えてください。"
+              : lang === "en"
+                ? "Hi Himitsu, I'm interested in " + nameEn + ". Could you tell me about getting it installed?"
+                : "Halo Himitsu, saya tertarik dengan " + name + ". Boleh info pemasangannya?";
+            a.href = "https://wa.me/6285123395842?text=" + encodeURIComponent(msg);
+          });
+          document.querySelectorAll("[data-en-alt]").forEach(function (img) {
+            var alt = img.getAttribute("data-" + lang + "-alt");
+            if (alt) img.setAttribute("alt", alt);
+          });
+          document.querySelectorAll("[data-lang]").forEach(function (b) {
+            b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
+          });
+          document.title = META[lang].title;
+          var desc = document.querySelector('meta[name="description"]');
+          if (desc) desc.setAttribute("content", META[lang].desc);
+          if (persist) {
+            try {
+              var params = new URLSearchParams(window.location.search);
+              params.set("lang", lang === "ja" ? "jp" : lang);
+              window.history.replaceState(null, "", window.location.pathname + "?" + params.toString() + window.location.hash);
+            } catch (e) {}
+          }
+          syncMotionToggle();
+          syncLangThumb();
+          window.requestAnimationFrame(syncLangThumb);
+          syncThemeToggle();
+        }
+        document.querySelectorAll("[data-lang]").forEach(function (b) {
+          b.addEventListener("click", function () { setLang(b.getAttribute("data-lang"), true, true); });
+        });
+
+        /* Menu hamburger mobile */
+        var menuToggle = document.querySelector("[data-menu-toggle]");
+        var headerControls = document.getElementById("header-controls");
+        function setMenu(open) {
+          headerControls.classList.toggle("open", open);
+          menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
+          if (open) { syncLangThumb(); window.requestAnimationFrame(syncLangThumb); }
+        }
+        if (menuToggle && headerControls) {
+          menuToggle.addEventListener("click", function () {
+            setMenu(!headerControls.classList.contains("open"));
+          });
+          document.addEventListener("click", function (event) {
+            if (!headerControls.classList.contains("open")) return;
+            if (!headerControls.contains(event.target) && !menuToggle.contains(event.target)) setMenu(false);
+          });
+          document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape" && headerControls.classList.contains("open")) {
+              setMenu(false);
+              menuToggle.focus();
+            }
+          });
+          headerControls.querySelectorAll("[data-lang]").forEach(function (b) {
+            b.addEventListener("click", function () { setMenu(false); });
+          });
+        }
+
+        /* Header menyusut bayangan + reveal saat scroll */
+        var header = document.getElementById("site-header");
+        var ticking = false;
+        window.addEventListener("scroll", function () {
+          if (ticking) return;
+          ticking = true;
+          window.requestAnimationFrame(function () {
+            header.classList.toggle("scrolled", window.scrollY > 40);
+            ticking = false;
+          });
+        }, { passive: true });
+
+        var revealEls = document.querySelectorAll("[data-reveal]");
+        if (reduceMotion || !window.IntersectionObserver) {
+          revealEls.forEach(function (el) { el.classList.add("in"); });
+        } else {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("in");
+                io.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+          revealEls.forEach(function (el) { io.observe(el); });
+          window.setTimeout(function () {
+            revealEls.forEach(function (el) { el.classList.add("in"); });
+          }, 30000);
+        }
+
+        /* Latar hero hidup (dot + kanji) — parallax sama seperti
+           beranda: pointer halus lerp via rAF, scroll menggeser
+           kanji, pause di luar layar / tab tersembunyi, dan
+           reduced-motion (toggle maupun sistem) menghentikannya. */
+        var heroEl = document.querySelector(".about-hero");
+        if (heroEl) {
+          var heroVisible = true;
+          document.addEventListener("visibilitychange", function () {
+            document.body.classList.toggle("tab-hidden", document.hidden);
+          });
+          if (window.IntersectionObserver) {
+            new IntersectionObserver(function (entries) {
+              entries.forEach(function (entry) {
+                entry.target.classList.toggle("is-live", entry.isIntersecting);
+                heroVisible = entry.isIntersecting;
+              });
+            }, { threshold: 0.04 }).observe(heroEl);
+          } else {
+            heroEl.classList.add("is-live");
+          }
+          var heroTicking = false;
+          function syncHeroScroll() {
+            if (heroTicking) return;
+            heroTicking = true;
+            window.requestAnimationFrame(function () {
+              heroEl.style.setProperty("--hero-scroll",
+                (reduceMotion ? 0 : Math.min(window.scrollY, window.innerHeight)) + "px");
+              heroTicking = false;
+            });
+          }
+          window.addEventListener("scroll", syncHeroScroll, { passive: true });
+          syncHeroScroll();
+          if (window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+            var targetX = 0, targetY = 0, curX = 0, curY = 0, parallaxRaf = null;
+            function parallaxStep() {
+              curX += (targetX - curX) * 0.07;
+              curY += (targetY - curY) * 0.07;
+              heroEl.style.setProperty("--mx", curX.toFixed(4));
+              heroEl.style.setProperty("--my", curY.toFixed(4));
+              if (Math.abs(targetX - curX) > 0.001 || Math.abs(targetY - curY) > 0.001) {
+                parallaxRaf = window.requestAnimationFrame(parallaxStep);
+              } else { parallaxRaf = null; }
+            }
+            heroEl.addEventListener("pointermove", function (event) {
+              if (!heroVisible || document.hidden || reduceMotion) return;
+              var rect = heroEl.getBoundingClientRect();
+              targetX = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+              targetY = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+              if (!parallaxRaf) parallaxRaf = window.requestAnimationFrame(parallaxStep);
+            }, { passive: true });
+            heroEl.addEventListener("pointerleave", function () {
+              targetX = 0; targetY = 0;
+              if (!parallaxRaf) parallaxRaf = window.requestAnimationFrame(parallaxStep);
+            });
+          }
+        }
+
+        setLang(currentLang, false, false);
+      })();
+    </script>
+  </body>
+</html>

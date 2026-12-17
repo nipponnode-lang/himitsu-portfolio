@@ -159,6 +159,13 @@
       .icon-sm { width: 16px; height: 16px; }
       .icon-wa .wa-phone { fill: currentColor; stroke: none; }
       .nav-label-short { display: none; }
+      /* Nav 5 item: label pendek + padding ringkas di desktop sempit
+         supaya header tetap satu baris presisi tanpa tumpang tindih. */
+      @media (min-width: 1021px) and (max-width: 1200px) {
+        .site-nav a { padding-inline: 6px; font-size: 0.88rem; }
+        .nav-label-full { display: none; }
+        .nav-label-short { display: inline; }
+      }
 
       .btn {
         position: relative; isolation: isolate; overflow: hidden;
@@ -624,21 +631,25 @@
         .org-row .org-years { margin-left: 0; }
         .cta-strip { padding: var(--space-8) var(--space-5); margin-block: var(--space-10) var(--space-12); }
         .cta-actions .btn { flex: 1 1 100%; }
-        .site-nav { gap: 2px; }
-        .site-nav a { padding-inline: 5px; font-size: 0.84rem; }
+        /* Nav 5 teks: space-between, tepi kiri-kanan simetris
+           sejajar padding header di semua lebar HP. */
+        .site-nav { gap: 0; justify-content: space-between; }
+        .site-nav a { padding-inline: 6px; font-size: 0.84rem; }
         .nav-label-full { display: none; }
         .nav-label-short { display: inline; }
         .brand { font-size: 1.08rem; }
       }
       @media (max-width: 380px) {
         .site-nav { gap: 0; }
-        .site-nav a { padding-inline: 4px; font-size: 0.78rem; }
+        .site-nav a { padding-inline: 3px; font-size: 0.76rem; }
       }
       @media (max-width: 1020px) and (max-height: 500px) and (orientation: landscape) {
         .header-inner { grid-template-columns: auto 1fr auto auto; align-items: center; padding-block: 6px; }
         .brand { grid-column: 1; grid-row: 1; font-size: 1.05rem; }
         .site-nav { grid-column: 2; grid-row: 1; justify-content: center; border-top: 0; margin: 0; padding: 0; }
-        .site-nav a { padding-inline: var(--space-2); font-size: 0.9rem; }
+        .site-nav a { padding-inline: 6px; font-size: 0.88rem; }
+        .nav-label-full { display: none; }
+        .nav-label-short { display: inline; }
         .wa-circle--mobile { grid-column: 3; grid-row: 1; }
         .menu-toggle { grid-column: 4; grid-row: 1; }
         .about-hero-inner { padding-block: var(--space-8); }
@@ -699,9 +710,10 @@
         </a>
         <nav class="site-nav" data-id-aria="Navigasi utama" data-en-aria="Main navigation" data-ja-aria="メインナビゲーション" aria-label="Main navigation">
           <a href="/#archive" data-id-aria="Arsip karya" data-en-aria="Archive" data-ja-aria="アーカイブ" aria-label="Archive"><span class="nav-label-full" data-id-text="Arsip karya" data-en-text="Archive" data-ja-text="アーカイブ">Archive</span><span class="nav-label-short" aria-hidden="true" data-id-text="Arsip" data-en-text="Archive" data-ja-text="アーカイブ">Archive</span></a>
-          <a href="/#abilities" data-id-text="Kemampuan" data-en-text="What I do" data-ja-text="できること">What I do</a>
-          <a href="/about" class="active" aria-current="page" data-id-text="Tentang" data-en-text="About" data-ja-text="プロフィール">About</a>
-          <a href="/#repair" data-id-text="Perbaikan" data-en-text="Repair" data-ja-text="修理">Repair</a>
+          <a href="/#abilities"><span class="nav-label-full" data-id-text="Kemampuan" data-en-text="What I do" data-ja-text="できること">What I do</span><span class="nav-label-short" aria-hidden="true" data-id-text="Jasa" data-en-text="What I do" data-ja-text="できること">What I do</span></a>
+          <a href="/templates"><span class="nav-label-full" data-id-text="Template" data-en-text="Templates" data-ja-text="テンプレート">Templates</span><span class="nav-label-short" aria-hidden="true" data-id-text="Template" data-en-text="Templates" data-ja-text="テンプレ">Templates</span></a>
+          <a href="/about" class="active" aria-current="page"><span class="nav-label-full" data-id-text="Tentang" data-en-text="About" data-ja-text="プロフィール">About</span><span class="nav-label-short" aria-hidden="true" data-id-text="Tentang" data-en-text="About" data-ja-text="紹介">About</span></a>
+          <a href="/#repair"><span class="nav-label-full" data-id-text="Perbaikan" data-en-text="Repair" data-ja-text="修理">Repair</span><span class="nav-label-short" aria-hidden="true" data-id-text="Servis" data-en-text="Repair" data-ja-text="修理">Repair</span></a>
         </nav>
         <div class="header-controls" id="header-controls">
           <div class="control-row">
