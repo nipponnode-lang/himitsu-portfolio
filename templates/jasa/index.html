@@ -25,7 +25,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
 if(b)document.documentElement.setAttribute("data-brand",b);}catch(e){}})();
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LocalBusiness","name":"Servis Shiro (demo)","description":"Contoh bisnis jasa servis HP, laptop, dan elektronik untuk demo template website.","telephone":"+62-812-3456-7890","priceRange":"Rp50.000–Rp450.000","address":{"@type":"PostalAddress","streetAddress":"Jl. Melati Raya No. 18","addressLocality":"Jakarta Timur","addressRegion":"DKI Jakarta","addressCountry":"ID"},"areaServed":["Jakarta Timur","Jakarta Selatan","Jakarta Pusat","Bekasi Barat","Depok"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"10:00","closes":"17:00"}],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Ganti layar HP"},"priceSpecification":{"@type":"PriceSpecification","minPrice":"350000","priceCurrency":"IDR"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Upgrade SSD dan RAM laptop"},"priceSpecification":{"@type":"PriceSpecification","minPrice":"450000","priceCurrency":"IDR"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Servis printer dan scanner"},"priceSpecification":{"@type":"PriceSpecification","minPrice":"200000","priceCurrency":"IDR"}}]}
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"Servis Shiro (demo)","description":"Contoh bisnis jasa servis HP, laptop, dan elektronik untuk demo template website.","telephone":"+62-812-3456-7890","priceRange":"Rp50.000–Rp450.000","address":{"@type":"PostalAddress","streetAddress":"Jl. Melati Raya No. 18","addressLocality":"Jakarta Timur","addressRegion":"DKI Jakarta","addressCountry":"ID"},"areaServed":["Jakarta Timur","Jakarta Pusat","Bekasi Barat"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"10:00","closes":"17:00"}],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Ganti layar HP"},"priceSpecification":{"@type":"PriceSpecification","minPrice":"350000","priceCurrency":"IDR"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Upgrade SSD dan RAM laptop"},"priceSpecification":{"@type":"PriceSpecification","minPrice":"450000","priceCurrency":"IDR"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Servis printer dan scanner"},"priceSpecification":{"@type":"PriceSpecification","minPrice":"200000","priceCurrency":"IDR"}}]}
 </script>
 <style>
 @font-face{font-family:"Plus Jakarta Sans";src:url(assets/fonts/plus-jakarta-sans.woff2) format("woff2");font-weight:500 800;font-display:swap}
@@ -36,7 +36,7 @@ if(b)document.documentElement.setAttribute("data-brand",b);}catch(e){}})();
   --wa:#0f7f42;--wa-hover:#0c6b38;--on-wa:#ffffff;--fab-icon:#4ade80;
   --border:#d8e1ec;--border-strong:#b9c7d8;--danger:#b42318;--danger-soft:#fef3f2;
   --shadow:0 18px 44px rgba(23,43,77,.12);--shadow-sm:0 6px 20px rgba(23,43,77,.08);
-  --r-sm:12px;--r-md:18px;--r-lg:26px;--header-h:68px;
+  --r-sm:12px;--r-md:18px;--r-lg:26px;--r-pill:999px;--header-h:68px;
   --font-head:"Plus Jakarta Sans",system-ui,sans-serif;--font-body:"Inter",system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){
@@ -90,16 +90,16 @@ button,input,select,textarea{font:inherit}
 section{padding:76px 0}
 section.alt{background:var(--surface)}
 .skip{position:fixed;left:16px;top:-80px;z-index:100;background:var(--primary);color:var(--on-primary);
-  padding:12px 18px;border-radius:999px;font-weight:700;text-decoration:none;transition:top .18s ease}
+  padding:12px 18px;border-radius:var(--r-pill);font-weight:700;text-decoration:none;transition:top .18s ease}
 .skip:focus{top:12px}
 .sec-head{max-width:680px;margin-bottom:38px}
 .sec-head h2{font-size:clamp(1.85rem,4vw,2.55rem);font-weight:800}
 .sec-head p{color:var(--muted);margin-top:13px;font-size:17px}
 .kicker{display:inline-flex;align-items:center;gap:8px;color:var(--primary);font-weight:800;font-size:13px;
   letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
-.kicker::before{content:"";width:26px;height:2px;background:var(--primary);border-radius:2px}
+.kicker::before{content:"";width:26px;height:2px;background:var(--primary);border-radius:var(--r-pill)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 25px;
-  border-radius:999px;border:1px solid transparent;font-weight:700;font-size:16px;cursor:pointer;text-decoration:none;
+  border-radius:var(--r-pill);border:1px solid transparent;font-weight:700;font-size:16px;cursor:pointer;text-decoration:none;
   transition:transform .18s ease,background-color .18s ease,border-color .18s ease,color .18s ease}
 .btn svg{width:20px;height:20px;flex:none}
 .btn:hover{transform:translateY(-1px)}
@@ -116,17 +116,17 @@ header{position:sticky;top:0;z-index:60;height:var(--header-h);background:color-
   backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
 .header-in{height:var(--header-h);display:flex;align-items:center;gap:22px}
 .logo{display:flex;align-items:center;gap:11px;text-decoration:none;min-height:48px;margin-right:auto}
-.logo-mark{width:42px;height:42px;border-radius:13px;background:var(--primary);color:var(--on-primary);
+.logo-mark{width:42px;height:42px;border-radius:var(--r-sm);background:var(--primary);color:var(--on-primary);
   display:grid;place-items:center;flex:none;transition:background-color .18s ease,color .18s ease}
 .logo-mark svg{width:23px;height:23px}
 .logo strong{font-family:var(--font-head);font-size:19px;line-height:1.05;display:block}
 .logo small{display:block;color:var(--muted);font-size:11.5px;font-weight:600;letter-spacing:.02em;margin-top:2px}
 nav.main{display:flex;align-items:center;gap:4px}
-nav.main a{text-decoration:none;font-weight:600;font-size:15px;padding:11px 12px;border-radius:999px;
+nav.main a{text-decoration:none;font-weight:600;font-size:15px;padding:11px 12px;border-radius:var(--r-pill);
   transition:background-color .18s ease,color .18s ease}
 nav.main a:hover{background:var(--surface-2);color:var(--primary)}
 .header-actions{display:flex;align-items:center;gap:9px}
-.icon-btn{width:46px;height:46px;border-radius:999px;border:1px solid var(--border);background:var(--surface);
+.icon-btn{width:46px;height:46px;border-radius:var(--r-pill);border:1px solid var(--border);background:var(--surface);
   color:var(--text);display:grid;place-items:center;cursor:pointer;transition:transform .18s ease,border-color .18s ease,color .18s ease,background-color .18s ease}
 .icon-btn:hover{border-color:var(--primary);color:var(--primary);transform:translateY(-1px)}
 .icon-btn:active{transform:scale(.96)}
@@ -150,7 +150,7 @@ nav.main a:hover{background:var(--surface-2);color:var(--primary)}
 .hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:54px;align-items:center}
 .hero-grid>*{min-width:0}
 .status{display:inline-flex;align-items:center;gap:9px;background:var(--surface);border:1px solid var(--border);
-  border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;box-shadow:var(--shadow-sm)}
+  border-radius:var(--r-pill);padding:8px 14px;font-size:14px;font-weight:700;box-shadow:var(--shadow-sm)}
 .status .dot{width:10px;height:10px;border-radius:50%;background:var(--wa);flex:none}
 .status.closed .dot{background:var(--danger)}
 .hero h1{font-size:clamp(2.45rem,5.6vw,4.25rem);font-weight:800;margin-top:24px;max-width:11.5ch}
@@ -165,7 +165,7 @@ nav.main a:hover{background:var(--surface-2);color:var(--primary)}
 .hero-card{position:absolute;left:20px;right:20px;bottom:20px;background:color-mix(in srgb,var(--surface) 94%,transparent);
   backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:var(--r-md);padding:17px 19px;
   display:flex;align-items:center;gap:15px;box-shadow:var(--shadow-sm)}
-.hero-card .shield{width:48px;height:48px;border-radius:14px;background:var(--primary-soft);color:var(--primary);
+.hero-card .shield{width:48px;height:48px;border-radius:var(--r-sm);background:var(--primary-soft);color:var(--primary);
   display:grid;place-items:center;flex:none}
 .hero-card .shield svg{width:25px;height:25px}
 .hero-card strong{font-family:var(--font-head);display:block;line-height:1.25}
@@ -183,8 +183,8 @@ nav.main a:hover{background:var(--surface-2);color:var(--primary)}
 
 /* Layanan */
 .tabs{display:inline-flex;gap:5px;background:var(--surface-2);border:1px solid var(--border);
-  padding:5px;border-radius:999px;margin-bottom:28px;max-width:100%}
-.tab{min-height:46px;padding:0 22px;border:0;border-radius:999px;background:transparent;color:var(--muted);
+  padding:5px;border-radius:var(--r-pill);margin-bottom:28px;max-width:100%}
+.tab{min-height:46px;padding:0 22px;border:0;border-radius:var(--r-pill);background:transparent;color:var(--muted);
   font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;
   transition:background-color .18s ease,color .18s ease,transform .18s ease}
 .tab svg{width:19px;height:19px}
@@ -196,10 +196,10 @@ nav.main a:hover{background:var(--surface-2);color:var(--primary)}
   display:flex;flex-direction:column;box-shadow:var(--shadow-sm);animation:cardIn .24s ease both;animation-delay:calc(var(--i)*55ms)}
 @keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .service-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:20px}
-.service-icon{width:52px;height:52px;border-radius:15px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center}
+.service-icon{width:52px;height:52px;border-radius:var(--r-sm);background:var(--primary-soft);color:var(--primary);display:grid;place-items:center}
 .service-icon svg{width:27px;height:27px}
 .service-tag{background:var(--primary-soft);color:var(--primary);font-size:12px;font-weight:800;
-  padding:5px 10px;border-radius:999px;white-space:nowrap}
+  padding:5px 10px;border-radius:var(--r-pill);white-space:nowrap}
 .service h3{font-size:21px;font-weight:800}
 .service p{color:var(--muted);font-size:15px;margin-top:10px;flex:1}
 .service-meta{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:13.5px;font-weight:600;margin-top:18px}
@@ -208,7 +208,7 @@ nav.main a:hover{background:var(--surface-2);color:var(--primary)}
   border-top:1px solid var(--border);padding-top:19px;margin-top:19px}
 .price small{display:block;color:var(--muted);font-size:12.5px;font-weight:600}
 .price strong{font-family:var(--font-head);font-size:21px;line-height:1.15;white-space:nowrap}
-.ask-btn{display:inline-flex;align-items:center;text-decoration:none;min-height:46px;padding:0 17px;border-radius:999px;border:1px solid var(--primary);
+.ask-btn{display:inline-flex;align-items:center;text-decoration:none;min-height:46px;padding:0 17px;border-radius:var(--r-pill);border:1px solid var(--primary);
   background:transparent;color:var(--primary);font-weight:800;cursor:pointer;white-space:nowrap;
   transition:background-color .18s ease,color .18s ease,transform .18s ease}
 .ask-btn:hover{background:var(--primary);color:var(--on-primary);transform:translateY(-1px)}
@@ -273,7 +273,7 @@ fieldset.field{border:0;padding:0;margin:0}
 .gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .24s ease}
 .gallery-item:hover img{transform:scale(1.025)}
 .gallery-item figcaption{position:absolute;left:14px;bottom:14px;background:rgba(8,15,30,.82);color:#fff;
-  border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700;backdrop-filter:blur(8px)}
+  border-radius:var(--r-pill);padding:7px 13px;font-size:13px;font-weight:700;backdrop-filter:blur(8px)}
 figure{margin:0}
 .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .quote{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);padding:27px;
@@ -290,14 +290,19 @@ figure{margin:0}
 .card h3{font-size:22px;font-weight:800}
 .card>p{color:var(--muted);margin-top:10px;font-size:15.5px}
 .area-chips{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0;padding:0;list-style:none}
-.area-chips li{background:var(--primary-soft);color:var(--primary);border-radius:999px;
+.area-chips li{background:var(--primary-soft);color:var(--primary);border-radius:var(--r-pill);
   padding:8px 14px;font-weight:700;font-size:14px}
 .address{display:flex;gap:12px;align-items:flex-start;margin-top:22px;padding-top:22px;border-top:1px solid var(--border)}
 .address svg{width:22px;height:22px;color:var(--primary);flex:none;margin-top:2px}
 .address strong{display:block;font-family:var(--font-head)}
 .address span{color:var(--muted);font-size:15px}
+.location-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.payment{display:flex;gap:12px;align-items:flex-start;margin-top:22px;padding-top:22px;border-top:1px solid var(--border)}
+.payment svg{width:22px;height:22px;color:var(--primary);flex:none;margin-top:2px}
+.payment strong{display:block;font-family:var(--font-head)}
+.payment span{color:var(--muted);font-size:15px}
 .hours{list-style:none;margin:20px 0 0;padding:0}
-.hours li{display:flex;justify-content:space-between;gap:18px;padding:11px 12px;border-radius:10px;
+.hours li{display:flex;justify-content:space-between;gap:18px;padding:11px 12px;border-radius:var(--r-sm);
   color:var(--muted);font-size:15px}
 .hours li.today{background:var(--primary-soft);color:var(--primary);font-weight:800}
 .hours li span:last-child{white-space:nowrap}
@@ -343,7 +348,7 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:16px}
 .footer-bottom{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
   border-top:1px solid var(--border);margin-top:34px;padding-top:24px;color:var(--muted);font-size:13.5px}
 .demo-fab{position:fixed;right:20px;bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-  z-index:55;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 20px;border-radius:999px;
+  z-index:55;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 20px;border-radius:var(--r-pill);
   background:#172033;color:#fff;text-decoration:none;font-weight:800;font-size:15px;box-shadow:var(--shadow);
   opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .22s ease,transform .22s ease,background-color .18s ease}
 .demo-fab.show{opacity:1;transform:none;pointer-events:auto}
@@ -396,13 +401,13 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:16px}
   .hero-lede{font-size:17px}
   .hero-ctas{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
   .hero-ctas .btn{padding-inline:18px;font-size:15.5px;white-space:nowrap;min-width:0;width:100%}
-  .hero-media>img{height:390px;border-radius:22px}
+  .hero-media>img{height:390px;border-radius:var(--r-lg)}
   .hero-card{left:14px;right:14px;bottom:14px;padding:15px}
   .hero-card .shield{width:44px;height:44px}
   .trust-item{padding:20px 17px}
   .trust-item strong{font-size:24px}
-  .tabs{display:grid;grid-template-columns:repeat(3,1fr);width:100%;border-radius:18px}
-  .tab{padding:0 8px;font-size:14.5px;border-radius:13px}
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);width:100%;border-radius:var(--r-md)}
+  .tab{padding:0 8px;font-size:14.5px;border-radius:calc(var(--r-md) - 5px)}
   .service-grid,.steps,.testi-grid,.benefits{grid-template-columns:1fr}
   .service,.step,.benefit,.quote,.card{padding:23px}
   .booking-form{padding:23px}
@@ -411,8 +416,9 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:16px}
   .choice span{justify-content:flex-start;padding-inline:16px}
   .gallery-grid{grid-template-columns:1fr;grid-template-rows:290px 220px 220px 220px}
   .gallery-item:first-child{grid-column:auto}
-  .cta-band{padding:34px 24px;border-radius:22px}
+  .cta-band{padding:34px 24px;border-radius:var(--r-lg)}
   .cta-band .btn{width:100%}
+  .location-actions .btn{flex:1 1 100%}
   .footer-grid{grid-template-columns:1fr;gap:30px}
   .demo-note{padding:23px}
   .demo-row .btn{width:100%}
@@ -460,6 +466,7 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:16px}
   <symbol id="i-file" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></g></symbol>
   <symbol id="i-battery" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="8" width="17" height="9" rx="2"/><path d="M22 11v3M6 11v3M10 11v3"/></g></symbol>
   <symbol id="i-printer" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 13h10v8H7z"/></g></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></g></symbol>
   <symbol id="i-data" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="5.5" rx="7" ry="2.8"/><path d="M5 5.5v13c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-13M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></g></symbol>
 </svg>
 
@@ -513,7 +520,7 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:16px}
         </ul>
       </div>
       <div class="hero-media">
-        <img src="assets/hero.jpg" srcset="assets/hero-720.jpg 720w, assets/hero.jpg 1400w"
+        <img src="assets/hero.jpg" srcset="assets/hero-720.jpg 720w, assets/hero.jpg 1120w"
              sizes="(max-width:960px) calc(100vw - 32px), 560px"
              alt="Bagian dalam laptop yang terbuka di meja servis, memperlihatkan motherboard, kipas pendingin, dan baterai">
         <div class="hero-card">
@@ -670,23 +677,23 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:16px}
       </div>
       <div class="gallery-grid">
         <figure class="gallery-item reveal" style="--d:0">
-          <img src="assets/diagnostic.jpg" alt="Teknisi memeriksa motherboard komputer dengan probe multimeter" loading="lazy">
+          <img src="assets/diagnostic.jpg" srcset="assets/diagnostic-480.jpg 480w, assets/diagnostic.jpg 940w" sizes="(max-width:960px) calc(100vw - 32px), 440px" alt="Teknisi memeriksa motherboard komputer dengan probe multimeter" loading="lazy">
           <figcaption>Diagnostik motherboard</figcaption>
         </figure>
         <figure class="gallery-item reveal" style="--d:1">
-          <img src="assets/phone.jpg" alt="Bagian dalam HP yang terbuka saat sekrup kecil dilepas dengan obeng presisi" loading="lazy">
+          <img src="assets/phone.jpg" srcset="assets/phone-480.jpg 480w, assets/phone.jpg 600w" sizes="(max-width:640px) calc(100vw - 32px), (max-width:960px) calc(50vw - 28px), 360px" alt="Bagian dalam HP yang terbuka saat sekrup kecil dilepas dengan obeng presisi" loading="lazy">
           <figcaption>Servis HP</figcaption>
         </figure>
         <figure class="gallery-item reveal" style="--d:2">
-          <img src="assets/solder.jpg" alt="Tangan teknisi menyolder komponen pada papan sirkuit" loading="lazy">
+          <img src="assets/solder.jpg" srcset="assets/solder-480.jpg 480w, assets/solder.jpg 960w" sizes="(max-width:640px) calc(100vw - 32px), (max-width:960px) calc(50vw - 28px), 360px" alt="Tangan teknisi menyolder komponen pada papan sirkuit" loading="lazy">
           <figcaption>Perbaikan jalur &amp; komponen</figcaption>
         </figure>
         <figure class="gallery-item reveal" style="--d:3">
-          <img src="assets/technician.jpg" alt="Teknisi bekerja di meja servis dengan HP yang sedang dibongkar" loading="lazy">
+          <img src="assets/technician.jpg" srcset="assets/technician-480.jpg 480w, assets/technician.jpg 600w" sizes="(max-width:640px) calc(100vw - 32px), (max-width:960px) calc(50vw - 28px), 360px" alt="Teknisi bekerja di meja servis dengan HP yang sedang dibongkar" loading="lazy">
           <figcaption>Meja teknisi</figcaption>
         </figure>
         <figure class="gallery-item reveal" style="--d:4">
-          <img src="assets/workshop.jpg" alt="Suasana bengkel elektronik dengan rak peralatan dan meja kerja" loading="lazy">
+          <img src="assets/workshop.jpg" srcset="assets/workshop-480.jpg 480w, assets/workshop.jpg 750w" sizes="(max-width:640px) calc(100vw - 32px), (max-width:960px) calc(50vw - 28px), 360px" alt="Teknisi di meja bengkel elektronik dengan mikroskop servis dan beberapa HP yang sedang diperbaiki" loading="lazy">
           <figcaption>Area bengkel</figcaption>
         </figure>
       </div>
@@ -714,7 +721,7 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:16px}
         <figure class="quote reveal" style="--d:2">
           <div class="stars" aria-label="Rating 5 dari 5">★★★★★</div>
           <blockquote>“Printer toko sering menarik kertas miring. Dicek dulu, estimasinya masuk akal, lalu roller-nya diganti. Sekarang dipakai cetak nota setiap hari.”</blockquote>
-          <figcaption><strong>Sari — Depok</strong><span>Servis printer</span></figcaption>
+          <figcaption><strong>Sari — Jakarta Pusat</strong><span>Servis printer</span></figcaption>
         </figure>
       </div>
     </div>
@@ -732,7 +739,7 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:16px}
           <h3>Area layanan antar-jemput</h3>
           <p>Biaya jemput dihitung dari jarak dan dikabarkan sebelum kurir berangkat. Kamu juga bisa datang langsung tanpa janji pada jam buka.</p>
           <ul class="area-chips">
-            <li>Jakarta Timur</li><li>Jakarta Selatan</li><li>Jakarta Pusat</li><li>Bekasi Barat</li><li>Depok</li>
+            <li>Jakarta Timur</li><li>Jakarta Pusat</li><li>Bekasi Barat</li>
           </ul>
           <div class="address">
             <svg aria-hidden="true"><use href="#i-pin"/></svg>
@@ -741,10 +748,18 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:16px}
               <span>Jl. Melati Raya No. 18, Jakarta Timur<br>Patokan: seberang minimarket, ruko pintu biru.</span>
             </div>
           </div>
-          <p style="margin-top:22px">
+          <div class="payment">
+            <svg aria-hidden="true"><use href="#i-card"/></svg>
+            <div>
+              <strong>Pembayaran fleksibel</strong>
+              <span>QRIS, transfer bank, atau tunai — dibayar setelah perangkat selesai dan dites bersama kamu.</span>
+            </div>
+          </div>
+          <div class="location-actions">
+            <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&amp;query=Jl.+Melati+Raya+No.+18+Jakarta+Timur" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Buka di Google Maps</a>
             <a class="btn btn-ghost" href="https://wa.me/6281234567890" target="_blank" rel="noopener"
                data-wa="Halo Servis Shiro, saya mau tanya rute dan area antar-jemput. Alamat saya di ..."><svg aria-hidden="true"><use href="#i-wa"/></svg>Tanya rute via WhatsApp</a>
-          </p>
+          </div>
         </article>
         <article class="card reveal" style="--d:1">
           <h3>Jam buka</h3>
@@ -766,7 +781,7 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:16px}
       <div class="faq-list">
         <details class="faq reveal" style="--d:0">
           <summary>Berapa biaya cek kerusakan?</summary>
-          <p>Untuk keluhan umum, pengecekan awal tidak dikenai biaya bila kamu lanjut servis di sini. Bila perangkat perlu dibongkar lebih dalam dan kamu memutuskan tidak lanjut, biaya cek yang berlaku akan dikabarkan sebelum pembongkaran dimulai.</p>
+          <p>Cek awal untuk keluhan umum gratis. Khusus perangkat mati total atau kena air, diagnosanya perlu pembongkaran dan pengukuran jalur, jadi dikenai biaya mulai Rp50.000 — dan biaya itu dihitung sebagai bagian dari total bila kamu lanjut servis. Semua dikabarkan sebelum pembongkaran dimulai, jadi tidak ada tagihan yang muncul tiba-tiba.</p>
         </details>
         <details class="faq reveal" style="--d:1">
           <summary>Berapa lama pengerjaannya?</summary>
@@ -786,7 +801,7 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:16px}
         </details>
         <details class="faq reveal" style="--d:5">
           <summary>Bisa dijemput dari rumah atau kantor?</summary>
-          <p>Bisa, untuk area Jakarta Timur, Jakarta Selatan, Jakarta Pusat, Bekasi Barat, dan Depok pada jam buka. Kirim alamatmu lewat WhatsApp untuk cek biaya jemputnya.</p>
+          <p>Bisa, untuk area Jakarta Timur, Jakarta Pusat, dan Bekasi Barat pada jam buka. Kirim alamatmu lewat WhatsApp untuk cek biaya jemputnya.</p>
         </details>
       </div>
     </div>
@@ -889,7 +904,7 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:16px}
       {id:"baterai-hp",cat:"hp",icon:"i-battery",tag:"",name:"Baterai & port charging",price:250000,time:"1–2 jam untuk kasus umum",
        desc:"Baterai cepat habis, mengembung, atau HP sulit mengisi daya. Kesehatan baterai dan jalur charging dicek lebih dulu."},
       {id:"mati-total",cat:"hp",icon:"i-cpu",tag:"Perlu diagnosa",name:"Mati total / kena air",price:50000,time:"Diagnosa 1 hari kerja",
-       desc:"Pemeriksaan jalur daya dan korosi pada motherboard. Biaya perbaikan final dikabarkan setelah penyebabnya ketemu."},
+       desc:"Cek awal gratis; diagnosa mendalam mulai Rp50.000 dan dihitung ke total biaya bila lanjut servis. Biaya perbaikan final dikabarkan setelah penyebabnya ketemu."},
       {id:"upgrade-laptop",cat:"laptop",icon:"i-laptop",tag:"Sering dicari",name:"Upgrade SSD & RAM",price:450000,time:"Selesai di hari yang sama",
        desc:"Laptop lemot dibuat lebih responsif. Harga mulai dari jasa pasang dan SSD dasar; kapasitas lebih besar menyesuaikan pilihanmu."},
       {id:"engsel-keyboard",cat:"laptop",icon:"i-wrench",tag:"",name:"Engsel, keyboard & layar laptop",price:300000,time:"1–3 hari, tergantung sparepart",
