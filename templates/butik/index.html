@@ -19,10 +19,12 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Store","name":"Butik Shiro (demo)","description":"Contoh bisnis butik dan atelier jahit untuk demo template website.","url":"https://himitsu.web.id/templates/butik/","telephone":"+62-851-2339-5842","priceRange":"Rp150.000–Rp2.850.000"}
 </script>
+<script>/* Default pengunjung baru: light + Indonesia (abaikan prefers-color-scheme & bahasa browser); pilihan tersimpan menang. */(function(){var d=document.documentElement,l=null,m=null;try{l=localStorage.getItem("butik-lang");m=localStorage.getItem("butik-mode");}catch(e){}d.lang=l==="en"?"en":"id";d.setAttribute("data-mode",m==="dark"?"dark":"light");})();</script>
 <style>
 /* Butik Shiro — editorial boutique. Palet netral, terang default, gelap opsional.
    Layout dipilih lewat data-template="v1|v2", warna lewat data-palette, mode lewat data-mode. */
 :root{
+  color-scheme:light;
   --latar:#faf6f0;--permukaan:#fffdf9;--tinta:#2e2620;--redup:#7a6a5e;
   --aksen:#b05c38;--aksen-dalam:#8f4526;--aksen-lembut:#f3e2d5;--garis:#e7dacb;
   --serif:Georgia,"Times New Roman",serif;
@@ -32,7 +34,7 @@ html[data-palette="sage-emas"]{--latar:#f7f7f0;--permukaan:#fdfdf8;--tinta:#2a2f
 html[data-palette="wine-plum"]{--latar:#faf4f4;--permukaan:#fffafa;--tinta:#33232a;--redup:#7d656e;--aksen:#7d2e46;--aksen-dalam:#612235;--aksen-lembut:#f2dde2;--garis:#e8d3d8}
 html[data-palette="navy-champagne"]{--latar:#f5f5f2;--permukaan:#fdfdfa;--tinta:#232936;--redup:#646c7c;--aksen:#2e405e;--aksen-dalam:#22304a;--aksen-lembut:#e3e0d2;--garis:#d8d8cc}
 html[data-palette="ungu-lembut"]{--latar:#f8f5fa;--permukaan:#fdfbfe;--tinta:#2f2838;--redup:#726a80;--aksen:#7a5a8c;--aksen-dalam:#5f446e;--aksen-lembut:#eadff0;--garis:#e0d4e8}
-html[data-mode="dark"]{--latar:#1d1814;--permukaan:#282019;--tinta:#f0e7db;--redup:#b3a28e;--aksen:#d98a5f;--aksen-dalam:#e8a37c;--aksen-lembut:#3a2b20;--garis:#42352a}
+html[data-mode="dark"]{color-scheme:dark;--latar:#1d1814;--permukaan:#282019;--tinta:#f0e7db;--redup:#b3a28e;--aksen:#d98a5f;--aksen-dalam:#e8a37c;--aksen-lembut:#3a2b20;--garis:#42352a}
 html[data-mode="dark"][data-palette="sage-emas"]{--latar:#191c16;--permukaan:#22261e;--tinta:#e9ecdd;--redup:#a9ae9a;--aksen:#a3b98a;--aksen-dalam:#bccda6;--aksen-lembut:#2e3527;--garis:#39402f}
 html[data-mode="dark"][data-palette="wine-plum"]{--latar:#1f1519;--permukaan:#2a1c22;--tinta:#f2e2e6;--redup:#bb9aa4;--aksen:#d08aa0;--aksen-dalam:#e0a8ba;--aksen-lembut:#3a242e;--garis:#472e39}
 html[data-mode="dark"][data-palette="navy-champagne"]{--latar:#151922;--permukaan:#1e2431;--tinta:#e8e6da;--redup:#a3aabd;--aksen:#c9b380;--aksen-dalam:#dcc79c;--aksen-lembut:#2a3040;--garis:#343c4f}
@@ -234,8 +236,11 @@ const DICT = {
     wa_general: 'Hello, I would like a tailoring consultation.',
   },
 };
-let lang = localStorage.getItem('butik-lang') || 'id';
-let mode = localStorage.getItem('butik-mode') || 'light';
+let lang = 'id', mode = 'light';
+try {
+  if (localStorage.getItem('butik-lang') === 'en') lang = 'en';
+  if (localStorage.getItem('butik-mode') === 'dark') mode = 'dark';
+} catch (e) {}
 let DATA = null;
 let activeCategory = '';
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
@@ -437,12 +442,12 @@ function render() {
 }
 document.getElementById('langBtn').addEventListener('click', () => {
   lang = lang === 'id' ? 'en' : 'id';
-  localStorage.setItem('butik-lang', lang);
+  try { localStorage.setItem('butik-lang', lang); } catch (e) {}
   render();
 });
 document.getElementById('modeBtn').addEventListener('click', () => {
   mode = mode === 'light' ? 'dark' : 'light';
-  localStorage.setItem('butik-mode', mode);
+  try { localStorage.setItem('butik-mode', mode); } catch (e) {}
   render();
 });
 /* Switcher demo statis (hanya ada di versi demo): ganti layout & palet tanpa dashboard. */

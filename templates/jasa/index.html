@@ -1,31 +1,33 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Demo template website jasa servis oleh Himitsu — contoh untuk servis HP, laptop, dan elektronik dengan harga mulai dari, booking WhatsApp, area layanan, dan FAQ.">
-<link rel="canonical" href="https://himitsu.web.id/templates/jasa/">
+<link rel="canonical" href="https://himitsu-portfolio.pages.dev/templates/jasa/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Servis Shiro — Demo Template Jasa Servis Himitsu">
 <meta property="og:description" content="Contoh website jasa servis: layanan dan harga, cara kerja, booking WhatsApp, galeri bengkel, testimoni, area layanan, dan FAQ.">
-<meta property="og:url" content="https://himitsu.web.id/templates/jasa/">
-<meta property="og:image" content="https://himitsu.web.id/templates/jasa/assets/og.jpg">
+<meta property="og:url" content="https://himitsu-portfolio.pages.dev/templates/jasa/">
+<meta property="og:image" content="https://himitsu-portfolio.pages.dev/templates/jasa/assets/og.jpg">
 <meta property="og:locale" content="id_ID">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Servis Shiro — Demo Template Jasa Servis Himitsu">
 <meta name="twitter:description" content="Contoh website jasa servis HP dan laptop dengan booking WhatsApp.">
-<meta name="twitter:image" content="https://himitsu.web.id/templates/jasa/assets/og.jpg">
+<meta name="twitter:image" content="https://himitsu-portfolio.pages.dev/templates/jasa/assets/og.jpg">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <title>Servis Shiro — Demo Template Jasa Servis Himitsu</title>
 <link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <script>
-(function(){try{var t=localStorage.getItem("servis-shiro-theme"),b=localStorage.getItem("servis-shiro-brand"),l=localStorage.getItem("servis-shiro-lang");
-document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");
-if(b)document.documentElement.setAttribute("data-brand",b);
-if(l==="en"||l==="id")document.documentElement.setAttribute("lang",l);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();
+/* Default pengunjung baru: light + Indonesia (abaikan prefers-color-scheme & bahasa browser); pilihan tersimpan menang. */
+(function(){var d=document.documentElement,t=null,b=null,l=null;
+try{t=localStorage.getItem("servis-shiro-theme");b=localStorage.getItem("servis-shiro-brand");l=localStorage.getItem("servis-shiro-lang");}catch(e){}
+d.setAttribute("data-theme",t==="dark"?"dark":"light");
+if(["teal","oranye","merah","ungu","bnw"].indexOf(b)>-1)d.setAttribute("data-brand",b);
+d.setAttribute("lang",l==="en"?"en":"id");})();
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"Servis Shiro (demo)","description":"Contoh bisnis jasa servis HP, laptop, dan elektronik untuk demo template website.","telephone":"+62-851-2339-5842","priceRange":"Rp50.000–Rp450.000","address":{"@type":"PostalAddress","streetAddress":"Jl. Melati Raya No. 18","addressLocality":"Jakarta Timur","addressRegion":"DKI Jakarta","addressCountry":"ID"},"areaServed":["Jakarta Timur","Jakarta Pusat","Bekasi Barat"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"10:00","closes":"17:00"}],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Ganti layar HP"},"priceSpecification":{"@type":"PriceSpecification","minPrice":"350000","priceCurrency":"IDR"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Upgrade SSD dan RAM laptop"},"priceSpecification":{"@type":"PriceSpecification","minPrice":"450000","priceCurrency":"IDR"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Servis printer dan scanner"},"priceSpecification":{"@type":"PriceSpecification","minPrice":"200000","priceCurrency":"IDR"}}]}
@@ -34,6 +36,7 @@ if(l==="en"||l==="id")document.documentElement.setAttribute("lang",l);}catch(e){
 @font-face{font-family:"Plus Jakarta Sans";src:url(assets/fonts/plus-jakarta-sans.woff2) format("woff2");font-weight:500 800;font-display:swap}
 @font-face{font-family:"Inter";src:url(assets/fonts/inter.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root{
+  color-scheme:light;
   --bg:#f7f9fc;--surface:#ffffff;--surface-2:#eef3f9;--text:#172033;--muted:#526174;
   --primary:#1d4ed8;--primary-hover:#1e40af;--primary-soft:#dbeafe;--on-primary:#ffffff;
   --wa:#0f7f42;--wa-hover:#0c6b38;--on-wa:#ffffff;--fab-icon:#4ade80;
@@ -47,6 +50,7 @@ if(l==="en"||l==="id")document.documentElement.setAttribute("lang",l);}catch(e){
   --font-head:"Plus Jakarta Sans",system-ui,sans-serif;--font-body:"Inter",system-ui,sans-serif;
 }
 :root[data-theme="dark"]{
+  color-scheme:dark;
   --bg:#0b1120;--surface:#111a2e;--surface-2:#16233c;--text:#f2f6fc;--muted:#b7c3d4;
   --primary:#60a5fa;--primary-hover:#93c5fd;--primary-soft:#16283f;--on-primary:#041c33;
   --wa:#22c55e;--wa-hover:#4ade80;--on-wa:#052e16;--fab-icon:#4ade80;
@@ -953,7 +957,7 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
     </div>
 
     <div class="demo-note">
-      <p><strong>Ini demo template oleh <a class="himitsu-link" href="https://himitsu.web.id/" target="_blank" rel="noopener">Himitsu</a>.</strong>
+      <p><strong>Ini demo template oleh <a class="himitsu-link" href="https://himitsu-portfolio.pages.dev/" target="_blank" rel="noopener">Himitsu</a>.</strong>
       Mau website seperti ini untuk usaha servis, bengkel, laundry, cleaning, atau jasa lokalmu? Nama, foto, layanan, harga, area, dan nomor WhatsApp tinggal disesuaikan dengan bisnismu.</p>
       <div class="demo-row">
         <a class="btn btn-wa" href="https://wa.me/6285123395842" target="_blank" rel="noopener"
@@ -972,7 +976,7 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
 
     <div class="footer-bottom">
       <span>© <span id="year">2026</span> Servis Shiro — bisnis fiktif untuk demo template.</span>
-      <span class="foot-meta"><span>Foto contoh untuk demo</span><a class="himitsu-mark" href="https://himitsu.web.id/" target="_blank" rel="noopener"><span class="himitsu-glyph" aria-hidden="true">秘</span><span>Dibuat oleh Himitsu</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></span>
+      <span class="foot-meta"><span>Foto contoh untuk demo</span><a class="himitsu-mark" href="https://himitsu-portfolio.pages.dev/" target="_blank" rel="noopener"><span class="himitsu-glyph" aria-hidden="true">秘</span><span>Dibuat oleh Himitsu</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></span>
     </div>
   </div>
 </footer>

@@ -1,8 +1,10 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-lang="id" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" id="theme-color-meta" content="#ffffff">
 <title>Servis Laptop, Komputer & HP di Pondok Aren, Tangerang Selatan — Dwi Komputer</title>
 <meta name="description" content="Dwi Komputer: servis laptop, komputer, dan smartphone di Pondok Aren, Tangerang Selatan. Mati total, ganti LCD, upgrade SSD/RAM, install ulang, servis HP, dan servis remote. Konsultasi gratis via WhatsApp, buka setiap hari 09.00–21.00.">
 <link rel="canonical" href="https://himitsu.web.id/servis">
@@ -10,15 +12,22 @@
 <meta property="og:title" content="Servis Laptop, Komputer & HP — Dwi Komputer, Pondok Aren">
 <meta property="og:description" content="Servis laptop, komputer, dan smartphone di Tangerang Selatan. Konsultasi gratis via WhatsApp. Buka setiap hari 09.00–21.00.">
 <meta property="og:url" content="https://himitsu.web.id/servis">
+<meta property="og:locale" content="id_ID">
 <meta property="og:image" content="https://himitsu.web.id/assets/og-templates.jpg">
+<meta property="og:image:alt" content="Poster template website bisnis Himitsu dalam hitam-putih">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Servis Laptop, Komputer &amp; HP — Dwi Komputer, Pondok Aren">
+<meta name="twitter:description" content="Servis laptop, komputer, dan smartphone di Tangerang Selatan. Konsultasi gratis via WhatsApp. Buka setiap hari 09.00–21.00.">
+<meta name="twitter:image" content="https://himitsu.web.id/assets/og-templates.jpg">
+<meta name="twitter:image:alt" content="Poster template website bisnis Himitsu dalam hitam-putih">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23000'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='%23fff'%3E%E7%A7%98%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"Dwi Komputer","description":"Servis komputer, laptop, dan smartphone di Pondok Aren, Tangerang Selatan.","url":"https://himitsu.web.id/servis","telephone":"+6285123395842","areaServed":"Tangerang Selatan","openingHours":"Mo-Su 09:00-21:00","aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","reviewCount":"26"}}
 </script>
 <style>
-:root{--bg:#fff;--fg:#0a0a0a;--mut:#555;--line:#e5e5e5;--card:#fafafa}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0a0a0a;--fg:#f5f5f5;--mut:#aaa;--line:#262626;--card:#141414}}
-:root[data-theme=dark]{--bg:#0a0a0a;--fg:#f5f5f5;--mut:#aaa;--line:#262626;--card:#141414}
+:root{color-scheme:light;--bg:#fff;--fg:#0a0a0a;--mut:#555;--line:#e5e5e5;--card:#fafafa}
+/* Default terkunci terang: tanpa @media prefers-color-scheme. */
+:root[data-theme=dark]{color-scheme:dark;--bg:#0a0a0a;--fg:#f5f5f5;--mut:#aaa;--line:#262626;--card:#141414}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,'Segoe UI',sans-serif}
 .wrap{max-width:880px;margin:0 auto;padding:28px 20px 64px}
 header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:6px 0 26px}
@@ -56,9 +65,10 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;ba
 @keyframes slide{to{transform:translateX(-50%)}}
 .sticky-wa{display:none}
 @media(max-width:680px){.sticky-wa{display:block;position:fixed;left:14px;right:14px;bottom:max(14px,env(safe-area-inset-bottom));background:var(--fg);color:var(--bg);text-align:center;padding:15px;border-radius:999px;font-weight:800;text-decoration:none;z-index:20;box-shadow:0 10px 30px rgba(0,0,0,.25)}body{padding-bottom:76px}.kanji{top:96px;opacity:.7}}
-.io{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.22,1,.36,1)}
+html.js .io{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.22,1,.36,1)}
+:focus-visible{outline:3px solid var(--fg);outline-offset:2px;border-radius:4px}
 .io.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.marquee span{animation:none}.io{opacity:1;transform:none;transition:none}}
+@media(prefers-reduced-motion:reduce){.marquee span{animation:none}html.js .io{opacity:1;transform:none;transition:none}}
 
 .theme-btn{display:inline-flex;align-items:center;justify-content:center;padding:0;margin-left:18px;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--fg);cursor:pointer;font-size:16px;transition:transform .25s ease,border-color .2s ease;vertical-align:middle}
 .theme-btn:hover{transform:rotate(20deg) scale(1.06);border-color:var(--fg)}
@@ -78,11 +88,12 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 @media(max-width:380px){.logo{font-size:13px}nav a{padding:12px 4px;font-size:12px}.theme-btn{width:38px;height:38px}}
 @media(prefers-reduced-motion:reduce){.sticky-wa{transition:none}}
 </style>
-<script>try{var t=localStorage.getItem("himitsu:theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("himitsu:theme");document.documentElement.dataset.theme=(t==="dark"||t==="light")?t:"light";var m=document.getElementById("theme-color-meta");if(m)m.setAttribute("content",document.documentElement.dataset.theme==="dark"?"#0a0a0a":"#ffffff")}catch(e){document.documentElement.dataset.theme="light"}</script>
 </head>
 <body>
 <div class="wrap">
-<header><a class="logo" href="/">HIMITSU 秘密</a><nav><a href="/">Portofolio</a><a href="/templates">Template</a><a href="/about">Tentang</a><button class="theme-btn" id="themeBtn" type="button" aria-label="Ganti mode gelap/terang"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="display:block;margin:auto"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button></nav></header>
+<header><a class="logo" href="/">HIMITSU 秘密</a><nav><a href="/">Portofolio</a><a href="/templates">Template</a><a href="/about">Tentang</a><button class="theme-btn" id="themeBtn" type="button" aria-label="Aktifkan mode gelap" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="display:block;margin:auto"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button></nav></header>
+<main>
 <div class="kanji" aria-hidden="true">秘密</div>
 <span class="badge reveal">Dwi Komputer · Pondok Aren, Tangerang Selatan · ★ 5.0 di Google (26 ulasan, Des 2026)</span>
 <h1 class="reveal">Servis laptop, komputer &amp; HP — konsultasi dulu lewat WhatsApp, gratis.</h1>
@@ -114,14 +125,16 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 <details><summary>Konsultasi bayar?</summary><p>Konsultasi dan diagnosa awal lewat WhatsApp gratis. Biaya servis disampaikan sebagai estimasi sebelum pengerjaan dimulai.</p></details>
 </div>
 
+</main>
 <footer><span>Dwi Komputer — bagian dari Himitsu 秘密</span><span><a href="/">himitsu.web.id</a> · <a href="https://wa.me/6285123395842">WhatsApp</a></span></footer>
 </div>
 <a class="sticky-wa" href="https://wa.me/6285123395842?text=Halo%20Dwi%20Komputer%2C%20saya%20mau%20konsultasi%20servis.">Chat WhatsApp — konsultasi gratis</a>
 <script>
-(function(){try{var t=localStorage.getItem('himitsu:theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}
+(function(){try{var t=localStorage.getItem('himitsu:theme');document.documentElement.dataset.theme=(t==='dark'||t==='light')?t:'light'}catch(e){document.documentElement.dataset.theme='light'}
 var btn=document.getElementById('themeBtn');
-function isDark(){var t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
-btn.addEventListener('click',function(){var next=isDark()?'light':'dark';document.documentElement.dataset.theme=next;try{localStorage.setItem('himitsu:theme',next)}catch(e){}})})();
+function isDark(){return document.documentElement.dataset.theme==='dark'}
+function sync(){var d=isDark();btn.setAttribute('aria-pressed',d?'true':'false');btn.setAttribute('aria-label',d?'Aktifkan mode terang':'Aktifkan mode gelap');var m=document.getElementById('theme-color-meta');if(m)m.setAttribute('content',d?'#0a0a0a':'#ffffff')}
+btn.addEventListener('click',function(){var next=isDark()?'light':'dark';document.documentElement.dataset.theme=next;try{localStorage.setItem('himitsu:theme',next)}catch(e){}sync()});sync()})();
 (function(){var els=document.querySelectorAll('.io');
 if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return}
 var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});

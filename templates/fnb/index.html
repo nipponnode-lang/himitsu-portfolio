@@ -25,7 +25,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebPage","name":"Dapur Shiro \u2014 Demo Template F&B Himitsu","description":"Demo template website F&B/kuliner oleh Himitsu. Bisnis, menu, harga, dan alamat yang tampil di halaman ini adalah contoh fiktif.","inLanguage":"id-ID","url":"https://himitsu.web.id/templates/fnb/","isPartOf":{"@type":"WebSite","name":"Himitsu","url":"https://himitsu.web.id/"}}
 </script>
-<script>(function(){try{var t=window.localStorage.getItem("dapur-shiro-theme");document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");var l=window.localStorage.getItem("dapur-shiro-lang");if(l==="en"||l==="id")document.documentElement.lang=l;var b=window.localStorage.getItem("dapur-shiro-brand");if(b)document.documentElement.setAttribute("data-brand",b);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
+<script>/* Default pengunjung baru: light + Indonesia (abaikan prefers-color-scheme & bahasa browser); pilihan tersimpan menang. */(function(){var d=document.documentElement,t=null,l=null,b=null;try{t=window.localStorage.getItem("dapur-shiro-theme");l=window.localStorage.getItem("dapur-shiro-lang");b=window.localStorage.getItem("dapur-shiro-brand");}catch(e){}d.setAttribute("data-theme",t==="dark"?"dark":"light");d.lang=l==="en"?"en":"id";if(["merah","hijau","cokelat","biru","bnw"].indexOf(b)>-1)d.setAttribute("data-brand",b);})();</script>
 <style>
 @font-face{font-family:"Plus Jakarta Sans";src:url(assets/fonts/plus-jakarta-sans.woff2) format("woff2");font-weight:500 800;font-display:swap}
 @font-face{font-family:"Inter";src:url(assets/fonts/inter.woff2) format("woff2");font-weight:400 700;font-display:swap}
@@ -1350,7 +1350,7 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
     /* Default selalu light saat pertama dibuka; hanya pilihan manual yang disimpan */
     root.setAttribute("data-theme", saved==="dark" ? "dark" : "light");
     var savedBrand = window.localStorage.getItem("dapur-shiro-brand");
-    if(savedBrand) root.setAttribute("data-brand", savedBrand);
+    if(["merah","hijau","cokelat","biru","bnw"].indexOf(savedBrand)>-1) root.setAttribute("data-brand", savedBrand);
   }catch(e){}
   paintThemeIcon();
   themeBtn.addEventListener("click", function(){

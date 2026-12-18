@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,17 +7,17 @@
 <meta name="theme-color" content="#f7f9fc">
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Demo template company profile oleh Himitsu — contoh website perusahaan konstruksi dan teknik dengan layanan, proyek, tim, testimoni, FAQ, dan form enquiry WhatsApp.">
-<link rel="canonical" href="https://himitsu.web.id/templates/compro/">
+<link rel="canonical" href="https://himitsu-portfolio.pages.dev/templates/compro/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="PT Shiro Karya — Demo Template Company Profile Himitsu">
 <meta property="og:description" content="Contoh website company profile: tentang perusahaan, bidang layanan, portofolio proyek, proses kerja, tim, dan enquiry WhatsApp.">
-<meta property="og:url" content="https://himitsu.web.id/templates/compro/">
-<meta property="og:image" content="https://himitsu.web.id/templates/compro/assets/og.jpg">
+<meta property="og:url" content="https://himitsu-portfolio.pages.dev/templates/compro/">
+<meta property="og:image" content="https://himitsu-portfolio.pages.dev/templates/compro/assets/og.jpg">
 <meta property="og:locale" content="id_ID">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="PT Shiro Karya — Demo Template Company Profile Himitsu">
 <meta name="twitter:description" content="Contoh website company profile perusahaan konstruksi dan teknik dengan enquiry WhatsApp.">
-<meta name="twitter:image" content="https://himitsu.web.id/templates/compro/assets/og.jpg">
+<meta name="twitter:image" content="https://himitsu-portfolio.pages.dev/templates/compro/assets/og.jpg">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <title>PT Shiro Karya — Demo Template Company Profile Himitsu</title>
 <link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -29,7 +29,7 @@
 try{t=localStorage.getItem("shiro-karya-theme");b=localStorage.getItem("shiro-karya-brand");
 l=localStorage.getItem("shiro-karya-lang");}catch(e){}
 d.setAttribute("data-theme",t==="dark"?"dark":"light");
-if(b)d.setAttribute("data-brand",b);
+if(["biru","teal","oranye","ungu","bnw"].indexOf(b)>-1)d.setAttribute("data-brand",b);
 d.setAttribute("lang",l==="en"?"en":"id");})();
 </script>
 <script type="application/ld+json">
@@ -39,6 +39,7 @@ d.setAttribute("lang",l==="en"?"en":"id");})();
 @font-face{font-family:"Plus Jakarta Sans";src:url(assets/fonts/plus-jakarta-sans.woff2) format("woff2");font-weight:500 800;font-display:swap}
 @font-face{font-family:"Inter";src:url(assets/fonts/inter.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root{
+  color-scheme:light;
   --bg:#f7f9fc;--surface:#ffffff;--surface-2:#eef3f9;--text:#172033;--muted:#526174;
   --primary:#0f4c5c;--primary-hover:#0a3a47;--primary-soft:#d9edf2;--on-primary:#ffffff;
   --wa:#0f7f42;--wa-hover:#0c6b38;--on-wa:#ffffff;--fab-icon:#4ade80;
@@ -53,6 +54,7 @@ d.setAttribute("lang",l==="en"?"en":"id");})();
 }
 /* Mode gelap hanya lewat toggle manual; bawaan selalu terang. */
 :root[data-theme="dark"]{
+  color-scheme:dark;
   --bg:#0b1120;--surface:#111a2e;--surface-2:#16233c;--text:#f2f6fc;--muted:#b7c3d4;
   --primary:#7dd3fc;--primary-hover:#bae6fd;--primary-soft:#12303f;--on-primary:#082f49;
   --wa:#22c55e;--wa-hover:#4ade80;--on-wa:#052e16;--fab-icon:#4ade80;
@@ -1069,7 +1071,7 @@ html.theme-anim .lang-pill{transition:background-color .22s ease,border-color .2
     </div>
 
     <div class="demo-note">
-      <p><strong>Ini demo template oleh <a class="himitsu-link" href="https://himitsu.web.id/" target="_blank" rel="noopener">Himitsu</a>.</strong>
+      <p><strong>Ini demo template oleh <a class="himitsu-link" href="https://himitsu-portfolio.pages.dev/" target="_blank" rel="noopener">Himitsu</a>.</strong>
       Perusahaan di atas fiktif — yang dijual adalah websitenya. Versi untuk perusahaanmu akan diisi nama, layanan, proyek, dan nomor WhatsApp aslimu, lalu dipasang sampai siap dibagikan ke calon klien dan panitia tender.</p>
       <div class="demo-row">
         <a class="btn btn-wa" href="https://wa.me/6285123395842" target="_blank" rel="noopener"
@@ -1092,7 +1094,7 @@ html.theme-anim .lang-pill{transition:background-color .22s ease,border-color .2
     </div>
 
     <div class="himitsu-credit">
-      <a href="https://himitsu.web.id/" target="_blank" rel="noopener">
+      <a href="https://himitsu-portfolio.pages.dev/" target="_blank" rel="noopener">
         <span class="credit-mark" aria-hidden="true">秘</span>
         <span class="credit-text">Dibuat oleh <strong>Himitsu</strong></span>
       </a>

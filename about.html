@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="id" data-lang="id" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="About Himitsu 秘密 — IT Support & Operations Specialist with 12+ years of experience in hardware/software troubleshooting, smartphone repair, and AI/prompt engineering." />
+    <meta name="description" content="Tentang Himitsu 秘密 — IT Support &amp; Operations Specialist dengan pengalaman 12+ tahun dalam troubleshooting hardware/software, perbaikan smartphone, dan AI/prompt engineering." />
     <meta name="theme-color" id="theme-color-meta" content="#ffffff" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -16,23 +16,23 @@
     <link rel="alternate" hreflang="x-default" href="https://himitsu.web.id/about" />
     <meta property="og:type" content="profile" />
     <meta property="og:site_name" content="Himitsu 秘密" />
-    <meta property="og:title" content="About Himitsu 秘密" />
-    <meta property="og:description" content="IT Support & Operations Specialist with 12+ years of experience — hardware/software troubleshooting, smartphone repair, AI/prompt engineering." />
+    <meta property="og:title" content="Tentang Himitsu 秘密" />
+    <meta property="og:description" content="IT Support &amp; Operations Specialist dengan pengalaman 12+ tahun — troubleshooting hardware/software, perbaikan smartphone, AI/prompt engineering." />
     <meta property="og:url" content="https://himitsu.web.id/about" />
-    <meta property="og:locale" content="en_US" />
-    <meta property="og:locale:alternate" content="id_ID" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:locale:alternate" content="ja_JP" />
     <meta property="og:image" content="https://himitsu.web.id/assets/og-room13.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Faded Within: Room 13 — black-and-white screenshot of the Kos Putri Melati gate, Himitsu 秘密" />
+    <meta property="og:image:alt" content="Faded Within: Room 13 — tangkapan layar hitam-putih gerbang Kos Putri Melati, Himitsu 秘密" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="About Himitsu 秘密" />
-    <meta name="twitter:description" content="IT Support &amp; Operations Specialist with 12+ years of experience — hardware/software troubleshooting, smartphone repair, AI/prompt engineering." />
+    <meta name="twitter:title" content="Tentang Himitsu 秘密" />
+    <meta name="twitter:description" content="IT Support &amp; Operations Specialist dengan pengalaman 12+ tahun — troubleshooting hardware/software, perbaikan smartphone, AI/prompt engineering." />
     <meta name="twitter:image" content="https://himitsu.web.id/assets/og-room13.jpg" />
-    <meta name="twitter:image:alt" content="Faded Within: Room 13 — black-and-white screenshot of the Kos Putri Melati gate, Himitsu 秘密" />
+    <meta name="twitter:image:alt" content="Faded Within: Room 13 — tangkapan layar hitam-putih gerbang Kos Putri Melati, Himitsu 秘密" />
     <script type="application/ld+json">
-      {"@context":"https://schema.org","@type":"ProfilePage","url":"https://himitsu.web.id/about","inLanguage":["id","en","ja"],"mainEntity":{"@type":"Person","@id":"https://himitsu.web.id/#himitsu","name":"Himitsu","alternateName":"秘密","url":"https://himitsu.web.id/","jobTitle":"IT Support & Operations Specialist","description":"IT Support & Operations Specialist with 12+ years of experience in hardware/software troubleshooting, smartphone repair, and AI/prompt engineering.","knowsAbout":["hardware/software troubleshooting","smartphone repair","AI/prompt engineering"],"knowsLanguage":["id","en","ja"]}}
+      {"@context":"https://schema.org","@type":"ProfilePage","url":"https://himitsu.web.id/about","inLanguage":["id","en","ja"],"mainEntity":{"@type":"Person","@id":"https://himitsu.web.id/#himitsu","name":"Himitsu","alternateName":"秘密","url":"https://himitsu.web.id/","jobTitle":"IT Support & Operations Specialist","description":"IT Support & Operations Specialist dengan pengalaman 12+ tahun dalam troubleshooting hardware/software, perbaikan smartphone, dan AI/prompt engineering.","knowsAbout":["hardware/software troubleshooting","smartphone repair","AI/prompt engineering"],"knowsLanguage":["id","en","ja"]}}
     </script>
     <script>
       (function () {
@@ -51,20 +51,17 @@
           if (q === "id" || q === "en" || q === "ja") paramLang = q;
         } catch (e) {}
         var lang = paramLang || storedLang;
-        if (lang !== "id" && lang !== "en" && lang !== "ja") lang = "en";
+        /* Default terkunci ID; bahasa browser diabaikan. */
+        if (lang !== "id" && lang !== "en" && lang !== "ja") lang = "id";
         var systemReduce = false;
         try { systemReduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) {}
         var motionReduced = storedMotion === "reduce" || (storedMotion !== "full" && systemReduce);
         root.setAttribute("data-motion", motionReduced ? "reduce" : "full");
         root.setAttribute("lang", lang);
         root.setAttribute("data-lang", lang);
-        var theme = storedTheme;
-        if (theme !== "dark" && theme !== "light") {
-          theme = "light";
-          try {
-            if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) theme = "dark";
-          } catch (e) {}
-        }
+        /* Default terkunci terang; prefers-color-scheme diabaikan.
+           Hanya pilihan tersimpan user yang mengubahnya. */
+        var theme = (storedTheme === "dark" || storedTheme === "light") ? storedTheme : "light";
         root.setAttribute("data-theme", theme);
         root.style.colorScheme = theme;
         var themeMeta = document.getElementById("theme-color-meta");
@@ -80,7 +77,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png" />
     <link rel="manifest" id="manifest-link" href="assets/manifest.webmanifest" />
-    <title>About Himitsu 秘密</title>
+    <title>Tentang Himitsu 秘密</title>
     <link rel="preload" href="assets/fonts/ibm-plex-sans-var.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin />
@@ -711,53 +708,53 @@
       <symbol id="icon-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></symbol>
     </svg>
 
-    <a class="skip-link" href="#experience" data-id-text="Lompat ke pengalaman" data-en-text="Skip to experience" data-ja-text="経歴へスキップ">Skip to experience</a>
+    <a class="skip-link" href="#experience" data-id-text="Lompat ke pengalaman" data-en-text="Skip to experience" data-ja-text="経歴へスキップ">Lompat ke pengalaman</a>
 
     <header class="site-header" id="site-header">
       <div class="header-inner">
-        <a class="brand" href="/" data-id-aria="Himitsu — beranda" data-en-aria="Himitsu — home" data-ja-aria="Himitsu — ホーム" aria-label="Himitsu — home">Himitsu <span class="kanji">秘密</span></a>
-        <a class="wa-circle wa-circle--mobile" target="_blank" rel="noopener" data-wa="general" aria-label="Chat on WhatsApp"
-           href="https://wa.me/6285123395842?text=Hi%20Himitsu%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20ask%20about%20your%20work.">
+        <a class="brand" href="/" data-id-aria="Himitsu — beranda" data-en-aria="Himitsu — home" data-ja-aria="Himitsu — ホーム" aria-label="Himitsu — beranda">Himitsu <span class="kanji">秘密</span></a>
+        <a class="wa-circle wa-circle--mobile" target="_blank" rel="noopener" data-wa="general" aria-label="Chat WhatsApp"
+           href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20saya%20melihat%20portofolio%20Anda%20dan%20ingin%20bertanya%20soal%20karya%20atau%20layanan%20Anda.">
           <svg class="icon icon-chat icon-wa" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
         </a>
-        <nav class="site-nav" data-id-aria="Navigasi utama" data-en-aria="Main navigation" data-ja-aria="メインナビゲーション" aria-label="Main navigation">
-          <a href="/#archive" data-id-aria="Arsip karya" data-en-aria="Archive" data-ja-aria="アーカイブ" aria-label="Archive"><span class="nav-label-full" data-id-text="Arsip karya" data-en-text="Archive" data-ja-text="アーカイブ">Archive</span><span class="nav-label-short" aria-hidden="true" data-id-text="Arsip" data-en-text="Archive" data-ja-text="アーカイブ">Archive</span></a>
-          <a href="/#abilities"><span class="nav-label-full" data-id-text="Kemampuan" data-en-text="What I do" data-ja-text="できること">What I do</span><span class="nav-label-short" aria-hidden="true" data-id-text="Jasa" data-en-text="What I do" data-ja-text="できること">What I do</span></a>
-          <a href="/templates"><span class="nav-label-full" data-id-text="Template" data-en-text="Templates" data-ja-text="テンプレート">Templates</span><span class="nav-label-short" aria-hidden="true" data-id-text="Template" data-en-text="Templates" data-ja-text="テンプレ">Templates</span></a>
-          <a href="/about" class="active" aria-current="page"><span class="nav-label-full" data-id-text="Tentang" data-en-text="About" data-ja-text="プロフィール">About</span><span class="nav-label-short" aria-hidden="true" data-id-text="Tentang" data-en-text="About" data-ja-text="紹介">About</span></a>
-          <a href="/servis"><span class="nav-label-full" data-id-text="Perbaikan" data-en-text="Repair" data-ja-text="修理">Repair</span><span class="nav-label-short" aria-hidden="true" data-id-text="Servis" data-en-text="Repair" data-ja-text="修理">Repair</span></a>
+        <nav class="site-nav" data-id-aria="Navigasi utama" data-en-aria="Main navigation" data-ja-aria="メインナビゲーション" aria-label="Navigasi utama">
+          <a href="/#archive" data-id-aria="Arsip karya" data-en-aria="Archive" data-ja-aria="アーカイブ" aria-label="Arsip karya"><span class="nav-label-full" data-id-text="Arsip karya" data-en-text="Archive" data-ja-text="アーカイブ">Arsip karya</span><span class="nav-label-short" aria-hidden="true" data-id-text="Arsip" data-en-text="Archive" data-ja-text="アーカイブ">Arsip</span></a>
+          <a href="/#abilities"><span class="nav-label-full" data-id-text="Kemampuan" data-en-text="What I do" data-ja-text="できること">Kemampuan</span><span class="nav-label-short" aria-hidden="true" data-id-text="Jasa" data-en-text="What I do" data-ja-text="できること">Jasa</span></a>
+          <a href="/templates"><span class="nav-label-full" data-id-text="Template" data-en-text="Templates" data-ja-text="テンプレート">Template</span><span class="nav-label-short" aria-hidden="true" data-id-text="Template" data-en-text="Templates" data-ja-text="テンプレ">Template</span></a>
+          <a href="/about" class="active" aria-current="page"><span class="nav-label-full" data-id-text="Tentang" data-en-text="About" data-ja-text="プロフィール">Tentang</span><span class="nav-label-short" aria-hidden="true" data-id-text="Tentang" data-en-text="About" data-ja-text="紹介">Tentang</span></a>
+          <a href="/servis"><span class="nav-label-full" data-id-text="Perbaikan" data-en-text="Repair" data-ja-text="修理">Perbaikan</span><span class="nav-label-short" aria-hidden="true" data-id-text="Servis" data-en-text="Repair" data-ja-text="修理">Servis</span></a>
         </nav>
         <div class="header-controls" id="header-controls">
           <div class="control-row">
-            <span class="control-label" data-id-text="Bahasa" data-en-text="Language" data-ja-text="言語">Language</span>
+            <span class="control-label" data-id-text="Bahasa" data-en-text="Language" data-ja-text="言語">Bahasa</span>
             <div class="lang-toggle" role="group" aria-label="Bahasa / Language / 言語">
               <span class="lang-thumb" aria-hidden="true"></span>
-              <button type="button" data-lang="id" aria-pressed="false" aria-label="Bahasa Indonesia">ID</button>
-              <button type="button" data-lang="en" aria-pressed="true" aria-label="English">EN</button>
+              <button type="button" data-lang="id" aria-pressed="true" aria-label="Bahasa Indonesia">ID</button>
+              <button type="button" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
               <button type="button" data-lang="ja" aria-pressed="false" aria-label="日本語">JP</button>
             </div>
           </div>
-          <a class="wa-circle wa-circle--controls" target="_blank" rel="noopener" data-wa="general" aria-label="Chat on WhatsApp"
-             href="https://wa.me/6285123395842?text=Hi%20Himitsu%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20ask%20about%20your%20work.">
+          <a class="wa-circle wa-circle--controls" target="_blank" rel="noopener" data-wa="general" aria-label="Chat WhatsApp"
+             href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20saya%20melihat%20portofolio%20Anda%20dan%20ingin%20bertanya%20soal%20karya%20atau%20layanan%20Anda.">
             <svg class="icon icon-chat icon-wa" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
           </a>
           <div class="control-row">
-            <span class="control-label" data-id-text="Animasi" data-en-text="Animation" data-ja-text="アニメーション">Animation</span>
-            <button type="button" class="theme-toggle motion-toggle" data-motion-toggle aria-pressed="false" aria-label="Reduce animation" title="Reduce animation">
+            <span class="control-label" data-id-text="Animasi" data-en-text="Animation" data-ja-text="アニメーション">Animasi</span>
+            <button type="button" class="theme-toggle motion-toggle" data-motion-toggle aria-pressed="false" aria-label="Kurangi animasi" title="Kurangi animasi">
               <svg class="icon icon-motion-on" aria-hidden="true"><use href="#icon-motion-on"></use></svg>
               <svg class="icon icon-motion-off" aria-hidden="true"><use href="#icon-motion-off"></use></svg>
             </button>
           </div>
           <div class="control-row">
-            <span class="control-label" data-id-text="Tema" data-en-text="Theme" data-ja-text="テーマ">Theme</span>
-            <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode" title="Dark mode">
+            <span class="control-label" data-id-text="Tema" data-en-text="Theme" data-ja-text="テーマ">Tema</span>
+            <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Aktifkan mode gelap" title="Mode gelap">
               <svg class="icon icon-moon" aria-hidden="true"><use href="#icon-moon"></use></svg>
               <svg class="icon icon-sun" aria-hidden="true"><use href="#icon-sun"></use></svg>
             </button>
           </div>
         </div>
         <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="header-controls"
-                data-id-aria="Menu bahasa, animasi, dan tema" data-en-aria="Language, animation and theme menu" data-ja-aria="言語・アニメーション・テーマのメニュー" aria-label="Language, animation and theme menu">
+                data-id-aria="Menu bahasa, animasi, dan tema" data-en-aria="Language, animation and theme menu" data-ja-aria="言語・アニメーション・テーマのメニュー" aria-label="Menu bahasa, animasi, dan tema">
           <svg class="icon icon-menu-open" aria-hidden="true"><use href="#icon-menu"></use></svg>
           <svg class="icon icon-menu-close" aria-hidden="true"><use href="#icon-x"></use></svg>
         </button>
@@ -769,45 +766,45 @@
         <span class="hero-kanji" aria-hidden="true">秘密</span>
         <div class="wrap about-hero-inner">
           <div data-reveal>
-            <a class="back-link" href="/"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-arrow-left"></use></svg><span data-id-text="Kembali ke beranda" data-en-text="Back to home" data-ja-text="ホームへ戻る">Back to home</span></a>
+            <a class="back-link" href="/"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-arrow-left"></use></svg><span data-id-text="Kembali ke beranda" data-en-text="Back to home" data-ja-text="ホームへ戻る">Kembali ke beranda</span></a>
             <p class="spec-line">
               <span>IT Support &amp; Operations</span><span aria-hidden="true">·</span>
-              <span data-id-text="12+ tahun pengalaman" data-en-text="12+ years of experience" data-ja-text="経験12年以上">12+ years of experience</span><span aria-hidden="true">·</span>
+              <span data-id-text="12+ tahun pengalaman" data-en-text="12+ years of experience" data-ja-text="経験12年以上">12+ tahun pengalaman</span><span aria-hidden="true">·</span>
               <span>ID / EN / JP</span>
             </p>
-            <h1><span data-id-text="Tentang" data-en-text="About" data-ja-text="">About</span> <span class="hl">Himitsu</span><span data-id-text="" data-en-text="" data-ja-text="について"></span></h1>
+            <h1><span data-id-text="Tentang" data-en-text="About" data-ja-text="">Tentang</span> <span class="hl">Himitsu</span><span data-id-text="" data-en-text="" data-ja-text="について"></span></h1>
             <p class="lede" data-id-text="IT Support &amp; Operations Specialist dengan pengalaman lebih dari 12 tahun dalam troubleshooting hardware dan software, perbaikan smartphone, sistem administrasi, serta pemanfaatan AI dan prompt engineering untuk menyelesaikan masalah secara efisien."
                data-en-text="IT Support &amp; Operations Specialist with 12+ years of experience in hardware and software troubleshooting, smartphone repair, administrative systems, and using AI and prompt engineering to solve problems efficiently."
-               data-ja-text="ハードウェアとソフトウェアのトラブルシューティング、スマートフォン修理、管理システム、そしてAIとプロンプトエンジニアリングの活用に12年以上の経験を持つ、ITサポート＆オペレーションの専門家です。">IT Support &amp; Operations Specialist with 12+ years of experience in hardware and software troubleshooting, smartphone repair, administrative systems, and using AI and prompt engineering to solve problems efficiently.</p>
+               data-ja-text="ハードウェアとソフトウェアのトラブルシューティング、スマートフォン修理、管理システム、そしてAIとプロンプトエンジニアリングの活用に12年以上の経験を持つ、ITサポート＆オペレーションの専門家です。">IT Support &amp; Operations Specialist dengan pengalaman lebih dari 12 tahun dalam troubleshooting hardware dan software, perbaikan smartphone, sistem administrasi, serta pemanfaatan AI dan prompt engineering untuk menyelesaikan masalah secara efisien.</p>
             <div class="hero-ctas">
-              <a class="btn btn-primary" target="_blank" rel="noopener" data-wa="general" aria-label="Chat on WhatsApp"
-                 href="https://wa.me/6285123395842?text=Hi%20Himitsu%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20ask%20about%20your%20work.">
-                <svg class="icon icon-sm icon-chat icon-wa" aria-hidden="true"><use href="#icon-whatsapp"></use></svg><span data-id-text="Chat WhatsApp" data-en-text="Chat on WhatsApp" data-ja-text="WhatsAppでチャット">Chat on WhatsApp</span>
+              <a class="btn btn-primary" target="_blank" rel="noopener" data-wa="general" aria-label="Chat WhatsApp"
+                 href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20saya%20melihat%20portofolio%20Anda%20dan%20ingin%20bertanya%20soal%20karya%20atau%20layanan%20Anda.">
+                <svg class="icon icon-sm icon-chat icon-wa" aria-hidden="true"><use href="#icon-whatsapp"></use></svg><span data-id-text="Chat WhatsApp" data-en-text="Chat on WhatsApp" data-ja-text="WhatsAppでチャット">Chat WhatsApp</span>
               </a>
-              <a class="btn btn-ghost" href="/#archive"><span data-id-text="Lihat karya" data-en-text="See the work" data-ja-text="作品を見る">See the work</span><svg class="icon icon-sm icon-arrow" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+              <a class="btn btn-ghost" href="/#archive"><span data-id-text="Lihat karya" data-en-text="See the work" data-ja-text="作品を見る">Lihat karya</span><svg class="icon icon-sm icon-arrow" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
             </div>
           </div>
 
-          <aside class="sheet" data-reveal style="--reveal-delay:120ms" data-id-aria="Ringkasan profil" data-en-aria="Profile summary" data-ja-aria="プロフィール概要" aria-label="Profile summary">
+          <aside class="sheet" data-reveal style="--reveal-delay:120ms" data-id-aria="Ringkasan profil" data-en-aria="Profile summary" data-ja-aria="プロフィール概要" aria-label="Ringkasan profil">
             <div class="sheet-head">
-              <span class="sheet-title" data-id-text="Profil" data-en-text="Profile" data-ja-text="プロフィール">Profile</span>
+              <span class="sheet-title" data-id-text="Profil" data-en-text="Profile" data-ja-text="プロフィール">Profil</span>
               <span class="sheet-id">HMT-秘密</span>
             </div>
             <dl class="spec-rows">
               <div class="spec-row">
-                <dt data-id-text="Peran" data-en-text="Role" data-ja-text="役割">Role</dt>
+                <dt data-id-text="Peran" data-en-text="Role" data-ja-text="役割">Peran</dt>
                 <dd data-id-text="IT Support &amp; Operations Specialist" data-en-text="IT Support &amp; Operations Specialist" data-ja-text="ITサポート＆オペレーション専門家">IT Support &amp; Operations Specialist</dd>
               </div>
               <div class="spec-row">
-                <dt data-id-text="Pengalaman" data-en-text="Experience" data-ja-text="経験">Experience</dt>
-                <dd data-id-text="12+ tahun" data-en-text="12+ years" data-ja-text="12年以上">12+ years</dd>
+                <dt data-id-text="Pengalaman" data-en-text="Experience" data-ja-text="経験">Pengalaman</dt>
+                <dd data-id-text="12+ tahun" data-en-text="12+ years" data-ja-text="12年以上">12+ tahun</dd>
               </div>
               <div class="spec-row">
-                <dt data-id-text="Fokus" data-en-text="Focus" data-ja-text="専門">Focus</dt>
-                <dd data-id-text="Hardware/software · repair smartphone · AI &amp; prompt engineering" data-en-text="Hardware/software · smartphone repair · AI &amp; prompt engineering" data-ja-text="ハードウェア／ソフトウェア · スマートフォン修理 · AI＆プロンプトエンジニアリング">Hardware/software · smartphone repair · AI &amp; prompt engineering</dd>
+                <dt data-id-text="Fokus" data-en-text="Focus" data-ja-text="専門">Fokus</dt>
+                <dd data-id-text="Hardware/software · repair smartphone · AI &amp; prompt engineering" data-en-text="Hardware/software · smartphone repair · AI &amp; prompt engineering" data-ja-text="ハードウェア／ソフトウェア · スマートフォン修理 · AI＆プロンプトエンジニアリング">Hardware/software · repair smartphone · AI &amp; prompt engineering</dd>
               </div>
               <div class="spec-row">
-                <dt data-id-text="Bahasa" data-en-text="Languages" data-ja-text="対応言語">Languages</dt>
+                <dt data-id-text="Bahasa" data-en-text="Languages" data-ja-text="対応言語">Bahasa</dt>
                 <dd class="mono" style="word-break:keep-all">Bahasa Indonesia · English · 日本語</dd>
               </div>
             </dl>
@@ -817,7 +814,7 @@
 
       <section class="section wrap" id="experience">
         <div class="section-head" data-reveal>
-          <h2 data-id-text="Pengalaman" data-en-text="Experience" data-ja-text="経歴">Experience</h2>
+          <h2 data-id-text="Pengalaman" data-en-text="Experience" data-ja-text="経歴">Pengalaman</h2>
           <span class="rule" aria-hidden="true"></span>
           <span class="kanji-tag" aria-hidden="true">経歴</span>
         </div>
@@ -826,12 +823,12 @@
             <p class="job-years"><span class="job-dot" aria-hidden="true"></span>2021–2024</p>
             <div>
               <h3>IT Specialist</h3>
-              <p class="job-org" data-id-text="Perusahaan media swasta" data-en-text="Private media company" data-ja-text="民間メディア企業">Private media company</p>
+              <p class="job-org" data-id-text="Perusahaan media swasta" data-en-text="Private media company" data-ja-text="民間メディア企業">Perusahaan media swasta</p>
               <ul>
-                <li data-id-text="Diagnosa dan perbaikan hardware serta sistem" data-en-text="Hardware and system diagnostics and repair" data-ja-text="ハードウェアとシステムの診断・修理">Hardware and system diagnostics and repair</li>
-                <li data-id-text="Monitoring jaringan" data-en-text="Network monitoring" data-ja-text="ネットワーク監視">Network monitoring</li>
-                <li data-id-text="Instalasi dan perawatan perangkat" data-en-text="Device installation and maintenance" data-ja-text="機器の設置と保守">Device installation and maintenance</li>
-                <li data-id-text="Remote support di luar jam kerja" data-en-text="Remote support outside working hours" data-ja-text="勤務時間外のリモートサポート">Remote support outside working hours</li>
+                <li data-id-text="Diagnosa dan perbaikan hardware serta sistem" data-en-text="Hardware and system diagnostics and repair" data-ja-text="ハードウェアとシステムの診断・修理">Diagnosa dan perbaikan hardware serta sistem</li>
+                <li data-id-text="Monitoring jaringan" data-en-text="Network monitoring" data-ja-text="ネットワーク監視">Monitoring jaringan</li>
+                <li data-id-text="Instalasi dan perawatan perangkat" data-en-text="Device installation and maintenance" data-ja-text="機器の設置と保守">Instalasi dan perawatan perangkat</li>
+                <li data-id-text="Remote support di luar jam kerja" data-en-text="Remote support outside working hours" data-ja-text="勤務時間外のリモートサポート">Remote support di luar jam kerja</li>
               </ul>
             </div>
           </article>
@@ -839,23 +836,23 @@
             <p class="job-years"><span class="job-dot" aria-hidden="true"></span>2025–2026</p>
             <div>
               <h3>Sales Counter Staff</h3>
-              <p class="job-org" data-id-text="Perusahaan otomotif swasta" data-en-text="Private automotive company" data-ja-text="民間自動車企業">Private automotive company</p>
+              <p class="job-org" data-id-text="Perusahaan otomotif swasta" data-en-text="Private automotive company" data-ja-text="民間自動車企業">Perusahaan otomotif swasta</p>
               <ul>
-                <li data-id-text="Pengelolaan data penjualan" data-en-text="Sales data management" data-ja-text="販売データの管理">Sales data management</li>
-                <li data-id-text="Pengurusan dokumen fidusia" data-en-text="Fiduciary document processing" data-ja-text="信託関連書類の処理">Fiduciary document processing</li>
-                <li data-id-text="Memo persetujuan" data-en-text="Approval memos" data-ja-text="承認メモの作成">Approval memos</li>
-                <li data-id-text="Laporan dan spreadsheet" data-en-text="Reports and spreadsheets" data-ja-text="レポートとスプレッドシート">Reports and spreadsheets</li>
+                <li data-id-text="Pengelolaan data penjualan" data-en-text="Sales data management" data-ja-text="販売データの管理">Pengelolaan data penjualan</li>
+                <li data-id-text="Pengurusan dokumen fidusia" data-en-text="Fiduciary document processing" data-ja-text="信託関連書類の処理">Pengurusan dokumen fidusia</li>
+                <li data-id-text="Memo persetujuan" data-en-text="Approval memos" data-ja-text="承認メモの作成">Memo persetujuan</li>
+                <li data-id-text="Laporan dan spreadsheet" data-en-text="Reports and spreadsheets" data-ja-text="レポートとスプレッドシート">Laporan dan spreadsheet</li>
               </ul>
             </div>
           </article>
           <article class="job" data-reveal>
-            <p class="job-years"><span class="job-dot" aria-hidden="true"></span><span data-id-text="2020–sekarang" data-en-text="2020–present" data-ja-text="2020年–現在">2020–present</span></p>
+            <p class="job-years"><span class="job-dot" aria-hidden="true"></span><span data-id-text="2020–sekarang" data-en-text="2020–present" data-ja-text="2020年–現在">2020–sekarang</span></p>
             <div>
               <h3>Dwi Komputer</h3>
-              <p class="job-org" data-id-text="Usaha servis sendiri — Pondok Aren, Tangerang Selatan" data-en-text="Own service business — Pondok Aren, South Tangerang" data-ja-text="自営の修理店 — Bintaro">Own service business — Pondok Aren, South Tangerang</p>
+              <p class="job-org" data-id-text="Usaha servis sendiri — Pondok Aren, Tangerang Selatan" data-en-text="Own service business — Pondok Aren, South Tangerang" data-ja-text="自営の修理店 — Bintaro">Usaha servis sendiri — Pondok Aren, Tangerang Selatan</p>
               <ul>
-                <li data-id-text="Servis komputer, laptop, dan smartphone" data-en-text="Computer, laptop, and smartphone service" data-ja-text="パソコン、ノートパソコン、スマートフォンの修理">Computer, laptop, and smartphone service</li>
-                <li data-id-text="Perbaikan remote laptop/PC jarak jauh, dari mana pun" data-en-text="Remote laptop/PC repair, from anywhere" data-ja-text="どこからでも可能なノートPC／PCのリモート修理">Remote laptop/PC repair, from anywhere</li>
+                <li data-id-text="Servis komputer, laptop, dan smartphone" data-en-text="Computer, laptop, and smartphone service" data-ja-text="パソコン、ノートパソコン、スマートフォンの修理">Servis komputer, laptop, dan smartphone</li>
+                <li data-id-text="Perbaikan remote laptop/PC jarak jauh, dari mana pun" data-en-text="Remote laptop/PC repair, from anywhere" data-ja-text="どこからでも可能なノートPC／PCのリモート修理">Perbaikan remote laptop/PC jarak jauh, dari mana pun</li>
               </ul>
             </div>
           </article>
@@ -864,22 +861,22 @@
 
       <section class="section wrap" id="education">
         <div class="section-head" data-reveal>
-          <h2 data-id-text="Pendidikan &amp; sertifikat" data-en-text="Education &amp; certificates" data-ja-text="学歴・資格">Education &amp; certificates</h2>
+          <h2 data-id-text="Pendidikan &amp; sertifikat" data-en-text="Education &amp; certificates" data-ja-text="学歴・資格">Pendidikan &amp; sertifikat</h2>
           <span class="rule" aria-hidden="true"></span>
           <span class="kanji-tag" aria-hidden="true">学歴</span>
         </div>
         <div class="split">
           <div class="panel" data-reveal>
-            <h3><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-graduation-cap"></use></svg><span data-id-text="Pendidikan" data-en-text="Education" data-ja-text="学歴">Education</span></h3>
+            <h3><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-graduation-cap"></use></svg><span data-id-text="Pendidikan" data-en-text="Education" data-ja-text="学歴">Pendidikan</span></h3>
             <ul>
               <li>
-                <span class="item-name" data-id-text="Sekolah Menengah Akhir" data-en-text="Senior secondary school" data-ja-text="高等学校">Senior secondary school</span>
+                <span class="item-name" data-id-text="Sekolah Menengah Akhir" data-en-text="Senior secondary school" data-ja-text="高等学校">Sekolah Menengah Akhir</span>
                 <span class="item-year">2024</span>
               </li>
             </ul>
           </div>
           <div class="panel" data-reveal style="--reveal-delay:100ms">
-            <h3><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-award"></use></svg><span data-id-text="Sertifikat — Cisco Networking Academy" data-en-text="Certificates — Cisco Networking Academy" data-ja-text="資格 — Cisco Networking Academy">Certificates — Cisco Networking Academy</span></h3>
+            <h3><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-award"></use></svg><span data-id-text="Sertifikat — Cisco Networking Academy" data-en-text="Certificates — Cisco Networking Academy" data-ja-text="資格 — Cisco Networking Academy">Sertifikat — Cisco Networking Academy</span></h3>
             <ul>
               <li>
                 <span class="item-name">Computer Hardware Basics</span>
@@ -896,81 +893,81 @@
 
       <section class="section wrap" id="skills">
         <div class="section-head" data-reveal>
-          <h2 data-id-text="Keahlian" data-en-text="Skills" data-ja-text="スキル">Skills</h2>
+          <h2 data-id-text="Keahlian" data-en-text="Skills" data-ja-text="スキル">Keahlian</h2>
           <span class="rule" aria-hidden="true"></span>
           <span class="kanji-tag" aria-hidden="true">技能</span>
         </div>
         <div class="skill-group" data-reveal>
-          <h3 data-id-text="Teknis" data-en-text="Technical" data-ja-text="技術">Technical</h3>
+          <h3 data-id-text="Teknis" data-en-text="Technical" data-ja-text="技術">Teknis</h3>
           <ul class="chips">
             <li data-id-text="Prompt engineering" data-en-text="Prompt engineering" data-ja-text="プロンプトエンジニアリング">Prompt engineering</li>
-            <li data-id-text="Tools AI" data-en-text="AI tools" data-ja-text="AIツール">AI tools</li>
+            <li data-id-text="Tools AI" data-en-text="AI tools" data-ja-text="AIツール">Tools AI</li>
             <li data-id-text="IT support &amp; helpdesk" data-en-text="IT support &amp; helpdesk" data-ja-text="ITサポート＆ヘルプデスク">IT support &amp; helpdesk</li>
-            <li data-id-text="Perbaikan smartphone" data-en-text="Smartphone repair" data-ja-text="スマートフォン修理">Smartphone repair</li>
+            <li data-id-text="Perbaikan smartphone" data-en-text="Smartphone repair" data-ja-text="スマートフォン修理">Perbaikan smartphone</li>
             <li data-id-text="Hardware &amp; software" data-en-text="Hardware &amp; software" data-ja-text="ハードウェア＆ソフトウェア">Hardware &amp; software</li>
-            <li data-id-text="Instalasi OS" data-en-text="OS installation" data-ja-text="OSインストール">OS installation</li>
-            <li data-id-text="Sistem keamanan" data-en-text="Security systems" data-ja-text="セキュリティシステム">Security systems</li>
-            <li data-id-text="Editing video &amp; foto" data-en-text="Video &amp; photo editing" data-ja-text="動画・写真編集">Video &amp; photo editing</li>
-            <li data-id-text="Desain" data-en-text="Design" data-ja-text="デザイン">Design</li>
+            <li data-id-text="Instalasi OS" data-en-text="OS installation" data-ja-text="OSインストール">Instalasi OS</li>
+            <li data-id-text="Sistem keamanan" data-en-text="Security systems" data-ja-text="セキュリティシステム">Sistem keamanan</li>
+            <li data-id-text="Editing video &amp; foto" data-en-text="Video &amp; photo editing" data-ja-text="動画・写真編集">Editing video &amp; foto</li>
+            <li data-id-text="Desain" data-en-text="Design" data-ja-text="デザイン">Desain</li>
             <li>Microsoft Office</li>
           </ul>
         </div>
         <div class="skill-group" data-reveal>
-          <h3 data-id-text="Non-teknis" data-en-text="Non-technical" data-ja-text="ソフトスキル">Non-technical</h3>
+          <h3 data-id-text="Non-teknis" data-en-text="Non-technical" data-ja-text="ソフトスキル">Non-teknis</h3>
           <ul class="chips">
-            <li data-id-text="Komunikasi" data-en-text="Communication" data-ja-text="コミュニケーション">Communication</li>
-            <li data-id-text="Pemecahan masalah" data-en-text="Problem solving" data-ja-text="問題解決">Problem solving</li>
-            <li data-id-text="Kreativitas" data-en-text="Creativity" data-ja-text="創造性">Creativity</li>
-            <li data-id-text="Konsultasi" data-en-text="Consulting" data-ja-text="コンサルティング">Consulting</li>
+            <li data-id-text="Komunikasi" data-en-text="Communication" data-ja-text="コミュニケーション">Komunikasi</li>
+            <li data-id-text="Pemecahan masalah" data-en-text="Problem solving" data-ja-text="問題解決">Pemecahan masalah</li>
+            <li data-id-text="Kreativitas" data-en-text="Creativity" data-ja-text="創造性">Kreativitas</li>
+            <li data-id-text="Konsultasi" data-en-text="Consulting" data-ja-text="コンサルティング">Konsultasi</li>
           </ul>
         </div>
       </section>
 
       <section class="section wrap" id="languages">
         <div class="section-head" data-reveal>
-          <h2 data-id-text="Bahasa" data-en-text="Languages" data-ja-text="言語">Languages</h2>
+          <h2 data-id-text="Bahasa" data-en-text="Languages" data-ja-text="言語">Bahasa</h2>
           <span class="rule" aria-hidden="true"></span>
           <span class="kanji-tag" aria-hidden="true">言語</span>
         </div>
         <div class="lang-rows" data-reveal>
           <div class="lang-row">
-            <span class="lang-name" data-id-text="Bahasa Indonesia" data-en-text="Indonesian" data-ja-text="インドネシア語">Indonesian</span>
+            <span class="lang-name" data-id-text="Bahasa Indonesia" data-en-text="Indonesian" data-ja-text="インドネシア語">Bahasa Indonesia</span>
             <span class="lang-segs" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span></span>
-            <span class="lang-level" data-id-text="Fasih" data-en-text="Fluent" data-ja-text="流暢">Fluent</span>
+            <span class="lang-level" data-id-text="Fasih" data-en-text="Fluent" data-ja-text="流暢">Fasih</span>
           </div>
           <div class="lang-row">
-            <span class="lang-name" data-id-text="Bahasa Inggris" data-en-text="English" data-ja-text="英語">English</span>
+            <span class="lang-name" data-id-text="Bahasa Inggris" data-en-text="English" data-ja-text="英語">Bahasa Inggris</span>
             <span class="lang-segs" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></span>
-            <span class="lang-level" data-id-text="Menengah" data-en-text="Intermediate" data-ja-text="中級">Intermediate</span>
+            <span class="lang-level" data-id-text="Menengah" data-en-text="Intermediate" data-ja-text="中級">Menengah</span>
           </div>
           <div class="lang-row">
-            <span class="lang-name" data-id-text="Bahasa Jepang" data-en-text="Japanese" data-ja-text="日本語">Japanese</span>
+            <span class="lang-name" data-id-text="Bahasa Jepang" data-en-text="Japanese" data-ja-text="日本語">Bahasa Jepang</span>
             <span class="lang-segs" aria-hidden="true"><span class="on"></span><span class="on"></span><span></span><span></span><span></span></span>
-            <span class="lang-level" data-id-text="Dasar" data-en-text="Basic" data-ja-text="初級">Basic</span>
+            <span class="lang-level" data-id-text="Dasar" data-en-text="Basic" data-ja-text="初級">Dasar</span>
           </div>
         </div>
       </section>
 
       <section class="section wrap" id="organization">
         <div class="section-head" data-reveal>
-          <h2 data-id-text="Organisasi" data-en-text="Organization" data-ja-text="団体活動">Organization</h2>
+          <h2 data-id-text="Organisasi" data-en-text="Organization" data-ja-text="団体活動">Organisasi</h2>
           <span class="rule" aria-hidden="true"></span>
           <span class="kanji-tag" aria-hidden="true">団体</span>
         </div>
         <div class="org-row" data-reveal>
           <svg class="icon" aria-hidden="true"><use href="#icon-users"></use></svg>
-          <p data-id-text="Sekretaris karang taruna" data-en-text="Secretary of the neighborhood youth association (karang taruna)" data-ja-text="地域青年団（カラン・タルナ）の書記">Secretary of the neighborhood youth association (karang taruna)</p>
-          <span class="org-years" data-id-text="sejak 2018" data-en-text="since 2018" data-ja-text="2018年から">since 2018</span>
+          <p data-id-text="Sekretaris karang taruna" data-en-text="Secretary of the neighborhood youth association (karang taruna)" data-ja-text="地域青年団（カラン・タルナ）の書記">Sekretaris karang taruna</p>
+          <span class="org-years" data-id-text="sejak 2018" data-en-text="since 2018" data-ja-text="2018年から">sejak 2018</span>
         </div>
 
         <div class="cta-strip" data-reveal>
-          <h2 data-id-text="Punya perangkat bermasalah, atau proyek yang ingin dibahas?" data-en-text="Have a device problem, or a project to discuss?" data-ja-text="デバイスの不調や、相談したいプロジェクトはありますか？">Have a device problem, or a project to discuss?</h2>
+          <h2 data-id-text="Punya perangkat bermasalah, atau proyek yang ingin dibahas?" data-en-text="Have a device problem, or a project to discuss?" data-ja-text="デバイスの不調や、相談したいプロジェクトはありますか？">Punya perangkat bermasalah, atau proyek yang ingin dibahas?</h2>
           <div class="cta-actions">
-            <a class="btn btn-primary" target="_blank" rel="noopener" data-wa="general" aria-label="Chat on WhatsApp"
-               href="https://wa.me/6285123395842?text=Hi%20Himitsu%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20ask%20about%20your%20work.">
-              <svg class="icon icon-sm icon-chat icon-wa" aria-hidden="true"><use href="#icon-whatsapp"></use></svg><span data-id-text="Chat WhatsApp" data-en-text="Chat on WhatsApp" data-ja-text="WhatsAppでチャット">Chat on WhatsApp</span>
+            <a class="btn btn-primary" target="_blank" rel="noopener" data-wa="general" aria-label="Chat WhatsApp"
+               href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20saya%20melihat%20portofolio%20Anda%20dan%20ingin%20bertanya%20soal%20karya%20atau%20layanan%20Anda.">
+              <svg class="icon icon-sm icon-chat icon-wa" aria-hidden="true"><use href="#icon-whatsapp"></use></svg><span data-id-text="Chat WhatsApp" data-en-text="Chat on WhatsApp" data-ja-text="WhatsAppでチャット">Chat WhatsApp</span>
             </a>
-            <a class="btn btn-ghost" href="/"><svg class="icon icon-sm icon-back" aria-hidden="true"><use href="#icon-arrow-left"></use></svg><span data-id-text="Kembali ke beranda" data-en-text="Back to home" data-ja-text="ホームへ戻る">Back to home</span></a>
+            <a class="btn btn-ghost" href="/"><svg class="icon icon-sm icon-back" aria-hidden="true"><use href="#icon-arrow-left"></use></svg><span data-id-text="Kembali ke beranda" data-en-text="Back to home" data-ja-text="ホームへ戻る">Kembali ke beranda</span></a>
           </div>
         </div>
       </section>
@@ -979,10 +976,10 @@
     <footer class="wrap">
       <div class="site-footer">
         <span class="foot-brand">Himitsu <span class="kanji">秘密</span></span>
-        <span data-id-text="Game · Musik · Cerita" data-en-text="Games · Music · Stories" data-ja-text="ゲーム · 音楽 · 物語">Games · Music · Stories</span>
+        <span data-id-text="Game · Musik · Cerita" data-en-text="Games · Music · Stories" data-ja-text="ゲーム · 音楽 · 物語">Game · Musik · Cerita</span>
         <span class="foot-right">
-          <a href="/" data-id-text="Beranda" data-en-text="Home" data-ja-text="ホーム">Home</a>
-          <a href="#top" data-id-text="Kembali ke atas" data-en-text="Back to top" data-ja-text="トップへ戻る">Back to top</a>
+          <a href="/" data-id-text="Beranda" data-en-text="Home" data-ja-text="ホーム">Beranda</a>
+          <a href="#top" data-id-text="Kembali ke atas" data-en-text="Back to top" data-ja-text="トップへ戻る">Kembali ke atas</a>
         </span>
       </div>
     </footer>
@@ -1003,7 +1000,6 @@
 
         /* Tema: kunci localStorage sama dengan beranda */
         var themeToggle = document.querySelector("[data-theme-toggle]");
-        var themeChosen = stored("himitsu:theme") === "dark" || stored("himitsu:theme") === "light";
         function currentTheme() {
           return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
         }
@@ -1037,7 +1033,7 @@
           root.style.colorScheme = theme;
           var themeMeta = document.getElementById("theme-color-meta");
           if (themeMeta) themeMeta.setAttribute("content", theme === "dark" ? "#000000" : "#ffffff");
-          if (persist) { themeChosen = true; store("himitsu:theme", theme); }
+          if (persist) store("himitsu:theme", theme);
           syncThemeToggle();
         }
         themeToggle.addEventListener("click", function () {
@@ -1045,13 +1041,7 @@
         });
         /* Splash PWA sesuai tema awal (manifest gelap/terang). */
         syncManifest(currentTheme());
-        if (window.matchMedia) {
-          var systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
-          var onSystemTheme = function (event) {
-            if (!themeChosen) setTheme(event.matches ? "dark" : "light", false);
-          };
-          if (systemTheme.addEventListener) systemTheme.addEventListener("change", onSystemTheme);
-        }
+        /* Tanpa listener prefers-color-scheme: tema tidak mengikuti sistem. */
 
         /* Toggle kurangi animasi */
         var motionToggle = document.querySelector("[data-motion-toggle]");

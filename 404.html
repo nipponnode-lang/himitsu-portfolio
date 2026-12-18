@@ -1,24 +1,24 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-lang="id" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta name="robots" content="noindex" />
+    <meta name="description" content="Halaman yang kamu cari tidak ada di arsip Himitsu 秘密." />
+    <meta name="theme-color" id="theme-color-meta" content="#ffffff" />
     <title>Kamar ini kosong — Himitsu 秘密</title>
     <script>
-      /* Ikut tema tersimpan situs utama; tanpa simpanan, ikut sistem. */
+      /* Default terkunci terang + ID; hanya tema tersimpan user
+         (himitsu:theme) yang dihormati, sistem diabaikan. */
       (function () {
         var theme = null;
         try { theme = window.localStorage.getItem("himitsu:theme"); } catch (e) {}
-        if (theme !== "dark" && theme !== "light") {
-          theme = "light";
-          try {
-            if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) theme = "dark";
-          } catch (e) {}
-        }
+        if (theme !== "dark" && theme !== "light") theme = "light";
         document.documentElement.setAttribute("data-theme", theme);
         document.documentElement.style.colorScheme = theme;
+        var meta = document.getElementById("theme-color-meta");
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#000000" : "#ffffff");
       })();
     </script>
     <style>
@@ -65,7 +65,7 @@
         a.btn { transition:none; }
       }
     </style>
-      <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+      <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   </head>
   <body>
     <main>
@@ -75,7 +75,7 @@
       <p>Halaman yang kamu cari tidak ada di arsip ini — mungkin sudah pindah, atau memang belum pernah ditempati.</p>
       <p lang="en">This room is empty. The page you are looking for is not in this archive.</p>
       <p lang="ja">この部屋は空です。お探しのページはこの<span class="nowrap">アーカイブには</span><span class="nowrap">ありません。</span></p>
-      <a class="btn" href="https://himitsu-portfolio.pages.dev/">Kembali ke arsip · Back to the archive · <span class="nowrap">アーカイブへ戻る</span></a>
+      <a class="btn" href="https://himitsu.web.id/">Kembali ke arsip · Back to the archive · <span class="nowrap">アーカイブへ戻る</span></a>
     </main>
   <!-- himitsu-favicon-anim: 秘 ⇄ logo mata-X, crossfade halus tiap 3,5 detik -->
 <script>
