@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800" role="img" aria-label="Ilustrasi contoh kebaya">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf9"/><stop offset="1" stop-color="#f2dde2"/></linearGradient></defs>
+  <rect width="600" height="800" fill="url(#g)"/>
+  <path d="M110 720 V300 a190 190 0 0 1 380 0 V720" fill="none" stroke="#612235" stroke-width="2" opacity=".55"/>
+  <path d="M140 720 V310 a160 160 0 0 1 320 0 V720" fill="none" stroke="#612235" stroke-width="1" opacity=".35"/>
+  <g fill="none" stroke="#612235" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M238 180 q62 44 124 0 l26 150 -44 14 -8 -96 -36 118 -36 -118 -8 96 -44 -14 z" fill="#ffffff" fill-opacity=".45"/>
+    <path d="M264 370 h72 l34 242 q-70 22 -140 0 z" fill="#ffffff" fill-opacity=".3"/>
+    <path d="M252 470 q48 22 96 0 M244 550 q56 24 112 0"/>
+    <circle cx="300" cy="292" r="11"/><circle cx="300" cy="292" r="3" fill="currentColor" stroke="none"/>
+  </g>
+  <text x="300" y="762" text-anchor="middle" font-family="Georgia,serif" font-size="19" letter-spacing="5" fill="#612235">FOTO CONTOH · SAMPLE</text>
+</svg>

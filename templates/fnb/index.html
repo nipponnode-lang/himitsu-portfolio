@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Demo template website F&B/kuliner oleh Himitsu — contoh tampilan untuk kafe, resto, dan catering dengan menu, keranjang pesanan, dan tombol WhatsApp.">
+<link rel="canonical" href="https://himitsu.web.id/templates/fnb/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Dapur Shiro — Demo Template F&B Himitsu">
 <meta property="og:description" content="Contoh website kuliner: menu dengan harga, keranjang pesanan checkout WhatsApp, galeri, testimoni, lokasi, dan FAQ.">
@@ -285,6 +286,7 @@ nav.main + .header-actions{margin-left:var(--s-2)}
 .info-actions{display:flex;gap:var(--s-3);flex-wrap:wrap;margin-top:var(--s-5)}
 .info-actions .btn{min-height:48px;padding:0 var(--s-5);font-size:15px}
 .info-actions .btn svg{width:18px;height:18px}
+.info-note{color:var(--muted);font-size:14px;margin-top:var(--s-3)}
 .hours{list-style:none;margin:0;padding:0}
 .hours li{display:flex;justify-content:space-between;gap:var(--s-4);padding:var(--s-2) 0;border-bottom:1px solid var(--border);font-size:15px}
 .hours li:last-child{border-bottom:0}
@@ -544,7 +546,7 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
         </div>
       </div>
       <div class="hero-media reveal">
-        <img src="assets/hero.jpg" srcset="assets/hero-480.jpg 480w, assets/hero.jpg 937w" sizes="(max-width:960px) 100vw, 540px" alt="Hidangan kuliner Indonesia: nasi goreng, ayam, dan aneka lauk di meja kayu" fetchpriority="high">
+        <img src="assets/hero.jpg" srcset="assets/hero-480.jpg 480w, assets/hero.jpg 937w" sizes="(max-width:960px) 100vw, 540px" alt="Hidangan kuliner Indonesia: nasi goreng, ayam, dan aneka lauk di meja kayu" fetchpriority="high" width="937" height="750">
         <div class="float-card">
           <div class="float-head">
             <span class="float-icon" aria-hidden="true"><svg aria-hidden="true"><use href="#i-wa"/></svg></span>
@@ -593,7 +595,7 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
       </div>
       <div class="menu-grid" id="menuGrid">
         <article class="dish" style="--i:0" data-cat="berat" data-id="nasi-campur">
-          <div class="dish-media"><img src="assets/campur.jpg" srcset="assets/campur-480.jpg 480w, assets/campur.jpg 600w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" alt="Nasi campur dengan aneka lauk di tampah bambu" loading="lazy">
+          <div class="dish-media"><img src="assets/campur.jpg" srcset="assets/campur-480.jpg 480w, assets/campur.jpg 600w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" alt="Nasi campur dengan aneka lauk di tampah bambu" loading="lazy" width="600" height="450">
             <span class="dish-tag">Terlaris</span>
           </div>
           <div class="dish-body"><h3>Nasi Campur Spesial</h3><p>Nasi pulen dengan aneka lauk rumahan, sambal segar, dan sayuran di atas tampah.</p>
@@ -603,7 +605,7 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
           </div>
         </article>
         <article class="dish" style="--i:1" data-cat="berat" data-id="ayam-bakar">
-          <div class="dish-media"><img src="assets/ayambakar.jpg" srcset="assets/ayambakar-480.jpg 384w, assets/ayambakar.jpg 720w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" alt="Ayam bakar sambal dengan nasi dan lalapan" loading="lazy">
+          <div class="dish-media"><img src="assets/ayambakar.jpg" srcset="assets/ayambakar-480.jpg 384w, assets/ayambakar.jpg 720w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" alt="Ayam bakar sambal dengan nasi dan lalapan" loading="lazy" width="720" height="900">
             <span class="dish-tag">Favorit</span>
           </div>
           <div class="dish-body"><h3>Ayam Bakar Sambal</h3><p>Ayam bakar bumbu rempah dengan sambal, lalapan, dan nasi hangat.</p>
@@ -613,7 +615,7 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
           </div>
         </article>
         <article class="dish" style="--i:2" data-cat="berat" data-id="nasgor">
-          <div class="dish-media"><img src="assets/nasgor.jpg" srcset="assets/nasgor-480.jpg 384w, assets/nasgor.jpg 768w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" alt="Nasi goreng dengan telur mata sapi" loading="lazy">
+          <div class="dish-media"><img src="assets/nasgor.jpg" srcset="assets/nasgor-480.jpg 384w, assets/nasgor.jpg 768w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" alt="Nasi goreng dengan telur mata sapi" loading="lazy" width="768" height="960">
           </div>
           <div class="dish-body"><h3>Nasi Goreng Spesial</h3><p>Nasi goreng smoky dengan telur mata sapi, ayam suwir, dan kerupuk.</p>
             <div class="dish-foot"><span class="price" data-price="25000">Rp25.000</span>
@@ -622,7 +624,7 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
           </div>
         </article>
         <article class="dish" style="--i:3" data-cat="mie-lauk" data-id="mie-goreng">
-          <div class="dish-media"><img src="assets/mie.jpg" srcset="assets/mie-480.jpg 320w, assets/mie.jpg 600w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" alt="Mie goreng dengan telur dan sambal" loading="lazy">
+          <div class="dish-media"><img src="assets/mie.jpg" srcset="assets/mie-480.jpg 320w, assets/mie.jpg 600w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" alt="Mie goreng dengan telur dan sambal" loading="lazy" width="600" height="900">
           </div>
           <div class="dish-body"><h3>Mie Goreng Jawa</h3><p>Mie goreng manis-gurih khas Jawa, telur, sayuran, dan acar segar.</p>
             <div class="dish-foot"><span class="price" data-price="24000">Rp24.000</span>
@@ -631,7 +633,7 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
           </div>
         </article>
         <article class="dish" style="--i:4" data-cat="mie-lauk" data-id="mie-ayam">
-          <div class="dish-media"><img src="assets/mieayam.jpg" srcset="assets/mieayam-480.jpg 480w, assets/mieayam.jpg 768w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" alt="Semangkuk mie ayam kuah dengan sawi" loading="lazy">
+          <div class="dish-media"><img src="assets/mieayam.jpg" srcset="assets/mieayam-480.jpg 480w, assets/mieayam.jpg 768w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" alt="Semangkuk mie ayam kuah dengan sawi" loading="lazy" width="768" height="512">
           </div>
           <div class="dish-body"><h3>Mie Ayam Kuah</h3><p>Mie kuah kaldu ayam dengan ayam cincang berbumbu dan sawi segar.</p>
             <div class="dish-foot"><span class="price" data-price="22000">Rp22.000</span>
@@ -640,7 +642,7 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
           </div>
         </article>
         <article class="dish" style="--i:5" data-cat="mie-lauk" data-id="sate">
-          <div class="dish-media"><img src="assets/sate.jpg" srcset="assets/sate-480.jpg 360w, assets/sate.jpg 600w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" alt="Sate ayam dengan bumbu kacang" loading="lazy">
+          <div class="dish-media"><img src="assets/sate.jpg" srcset="assets/sate-480.jpg 360w, assets/sate.jpg 600w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" alt="Sate ayam dengan bumbu kacang" loading="lazy" width="600" height="800">
           </div>
           <div class="dish-body"><h3>Sate Ayam (10 tusuk)</h3><p>Sate ayam dibakar di atas arang, bumbu kacang kental dan lontong.</p>
             <div class="dish-foot"><span class="price" data-price="30000">Rp30.000</span>
@@ -649,7 +651,7 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
           </div>
         </article>
         <article class="dish" style="--i:6" data-cat="camilan-minuman" data-id="pisang">
-          <div class="dish-media"><img src="assets/pisang.jpg" srcset="assets/pisang-480.jpg 480w, assets/pisang.jpg 900w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" alt="Pisang goreng keemasan di tampah bambu" loading="lazy">
+          <div class="dish-media"><img src="assets/pisang.jpg" srcset="assets/pisang-480.jpg 480w, assets/pisang.jpg 900w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" alt="Pisang goreng keemasan di tampah bambu" loading="lazy" width="900" height="599">
           </div>
           <div class="dish-body"><h3>Pisang Goreng</h3><p>Pisang goreng tepung renyah, digoreng dadakan pas kamu pesan.</p>
             <div class="dish-foot"><span class="price" data-price="15000">Rp15.000</span>
@@ -658,7 +660,7 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
           </div>
         </article>
         <article class="dish" style="--i:7" data-cat="camilan-minuman" data-id="kopi">
-          <div class="dish-media"><img src="assets/kopi.jpg" srcset="assets/kopi-480.jpg 480w, assets/kopi.jpg 1000w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" alt="Es kopi susu dalam gelas" loading="lazy">
+          <div class="dish-media"><img src="assets/kopi.jpg" srcset="assets/kopi-480.jpg 480w, assets/kopi.jpg 1000w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" alt="Es kopi susu dalam gelas" loading="lazy" width="1000" height="791">
             <span class="dish-tag">Terlaris</span>
           </div>
           <div class="dish-body"><h3>Es Kopi Susu Gula Aren</h3><p>Kopi susu gula aren disajikan dingin, manisnya nggak berlebihan.</p>
@@ -668,7 +670,7 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
           </div>
         </article>
         <article class="dish" style="--i:8" data-cat="camilan-minuman" data-id="jus">
-          <div class="dish-media"><img src="assets/jus.jpg" srcset="assets/jus-480.jpg 480w, assets/jus.jpg 900w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" alt="Jus alpukat segar dalam gelas" loading="lazy">
+          <div class="dish-media"><img src="assets/jus.jpg" srcset="assets/jus-480.jpg 480w, assets/jus.jpg 900w" sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 370px" alt="Jus alpukat segar dalam gelas" loading="lazy" width="900" height="675">
           </div>
           <div class="dish-body"><h3>Jus Alpukat Segar</h3><p>Alpukat mentega diblender kental, manisnya pas, disajikan dingin.</p>
             <div class="dish-foot"><span class="price" data-price="20000">Rp20.000</span>
@@ -684,7 +686,7 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
   <!-- TENTANG -->
   <section class="about" id="tentang" aria-labelledby="tentang-title">
     <div class="wrap about-grid">
-      <div class="about-media reveal"><img src="assets/interior.jpg" srcset="assets/interior-480.jpg 480w, assets/interior.jpg 600w" sizes="(max-width:960px) 100vw, 540px" alt="Suasana ruang makan terang dengan meja kayu dan lampu gantung" loading="lazy"></div>
+      <div class="about-media reveal"><img src="assets/interior.jpg" srcset="assets/interior-480.jpg 480w, assets/interior.jpg 600w" sizes="(max-width:960px) 100vw, 540px" alt="Suasana ruang makan terang dengan meja kayu dan lampu gantung" loading="lazy" width="600" height="400"></div>
       <div class="reveal">
         <span class="eyebrow">Tentang</span>
         <h2 id="tentang-title">Tentang Dapur Shiro</h2>
@@ -752,13 +754,13 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
       <div class="sec-head reveal">
         <span class="eyebrow">Galeri</span>
         <h2 id="galeri-title">Galeri</h2>
-        <p>Foto contoh. Di website aslimu, pakai foto masakan dan tempatmu sendiri — itu yang paling meyakinkan pelanggan.</p>
+        <p>Foto contoh untuk demo. Sebelum delivery, foto ini diganti foto masakan dan tempatmu sendiri — itu yang paling meyakinkan pelanggan.</p>
       </div>
       <div class="gallery-grid">
-        <figure class="reveal"><img src="assets/ikan.jpg" srcset="assets/ikan-480.jpg 480w, assets/ikan.jpg 800w" sizes="(max-width:640px) 50vw, 280px" alt="Ikan bakar dengan sambal dan irisan jeruk nipis" loading="lazy"><figcaption>Ikan Bakar Sambal</figcaption></figure>
-        <figure class="reveal"><img src="assets/spread.jpg" srcset="assets/spread-480.jpg 320w, assets/spread.jpg 500w" sizes="(max-width:640px) 50vw, 280px" alt="Aneka hidangan Indonesia di atas nampan kayu" loading="lazy"><figcaption>Paket Keluarga</figcaption></figure>
-        <figure class="reveal"><img src="assets/interior-detail.jpg" alt="Sudut ruang makan dengan meja kayu dekat jendela" loading="lazy"><figcaption>Area Duduk</figcaption></figure>
-        <figure class="reveal"><img src="assets/esteh.jpg" srcset="assets/esteh-480.jpg 360w, assets/esteh.jpg 750w" sizes="(max-width:640px) 50vw, 280px" alt="Segelas es teh manis di meja warung" loading="lazy"><figcaption>Es Teh Manis</figcaption></figure>
+        <figure class="reveal"><img src="assets/ikan.jpg" srcset="assets/ikan-480.jpg 480w, assets/ikan.jpg 800w" sizes="(max-width:640px) 50vw, 280px" alt="Ikan bakar dengan sambal dan irisan jeruk nipis" loading="lazy" width="800" height="800"><figcaption>Ikan Bakar Sambal</figcaption></figure>
+        <figure class="reveal"><img src="assets/spread.jpg" srcset="assets/spread-480.jpg 320w, assets/spread.jpg 500w" sizes="(max-width:640px) 50vw, 280px" alt="Aneka hidangan Indonesia di atas nampan kayu" loading="lazy" width="500" height="750"><figcaption>Paket Keluarga</figcaption></figure>
+        <figure class="reveal"><img src="assets/interior-detail.jpg" alt="Sudut ruang makan dengan meja kayu dekat jendela" loading="lazy" width="330" height="400"><figcaption>Area Duduk</figcaption></figure>
+        <figure class="reveal"><img src="assets/esteh.jpg" srcset="assets/esteh-480.jpg 360w, assets/esteh.jpg 750w" sizes="(max-width:640px) 50vw, 280px" alt="Segelas es teh manis di meja warung" loading="lazy" width="750" height="1000"><figcaption>Es Teh Manis</figcaption></figure>
       </div>
     </div>
   </section>
@@ -812,6 +814,7 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
             <a class="btn btn-ghost" href="https://gofood.co.id/" data-link="gofood" target="_blank" rel="noopener">GoFood (contoh)</a>
             <a class="btn btn-ghost" href="https://food.grab.com/id/id/" data-link="grabfood" target="_blank" rel="noopener">GrabFood (contoh)</a>
           </div>
+          <p class="info-note">Tautan GoFood dan GrabFood di atas contoh untuk demo — diganti tautan tokomu sebelum delivery.</p>
         </div>
         <div class="info-card reveal">
           <h3>Jam buka</h3>
@@ -901,7 +904,7 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
     </div>
     <div class="footer-bottom">
       <span>© <span id="year">2026</span> Dapur Shiro (fiktif) · Demo Template F&amp;B</span>
-      <span>Foto contoh dari sumber publik · Template kategori: Kuliner / F&amp;B</span>
+      <span>Foto contoh untuk demo — diganti foto klien sebelum delivery · Template kategori: Kuliner / F&amp;B</span>
     </div>
     <div class="himitsu-credit">
       <a href="https://himitsu.web.id/" target="_blank" rel="noopener"><span class="himitsu-mark" aria-hidden="true">秘</span>Dibuat oleh Himitsu</a>
@@ -1059,7 +1062,7 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
     "5 menu utama + 2 camilan":"5 main dishes + 2 snacks",
     "Peralatan & petugas saji":"Equipment & serving staff included","Minimal 100 porsi":"Minimum 100 portions",
     "Tanya Prasmanan":"Ask about Buffet",
-    "Foto contoh. Di website aslimu, pakai foto masakan dan tempatmu sendiri — itu yang paling meyakinkan pelanggan.":"Sample photos. On your real website, use photos of your own food and place — that's what convinces customers most.",
+    "Foto contoh untuk demo. Sebelum delivery, foto ini diganti foto masakan dan tempatmu sendiri — itu yang paling meyakinkan pelanggan.":"Sample photos for this demo. Before delivery, they are replaced with photos of your own food and place — that's what convinces customers most.",
     "Ikan Bakar Sambal":"Grilled Fish with Sambal","Paket Keluarga":"Family Platter",
     "Area Duduk":"Seating Area","Es Teh Manis":"Sweet Iced Tea",
     "Kata pelanggan":"What customers say",
@@ -1078,6 +1081,7 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
     "Reservasi meja & acara":"Table & event reservations",
     "Rombongan 10 orang ke atas, kabari kami minimal sehari sebelumnya ya.":"For groups of 10 or more, please let us know at least a day in advance.",
     "Buka di Google Maps":"Open in Google Maps","GoFood (contoh)":"GoFood (example)","GrabFood (contoh)":"GrabFood (example)",
+    "Tautan GoFood dan GrabFood di atas contoh untuk demo — diganti tautan tokomu sebelum delivery.":"The GoFood and GrabFood links above are examples for this demo — replaced with your own store links before delivery.",
     "Jam buka":"Opening hours","Pertanyaan yang sering masuk":"Frequently asked questions",
     "Bagaimana cara memesan?":"How do I order?",
     "Pilih menu, masukkan ke keranjang, lalu tekan checkout — pesananmu terkirim ke WhatsApp kami. Chat langsung untuk tanya menu hari ini juga boleh.":"Choose your dishes, add them to the cart, then tap checkout — your order is sent to our WhatsApp. You're also welcome to chat directly to ask about today's menu.",
@@ -1103,7 +1107,7 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
     "Coba warna brand:":"Try a brand color:",
     "Dapur Shiro (fiktif) · Demo Template F&B":"Dapur Shiro (fictional) · F&B Template Demo",
     "Dibuat oleh Himitsu":"Made by Himitsu",
-    "Foto contoh dari sumber publik · Template kategori: Kuliner / F&B":"Sample photos from public sources · Template category: Food & Beverage",
+    "Foto contoh untuk demo — diganti foto klien sebelum delivery · Template kategori: Kuliner / F&B":"Sample photos for this demo — replaced with the client's own photos before delivery · Template category: Food & Beverage",
     "Mau website seperti ini?":"Want a website like this?",
     "Keranjang Pesanan":"Your Cart","Kirim Pesanan via WhatsApp":"Checkout via WhatsApp","Lewati ke konten utama":"Skip to main content","Nama kamu":"Your name","Catatan (opsional)":"Notes (optional)",
     "Belum termasuk ongkir (bila antar). Checkout membuka WhatsApp dengan pesananmu terformat rapi.":"Delivery fee not included (if delivered). Checkout opens WhatsApp with your order neatly formatted."

@@ -3,36 +3,37 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://himitsu.web.id/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="id" href="https://himitsu.web.id/?lang=id" />
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="id" href="https://himitsu.web.id/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://himitsu.web.id/?lang=en" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://himitsu.web.id/?lang=jp" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://himitsu.web.id/" />
   </url>
   <url>
     <loc>https://himitsu.web.id/about</loc>
-    <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="id" href="https://himitsu.web.id/about?lang=id" />
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="id" href="https://himitsu.web.id/about" />
     <xhtml:link rel="alternate" hreflang="en" href="https://himitsu.web.id/about?lang=en" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://himitsu.web.id/about?lang=jp" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://himitsu.web.id/about" />
   </url>
   <url>
     <loc>https://himitsu.web.id/templates</loc>
-    <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="id" href="https://himitsu.web.id/templates?lang=id" />
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="id" href="https://himitsu.web.id/templates" />
     <xhtml:link rel="alternate" hreflang="en" href="https://himitsu.web.id/templates?lang=en" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://himitsu.web.id/templates?lang=jp" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://himitsu.web.id/templates" />
   </url>
   <url>
     <loc>https://himitsu.web.id/templates/galeri/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="id" href="https://himitsu.web.id/templates/galeri/?lang=id" />
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="id" href="https://himitsu.web.id/templates/galeri/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://himitsu.web.id/templates/galeri/?lang=en" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://himitsu.web.id/templates/galeri/" />
   </url>
   <url>
     <loc>https://himitsu.web.id/servis</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
 </urlset>

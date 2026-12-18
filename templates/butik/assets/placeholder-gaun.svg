@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800" role="img" aria-label="Ilustrasi contoh gaun">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf9"/><stop offset="1" stop-color="#f3e2d5"/></linearGradient></defs>
+  <rect width="600" height="800" fill="url(#g)"/>
+  <path d="M110 720 V300 a190 190 0 0 1 380 0 V720" fill="none" stroke="#8f4526" stroke-width="2" opacity=".55"/>
+  <path d="M140 720 V310 a160 160 0 0 1 320 0 V720" fill="none" stroke="#8f4526" stroke-width="1" opacity=".35"/>
+  <g fill="none" stroke="#8f4526" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M262 190 q38 26 76 0 l-14 92 q70 150 92 330 q-116 30 -232 0 q22 -180 92 -330 z" fill="#ffffff" fill-opacity=".45"/>
+    <path d="M276 282 q24 14 48 0 M300 296 q-6 160 -34 306 M300 296 q8 160 40 306 M262 190 l-34 -44 M338 190 l34 -44"/>
+    <circle cx="300" cy="330" r="7" fill="currentColor" stroke="none"/>
+  </g>
+  <text x="300" y="762" text-anchor="middle" font-family="Georgia,serif" font-size="19" letter-spacing="5" fill="#8f4526">FOTO CONTOH · SAMPLE</text>
+</svg>

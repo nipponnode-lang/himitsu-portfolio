@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800" role="img" aria-label="Ilustrasi contoh dress">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf9"/><stop offset="1" stop-color="#e6ead9"/></linearGradient></defs>
+  <rect width="600" height="800" fill="url(#g)"/>
+  <path d="M110 720 V300 a190 190 0 0 1 380 0 V720" fill="none" stroke="#526344" stroke-width="2" opacity=".55"/>
+  <path d="M140 720 V310 a160 160 0 0 1 320 0 V720" fill="none" stroke="#526344" stroke-width="1" opacity=".35"/>
+  <g fill="none" stroke="#526344" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M258 178 q42 30 84 0 l-10 104 q44 92 58 218 q-90 26 -180 0 q14 -126 58 -218 z" fill="#ffffff" fill-opacity=".45"/>
+    <path d="M268 282 q32 16 64 0 M258 178 l-26 -40 M342 178 l26 -40 M300 300 v188"/>
+    <path d="M232 438 q68 24 136 0" stroke-dasharray="2 12"/>
+  </g>
+  <text x="300" y="762" text-anchor="middle" font-family="Georgia,serif" font-size="19" letter-spacing="5" fill="#526344">FOTO CONTOH · SAMPLE</text>
+</svg>
