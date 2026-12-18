@@ -727,7 +727,7 @@
       .tpl-feats li::before { content: ""; position: absolute; left: 2px; top: 0.52em; width: 8px; height: 8px;
         border: 1.5px solid var(--ink); border-radius: 2px; }
       .tpl-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); }
-      .tpl-price { font-family: "IBM Plex Mono", "Noto Sans JP", monospace; font-weight: 500; font-size: 0.95rem; margin: 0; white-space: nowrap; }
+      .tpl-price { font-family: "IBM Plex Mono", "Noto Sans JP", monospace; font-weight: 500; font-size: 0.95rem; margin: 0; white-space: normal; overflow-wrap: anywhere; line-height: 1.5; }
       .tpl-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-left: auto; }
       .galeri-panel { border: 1.5px solid var(--ink); border-radius: var(--radius-lg); background: var(--paper);
         padding: var(--space-6); box-shadow: 6px 6px 0 var(--ink);
@@ -746,7 +746,8 @@
       @media (max-width: 760px) {
         .tpl { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
         .tpl-actions { margin-left: 0; width: 100%; }
-        .tpl-actions .btn { flex: 1 1 0; }
+        .tpl-actions .btn { flex: 1 1 0; min-width: 0; white-space: normal; text-align: center; padding-inline: var(--space-3); }
+        .tpl-price { width: 100%; }
         .galeri-panel { padding: var(--space-5); }
         .galeri-actions .btn { flex: 1 1 100%; }
       }
