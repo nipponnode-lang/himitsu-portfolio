@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="id" data-template="v1" data-palette="ivory-terracotta" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Demo template website butik oleh Himitsu — katalog gaun/kebaya/dress dengan filter kategori, layanan jahit, pilihan bahan, galeri, testimoni, dan pemesanan WhatsApp. Cocok untuk butik, salon, klinik kecantikan, wedding vendor, florist, brand fashion, MUA, spa, studio foto, dan jasa jahit.">
+<link rel="canonical" href="https://himitsu.web.id/templates/butik/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Butik Shiro — Demo Template Website Butik Himitsu">
+<meta property="og:description" content="Contoh website butik editorial: 2 gaya layout, 5 palet warna, katalog berkategori, layanan, bahan, dan dashboard pemilik dengan login passkey.">
+<meta property="og:url" content="https://himitsu.web.id/templates/butik/">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Butik Shiro — Demo Template Website Butik Himitsu">
+<meta name="twitter:description" content="Demo website butik: katalog, layanan jahit, bahan, galeri, testimoni, WhatsApp.">
+<title>Butik Shiro — Demo Template Website Butik Himitsu</title>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Store","name":"Butik Shiro (demo)","description":"Contoh bisnis butik dan atelier jahit untuk demo template website.","url":"https://himitsu.web.id/templates/butik/","telephone":"+62-851-2339-5842","priceRange":"Rp150.000–Rp2.850.000"}
+</script>
+<style>
+/* Butik Shiro — editorial boutique. Palet netral, terang default, gelap opsional.
+   Layout dipilih lewat data-template="v1|v2", warna lewat data-palette, mode lewat data-mode. */
+:root{
+  --latar:#faf6f0;--permukaan:#fffdf9;--tinta:#2e2620;--redup:#7a6a5e;
+  --aksen:#b05c38;--aksen-dalam:#8f4526;--aksen-lembut:#f3e2d5;--garis:#e7dacb;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+html[data-palette="sage-emas"]{--latar:#f7f7f0;--permukaan:#fdfdf8;--tinta:#2a2f26;--redup:#6d7263;--aksen:#6b7f59;--aksen-dalam:#526344;--aksen-lembut:#e6ead9;--garis:#dde0cd}
+html[data-palette="wine-plum"]{--latar:#faf4f4;--permukaan:#fffafa;--tinta:#33232a;--redup:#7d656e;--aksen:#7d2e46;--aksen-dalam:#612235;--aksen-lembut:#f2dde2;--garis:#e8d3d8}
+html[data-palette="navy-champagne"]{--latar:#f5f5f2;--permukaan:#fdfdfa;--tinta:#232936;--redup:#646c7c;--aksen:#2e405e;--aksen-dalam:#22304a;--aksen-lembut:#e3e0d2;--garis:#d8d8cc}
+html[data-palette="ungu-lembut"]{--latar:#f8f5fa;--permukaan:#fdfbfe;--tinta:#2f2838;--redup:#726a80;--aksen:#7a5a8c;--aksen-dalam:#5f446e;--aksen-lembut:#eadff0;--garis:#e0d4e8}
+html[data-mode="dark"]{--latar:#1d1814;--permukaan:#282019;--tinta:#f0e7db;--redup:#b3a28e;--aksen:#d98a5f;--aksen-dalam:#e8a37c;--aksen-lembut:#3a2b20;--garis:#42352a}
+html[data-mode="dark"][data-palette="sage-emas"]{--latar:#191c16;--permukaan:#22261e;--tinta:#e9ecdd;--redup:#a9ae9a;--aksen:#a3b98a;--aksen-dalam:#bccda6;--aksen-lembut:#2e3527;--garis:#39402f}
+html[data-mode="dark"][data-palette="wine-plum"]{--latar:#1f1519;--permukaan:#2a1c22;--tinta:#f2e2e6;--redup:#bb9aa4;--aksen:#d08aa0;--aksen-dalam:#e0a8ba;--aksen-lembut:#3a242e;--garis:#472e39}
+html[data-mode="dark"][data-palette="navy-champagne"]{--latar:#151922;--permukaan:#1e2431;--tinta:#e8e6da;--redup:#a3aabd;--aksen:#c9b380;--aksen-dalam:#dcc79c;--aksen-lembut:#2a3040;--garis:#343c4f}
+html[data-mode="dark"][data-palette="ungu-lembut"]{--latar:#1b1722;--permukaan:#262031;--tinta:#ece4f4;--redup:#aca0bd;--aksen:#b79acb;--aksen-dalam:#cdb2de;--aksen-lembut:#332a44;--garis:#403553}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);background:var(--latar);color:var(--tinta);line-height:1.6}
+.top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 24px;background:var(--permukaan);border-bottom:1px solid var(--garis)}
+.brandmark{display:flex;align-items:center;gap:10px;color:var(--tinta);text-decoration:none;font-family:var(--serif);font-size:20px;letter-spacing:.02em}
+.monogram{display:grid;place-items:center;width:36px;height:44px;border:1px solid var(--aksen);border-radius:999px 999px 6px 6px;color:var(--aksen);font-size:18px;background:var(--aksen-lembut)}
+.top nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.top nav a{color:var(--tinta);text-decoration:none;font-size:15px}
+.top nav a:hover{color:var(--aksen)}
+.pill{border:1px solid var(--garis);background:var(--permukaan);color:var(--tinta);border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit;font-size:14px;transition:border-color .2s,color .2s,transform .2s}
+.pill:hover{border-color:var(--aksen);color:var(--aksen);transform:translateY(-1px)}
+main{max-width:960px;margin:0 auto;padding:0 24px 72px}
+html[data-template="v2"] main{max-width:1120px}
+section{margin-top:64px}
+.eyebrow{text-transform:uppercase;letter-spacing:.22em;font-size:12px;color:var(--aksen);font-weight:700;margin:0 0 8px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.15}
+h2{font-size:clamp(28px,4vw,38px);margin:0 0 12px}
+.section-head{max-width:640px;margin-bottom:28px}
+.section-head p{color:var(--redup);margin:0}
+html[data-template="v1"] .section-head{text-align:center;margin-left:auto;margin-right:auto}
+.btn{display:inline-block;background:var(--aksen);color:#fff;text-decoration:none;padding:13px 26px;border-radius:999px;font-weight:600;border:1px solid var(--aksen);cursor:pointer;font:inherit;transition:transform .2s,background .2s,color .2s}
+.btn:hover{background:var(--aksen-dalam);transform:translateY(-2px)}
+.btn.garis{background:transparent;color:var(--aksen)}
+.btn.garis:hover{background:var(--aksen-lembut)}
+.btn.kecil{padding:9px 18px;font-size:14px}
+/* Hero v1: arch terpusat. Hero v2: asimetris teks/arch. */
+.hero{padding:64px 0 8px;text-align:center}
+.hero .arch{width:min(340px,80vw);aspect-ratio:3/4;margin:36px auto 0}
+.hero h1{font-size:clamp(40px,7vw,64px);margin:0 0 16px}
+.hero .tagline{color:var(--redup);font-size:18px;max-width:600px;margin:0 auto 28px}
+.hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+html[data-template="v2"] .hero{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:center;text-align:left;padding-top:72px}
+html[data-template="v2"] .hero .arch{width:100%;margin:0}
+html[data-template="v2"] .hero .tagline{margin-left:0}
+html[data-template="v2"] .hero-cta{justify-content:flex-start}
+.arch{position:relative;overflow:hidden;border-radius:999px 999px 12px 12px;background:var(--aksen-lembut);border:1px solid var(--garis);display:grid;place-items:center}
+.arch img{width:100%;height:100%;object-fit:cover;display:block}
+.arch .inisial{font-family:var(--serif);font-size:64px;color:var(--aksen);opacity:.75}
+.arch .arch-note{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--redup)}
+/* Katalog */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+html[data-template="v1"] .chips{justify-content:center}
+.chip{border:1px solid var(--garis);background:var(--permukaan);color:var(--tinta);border-radius:999px;padding:7px 16px;cursor:pointer;font:inherit;font-size:14px;transition:all .2s}
+.chip:hover{border-color:var(--aksen);color:var(--aksen)}
+.chip.active{background:var(--aksen);border-color:var(--aksen);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}
+.kartu{background:var(--permukaan);border:1px solid var(--garis);border-radius:16px;padding:20px;transition:transform .25s,box-shadow .25s}
+.kartu:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(0,0,0,.08)}
+html[data-template="v1"] .kartu{text-align:center}
+.kartu .arch{aspect-ratio:3/4;margin-bottom:16px}
+.kartu h3{font-size:21px;margin:0 0 4px}
+.kategori{font-size:12px;text-transform:uppercase;letter-spacing:.16em;color:var(--aksen);font-weight:700}
+.kartu p{color:var(--redup);margin:8px 0 14px;font-size:15px}
+.harga{font-weight:700;color:var(--aksen-dalam);font-size:17px}
+.harga small{color:var(--redup);font-weight:400}
+.badge{display:inline-block;background:var(--aksen-lembut);color:var(--aksen-dalam);border-radius:999px;padding:2px 12px;font-size:12px;font-weight:700;letter-spacing:.06em;margin-bottom:10px}
+.kartu-aksi{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+html[data-template="v1"] .kartu-aksi{justify-content:center}
+/* Layanan & bahan: baris editorial */
+.baris-list{border-top:1px solid var(--garis)}
+.baris{display:flex;justify-content:space-between;gap:24px;padding:20px 4px;border-bottom:1px solid var(--garis);align-items:baseline;flex-wrap:wrap}
+.baris h3{margin:0 0 4px;font-size:20px}
+.baris p{margin:0;color:var(--redup);font-size:15px;max-width:560px}
+.baris .meta{text-align:right;white-space:nowrap}
+.durasi{color:var(--redup);font-size:14px}
+.stok{display:inline-block;border:1px solid var(--garis);border-radius:999px;padding:2px 12px;font-size:13px;color:var(--redup)}
+.swatch{width:22px;height:22px;border-radius:50%;border:1px solid var(--garis);background:var(--aksen-lembut);display:inline-block;vertical-align:-6px;margin-right:8px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.step .nomor{font-family:var(--serif);font-size:40px;color:var(--aksen);line-height:1}
+.step h3{margin:10px 0 6px;font-size:20px}
+.step p{color:var(--redup);margin:0;font-size:15px}
+.galeri-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+.galeri-grid figure{margin:0}
+.galeri-grid .arch{aspect-ratio:3/4}
+.galeri-grid figcaption{text-align:center;color:var(--redup);font-size:14px;margin-top:10px}
+.bintang{color:var(--aksen);letter-spacing:.2em}
+.kontak-card{background:var(--permukaan);border:1px solid var(--garis);border-radius:16px;padding:28px;max-width:640px}
+html[data-template="v1"] .kontak-card{margin:0 auto;text-align:center}
+.kontak-card p{margin:6px 0;color:var(--redup)}
+.kontak-card .btn{margin-top:16px}
+.foot{text-align:center;color:var(--redup);padding:36px 24px;border-top:1px solid var(--garis);font-size:14px}
+.foot a{color:var(--aksen)}
+.muted{color:var(--redup)}.center{text-align:center;padding:64px 0}
+dialog{border:1px solid var(--garis);border-radius:20px;background:var(--permukaan);color:var(--tinta);max-width:min(560px,92vw);padding:0}
+dialog::backdrop{background:rgba(20,14,10,.55)}
+.dialog-body{padding:28px}
+.dialog-body .arch{aspect-ratio:16/10;margin-bottom:20px}
+.dialog-body h3{font-size:28px;margin:4px 0 8px}
+.dialog-body p{color:var(--redup)}
+.dialog-aksi{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+@media(max-width:760px){
+  .top{padding:12px 16px}.top nav{gap:12px}.top nav a{display:none}
+  html[data-template="v2"] .hero{grid-template-columns:1fr;text-align:center}
+  html[data-template="v2"] .hero .tagline{margin:0 auto 28px}
+  html[data-template="v2"] .hero-cta{justify-content:center}
+  .baris .meta{text-align:left}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+
+.demo-bar{position:sticky;top:57px;z-index:19;background:var(--aksen-lembut);border-bottom:1px solid var(--garis);padding:10px 24px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
+.demo-bar strong{font-family:var(--serif)}
+.demo-bar .label{color:var(--redup)}
+.demo-chip{border:1px solid var(--garis);background:var(--permukaan);color:var(--tinta);border-radius:999px;padding:5px 14px;cursor:pointer;font:inherit;font-size:13px;transition:all .2s}
+.demo-chip:hover{border-color:var(--aksen);color:var(--aksen)}
+.demo-chip.active{background:var(--aksen);border-color:var(--aksen);color:#fff}
+.demo-swatch{width:26px;height:26px;border-radius:50%;border:2px solid var(--garis);cursor:pointer;padding:0;transition:transform .2s}
+.demo-swatch:hover{transform:scale(1.12)}
+.demo-swatch.active{border-color:var(--tinta)}
+.cocok{max-width:960px;margin:0 auto;padding:0 24px 8px;text-align:center;color:var(--redup);font-size:14px}
+.cocok strong{color:var(--tinta)}
+@media(max-width:760px){.demo-bar{top:65px}}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brandmark" href="#atas"><span class="monogram" aria-hidden="true">B</span><strong id="brand">Butik Shiro</strong></a>
+  <nav>
+    <a href="#katalog" data-i18n="nav_katalog">Katalog</a>
+    <a href="#layanan" data-i18n="nav_layanan">Layanan</a>
+    <a href="#bahan" data-i18n="nav_bahan">Bahan</a>
+    <a href="#galeri" data-i18n="nav_galeri">Galeri</a>
+    <a href="#kontak" data-i18n="nav_kontak">Kontak</a>
+    <button id="modeBtn" class="pill" type="button" aria-label="Mode terang/gelap">Gelap</button>
+    <button id="langBtn" class="pill" type="button">EN</button>
+  </nav>
+</header>
+<div class="demo-bar" role="group" aria-label="Pengaturan demo">
+  <strong>Demo</strong>
+  <span class="label">Layout:</span>
+  <button class="demo-chip active" type="button" data-demo-template="v1">V1 Editorial</button>
+  <button class="demo-chip" type="button" data-demo-template="v2">V2 Modern</button>
+  <span class="label">Palet:</span>
+  <button class="demo-swatch active" type="button" data-demo-palette="ivory-terracotta" title="Ivory Terracotta" aria-label="Palet Ivory Terracotta" style="background:#b05c38"></button><button class="demo-swatch" type="button" data-demo-palette="sage-emas" title="Sage & Emas" aria-label="Palet Sage & Emas" style="background:#6b7f59"></button><button class="demo-swatch" type="button" data-demo-palette="wine-plum" title="Wine Plum" aria-label="Palet Wine Plum" style="background:#7d2e46"></button><button class="demo-swatch" type="button" data-demo-palette="navy-champagne" title="Navy Champagne" aria-label="Palet Navy Champagne" style="background:#2e405e"></button><button class="demo-swatch" type="button" data-demo-palette="ungu-lembut" title="Ungu Lembut" aria-label="Palet Ungu Lembut" style="background:#7a5a8c"></button>
+  <span class="label">Isi, harga, dan testimoni di halaman ini contoh fiktif. Versi aslinya diatur pemilik dari dashboard (login passkey).</span>
+</div>
+<main id="app"><p class="muted center">Memuat…</p></main>
+<p class="cocok"><strong>Cocok untuk:</strong> butik &amp; jasa jahit · salon · klinik kecantikan · wedding vendor · florist · brand fashion · MUA · spa · studio foto</p>
+<footer class="foot">
+  <p><span id="footBrand"></span> · <span data-i18n="demo_note">Contoh tampilan template butik</span></p>
+  <p class="watermark"><a href="https://himitsu.web.id/" target="_blank" rel="noopener">Dibuat oleh Himitsu</a> · <span data-i18n="cta_site">Mau website seperti ini?</span> <a id="footWa" href="#" target="_blank" rel="noopener">WhatsApp</a></p>
+</footer>
+<dialog id="detailDialog" aria-labelledby="detailTitle"></dialog>
+<script>
+window.__SEED__ = {"bahan": [{"harga": 85000, "jenis": "Satin", "nama": "Satin Premium", "sort": 1, "stok": "12 m", "warna": "Champagne"}, {"harga": 175000, "jenis": "Brokat", "nama": "Brokat Prancis", "sort": 2, "stok": "8 m", "warna": "Putih tulang"}, {"harga": 45000, "jenis": "Tulle", "nama": "Tulle Lembut", "sort": 3, "stok": "20 m", "warna": "Blush"}, {"harga": 220000, "jenis": "Batik", "nama": "Batik Tulis", "sort": 4, "stok": "5 m", "warna": "Cokelat sogan"}, {"harga": 95000, "jenis": "Velvet", "nama": "Velvet Halus", "sort": 5, "stok": "9 m", "warna": "Emerald"}, {"harga": 60000, "jenis": "Organza", "nama": "Organza", "sort": 6, "stok": "15 m", "warna": "Sage"}], "galeri": [], "katalog": [{"badge": "Terlaris", "deskripsi": "Gaun malam satin dengan potongan A-line dan detail draperi di pinggang. Contoh model, bisa disesuaikan warna dan ukuran.", "deskripsi_en": "Satin evening gown with an A-line cut and draped waist detail. Sample design, colour and size can be customised.", "foto": "", "harga": 2850000, "kategori": "Gaun", "nama": "Gaun Malam Aurora", "nama_en": "Aurora Evening Gown", "sort": 1}, {"badge": "", "deskripsi": "Kebaya brokat modern dengan furing lembut, cocok untuk wisuda dan lamaran. Contoh model.", "deskripsi_en": "Modern brocade kebaya with a soft lining, perfect for graduations and engagements. Sample design.", "foto": "", "harga": 1750000, "kategori": "Kebaya", "nama": "Kebaya Modern Laras", "nama_en": "Laras Modern Kebaya", "sort": 2}, {"badge": "Baru", "deskripsi": "Dress satin midi sederhana dan elegan untuk pesta dan acara formal. Contoh model.", "deskripsi_en": "Simple, elegant midi satin dress for parties and formal events. Sample design.", "foto": "", "harga": 985000, "kategori": "Dress", "nama": "Dress Satin Senja", "nama_en": "Senja Satin Dress", "sort": 3}, {"badge": "", "deskripsi": "Kebaya akad putih bersih dengan payet halus di dada dan lengan. Contoh model.", "deskripsi_en": "Clean white akad kebaya with delicate beadwork on the bodice and sleeves. Sample design.", "foto": "", "harga": 2250000, "kategori": "Kebaya", "nama": "Kebaya Akad Melati", "nama_en": "Melati Akad Kebaya", "sort": 4}, {"badge": "", "deskripsi": "Gaun pesta velvet dengan belahan samping dan tali bahu tipis. Contoh model.", "deskripsi_en": "Velvet party gown with a side slit and thin shoulder straps. Sample design.", "foto": "", "harga": 1950000, "kategori": "Gaun", "nama": "Gaun Pesta Emerald", "nama_en": "Emerald Party Gown", "sort": 5}, {"badge": "", "deskripsi": "Dress batik potongan modern, nyaman untuk acara kantor dan kondangan. Contoh model.", "deskripsi_en": "Modern-cut batik dress, comfortable for office events and weddings. Sample design.", "foto": "", "harga": 875000, "kategori": "Dress", "nama": "Dress Batik Kontemporer", "nama_en": "Contemporary Batik Dress", "sort": 6}], "layanan": [{"deskripsi": "Diskusi model, pilihan bahan, dan pengukuran badan tanpa komitmen.", "deskripsi_en": "Discuss the design, fabric options, and body measurements with no commitment.", "durasi": "30 menit", "harga": 0, "nama": "Konsultasi & ukur badan", "nama_en": "Consultation & measuring", "sort": 1}, {"deskripsi": "Gaun pesta custom dari nol, termasuk dua kali fitting.", "deskripsi_en": "Custom party gown from scratch, including two fittings.", "durasi": "2–3 minggu", "harga": 1500000, "nama": "Jahit gaun pesta", "nama_en": "Party gown tailoring", "sort": 2}, {"deskripsi": "Kebaya custom untuk akad, wisuda, dan lamaran, termasuk payet dasar.", "deskripsi_en": "Custom kebaya for akad, graduation, and engagement, including basic beadwork.", "durasi": "2–4 minggu", "harga": 1250000, "nama": "Jahit kebaya", "nama_en": "Kebaya tailoring", "sort": 3}, {"deskripsi": "Mengecilkan, memanjangkan, atau menyesuaikan pakaian yang sudah ada.", "deskripsi_en": "Take in, let out, or adjust garments you already own.", "durasi": "3–7 hari", "harga": 150000, "nama": "Permak & fitting", "nama_en": "Alterations & fitting", "sort": 4}], "settings": {"address": "Jl. Contoh Raya No. 8, Jakarta (alamat contoh)", "brand": "Butik Shiro", "email": "halo@butikshiro.example", "hours": "Senin–Sabtu 09.00–19.00", "palette": "ivory-terracotta", "phone": "+62 851-2339-5842", "sections": {"bahan": 1, "cara": 1, "galeri": 1, "hero": 1, "katalog": 1, "kontak": 1, "layanan": 1, "testimoni": 1}, "tagline": "Gaun, kebaya, dan dress jahitan rapi untuk hari istimewamu — konsultasi, ukur, dan fitting dalam satu atap.", "tagline_en": "Beautifully tailored gowns, kebaya, and dresses for your special day — consultation, measuring, and fitting under one roof.", "template": "v1", "trusted_mode": "enforce", "whatsapp": "6285123395842"}, "testimoni": [{"isi": "Kebayanya pas banget dan jahitannya rapi. Fitting dua kali sampai benar-benar nyaman.", "isi_en": "The kebaya fit perfectly and the stitching was neat. Two fittings until it felt just right.", "nama": "Sari (testimoni contoh)", "rating": 5, "sort": 1}, {"isi": "Gaun pestanya selesai tepat waktu dan hasilnya melebihi ekspektasi. Recommended.", "isi_en": "My party gown was finished on time and exceeded expectations. Recommended.", "nama": "Dewi (testimoni contoh)", "rating": 5, "sort": 2}]};
+</script>
+<script>
+'use strict';
+/* Situs publik Butik: render dari GET {BASE}/api/site, atau dari window.__SEED__
+   pada versi demo statis. BASE diturunkan dari URL script ini sendiri, jadi
+   jalan di root maupun subpath (mis. /butik) tanpa konfigurasi di frontend.
+   DOM dibangun via textContent (anti-XSS). */
+const BASE = (() => {
+  const src = document.currentScript && document.currentScript.src;
+  if (!src) return '';
+  try { return new URL(src).pathname.replace(/\/site\.js$/, ''); } catch (e) { return ''; }
+})();
+const DICT = {
+  id: {
+    nav_katalog: 'Katalog', nav_layanan: 'Layanan', nav_bahan: 'Bahan', nav_galeri: 'Galeri', nav_kontak: 'Kontak',
+    demo_note: 'Contoh tampilan template butik', cta_site: 'Mau website seperti ini?',
+    eyebrow_hero: 'Atelier & butik', wa_consult: 'Konsultasi via WhatsApp', see_catalog: 'Lihat katalog',
+    katalog: 'Katalog', katalog_sub: 'Model contoh — warna, bahan, dan ukuran bisa disesuaikan dengan keinginanmu.',
+    semua: 'Semua', mulai: 'mulai', detail: 'Detail', order_wa: 'Pesan via WhatsApp', close: 'Tutup',
+    layanan: 'Layanan & harga', layanan_sub: 'Harga mulai, estimasi final setelah konsultasi dan ukur badan.',
+    gratis: 'Gratis', bahan: 'Pilihan bahan', bahan_sub: 'Harga per meter, stok diperbarui dari dashboard pemilik.',
+    per_meter: '/meter', stok: 'Stok',
+    cara: 'Cara pesan', galeri: 'Galeri', galeri_sub: 'Suasana atelier dan hasil jahitan.',
+    foto_contoh: 'Foto contoh', testimoni: 'Kata pelanggan', kontak: 'Kontak & jam buka',
+    steps: [
+      ['Konsultasi & pilih model', 'Chat WhatsApp, ceritakan acara dan model impianmu, lalu jadwalkan ukur badan.'],
+      ['Pilih bahan & fitting', 'Pilih bahan dari koleksi kami atau bawa bahan sendiri, fitting sampai pas.'],
+      ['Ambil & tampil percaya diri', 'Pakaian selesai sesuai janji, siap dipakai di hari istimewamu.'],
+    ],
+    wa_item: n => 'Halo, saya tertarik dengan "' + n + '". Boleh info detail dan ketersediaannya?',
+    wa_general: 'Halo, saya mau konsultasi jahitan.',
+  },
+  en: {
+    nav_katalog: 'Catalogue', nav_layanan: 'Services', nav_bahan: 'Fabrics', nav_galeri: 'Gallery', nav_kontak: 'Contact',
+    demo_note: 'Boutique template preview', cta_site: 'Want a website like this?',
+    eyebrow_hero: 'Atelier & boutique', wa_consult: 'Consult via WhatsApp', see_catalog: 'View catalogue',
+    katalog: 'Catalogue', katalog_sub: 'Sample designs — colour, fabric, and size can be tailored to you.',
+    semua: 'All', mulai: 'from', detail: 'Details', order_wa: 'Order via WhatsApp', close: 'Close',
+    layanan: 'Services & prices', layanan_sub: 'Starting prices, final quote after consultation and measuring.',
+    gratis: 'Free', bahan: 'Fabric selection', bahan_sub: 'Price per metre, stock updated from the owner dashboard.',
+    per_meter: '/metre', stok: 'Stock',
+    cara: 'How to order', galeri: 'Gallery', galeri_sub: 'Inside the atelier and finished pieces.',
+    foto_contoh: 'Sample photo', testimoni: 'Customer words', kontak: 'Contact & hours',
+    steps: [
+      ['Consult & choose a design', 'WhatsApp us about your event and dream design, then book a measuring session.'],
+      ['Pick fabric & fitting', 'Choose from our fabric collection or bring your own, fitted until it is just right.'],
+      ['Collect & shine', 'Your garment is ready on schedule for your special day.'],
+    ],
+    wa_item: n => 'Hello, I am interested in "' + n + '". Could you share details and availability?',
+    wa_general: 'Hello, I would like a tailoring consultation.',
+  },
+};
+let lang = localStorage.getItem('butik-lang') || 'id';
+let mode = localStorage.getItem('butik-mode') || 'light';
+let DATA = null;
+let activeCategory = '';
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+const rupiah = n => 'Rp' + Number(n || 0).toLocaleString('id-ID');
+const t = k => DICT[lang][k] || k;
+const field = (row, base) => (lang === 'en' && row[base + '_en']) ? row[base + '_en'] : (row[base] || '');
+const initials = name => String(name || 'B').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+
+function waHref(s, text) {
+  return 'https://wa.me/' + String(s.whatsapp || '').replace(/\D/g, '') + '?text=' + encodeURIComponent(text);
+}
+function waBtn(s, text, label, cls) {
+  const a = el('a', cls || 'btn', label);
+  a.href = waHref(s, text); a.target = '_blank'; a.rel = 'noopener';
+  a.addEventListener('click', () => { if (!window.__SEED__) fetch(BASE + '/api/wa-click', { method: 'POST' }).catch(() => {}); });
+  return a;
+}
+/* Placeholder elegan bila belum ada foto: lengkung arch + inisial.
+   Foto demo tidak memakai foto klien nyata; pemilik upload foto sendiri dari dashboard. */
+function archMedia(row, name) {
+  const wrap = el('div', 'arch');
+  if (row && row.foto) {
+    const img = el('img'); img.src = BASE + '/foto/' + encodeURIComponent(row.foto);
+    img.alt = name || ''; img.loading = 'lazy'; wrap.append(img);
+  } else if (row && row.file) {
+    const img = el('img'); img.src = BASE + '/foto/' + encodeURIComponent(row.file);
+    img.alt = name || ''; img.loading = 'lazy'; wrap.append(img);
+  } else {
+    wrap.append(el('span', 'inisial', initials(name)), el('span', 'arch-note', t('foto_contoh')));
+  }
+  return wrap;
+}
+function sectionHead(eyebrow, title, sub) {
+  const head = el('div', 'section-head');
+  head.append(el('p', 'eyebrow', eyebrow), el('h2', null, title));
+  if (sub) head.append(el('p', null, sub));
+  return head;
+}
+function openDetail(s, row) {
+  const dlg = document.getElementById('detailDialog');
+  const body = el('div', 'dialog-body');
+  body.append(archMedia(row, field(row, 'nama')));
+  if (row.badge) body.append(el('span', 'badge', row.badge));
+  body.append(el('div', 'kategori', row.kategori || ''));
+  const h = el('h3', null, field(row, 'nama')); h.id = 'detailTitle'; body.append(h);
+  body.append(el('p', null, field(row, 'deskripsi')));
+  const price = el('div', 'harga'); price.append(el('small', null, t('mulai') + ' '), document.createTextNode(rupiah(row.harga)));
+  body.append(price);
+  const aksi = el('div', 'dialog-aksi');
+  aksi.append(waBtn(s, DICT[lang].wa_item(field(row, 'nama')), t('order_wa')));
+  const close = el('button', 'btn garis', t('close')); close.type = 'button';
+  close.addEventListener('click', () => dlg.close());
+  aksi.append(close); body.append(aksi);
+  dlg.replaceChildren(body);
+  if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+}
+function renderKatalog(s, app) {
+  const wrap = el('section'); wrap.id = 'katalog';
+  wrap.append(sectionHead('Koleksi', t('katalog'), t('katalog_sub')));
+  const categories = [...new Set(DATA.katalog.map(r => r.kategori).filter(Boolean))];
+  const chips = el('div', 'chips');
+  const mkChip = (value, label) => {
+    const c = el('button', 'chip' + (activeCategory === value ? ' active' : ''), label);
+    c.type = 'button';
+    c.addEventListener('click', () => { activeCategory = value; render(); });
+    return c;
+  };
+  chips.append(mkChip('', t('semua')));
+  categories.forEach(c => chips.append(mkChip(c, c)));
+  wrap.append(chips);
+  const grid = el('div', 'grid');
+  for (const row of DATA.katalog) {
+    if (activeCategory && row.kategori !== activeCategory) continue;
+    const card = el('article', 'kartu');
+    card.append(archMedia(row, field(row, 'nama')));
+    if (row.badge) card.append(el('span', 'badge', row.badge));
+    card.append(el('div', 'kategori', row.kategori || ''), el('h3', null, field(row, 'nama')),
+      el('p', null, field(row, 'deskripsi')));
+    const price = el('div', 'harga'); price.append(el('small', null, t('mulai') + ' '), document.createTextNode(rupiah(row.harga)));
+    card.append(price);
+    const aksi = el('div', 'kartu-aksi');
+    const det = el('button', 'btn garis kecil', t('detail')); det.type = 'button';
+    det.addEventListener('click', () => openDetail(s, row));
+    aksi.append(det, waBtn(s, DICT[lang].wa_item(field(row, 'nama')), t('order_wa'), 'btn kecil'));
+    card.append(aksi); grid.append(card);
+  }
+  wrap.append(grid); app.append(wrap);
+}
+function render() {
+  if (!DATA) return;
+  const s = DATA.settings, sec = s.sections || {};
+  const root = document.documentElement;
+  root.dataset.template = s.template === 'v2' ? 'v2' : 'v1';
+  root.dataset.palette = s.palette || 'ivory-terracotta';
+  root.dataset.mode = mode;
+  root.lang = lang;
+  document.title = s.brand || 'Butik';
+  document.getElementById('brand').textContent = s.brand || '';
+  document.getElementById('footBrand').textContent = s.brand || '';
+  document.getElementById('langBtn').textContent = lang === 'id' ? 'EN' : 'ID';
+  document.getElementById('modeBtn').textContent = mode === 'light' ? (lang === 'id' ? 'Gelap' : 'Dark') : (lang === 'id' ? 'Terang' : 'Light');
+  document.getElementById('footWa').href = waHref(s, lang === 'id' ? 'Halo Himitsu, saya mau website butik seperti demo ini.' : 'Hello Himitsu, I want a boutique website like this demo.');
+  document.querySelectorAll('[data-i18n]').forEach(n => { n.textContent = t(n.dataset.i18n); });
+  const app = document.getElementById('app');
+  app.replaceChildren();
+
+  if (sec.hero !== 0) {
+    const hero = el('div', 'hero'); hero.id = 'atas';
+    const textCol = el('div');
+    textCol.append(el('p', 'eyebrow', t('eyebrow_hero')), el('h1', null, s.brand),
+      el('p', 'tagline', lang === 'en' && s.tagline_en ? s.tagline_en : s.tagline));
+    const cta = el('div', 'hero-cta');
+    cta.append(waBtn(s, DICT[lang].wa_general, t('wa_consult')));
+    const see = el('a', 'btn garis', t('see_catalog')); see.href = '#katalog'; cta.append(see);
+    textCol.append(cta);
+    hero.append(textCol, archMedia(null, s.brand));
+    app.append(hero);
+  }
+  if (sec.katalog !== 0 && DATA.katalog.length) renderKatalog(s, app);
+  if (sec.layanan !== 0 && DATA.layanan.length) {
+    const wrap = el('section'); wrap.id = 'layanan';
+    wrap.append(sectionHead('Atelier', t('layanan'), t('layanan_sub')));
+    const list = el('div', 'baris-list');
+    for (const row of DATA.layanan) {
+      const baris = el('div', 'baris');
+      const left = el('div'); left.append(el('h3', null, field(row, 'nama')), el('p', null, field(row, 'deskripsi')));
+      const meta = el('div', 'meta');
+      const price = el('div', 'harga');
+      if (Number(row.harga) > 0) price.append(el('small', null, t('mulai') + ' '), document.createTextNode(rupiah(row.harga)));
+      else price.textContent = t('gratis');
+      meta.append(price);
+      if (row.durasi) meta.append(el('div', 'durasi', row.durasi));
+      baris.append(left, meta); list.append(baris);
+    }
+    wrap.append(list); app.append(wrap);
+  }
+  if (sec.bahan !== 0 && DATA.bahan.length) {
+    const wrap = el('section'); wrap.id = 'bahan';
+    wrap.append(sectionHead('Material', t('bahan'), t('bahan_sub')));
+    const list = el('div', 'baris-list');
+    for (const row of DATA.bahan) {
+      const baris = el('div', 'baris');
+      const left = el('div');
+      const h = el('h3'); h.append(el('span', 'swatch'), document.createTextNode(row.nama || ''));
+      left.append(h, el('p', null, [row.jenis, row.warna].filter(Boolean).join(' · ')));
+      const meta = el('div', 'meta');
+      const price = el('div', 'harga'); price.append(document.createTextNode(rupiah(row.harga)), el('small', null, t('per_meter')));
+      meta.append(price);
+      if (row.stok) meta.append(el('span', 'stok', t('stok') + ': ' + row.stok));
+      baris.append(left, meta); list.append(baris);
+    }
+    wrap.append(list); app.append(wrap);
+  }
+  if (sec.cara !== 0) {
+    const wrap = el('section'); wrap.id = 'cara';
+    wrap.append(sectionHead('Proses', t('cara'), ''));
+    const steps = el('div', 'steps');
+    DICT[lang].steps.forEach(([h, p], i) => {
+      const step = el('article', 'step');
+      step.append(el('div', 'nomor', '0' + (i + 1)), el('h3', null, h), el('p', null, p));
+      steps.append(step);
+    });
+    wrap.append(steps); app.append(wrap);
+  }
+  if (sec.galeri !== 0) {
+    const wrap = el('section'); wrap.id = 'galeri';
+    wrap.append(sectionHead('Atelier', t('galeri'), t('galeri_sub')));
+    const grid = el('div', 'galeri-grid');
+    const rows = DATA.galeri.length ? DATA.galeri
+      : [{ caption: 'Ruang fitting', caption_en: 'Fitting room' }, { caption: 'Detail jahitan', caption_en: 'Stitching detail' }, { caption: 'Koleksi bahan', caption_en: 'Fabric collection' }];
+    for (const row of rows) {
+      const fig = el('figure');
+      fig.append(archMedia(row, field(row, 'caption') || s.brand),
+        el('figcaption', null, field(row, 'caption')));
+      grid.append(fig);
+    }
+    wrap.append(grid); app.append(wrap);
+  }
+  if (sec.testimoni !== 0 && DATA.testimoni.length) {
+    const wrap = el('section'); wrap.id = 'testimoni';
+    wrap.append(sectionHead('Ulasan', t('testimoni'), ''));
+    const grid = el('div', 'grid');
+    for (const row of DATA.testimoni) {
+      const card = el('article', 'kartu');
+      card.append(el('div', 'bintang', '★'.repeat(Math.max(1, Math.min(5, row.rating || 5)))),
+        el('p', null, '“' + field(row, 'isi') + '”'), el('strong', null, row.nama || ''));
+      grid.append(card);
+    }
+    wrap.append(grid); app.append(wrap);
+  }
+  if (sec.kontak !== 0) {
+    const wrap = el('section'); wrap.id = 'kontak';
+    wrap.append(sectionHead('Kunjungi kami', t('kontak'), ''));
+    const card = el('div', 'kontak-card');
+    for (const line of [s.address, s.hours, s.phone, s.email]) if (line) card.append(el('p', null, line));
+    card.append(waBtn(s, DICT[lang].wa_general, t('wa_consult')));
+    wrap.append(card); app.append(wrap);
+  }
+}
+document.getElementById('langBtn').addEventListener('click', () => {
+  lang = lang === 'id' ? 'en' : 'id';
+  localStorage.setItem('butik-lang', lang);
+  render();
+});
+document.getElementById('modeBtn').addEventListener('click', () => {
+  mode = mode === 'light' ? 'dark' : 'light';
+  localStorage.setItem('butik-mode', mode);
+  render();
+});
+/* Switcher demo statis (hanya ada di versi demo): ganti layout & palet tanpa dashboard. */
+document.querySelectorAll('[data-demo-template]').forEach(b => b.addEventListener('click', () => {
+  if (!DATA) return;
+  DATA.settings.template = b.dataset.demoTemplate;
+  document.querySelectorAll('[data-demo-template]').forEach(x => x.classList.toggle('active', x === b));
+  render();
+}));
+document.querySelectorAll('[data-demo-palette]').forEach(b => b.addEventListener('click', () => {
+  if (!DATA) return;
+  DATA.settings.palette = b.dataset.demoPalette;
+  document.querySelectorAll('[data-demo-palette]').forEach(x => x.classList.toggle('active', x === b));
+  render();
+}));
+if (window.__SEED__) {
+  DATA = window.__SEED__;
+  render();
+} else {
+  fetch(BASE + '/api/site').then(r => r.json()).then(d => { DATA = d; render(); })
+    .catch(() => { document.getElementById('app').textContent = 'Gagal memuat data. Coba muat ulang.'; });
+}
+
+</script>
+</body>
+</html>
