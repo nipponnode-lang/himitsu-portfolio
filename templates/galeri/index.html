@@ -120,6 +120,7 @@ header.scrolled{background:rgba(255,255,255,.82);backdrop-filter:blur(16px) satu
    hilang ≤360px), area sentuh ≥44x44 di semua lebar, tanpa geser layout. */
 .brand::after{content:"";position:absolute;inset:-6px}
 .footer-brand .brand{width:fit-content}
+header .brand{gap:0;min-height:44px}
 /* Ikon Himitsu: kucing loaf varian E (cangkir di kepala), satu bentuk
    berganti hitam ⇄ putih lewat crossfade .cat-b/.cat-w di bawah. */
 .brand small{display:block;font-family:var(--font-body);font-weight:500;font-size:12px;color:var(--gray);line-height:1.2;letter-spacing:0}
@@ -482,7 +483,7 @@ html[data-theme="dark"] header.menu-open{background:rgba(10,10,14,.92)}
 html[data-theme="dark"] .mobile-menu{background:rgba(12,12,17,.97)}
 @media (max-width:820px){:root{--header-h:64px;--scroll-offset:calc(var(--header-h) + 20px)}.header-controls{margin-left:auto}.menu-btn{display:grid}}
 @media (min-width:821px){.mobile-menu,header.menu-open .mobile-menu{display:none}}
-@media (max-width:360px){.brand>span:last-child{display:none}}
+@media (max-width:360px){header .brand small{display:none}}
 @media (max-width:400px){.lang-pill button{padding:0 10px}.brand{font-size:16px;gap:6px}.brand-mark{width:32px;height:32px;font-size:15px}.header-controls{gap:4px}.header-in{gap:6px}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -508,7 +509,6 @@ html[data-motion="reduce"] .cat-anim .cat-b,html[data-motion="reduce"] .cat-anim
 <header id="siteHeader">
   <div class="wrap header-in">
     <a class="brand" href="#atas" aria-label="Galeri Template Himitsu">
-      <span class="brand-mark" aria-hidden="true"><svg class="cat-anim" viewBox="0 0 48 48" focusable="false" aria-hidden="true" style="width:82%;height:82%"><g class="cat-b"><g transform="translate(1 2.6) scale(.115)"><polygon fill="#111" points="92,158 104,66 180,118"/><polygon fill="#111" points="220,118 296,66 308,158"/><polygon fill="#fff" points="114,132 120,92 156,116"/><polygon fill="#fff" points="244,116 280,92 286,132"/><path fill="#111" d="M68 332 L76 198 Q80 122 150 110 L250 110 Q320 122 324 198 L332 332 Q332 358 302 358 L98 358 Q68 358 68 332 Z"/><path fill="none" stroke="#111" stroke-width="8" stroke-linecap="round" d="M182 34q8-10 0-20M218 34q-8-10 0-20"/><path fill="none" stroke="#111" stroke-width="12" stroke-linecap="round" d="M240 52a20 20 0 0 1 0 32"/><rect fill="#fff" stroke="#111" stroke-width="7" x="158" y="40" width="84" height="56" rx="13"/><ellipse fill="#111" cx="200" cy="55" rx="32" ry="9"/><path fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" d="M118 202a23 17 0 0 0 46 0M236 202a23 17 0 0 0 46 0"/><polygon fill="#fff" points="191,230 209,230 200,240"/><path fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" d="M178 238a11 11 0 0 0 22 0M200 238a11 11 0 0 0 22 0"/><path fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" d="M112 226l-34-7M112 242l-34 7M288 226l34-7M288 242l34 7"/><path fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" d="M132 358a30 24 0 0 1 60 0M208 358a30 24 0 0 1 60 0"/><path fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" d="M200 286v34"/></g></g><g class="cat-w"><g transform="translate(1 2.6) scale(.115)"><polygon fill="#fff" stroke="#111" stroke-width="7" stroke-linejoin="round" points="92,158 104,66 180,118"/><polygon fill="#fff" stroke="#111" stroke-width="7" stroke-linejoin="round" points="220,118 296,66 308,158"/><polygon fill="#111" points="114,132 120,92 156,116"/><polygon fill="#111" points="244,116 280,92 286,132"/><path fill="#fff" stroke="#111" stroke-width="7" stroke-linejoin="round" d="M68 332 L76 198 Q80 122 150 110 L250 110 Q320 122 324 198 L332 332 Q332 358 302 358 L98 358 Q68 358 68 332 Z"/><path fill="none" stroke="#111" stroke-width="8" stroke-linecap="round" d="M182 34q8-10 0-20M218 34q-8-10 0-20"/><path fill="none" stroke="#111" stroke-width="12" stroke-linecap="round" d="M240 52a20 20 0 0 1 0 32"/><rect fill="#111" stroke="#fff" stroke-width="7" x="158" y="40" width="84" height="56" rx="13"/><ellipse fill="#fff" cx="200" cy="55" rx="32" ry="9"/><path fill="none" stroke="#111" stroke-width="11" stroke-linecap="round" d="M118 202a23 17 0 0 0 46 0M236 202a23 17 0 0 0 46 0"/><polygon fill="#111" points="191,230 209,230 200,240"/><path fill="none" stroke="#111" stroke-width="7" stroke-linecap="round" d="M178 238a11 11 0 0 0 22 0M200 238a11 11 0 0 0 22 0"/><path fill="none" stroke="#111" stroke-width="6" stroke-linecap="round" d="M112 226l-34-7M112 242l-34 7M288 226l34-7M288 242l34 7"/><path fill="none" stroke="#111" stroke-width="8" stroke-linecap="round" d="M132 358a30 24 0 0 1 60 0M208 358a30 24 0 0 1 60 0"/><path fill="none" stroke="#111" stroke-width="7" stroke-linecap="round" d="M200 286v34"/></g></g></svg></span>
       <span>Himitsu<small>Galeri template bisnis</small></span>
     </a>
     <nav class="header-nav" aria-label="Navigasi utama">
