@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf6f0">
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Demo template website butik oleh Himitsu — katalog gaun/kebaya/dress dengan filter kategori, layanan jahit, pilihan bahan, galeri, testimoni, dan pemesanan WhatsApp. Cocok untuk butik, salon, klinik kecantikan, wedding vendor, florist, brand fashion, MUA, spa, studio foto, dan jasa jahit.">
 <link rel="canonical" href="https://himitsu.web.id/templates/butik/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Butik Shiro — Demo Template Website Butik Himitsu">
-<meta property="og:description" content="Contoh website butik editorial: 2 gaya layout, 6 palet warna (termasuk hitam-putih), katalog berkategori, layanan, bahan, dan dashboard pemilik dengan login passkey.">
+<meta property="og:description" content="Contoh website butik editorial: 2 gaya layout, 6 palet warna (termasuk hitam-putih), katalog berkategori, layanan, dan bahan; dashboard pemilik add-on (ketersediaan dikonfirmasi saat konsultasi).">
 <meta property="og:url" content="https://himitsu.web.id/templates/butik/">
 <meta property="og:locale" content="id_ID">
 <meta property="og:image" content="https://himitsu.web.id/templates/butik/assets/og.jpg">
@@ -19,11 +20,12 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://himitsu.web.id/templates/butik/assets/og.jpg">
+<meta name="twitter:image:alt" content="Butik Shiro — demo template website butik oleh Himitsu">
 <meta name="twitter:title" content="Butik Shiro — Demo Template Website Butik Himitsu">
 <meta name="twitter:description" content="Demo website butik: katalog, layanan jahit, bahan, galeri, testimoni, WhatsApp.">
 <title>Butik Shiro — Demo Template Website Butik Himitsu</title>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","name":"Butik Shiro — Demo Template Website Butik Himitsu","description":"Demo template website butik oleh Himitsu. Bisnis, katalog, harga, dan testimoni yang tampil di halaman ini adalah contoh fiktif.","inLanguage":"id-ID","url":"https://himitsu.web.id/templates/butik/","isPartOf":{"@type":"WebSite","name":"Himitsu","url":"https://himitsu.web.id/"}}
+{"@context":"https://schema.org","@type":"WebPage","name":"Butik Shiro — Demo Template Website Butik Himitsu","description":"Demo template website butik oleh Himitsu. Bisnis, katalog, harga, dan testimoni yang tampil di halaman ini adalah contoh fiktif.","inLanguage":"id-ID","image":"https://himitsu.web.id/templates/butik/assets/og.jpg","url":"https://himitsu.web.id/templates/butik/","isPartOf":{"@type":"WebSite","name":"Himitsu","url":"https://himitsu.web.id/"}}
 </script>
 <script>/* Default pengunjung baru: light + Indonesia + layout V1 + palet Ivory Terracotta (abaikan prefers-color-scheme & bahasa browser); pilihan tersimpan menang. */(function(){var d=document.documentElement,l=null,m=null,p=null,t=null;try{l=localStorage.getItem("butik-lang");m=localStorage.getItem("butik-mode");p=localStorage.getItem("butik-palette");t=localStorage.getItem("butik-template");}catch(e){}d.lang=l==="en"?"en":"id";d.setAttribute("data-mode",m==="dark"?"dark":"light");if(["ivory-terracotta","sage-emas","wine-plum","navy-champagne","ungu-lembut","bnw"].indexOf(p)>-1)d.setAttribute("data-palette",p);if(t==="v1"||t==="v2")d.setAttribute("data-template",t);})();</script>
 <style>
@@ -52,7 +54,33 @@ html[data-mode="dark"][data-palette="bnw"]{--on-aksen:#0a0a0a;--latar:#0a0a0a;--
 :focus-visible{outline:3px solid var(--aksen-dalam);outline-offset:3px;border-radius:4px}
 .skip-link{position:absolute;left:16px;top:-64px;z-index:60;background:var(--tinta);color:var(--latar);padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:600;transition:top .2s}
 .skip-link:focus-visible{top:12px}
+html{scroll-behavior:smooth;scroll-padding-top:168px}
 body{margin:0;font-family:var(--sans);background:var(--latar);color:var(--tinta);line-height:1.6}
+/* Reveal fade-up setara demo lain: terlihat secara default, JS menganimasikan
+   sekali saat masuk viewport (WAAPI), mati saat reduced-motion. */
+.menu-btn{display:none}
+@media(max-width:760px){
+  html{scroll-padding-top:88px}
+  .demo-bar{position:static}
+  .menu-btn{display:inline-flex}
+  .top nav a{display:none}
+  .top{flex-wrap:wrap}
+  .top.nav-open nav{flex-basis:100%;flex-direction:column;align-items:stretch;gap:0;padding-top:8px}
+  .top.nav-open nav a{display:flex;padding:0 4px;border-top:1px solid var(--garis)}
+  .top.nav-open nav .pill{align-self:flex-start;margin:8px 8px 4px 0}
+}
+@media(max-width:480px){
+  main{padding:0 16px 64px}
+  .top{padding:10px 12px;gap:8px}
+  .brandmark{font-size:17px;gap:8px}
+  .pill{padding:6px 12px}
+  .hero{padding:40px 0 4px}
+  section{margin-top:48px}
+  .grid,.galeri-grid{grid-template-columns:1fr}
+  .demo-bar{padding:10px 16px}
+  .baris{gap:8px}
+  .kartu{padding:16px}
+}
 .top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 24px;background:var(--permukaan);border-bottom:1px solid var(--garis)}
 .brandmark{display:inline-flex;align-items:center;min-height:44px;gap:10px;color:var(--tinta);text-decoration:none;font-family:var(--serif);font-size:20px;letter-spacing:.02em}
 .monogram{display:grid;place-items:center;width:36px;height:44px;border:1px solid var(--aksen);border-radius:999px 999px 6px 6px;color:var(--aksen);font-size:18px;background:var(--aksen-lembut)}
@@ -141,13 +169,13 @@ dialog::backdrop{background:rgba(20,14,10,.55)}
 .dialog-body p{color:var(--redup)}
 .dialog-aksi{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 @media(max-width:760px){
-  .top{padding:12px 16px}.top nav{gap:12px}.top nav a{display:none}
+  .top{padding:12px 16px}.top nav{gap:12px}
   html[data-template="v2"] .hero{grid-template-columns:1fr;text-align:center}
   html[data-template="v2"] .hero .tagline{margin:0 auto 28px}
   html[data-template="v2"] .hero-cta{justify-content:center}
   .baris .meta{text-align:left}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 
 
 .demo-bar{position:sticky;top:73px;z-index:19;background:var(--aksen-lembut);border-bottom:1px solid var(--garis);padding:10px 24px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
@@ -166,7 +194,7 @@ dialog::backdrop{background:rgba(20,14,10,.55)}
 .demo-swatch-bnw.active{box-shadow:0 0 0 2px var(--tinta)}
 .cocok{max-width:960px;margin:0 auto;padding:0 24px 8px;text-align:center;color:var(--redup);font-size:14px}
 .cocok strong{color:var(--tinta)}
-@media(max-width:760px){.demo-bar{top:69px}}
+/* demo-bar statis di mobile (lihat blok nav mobile) */
 /* FAQ (details native: jalan tanpa JS) */
 .faq-list{display:grid;gap:14px;max-width:760px}
 html[data-template="v1"] .faq-list{margin:0 auto}
@@ -191,12 +219,13 @@ html[data-template="v2"] .demo-note-wrap{max-width:1120px}
 <body>
 <noscript><style>
 /* Tanpa JS: konten statis + CTA WhatsApp tetap jalan; kontrol yang butuh JS disembunyikan. */
-#modeBtn,#langBtn,.demo-bar,.js-only{display:none!important}
+#modeBtn,#langBtn,#menuBtn,.demo-bar,.js-only{display:none!important}
 </style><p class="noscript-note">Kamu melihat versi statis demo ini. Aktifkan JavaScript untuk mengganti bahasa, mode terang/gelap, layout, dan palet warna.</p></noscript>
 <a class="skip-link" id="skipLink" href="#katalog">Lewati ke katalog</a>
-<header class="top">
+<header class="top" id="topBar">
   <a class="brandmark" href="#atas"><span class="monogram" aria-hidden="true">B</span><strong id="brand">Butik Shiro</strong></a>
-  <nav>
+  <button id="menuBtn" class="pill menu-btn" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Menu navigasi">Menu</button>
+  <nav id="mainNav" aria-label="Navigasi utama">
     <a href="#katalog" data-i18n="nav_katalog">Katalog</a>
     <a href="#layanan" data-i18n="nav_layanan">Layanan</a>
     <a href="#bahan" data-i18n="nav_bahan">Bahan</a>
@@ -215,7 +244,7 @@ html[data-template="v2"] .demo-note-wrap{max-width:1120px}
   <span class="label" id="demoPaletteLabel">Palet:</span>
   <button class="demo-swatch active" type="button" data-demo-palette="ivory-terracotta" aria-pressed="true" title="Ivory Terracotta" aria-label="Palet Ivory Terracotta" style="--sw:#a65330"></button><button class="demo-swatch" type="button" data-demo-palette="sage-emas" aria-pressed="false" title="Sage & Emas" aria-label="Palet Sage & Emas" style="--sw:#5a6d4a"></button><button class="demo-swatch" type="button" data-demo-palette="wine-plum" aria-pressed="false" title="Wine Plum" aria-label="Palet Wine Plum" style="--sw:#7d2e46"></button><button class="demo-swatch" type="button" data-demo-palette="navy-champagne" aria-pressed="false" title="Navy Champagne" aria-label="Palet Navy Champagne" style="--sw:#2e405e"></button><button class="demo-swatch" type="button" data-demo-palette="ungu-lembut" aria-pressed="false" title="Ungu Lembut" aria-label="Palet Ungu Lembut" style="--sw:#7a5a8c"></button>
   <button class="demo-swatch demo-swatch-bnw" type="button" data-demo-palette="bnw" aria-pressed="false" title="Hitam-Putih (BNW)" aria-label="Palet Hitam-Putih (BNW)"><i aria-hidden="true"></i>BNW</button>
-  <span class="label" id="demoBarNote">Isi, harga, dan testimoni di halaman ini contoh fiktif. Versi aslinya diatur pemilik dari dashboard (login passkey).</span>
+  <span class="label" id="demoBarNote">Isi, harga, dan testimoni di halaman ini contoh fiktif. Versi aslinya bisa diatur pemilik dari dashboard add-on (login passkey; ketersediaan dikonfirmasi saat konsultasi) atau lewat Himitsu.</span>
 </div>
 <template id="archPool" aria-hidden="true">
   <img data-kind="gaun" src="assets/placeholder-gaun.svg" alt="" width="600" height="800" loading="lazy">
@@ -252,7 +281,7 @@ html[data-template="v2"] .demo-note-wrap{max-width:1120px}
     </div>
   </section>
   <section id="bahan">
-    <div class="section-head"><p class="eyebrow">Material</p><h2>Pilihan bahan</h2><p>Harga per meter, stok diperbarui dari dashboard pemilik.</p></div>
+    <div class="section-head"><p class="eyebrow">Material</p><h2>Pilihan bahan</h2><p>Harga per meter; stok bisa diperbarui lewat dashboard pemilik add-on (dikonfirmasi saat konsultasi) atau lewat Himitsu.</p></div>
     <div class="baris-list">
       <div class="baris"><div><h3><span class="swatch" aria-hidden="true"></span>Satin Premium</h3><p>Satin · Champagne</p></div><div class="meta"><div class="harga">Rp85.000<small>/meter</small></div><span class="stok">Stok: 12 m</span></div></div>
       <div class="baris"><div><h3><span class="swatch" aria-hidden="true"></span>Brokat Prancis</h3><p>Brokat · Putih tulang</p></div><div class="meta"><div class="harga">Rp175.000<small>/meter</small></div><span class="stok">Stok: 8 m</span></div></div>
@@ -308,7 +337,7 @@ html[data-template="v2"] .demo-note-wrap{max-width:1120px}
 <p class="cocok"><strong id="cocokLabel">Cocok untuk:</strong> <span id="cocokList">butik &amp; jasa jahit · salon · klinik kecantikan · wedding vendor · florist · brand fashion · MUA · spa · studio foto</span></p>
 <footer class="foot">
   <p><span id="footBrand">Butik Shiro</span> · <span data-i18n="demo_note">Contoh tampilan template butik</span></p>
-  <p class="watermark"><a id="watermark" href="https://himitsu.web.id/" target="_blank" rel="noopener">Dibuat oleh Himitsu</a> · <span data-i18n="cta_site">Mau website seperti ini?</span> <a id="footWa" href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20saya%20lihat%20demo%20template%20butik%20%28Butik%20Shiro%29%20dan%20mau%20website%20seperti%20itu%20untuk%20bisnis%20saya.%20Boleh%20info%20harga%20dan%20prosesnya%3F" target="_blank" rel="noopener">WhatsApp</a></p>
+  <p class="watermark"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false" style="width:22px;height:22px;display:inline-block;vertical-align:-6px;border-radius:6px"><rect width='64' height='64' rx='14' fill='#ffffff'/><g transform='translate(3 5) scale(.145)'><polygon fill='#111' points='92,158 104,66 180,118'/><polygon fill='#111' points='220,118 296,66 308,158'/><polygon fill='#fff' points='114,132 120,92 156,116'/><polygon fill='#fff' points='244,116 280,92 286,132'/><path fill='#111' d='M68 332 L76 198 Q80 122 150 110 L250 110 Q320 122 324 198 L332 332 Q332 358 302 358 L98 358 Q68 358 68 332 Z'/><path fill='none' stroke='#111' stroke-width='8' stroke-linecap='round' d='M182 34q8-10 0-20M218 34q-8-10 0-20'/><path fill='none' stroke='#111' stroke-width='12' stroke-linecap='round' d='M240 52a20 20 0 0 1 0 32'/><rect fill='#fff' stroke='#111' stroke-width='7' x='158' y='40' width='84' height='56' rx='13'/><ellipse fill='#111' cx='200' cy='55' rx='32' ry='9'/><path fill='none' stroke='#fff' stroke-width='11' stroke-linecap='round' d='M118 202a23 17 0 0 0 46 0M236 202a23 17 0 0 0 46 0'/><polygon fill='#fff' points='191,230 209,230 200,240'/><path fill='none' stroke='#fff' stroke-width='7' stroke-linecap='round' d='M178 238a11 11 0 0 0 22 0M200 238a11 11 0 0 0 22 0'/><path fill='none' stroke='#fff' stroke-width='6' stroke-linecap='round' d='M112 226l-34-7M112 242l-34 7M288 226l34-7M288 242l34 7'/><path fill='none' stroke='#fff' stroke-width='8' stroke-linecap='round' d='M132 358a30 24 0 0 1 60 0M208 358a30 24 0 0 1 60 0'/><path fill='none' stroke='#fff' stroke-width='7' stroke-linecap='round' d='M200 286v34'/></g></svg> <a id="watermark" href="https://himitsu.web.id/" target="_blank" rel="noopener">Dibuat oleh Himitsu</a> · <span data-i18n="cta_site">Mau website seperti ini?</span> <a id="footWa" href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20saya%20lihat%20demo%20template%20butik%20%28Butik%20Shiro%29%20dan%20mau%20website%20seperti%20itu%20untuk%20bisnis%20saya.%20Boleh%20info%20harga%20dan%20prosesnya%3F" target="_blank" rel="noopener">WhatsApp</a></p>
 </footer>
 <a class="demo-fab" id="demoFab" href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20saya%20lihat%20demo%20template%20butik%20%28Butik%20Shiro%29%20dan%20mau%20website%20seperti%20itu%20untuk%20bisnis%20saya.%20Boleh%20info%20harga%20dan%20prosesnya%3F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg><span id="demoFabText">Mau website seperti ini?</span></a>
 <dialog id="detailDialog" aria-labelledby="detailTitle"></dialog>
@@ -334,7 +363,7 @@ const DICT = {
     katalog: 'Katalog', katalog_sub: 'Model contoh — warna, bahan, dan ukuran bisa disesuaikan dengan keinginanmu.',
     semua: 'Semua', mulai: 'mulai', detail: 'Detail', order_wa: 'Pesan via WhatsApp', close: 'Tutup',
     layanan: 'Layanan & harga', layanan_sub: 'Harga mulai, estimasi final setelah konsultasi dan ukur badan.',
-    gratis: 'Gratis', bahan: 'Pilihan bahan', bahan_sub: 'Harga per meter, stok diperbarui dari dashboard pemilik.',
+    gratis: 'Gratis', bahan: 'Pilihan bahan', bahan_sub: 'Harga per meter; stok bisa diperbarui lewat dashboard pemilik add-on (dikonfirmasi saat konsultasi) atau lewat Himitsu.',
     per_meter: '/meter', stok: 'Stok',
     cara: 'Cara pesan', galeri: 'Galeri', galeri_sub: 'Suasana atelier dan hasil jahitan.',
     foto_contoh: 'Foto contoh', testimoni: 'Kata pelanggan', kontak: 'Kontak & jam buka',
@@ -355,7 +384,7 @@ const DICT = {
     watermark: 'Dibuat oleh Himitsu', skip: 'Lewati ke katalog',
     cocok_label: 'Cocok untuk:', cocok_list: 'butik & jasa jahit · salon · klinik kecantikan · wedding vendor · florist · brand fashion · MUA · spa · studio foto',
     demo_layout: 'Layout:', demo_palette: 'Palet:', demo_aria: 'Pengaturan demo',
-    demo_bar_note: 'Isi, harga, dan testimoni di halaman ini contoh fiktif. Versi aslinya diatur pemilik dari dashboard (login passkey).',
+    demo_bar_note: 'Isi, harga, dan testimoni di halaman ini contoh fiktif. Versi aslinya bisa diatur pemilik dari dashboard add-on (login passkey; ketersediaan dikonfirmasi saat konsultasi) atau lewat Himitsu.',
     palette_aria: n => 'Palet ' + n,
     sales_strong: 'Ini demo template oleh ', sales_text: 'Mau website seperti ini untuk butik, salon, klinik kecantikan, wedding vendor, florist, brand fashion, MUA, spa, atau studio foto? Nama, foto, katalog, warna, dan nomor WhatsApp tinggal diganti dengan milik bisnismu — lalu siap dibagikan ke pelanggan.',
     sales_cta: 'Mau website seperti ini? Chat Himitsu', balloon: 'Mau website seperti ini?',
@@ -373,7 +402,7 @@ const DICT = {
     katalog: 'Catalogue', katalog_sub: 'Sample designs — colour, fabric, and size can be tailored to you.',
     semua: 'All', mulai: 'from', detail: 'Details', order_wa: 'Order via WhatsApp', close: 'Close',
     layanan: 'Services & prices', layanan_sub: 'Starting prices, final quote after consultation and measuring.',
-    gratis: 'Free', bahan: 'Fabric selection', bahan_sub: 'Price per metre, stock updated from the owner dashboard.',
+    gratis: 'Free', bahan: 'Fabric selection', bahan_sub: 'Price per metre; stock can be updated via the add-on owner dashboard (confirmed during consultation) or through Himitsu.',
     per_meter: '/metre', stok: 'Stock',
     cara: 'How to order', galeri: 'Gallery', galeri_sub: 'Inside the atelier and finished pieces.',
     foto_contoh: 'Sample photo', testimoni: 'Customer words', kontak: 'Contact & hours',
@@ -394,7 +423,7 @@ const DICT = {
     watermark: 'Made by Himitsu', skip: 'Skip to catalogue',
     cocok_label: 'Suitable for:', cocok_list: 'boutiques & tailoring · salons · beauty clinics · wedding vendors · florists · fashion brands · MUAs · spas · photo studios',
     demo_layout: 'Layout:', demo_palette: 'Palette:', demo_aria: 'Demo settings',
-    demo_bar_note: 'The content, prices, and testimonials on this page are fictional samples. The real version is managed by the owner from the dashboard (passkey login).',
+    demo_bar_note: 'The content, prices, and testimonials on this page are fictional samples. The real version can be managed by the owner from the add-on dashboard (passkey login; availability confirmed during consultation) or through Himitsu.',
     palette_aria: n => n + ' palette',
     sales_strong: 'This is a template demo by ', sales_text: 'Want a website like this for your boutique, salon, beauty clinic, wedding vendor business, florist, fashion brand, MUA service, spa, or photo studio? Just swap in your business name, photos, catalogue, colours, and WhatsApp number — then it is ready to share with customers.',
     sales_cta: 'Want a website like this? Chat Himitsu', balloon: 'Want a website like this?',
@@ -447,7 +476,7 @@ function waBtn(s, text, label, cls) {
   return a;
 }
 /* Placeholder elegan bila belum ada foto: lengkung arch + inisial.
-   Foto demo tidak memakai foto klien nyata; pemilik upload foto sendiri dari dashboard. */
+   Foto demo tidak memakai foto klien nyata; pemilik upload foto sendiri dari dashboard add-on (bila tersedia, dikonfirmasi saat konsultasi) atau lewat Himitsu. */
 function archMedia(row, name) {
   const wrap = el('div', 'arch');
   if (row && row.foto) {
@@ -562,6 +591,9 @@ function render() {
   document.getElementById('demoLayoutLabel').textContent = t('demo_layout');
   document.getElementById('demoPaletteLabel').textContent = t('demo_palette');
   document.getElementById('demoBarNote').textContent = t('demo_bar_note');
+  const tc = document.querySelector('meta[name="theme-color"]');
+  if (tc) tc.setAttribute('content', getComputedStyle(root).getPropertyValue('--latar').trim() || '#faf6f0');
+  if (typeof initReveal === 'function') initReveal();
   document.querySelector('.demo-bar').setAttribute('aria-label', t('demo_aria'));
   const salesHref = 'https://wa.me/6285123395842?text=' + encodeURIComponent(t('wa_sales'));
   document.getElementById('footWa').href = salesHref;
@@ -692,6 +724,40 @@ document.getElementById('langBtn').addEventListener('click', () => {
   try { localStorage.setItem('butik-lang', lang); } catch (e) {}
   render();
 });
+/* Menu mobile: tautan nav disembunyikan <=760px, tombol Menu membukanya */
+const topBar = document.getElementById('topBar');
+const menuBtn = document.getElementById('menuBtn');
+function setNav(open) {
+  topBar.classList.toggle('nav-open', open);
+  menuBtn.setAttribute('aria-expanded', String(open));
+}
+menuBtn.addEventListener('click', () => setNav(!topBar.classList.contains('nav-open')));
+document.querySelectorAll('#mainNav a').forEach(a => a.addEventListener('click', () => setNav(false)));
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && topBar.classList.contains('nav-open')) { setNav(false); menuBtn.focus(); }
+});
+/* Reveal fade-up setara demo lain (konten terlihat secara default) */
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let revealIO = null;
+function initReveal() {
+  if (reducedMotion || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
+  if (!revealIO) {
+    revealIO = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (!en.isIntersecting) return;
+        revealIO.unobserve(en.target);
+        en.target.animate(
+          [{ opacity: 0, transform: 'translateY(22px)' }, { opacity: 1, transform: 'translateY(0)' }],
+          { duration: 700, easing: 'cubic-bezier(.22,.61,.21,1)', fill: 'backwards' });
+      });
+    }, { threshold: 0, rootMargin: '0px 0px 10% 0px' });
+  }
+  document.querySelectorAll('main section, main .hero, .demo-note-wrap, .cocok').forEach(el => {
+    if (el.dataset.revealBound) return;
+    el.dataset.revealBound = '1';
+    if (el.getBoundingClientRect().bottom > 0) revealIO.observe(el);
+  });
+}
 document.getElementById('modeBtn').addEventListener('click', () => {
   mode = mode === 'light' ? 'dark' : 'light';
   try { localStorage.setItem('butik-mode', mode); } catch (e) {}

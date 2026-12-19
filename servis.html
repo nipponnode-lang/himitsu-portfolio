@@ -24,13 +24,13 @@
 <meta name="twitter:image:alt" content="Dwi Komputer — servis laptop, komputer, dan HP di Pondok Aren, Tangerang Selatan">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23000'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='%23fff'%3E%E7%A7%98%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LocalBusiness","name":"Dwi Komputer","description":"Servis komputer, laptop, dan smartphone di Pondok Aren, Tangerang Selatan.","url":"https://himitsu.web.id/servis","telephone":"+6285123395842","areaServed":"Tangerang Selatan","openingHours":"Mo-Su 09:00-21:00","aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","reviewCount":"26"}}
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"Dwi Komputer","description":"Servis komputer, laptop, dan smartphone untuk area Pondok Aren, Tangerang Selatan. Usaha berbasis rumah; alamat persis tidak ditampilkan publik, titik temu disepakati via WhatsApp.","url":"https://himitsu.web.id/servis","telephone":"+6285123395842","areaServed":"Tangerang Selatan","openingHours":"Mo-Su 09:00-21:00","aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","reviewCount":"26"}}
 </script>
 <style>
 :root{color-scheme:light;--bg:#fff;--fg:#0a0a0a;--mut:#555;--line:#e5e5e5;--card:#fafafa}
 /* Default terkunci terang: tanpa @media prefers-color-scheme. */
 :root[data-theme=dark]{color-scheme:dark;--bg:#0a0a0a;--fg:#f5f5f5;--mut:#aaa;--line:#262626;--card:#141414}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box}html,body{overflow-x:clip}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,'Segoe UI',sans-serif}
 .wrap{max-width:880px;margin:0 auto;padding:28px 20px 64px}
 header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:6px 0 26px}
 .logo{font-weight:800;letter-spacing:.04em;color:var(--fg);text-decoration:none;white-space:nowrap;flex:none}
@@ -59,7 +59,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;ba
 .reveal{animation:rise .7s cubic-bezier(.22,1,.36,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .card{transition:transform .2s ease,border-color .2s ease}.card:hover{transform:translateY(-3px);border-color:var(--fg)}
-@media(prefers-reduced-motion:reduce){.reveal{animation:none}.cta,.card{transition:none}}
+:root[data-motion=reduce] .reveal{animation:none}:root[data-motion=reduce] .cta,:root[data-motion=reduce] .card{transition:none}
 
 .kanji{position:absolute;top:70px;right:8px;font-size:clamp(90px,22vw,190px);line-height:1;font-weight:800;color:transparent;-webkit-text-stroke:1.5px var(--line);pointer-events:none;user-select:none}
 .marquee{overflow:hidden;border-block:1px solid var(--line);margin:34px -20px 0;padding:10px 0;white-space:nowrap;font-weight:700;letter-spacing:.14em;font-size:13px}
@@ -70,14 +70,14 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;ba
 html.js .io{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.22,1,.36,1)}
 :focus-visible{outline:3px solid var(--fg);outline-offset:2px;border-radius:4px}
 .io.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.marquee span{animation:none}html.js .io{opacity:1;transform:none;transition:none}}
+:root[data-motion=reduce] .marquee span{animation:none}:root[data-motion=reduce].js .io{opacity:1;transform:none;transition:none}
 
 .theme-btn{display:inline-flex;align-items:center;justify-content:center;padding:0;margin-left:18px;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--fg);cursor:pointer;font-size:16px;transition:transform .25s ease,border-color .2s ease;vertical-align:middle}
 .theme-btn:hover{transform:rotate(20deg) scale(1.06);border-color:var(--fg)}
 body{transition:background .25s ease,color .25s ease}
 
 @media(max-width:680px){
-.wrap{padding:20px 16px 64px}
+.wrap{padding:20px 16px 64px}.marquee{margin-inline:-16px}.kanji{max-width:100vw}
 header{gap:10px;padding:2px 0 22px}
 .logo{font-size:14px;letter-spacing:.02em}
 nav{gap:2px}
@@ -88,49 +88,49 @@ nav a{margin-left:0;padding:12px 5px;font-size:12.5px;white-space:nowrap}
 body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 }
 @media(max-width:380px){.logo{font-size:12px;letter-spacing:0}nav a{padding:12px 2px;font-size:11px}.theme-btn{width:44px;height:44px;margin-left:2px}header{gap:4px 6px;flex-wrap:wrap}nav{margin-left:auto}}
-@media(prefers-reduced-motion:reduce){.sticky-wa{transition:none}}
+:root[data-motion=reduce] .sticky-wa{transition:none}
 </style>
-<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("himitsu:theme");document.documentElement.dataset.theme=(t==="dark"||t==="light")?t:"light";var m=document.getElementById("theme-color-meta");if(m)m.setAttribute("content",document.documentElement.dataset.theme==="dark"?"#0a0a0a":"#ffffff")}catch(e){document.documentElement.dataset.theme="light"}</script>
+<script>(function(){var r=document.documentElement;r.classList.add("js");var t=null,l=null,mo=null;try{t=localStorage.getItem("himitsu:theme");l=localStorage.getItem("himitsu:lang");mo=localStorage.getItem("himitsu:motion")}catch(e){}try{var q=new URLSearchParams(location.search).get("lang");if(q==="jp")q="ja";if(q==="id"||q==="en"||q==="ja")l=q}catch(e){}if(l!=="id"&&l!=="en"&&l!=="ja")l="id";r.lang=l;r.dataset.lang=l;r.dataset.theme=(t==="dark"||t==="light")?t:"light";var sys=false;try{sys=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}r.dataset.motion=(mo==="reduce"||(mo!=="full"&&sys))?"reduce":"full";var m=document.getElementById("theme-color-meta");if(m)m.setAttribute("content",r.dataset.theme==="dark"?"#0a0a0a":"#ffffff")})();</script>
 </head>
 <body>
 <div class="wrap">
-<header><a class="logo" href="/">HIMITSU 秘密</a><nav><a href="/">Portofolio</a><a href="/templates">Template</a><a href="/about">Tentang</a><button class="theme-btn" id="themeBtn" type="button" aria-label="Aktifkan mode gelap" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="display:block;margin:auto"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button></nav></header>
+<header><a class="logo" href="/">HIMITSU 秘密</a><nav><a href="/" data-i18n="navHome">Portofolio</a><a href="/templates" data-i18n="navTpl">Template</a><a href="/about" data-i18n="navAbout">Tentang</a><button class="theme-btn" id="themeBtn" type="button" aria-label="Aktifkan mode gelap" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="display:block;margin:auto"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button></nav></header>
 <main>
 <div class="kanji" aria-hidden="true">秘密</div>
-<span class="badge reveal">Dwi Komputer · Pondok Aren, Tangerang Selatan · ★ 5.0 di Google (26 ulasan, Des 2026)</span>
-<h1 class="reveal">Servis laptop, komputer &amp; HP — konsultasi dulu lewat WhatsApp, gratis.</h1>
-<p class="lede">Berpengalaman lebih dari 12 tahun menangani kerusakan hardware dan software. Ceritakan kendalanya lewat WhatsApp, kami bantu diagnosa dan estimasi biayanya sebelum unit dikerjakan. Buka setiap hari pukul 09.00–21.00.</p>
-<a class="cta" href="https://wa.me/6285123395842?text=Halo%20Dwi%20Komputer%2C%20saya%20mau%20konsultasi%20servis.">Chat WhatsApp</a>
-<a class="cta ghost" href="https://www.google.com/maps/search/Dwi+Komputer+Pondok+Aren">Lihat di Google Maps</a>
+<span class="badge reveal" data-i18n="badge">Dwi Komputer · area Pondok Aren, Tangerang Selatan · ★ 5,0 di Google (26 ulasan, per Des 2026; angka bisa berubah)</span>
+<h1 class="reveal" data-i18n="h1">Servis laptop, komputer &amp; HP — konsultasi dulu lewat WhatsApp, gratis.</h1>
+<p class="lede" data-i18n="lede">Berpengalaman lebih dari 12 tahun menangani kerusakan hardware dan software. Ceritakan kendalanya lewat WhatsApp, kami bantu diagnosa dan estimasi biayanya sebelum unit dikerjakan. Buka setiap hari pukul 09.00–21.00.</p>
+<a class="cta" href="https://wa.me/6285123395842?text=Halo%20Dwi%20Komputer%2C%20saya%20mau%20konsultasi%20servis." data-i18n="waCta">Chat WhatsApp</a>
+<a class="cta ghost" href="https://www.google.com/maps/search/Dwi+Komputer+Pondok+Aren" data-i18n="mapsCta">Profil &amp; ulasan di Google Maps</a>
 
 <div class="marquee" aria-hidden="true"><span>SERVIS LAPTOP · SERVIS KOMPUTER · SERVIS HP · UPGRADE SSD · INSTALL ULANG · SERVIS REMOTE ·&nbsp;</span><span>SERVIS LAPTOP · SERVIS KOMPUTER · SERVIS HP · UPGRADE SSD · INSTALL ULANG · SERVIS REMOTE ·&nbsp;</span></div>
-<h2 class="io">Layanan</h2>
+<h2 class="io" data-i18n="services">Layanan</h2>
 <div class="grid">
-<div class="card io"><h3>Laptop &amp; Komputer</h3><ul><li>Servis laptop mati total</li><li>Ganti LCD, keyboard, baterai</li><li>Upgrade SSD &amp; RAM</li><li>Install ulang Windows</li><li>Bersihkan virus &amp; malware</li><li>Laptop lemot / optimasi performa</li><li>Perbaikan motherboard</li><li>Rakit &amp; upgrade PC</li></ul></div>
-<div class="card io"><h3>Smartphone</h3><ul><li>Ganti LCD smartphone</li><li>Ganti baterai smartphone</li><li>Perbaikan software</li><li>Diagnosa kerusakan</li></ul></div>
-<div class="card io"><h3>Servis Jarak Jauh (Remote)</h3><ul><li>Kendala software laptop &amp; komputer</li><li>Install &amp; konfigurasi aplikasi</li><li>Optimasi dan bersih-bersih sistem</li><li>Tanpa perlu datang — cukup koneksi internet</li></ul></div>
+<div class="card io"><h3><span data-i18n="card1">Laptop &amp; Komputer</span></h3><ul><li><span data-i18n="c1a">Servis laptop mati total</span></li><li><span data-i18n="c1b">Ganti LCD, keyboard, baterai</span></li><li><span data-i18n="c1c">Upgrade SSD &amp; RAM</span></li><li><span data-i18n="c1d">Install ulang Windows</span></li><li><span data-i18n="c1e">Bersihkan virus &amp; malware</span></li><li><span data-i18n="c1f">Laptop lemot / optimasi performa</span></li><li><span data-i18n="c1g">Perbaikan motherboard</span></li><li><span data-i18n="c1h">Rakit &amp; upgrade PC</span></li></ul></div>
+<div class="card io"><h3><span data-i18n="card2">Smartphone</span></h3><ul><li><span data-i18n="c2a">Ganti LCD smartphone</span></li><li><span data-i18n="c2b">Ganti baterai smartphone</span></li><li><span data-i18n="c2c">Perbaikan software</span></li><li><span data-i18n="c2d">Diagnosa kerusakan</span></li></ul></div>
+<div class="card io"><h3><span data-i18n="card3">Servis Jarak Jauh (Remote)</span></h3><ul><li><span data-i18n="c3a">Kendala software laptop &amp; komputer</span></li><li><span data-i18n="c3b">Install &amp; konfigurasi aplikasi</span></li><li><span data-i18n="c3c">Optimasi dan bersih-bersih sistem</span></li><li><span data-i18n="c3d">Tanpa perlu datang — cukup koneksi internet</span></li></ul></div>
 </div>
 
-<h2 class="io">Cara kerja</h2>
+<h2 class="io" data-i18n="how">Cara kerja</h2>
 <div class="steps">
-<div class="step"><b>1. Chat WhatsApp</b>Ceritakan kendala unit kamu, foto/video kalau ada.</div>
-<div class="step"><b>2. Diagnosa &amp; estimasi</b>Kami bantu analisa dan sampaikan estimasi biaya sebelum pengerjaan.</div>
-<div class="step"><b>3. Pengerjaan</b>Unit dikerjakan setelah kamu setuju. Untuk software, bisa remote.</div>
-<div class="step"><b>4. Selesai</b>Unit dites bersama dan siap dipakai lagi.</div>
+<div class="step"><b data-i18n="s1t">1. Chat WhatsApp</b><span data-i18n="s1">Ceritakan kendala unit kamu, foto/video kalau ada.</span></div>
+<div class="step"><b data-i18n="s2t">2. Diagnosa &amp; estimasi</b><span data-i18n="s2">Kami bantu analisa dan sampaikan estimasi biaya sebelum pengerjaan.</span></div>
+<div class="step"><b data-i18n="s3t">3. Pengerjaan</b><span data-i18n="s3">Unit dikerjakan setelah kamu setuju. Untuk software, bisa remote.</span></div>
+<div class="step"><b data-i18n="s4t">4. Selesai</b><span data-i18n="s4">Unit dites bersama dan siap dipakai lagi.</span></div>
 </div>
 
-<h2 class="io">Tanya jawab</h2>
+<h2 class="io" data-i18n="faq">Tanya jawab</h2>
 <div class="faq">
-<details><summary>Di mana lokasinya?</summary><p>Di Pondok Aren, Tangerang Selatan. Detail lokasi dan rute bisa dilihat di Google Maps lewat tombol di atas, atau tanyakan langsung via WhatsApp.</p></details>
-<details><summary>Jam bukanya?</summary><p>Setiap hari pukul 09.00–21.00 WIB.</p></details>
-<details><summary>Bisa servis tanpa datang?</summary><p>Bisa, untuk kendala software laptop dan komputer tersedia servis jarak jauh (remote). Untuk kerusakan hardware, unit perlu ditangani langsung.</p></details>
-<details><summary>Konsultasi bayar?</summary><p>Konsultasi dan diagnosa awal lewat WhatsApp gratis. Biaya servis disampaikan sebagai estimasi sebelum pengerjaan dimulai.</p></details>
+<details><summary data-i18n="faqLocQ">Di mana lokasinya?</summary><p data-i18n="faqLocA">Usaha berbasis rumah di area Pondok Aren, Tangerang Selatan, jadi alamat persisnya tidak ditampilkan publik dan tidak ada pin/rute pasti di Google Maps. Tombol Maps di atas membuka profil dan ulasan usaha di Google. Titik temu atau antar-jemput unit disepakati lewat WhatsApp sebelum datang.</p></details>
+<details><summary><span data-i18n="faqHoursQ">Jam bukanya?</span></summary><p><span data-i18n="faqHoursA">Setiap hari pukul 09.00–21.00 WIB.</span></p></details>
+<details><summary><span data-i18n="faqRemoteQ">Bisa servis tanpa datang?</span></summary><p><span data-i18n="faqRemoteA">Bisa, untuk kendala software laptop dan komputer tersedia servis jarak jauh (remote). Untuk kerusakan hardware, unit perlu ditangani langsung.</span></p></details>
+<details><summary><span data-i18n="faqPayQ">Konsultasi bayar?</span></summary><p><span data-i18n="faqPayA">Konsultasi dan diagnosa awal lewat WhatsApp gratis. Biaya servis disampaikan sebagai estimasi sebelum pengerjaan dimulai.</span></p></details>
 </div>
 
 </main>
-<footer><span>Dwi Komputer — bagian dari Himitsu 秘密</span><span><a href="/">himitsu.web.id</a> · <a href="https://wa.me/6285123395842">WhatsApp</a></span></footer>
+<footer><span data-i18n="foot">Dwi Komputer — bagian dari Himitsu 秘密</span><span><a href="/">himitsu.web.id</a> · <a href="https://wa.me/6285123395842">WhatsApp</a></span></footer>
 </div>
-<a class="sticky-wa" href="https://wa.me/6285123395842?text=Halo%20Dwi%20Komputer%2C%20saya%20mau%20konsultasi%20servis.">Chat WhatsApp — konsultasi gratis</a>
+<a class="sticky-wa" href="https://wa.me/6285123395842?text=Halo%20Dwi%20Komputer%2C%20saya%20mau%20konsultasi%20servis." data-i18n="sticky">Chat WhatsApp — konsultasi gratis</a>
 <script>
 (function(){try{var t=localStorage.getItem('himitsu:theme');document.documentElement.dataset.theme=(t==='dark'||t==='light')?t:'light'}catch(e){document.documentElement.dataset.theme='light'}
 var btn=document.getElementById('themeBtn');
@@ -138,10 +138,67 @@ function isDark(){return document.documentElement.dataset.theme==='dark'}
 function sync(){var d=isDark();btn.setAttribute('aria-pressed',d?'true':'false');btn.setAttribute('aria-label',d?'Aktifkan mode terang':'Aktifkan mode gelap');var m=document.getElementById('theme-color-meta');if(m)m.setAttribute('content',d?'#0a0a0a':'#ffffff')}
 btn.addEventListener('click',function(){var next=isDark()?'light':'dark';document.documentElement.dataset.theme=next;try{localStorage.setItem('himitsu:theme',next)}catch(e){}sync()});sync()})();
 (function(){var els=document.querySelectorAll('.io');
-if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return}
+if(!('IntersectionObserver' in window)||document.documentElement.dataset.motion==='reduce'){els.forEach(function(e){e.classList.add('in')});return}
 var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
 els.forEach(function(e){io.observe(e)})})();
 (function(){var bar=document.querySelector('.sticky-wa'),cta=document.querySelector('.cta');if(!bar||!cta||!('IntersectionObserver' in window)){if(bar)bar.classList.add('show');return}new IntersectionObserver(function(en){bar.classList.toggle('show',!en[0].isIntersecting&&en[0].boundingClientRect.top<0)},{threshold:0}).observe(cta)})();
+</script>
+<script>
+/* Bahasa tersimpan (?lang= / himitsu:lang) dihormati tanpa menimpa
+   pilihan: halaman ini tidak menulis himitsu:lang. Default ID. */
+(function(){
+var lang=document.documentElement.dataset.lang||"id";
+if(lang==="id")return;
+var T={
+en:{title:"Laptop, Computer & Phone Repair in Pondok Aren, South Tangerang — Dwi Komputer",
+desc:"Dwi Komputer: laptop, computer, and smartphone repair in the Pondok Aren area, South Tangerang. Free consultation on WhatsApp, open daily 09.00–21.00.",
+navHome:"Portfolio",navTpl:"Templates",navAbout:"About",
+badge:"Dwi Komputer · Pondok Aren area, South Tangerang · ★ 5.0 on Google (26 reviews, as of Dec 2026; figures may change)",
+h1:"Laptop, computer & phone repair — consult first on WhatsApp, free.",
+lede:"Over 12 years of experience with hardware and software faults. Describe the problem on WhatsApp and we will help diagnose it and estimate the cost before any work starts. Open daily 09.00–21.00.",
+waCta:"Chat on WhatsApp",mapsCta:"Profile & reviews on Google Maps",services:"Services",how:"How it works",faq:"Questions",
+card1:"Laptops & Computers",c1a:"Dead laptop repair",c1b:"Screen, keyboard, battery replacement",c1c:"SSD & RAM upgrades",c1d:"Windows reinstallation",c1e:"Virus & malware removal",c1f:"Slow laptop / performance tuning",c1g:"Motherboard repair",c1h:"PC building & upgrades",
+card2:"Smartphones",c2a:"Smartphone screen replacement",c2b:"Smartphone battery replacement",c2c:"Software repair",c2d:"Fault diagnosis",
+card3:"Remote Service",c3a:"Laptop & computer software problems",c3b:"App installation & configuration",c3c:"System optimization and cleanup",c3d:"No need to come in — just an internet connection",
+s1t:"1. Chat on WhatsApp",s1:"Describe the problem with your device; photos/video if you have them.",
+s2t:"2. Diagnosis & estimate",s2:"We help analyze it and give a cost estimate before any work.",
+s3t:"3. The work",s3:"Work starts after you agree. Software issues can be done remotely.",
+s4t:"4. Done",s4:"The device is tested together and ready to use again.",
+faqLocQ:"Where is it located?",faqLocA:"This is a home-based business in the Pondok Aren area, South Tangerang, so the exact address is not shown publicly and there is no precise pin or route on Google Maps. The Maps button above opens the business profile and reviews on Google. A meeting point or device drop-off is agreed on WhatsApp before you come.",
+faqHoursQ:"Opening hours?",faqHoursA:"Every day, 09.00–21.00 WIB.",
+faqRemoteQ:"Can it be repaired without coming in?",faqRemoteA:"Yes — remote service is available for laptop and computer software problems. Hardware damage needs hands-on work.",
+faqPayQ:"Is the consultation paid?",faqPayA:"Consultation and initial diagnosis on WhatsApp are free. The repair cost is given as an estimate before work begins.",
+foot:"Dwi Komputer — part of Himitsu 秘密",sticky:"Chat on WhatsApp — free consultation",
+waMsg:"Hi Dwi Komputer, I would like a repair consultation.",themeDark:"Switch to dark mode",themeLight:"Switch to light mode"},
+ja:{title:"南タンゲラン・Pondok ArenのノートPC／PC／スマホ修理 — Dwi Komputer",
+desc:"Dwi Komputer：南タンゲランPondok Aren周辺のノートPC、PC、スマートフォン修理。WhatsAppで無料相談、毎日09.00–21.00営業。",
+navHome:"ポートフォリオ",navTpl:"テンプレート",navAbout:"プロフィール",
+badge:"Dwi Komputer · 南タンゲランPondok Aren周辺 · Googleで★5.0（レビュー26件、2026年12月時点。数値は変わる場合があります）",
+h1:"ノートPC・PC・スマホ修理——まずWhatsAppで無料相談。",
+lede:"ハードウェアとソフトウェアの故障対応に12年以上の経験。WhatsAppで症状を教えてください。作業前に診断と費用の見積もりをお手伝いします。毎日09.00–21.00営業。",
+waCta:"WhatsAppでチャット",mapsCta:"Google Mapsのプロフィールとレビュー",services:"サービス",how:"進め方",faq:"よくある質問",
+card1:"ノートPC＆PC",c1a:"起動しないノートPCの修理",c1b:"液晶・キーボード・バッテリー交換",c1c:"SSD＆RAM増設",c1d:"Windows再インストール",c1e:"ウイルス・マルウェア除去",c1f:"動作が重いノートPC／性能最適化",c1g:"マザーボード修理",c1h:"PC組み立て＆アップグレード",
+card2:"スマートフォン",c2a:"スマートフォン液晶交換",c2b:"スマートフォンバッテリー交換",c2c:"ソフトウェア修理",c2d:"故障診断",
+card3:"リモート修理",c3a:"ノートPC＆PCのソフトウェア不調",c3b:"アプリのインストールと設定",c3c:"システムの最適化と整理",c3d:"来店不要——インターネット接続だけでOK",
+s1t:"1. WhatsAppでチャット",s1:"機器の症状を教えてください。写真や動画があれば一緒に。",
+s2t:"2. 診断と見積もり",s2:"分析をお手伝いし、作業前に費用の見積もりをお伝えします。",
+s3t:"3. 作業",s3:"ご承諾後に作業します。ソフトウェアはリモート対応可能です。",
+s4t:"4. 完了",s4:"一緒にテストして、すぐ使える状態でお返しします。",
+faqLocQ:"場所はどこですか？",faqLocA:"南タンゲランPondok Aren周辺の自宅ベースの事業のため、正確な住所は公開しておらず、Google Mapsにも正確なピンやルートはありません。上のMapsボタンはGoogle上の事業プロフィールとレビューを開きます。待ち合わせ場所や機器の受け渡しは、来店前にWhatsAppで決めます。",
+faqHoursQ:"営業時間は？",faqHoursA:"毎日09.00–21.00（WIB）。",
+faqRemoteQ:"来店せずに修理できますか？",faqRemoteA:"はい。ノートPCとPCのソフトウェア不調はリモート修理に対応します。ハードウェアの故障は直接の作業が必要です。",
+faqPayQ:"相談は有料ですか？",faqPayA:"WhatsAppでの相談と初期診断は無料です。修理費用は作業開始前に見積もりとしてお伝えします。",
+foot:"Dwi Komputer — Himitsu 秘密の一部",sticky:"WhatsAppでチャット——無料相談",
+waMsg:"こんにちは、Dwi Komputerさん。修理の相談をしたいです。",themeDark:"ダークモードに切り替え",themeLight:"ライトモードに切り替え"}
+};
+var d=T[lang];if(!d)return;
+document.title=d.title;
+var md=document.querySelector('meta[name="description"]');if(md)md.setAttribute("content",d.desc);
+document.querySelectorAll("[data-i18n]").forEach(function(el){var v=d[el.getAttribute("data-i18n")];if(v)el.textContent=v});
+document.querySelectorAll('a[href*="wa.me/6285123395842?text="]').forEach(function(a){a.href="https://wa.me/6285123395842?text="+encodeURIComponent(d.waMsg)});
+var btn=document.getElementById("themeBtn");
+if(btn){var sync=function(){btn.setAttribute("aria-label",document.documentElement.dataset.theme==="dark"?d.themeLight:d.themeDark)};btn.addEventListener("click",function(){setTimeout(sync,0)});sync()}
+})();
 </script>
 </body>
 </html>

@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="Himitsu 秘密 — prototipe game yang bisa dimainkan, musik, naskah, dan video faceless dari satu meja kerja yang tenang di Indonesia." />
+    <meta name="description" content="Himitsu 秘密 — prototipe game yang bisa dimainkan, musik, naskah, video faceless, website bisnis, dan aplikasi Android/iOS (Flutter) dari satu meja kerja yang tenang di Indonesia." />
     <meta name="theme-color" id="theme-color-meta" content="#ffffff" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -17,8 +17,8 @@
     <link rel="alternate" hreflang="x-default" href="https://himitsu.web.id/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Himitsu 秘密" />
-    <meta property="og:title" content="Himitsu 秘密 — Game, Musik &amp; Cerita" />
-    <meta property="og:description" content="Prototipe game yang bisa dimainkan, musik, naskah, dan video faceless dari satu meja kerja yang tenang di Indonesia." />
+    <meta property="og:title" content="Himitsu 秘密 — Game, Musik, Aplikasi &amp; Cerita" />
+    <meta property="og:description" content="Prototipe game yang bisa dimainkan, musik, naskah, video faceless, website bisnis, dan aplikasi Android/iOS (Flutter) dari satu meja kerja yang tenang di Indonesia." />
     <meta property="og:url" content="https://himitsu.web.id/" />
     <meta property="og:locale" content="id_ID" />
     <meta property="og:locale:alternate" content="en_US" />
@@ -28,14 +28,14 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Faded Within: Room 13 — tangkapan layar hitam-putih gerbang Kos Putri Melati, Himitsu 秘密" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Himitsu 秘密 — Game, Musik &amp; Cerita" />
-    <meta name="twitter:description" content="Prototipe game yang bisa dimainkan, musik, naskah, dan video faceless dari satu meja kerja yang tenang di Indonesia." />
+    <meta name="twitter:title" content="Himitsu 秘密 — Game, Musik, Aplikasi &amp; Cerita" />
+    <meta name="twitter:description" content="Prototipe game yang bisa dimainkan, musik, naskah, video faceless, website bisnis, dan aplikasi Android/iOS (Flutter) dari satu meja kerja yang tenang di Indonesia." />
     <meta name="twitter:image" content="https://himitsu.web.id/assets/og-room13.jpg" />
     <meta name="twitter:image:alt" content="Faded Within: Room 13 — tangkapan layar hitam-putih gerbang Kos Putri Melati, Himitsu 秘密" />
     <script type="application/ld+json">
       {"@context":"https://schema.org","@graph":[
-        {"@type":"WebSite","name":"Himitsu 秘密 — Games, Music & Stories","url":"https://himitsu.web.id/","inLanguage":["id","en","ja"],"author":{"@id":"https://himitsu.web.id/#himitsu"}},
-        {"@type":"Person","@id":"https://himitsu.web.id/#himitsu","name":"Himitsu","alternateName":"秘密","url":"https://himitsu.web.id/","description":"Konsep dan prototipe game, musik, naskah fiksi dan game, konsep video faceless, serta perbaikan perangkat (termasuk servis remote laptop/PC) dari Indonesia.","knowsLanguage":["id","en","ja"]}
+        {"@type":"WebSite","name":"Himitsu 秘密 — Games, Music, Apps & Stories","url":"https://himitsu.web.id/","inLanguage":["id","en","ja"],"author":{"@id":"https://himitsu.web.id/#himitsu"}},
+        {"@type":"Person","@id":"https://himitsu.web.id/#himitsu","name":"Himitsu","alternateName":"秘密","url":"https://himitsu.web.id/","description":"Konsep dan prototipe game, musik, naskah fiksi dan game, konsep video faceless, website dan template website bisnis, aplikasi Android/iOS dengan Flutter, serta perbaikan perangkat (termasuk servis remote laptop/PC) dari Indonesia.","knowsAbout":["game concepts and prototypes","music production","fiction and game scripts","faceless video concepts","business websites and templates","Android/iOS apps with Flutter","device repair"],"knowsLanguage":[{"@type":"Language","name":"Indonesian","alternateName":"id","description":"Fluent"},{"@type":"Language","name":"English","alternateName":"en","description":"Intermediate"},{"@type":"Language","name":"Japanese","alternateName":"ja","description":"Basic"}]}
       ]}
     </script>
     <script>
@@ -94,7 +94,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png" />
     <link rel="manifest" id="manifest-link" href="assets/manifest.webmanifest" />
-    <title>Himitsu 秘密 — Game, Musik &amp; Cerita</title>
+    <title>Himitsu 秘密 — Game, Musik, Aplikasi &amp; Cerita</title>
     <link rel="preload" href="assets/fonts/ibm-plex-sans-var.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/noto-sans-jp-700.woff2" as="font" type="font/woff2" crossorigin />
@@ -559,18 +559,23 @@
         font-variant-numeric: tabular-nums; white-space: nowrap;
       }
       .slider-count strong { color: var(--ink); font-weight: 500; }
-      .slider-dots { display: flex; align-items: center; gap: 2px; margin-right: -6px; }
-      /* Target sentuh 44x44 tanpa menggeser layout: rect tombol 44px
-         (padding kanan 31px), margin negatif -6px vertikal / -28px kanan
-         mengembalikan footprint lama persis (tinggi 32, pitch antar-dot
-         18px, track di posisi yang sama). Ekstensi hanya ke kanan agar
-         titik tengah tiap dot tetap milik dot itu sendiri (dot berikutnya
-         melukis di atas ekstensi dot sebelumnya). */
+      .slider-dots { display: flex; align-items: center; gap: 0; margin: -6px -12px -6px 0; }
+      /* Target sentuh 44x44 NYATA dan tidak tumpang tindih: tiap tombol
+         44x44 penuh (pitch 44px), track visual tetap di tengah tombol.
+         Margin negatif hanya di kontainer (vertikal -6px, kanan -12px
+         agar tepi visual track terakhir sejajar tepi slider), bukan
+         antar-dot, jadi tidak ada area tap yang tertutup dot tetangga. */
       .slider-dot {
-        position: relative;
+        position: relative; flex: 0 0 auto;
         display: inline-flex; align-items: center; justify-content: center;
-        height: 44px; padding: 0 31px 0 3px; margin: -6px -28px -6px 0;
+        width: 44px; height: 44px; padding: 0; margin: 0;
         border-radius: 999px;
+      }
+      /* 320px: hitungan + 6 dot x 44px tidak muat sebaris; dot turun
+         ke baris sendiri selebar slider, tetap 44px dan rata kanan. */
+      @media (max-width: 400px) {
+        .slider-bar { flex-wrap: wrap; }
+        .slider-dots { flex: 1 1 100%; justify-content: flex-end; }
       }
       .slider-dot:focus-visible { outline: none; }
       .slider-dot:focus-visible .dot-track {
@@ -2025,7 +2030,7 @@
          pembatas. */
       @media (max-width: 380px) {
         .site-nav { gap: 0; }
-        .site-nav a { padding-inline: 3px; font-size: 0.76rem; }
+        .site-nav a { padding-inline: 3px; font-size: 0.76rem; letter-spacing: -0.01em; }
         .archive-index a { padding-inline: var(--space-3); font-size: 0.86rem; }
         .poster-chip { font-size: 0.7rem; }
       }
@@ -2186,7 +2191,7 @@
         </a>
         <nav class="site-nav" data-id-aria="Navigasi utama" data-en-aria="Main navigation" data-ja-aria="メインナビゲーション" aria-label="Navigasi utama">
           <a href="#archive" data-nav="archive" data-id-aria="Arsip karya" data-en-aria="Archive" data-ja-aria="アーカイブ" aria-label="Arsip karya"><span class="nav-label-full" data-id-text="Arsip karya" data-en-text="Archive" data-ja-text="アーカイブ">Arsip karya</span><span class="nav-label-short" aria-hidden="true" data-id-text="Arsip" data-en-text="Archive" data-ja-text="アーカイブ">Arsip</span></a>
-          <a href="#abilities" data-nav="abilities"><span class="nav-label-full" data-id-text="Kemampuan" data-en-text="What I do" data-ja-text="できること">Kemampuan</span><span class="nav-label-short" aria-hidden="true" data-id-text="Jasa" data-en-text="What I do" data-ja-text="できること">Jasa</span></a>
+          <a href="#abilities" data-nav="abilities"><span class="nav-label-full" data-id-text="Kemampuan" data-en-text="What I do" data-ja-text="できること">Kemampuan</span><span class="nav-label-short" aria-hidden="true" data-id-text="Jasa" data-en-text="Services" data-ja-text="できること">Jasa</span></a>
           <a href="/templates"><span class="nav-label-full" data-id-text="Template" data-en-text="Templates" data-ja-text="テンプレート">Template</span><span class="nav-label-short" aria-hidden="true" data-id-text="Template" data-en-text="Templates" data-ja-text="テンプレ">Template</span></a>
           <a href="/about"><span class="nav-label-full" data-id-text="Tentang" data-en-text="About" data-ja-text="プロフィール">Tentang</span><span class="nav-label-short" aria-hidden="true" data-id-text="Tentang" data-en-text="About" data-ja-text="紹介">Tentang</span></a>
           <a href="/servis" data-nav="repair"><span class="nav-label-full" data-id-text="Perbaikan" data-en-text="Repair" data-ja-text="修理">Perbaikan</span><span class="nav-label-short" aria-hidden="true" data-id-text="Servis" data-en-text="Repair" data-ja-text="修理">Servis</span></a>
@@ -2872,8 +2877,8 @@
             <h3 data-id-text="Apa adanya" data-en-text="Plainly" data-ja-text="率直に言うと">Apa adanya</h3>
             <p class="section-lede" data-id-text="Tanpa label berlebihan. Ini yang benar-benar bisa ditanyakan ke Himitsu:" data-en-text="No inflated labels. This is what you can actually ask Himitsu about:" data-ja-text="誇張した肩書きはありません。Himitsuに実際に相談できるのは次のことです：">Tanpa label berlebihan. Ini yang benar-benar bisa ditanyakan ke Himitsu:</p>
             <ul class="plain-list">
-              <li><span class="tick">—</span><span data-id-text="Membuat landing page dan website jenis apa pun" data-en-text="Building landing pages and websites of any kind" data-ja-text="あらゆる種類のランディングページとウェブサイト制作">Membuat landing page dan website jenis apa pun</span></li>
-              <li><span class="tick">—</span><span data-id-text="Menjual template website bisnis siap pakai — kuliner, jasa servis, company profile, toko katalog" data-en-text="Selling ready-made business website templates — F&amp;B, repair services, company profile, catalog shop" data-ja-text="すぐ使えるビジネスサイト用テンプレートの販売——飲食、修理サービス、会社概要、カタログショップ">Menjual template website bisnis siap pakai — kuliner, jasa servis, company profile, toko katalog</span></li>
+              <li><span class="tick">—</span><span data-id-text="Membuat landing page dan website bisnis/kreatif — portofolio, profil usaha, halaman produk, katalog, dan sejenisnya; kebutuhan khusus dibahas dulu" data-en-text="Building landing pages and business/creative websites — portfolios, business profiles, product pages, catalogs, and the like; special requirements are discussed first" data-ja-text="ランディングページとビジネス／クリエイティブ向けウェブサイト制作——ポートフォリオ、事業紹介、製品ページ、カタログなど。特殊な要件は事前に相談">Membuat landing page dan website bisnis/kreatif — portofolio, profil usaha, halaman produk, katalog, dan sejenisnya; kebutuhan khusus dibahas dulu</span></li>
+              <li><span class="tick">—</span><span data-id-text="Menjual 5 template website bisnis siap pakai — kuliner, jasa servis, butik, toko katalog, company profile" data-en-text="Selling 5 ready-made business website templates — F&amp;B, repair services, boutique, catalog shop, company profile" data-ja-text="すぐ使えるビジネスサイト用テンプレート5種の販売——飲食、修理サービス、ブティック、カタログショップ、会社概要">Menjual 5 template website bisnis siap pakai — kuliner, jasa servis, butik, toko katalog, company profile</span></li>
               <li><span class="tick">—</span><span data-id-text="Membuat aplikasi Android &amp; iOS dengan Flutter — booking servis, katalog toko, pencatatan pelanggan/servis, kasir/POS sederhana, game 2D ringan" data-en-text="Building Android &amp; iOS apps with Flutter — service booking, shop catalogs, customer/service records, simple cashier/POS, light 2D games" data-ja-text="FlutterでAndroid＆iOSアプリ制作——修理予約、店舗カタログ、顧客・修理記録、簡易レジ／POS、軽い2Dゲーム">Membuat aplikasi Android &amp; iOS dengan Flutter — booking servis, katalog toko, pencatatan pelanggan/servis, kasir/POS sederhana, game 2D ringan</span></li>
               <li><span class="tick">—</span><span data-id-text="Membuat game dan menyusun konsep game" data-en-text="Making games and designing game concepts" data-ja-text="ゲーム制作とゲーム企画">Membuat game dan menyusun konsep game</span></li>
               <li><span class="tick">—</span><span data-id-text="Membuat musik di FL Studio" data-en-text="Making music in FL Studio" data-ja-text="FL Studioでの音楽制作">Membuat musik di FL Studio</span></li>
@@ -2902,21 +2907,21 @@
             <li>
               <span class="service-main"><svg class="icon" aria-hidden="true"><use href="#icon-globe"></use></svg><span>
                 <span class="service-name" data-id-text="Landing page &amp; website" data-en-text="Landing pages &amp; websites" data-ja-text="ランディングページ＆ウェブサイト">Landing page &amp; website</span>
-                <span class="service-desc" data-id-text="Pembuatan landing page dan website jenis apa pun — portofolio, profil usaha, halaman produk, dan lainnya." data-en-text="Landing pages and websites of any kind — portfolios, business profiles, product pages, and more." data-ja-text="あらゆる種類のランディングページとウェブサイト——ポートフォリオ、事業紹介、製品ページなど。">Pembuatan landing page dan website jenis apa pun — portofolio, profil usaha, halaman produk, dan lainnya.</span>
+                <span class="service-desc" data-id-text="Pembuatan landing page dan website bisnis/kreatif — portofolio, profil usaha, halaman produk, katalog, dan sejenisnya. Kebutuhan di luar itu (mis. sistem khusus) dibahas dan disepakati dulu sebelum pengerjaan." data-en-text="Landing pages and business/creative websites — portfolios, business profiles, product pages, catalogs, and the like. Anything beyond that (e.g. a custom system) is discussed and agreed first, before work begins." data-ja-text="ランディングページとビジネス／クリエイティブ向けウェブサイト——ポートフォリオ、事業紹介、製品ページ、カタログなど。それ以外の要件（専用システムなど）は作業開始前に相談・合意します。">Pembuatan landing page dan website bisnis/kreatif — portofolio, profil usaha, halaman produk, katalog, dan sejenisnya. Kebutuhan di luar itu (mis. sistem khusus) dibahas dan disepakati dulu sebelum pengerjaan.</span>
               </span></span>
               <a class="btn btn-ghost btn-small" target="_blank" rel="noopener" data-wa="svc-web" href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20saya%20ingin%20memesan%20pembuatan%20landing%20page%20%2F%20website.%20Kebutuhan%20saya%3A%20"><svg class="icon icon-sm icon-chat icon-wa" aria-hidden="true"><use href="#icon-whatsapp"></use></svg><span data-id-text="Komisi website via WhatsApp" data-en-text="Commission a website on WhatsApp" data-ja-text="ウェブサイト制作をWhatsAppで依頼">Komisi website via WhatsApp</span></a>
             </li>
             <li>
               <span class="service-main"><svg class="icon" aria-hidden="true"><use href="#icon-layout-template"></use></svg><span>
                 <span class="service-name" data-id-text="Template website bisnis siap pakai" data-en-text="Ready-made business website templates" data-ja-text="すぐ使えるビジネスサイト用テンプレート">Template website bisnis siap pakai</span>
-                <span class="service-desc" data-id-text="Lima demo siap coba — kuliner, jasa servis, company profile, toko katalog, dan butik, harga mulai Rp1,25jt sekali bayar atau Rp99rb/bulan, dipasang dan disesuaikan untuk bisnismu. Ringkasannya di menu Templates; detail lengkap dan demo-nya di galeri template." data-en-text="Five ready-to-try demos — F&amp;B, repair services, company profile, catalog shop, and boutique, with prices from Rp 1,250,000 one-time or Rp 99,000/month, installed and customized for your business. The short version is under Templates; full details and demos are in the template gallery." data-ja-text="試せるデモ5種——飲食、修理サービス、会社概要、カタログショップ、ブティック。Rp1,250,000から（一回払い）または月額Rp99,000から、あなたのビジネス用に設置・調整します。要約はTemplatesメニュー、詳細とデモはテンプレートギャラリーにあります。">Lima demo siap coba — kuliner, jasa servis, company profile, toko katalog, dan butik, harga mulai Rp1,25jt sekali bayar atau Rp99rb/bulan, dipasang dan disesuaikan untuk bisnismu. Ringkasannya di menu Templates; detail lengkap dan demo-nya di galeri template.</span>
+                <span class="service-desc" data-id-text="Lima demo siap coba — kuliner, jasa servis, butik, toko katalog, dan company profile, dengan harga paten per template: Dapur &amp; Servis Rp1,25jt sekali bayar / Rp99rb per bulan, Butik Rp1,75jt / Rp129rb, Toko Rp2jt / Rp149rb, Company Rp3,5jt / Rp249rb. Dashboard pemilik adalah add-on +Rp750rb / +Rp50rb per bulan yang ketersediaannya dikonfirmasi saat konsultasi. Dipasang dan disesuaikan untuk bisnismu; ringkasannya di menu Templates, detail lengkap dan demo-nya di galeri template." data-en-text="Five ready-to-try demos — F&amp;B, repair services, boutique, catalog shop, and company profile, at a fixed price per template: Dapur &amp; Servis Rp 1,250,000 one-time / Rp 99,000 per month, Butik Rp 1,750,000 / Rp 129,000, Toko Rp 2,000,000 / Rp 149,000, Company Rp 3,500,000 / Rp 249,000. An owner dashboard is an add-on (+Rp 750,000 / +Rp 50,000 per month) whose availability is confirmed at consultation. Installed and customized for your business; the short version is under Templates, full details and demos are in the template gallery." data-ja-text="試せるデモ5種——飲食、修理サービス、ブティック、カタログショップ、会社概要。テンプレートごとに固定価格です：Dapur＆Servis Rp1,250,000（一回払い）／月額Rp99,000、Butik Rp1,750,000／月額Rp129,000、Toko Rp2,000,000／月額Rp149,000、Company Rp3,500,000／月額Rp249,000。オーナーダッシュボードは追加オプション（+Rp750,000／月額+Rp50,000）で、対応可否は相談時に確認します。あなたのビジネス用に設置・調整します。要約はTemplatesメニュー、詳細とデモはテンプレートギャラリーにあります。">Lima demo siap coba — kuliner, jasa servis, butik, toko katalog, dan company profile, dengan harga paten per template: Dapur &amp; Servis Rp1,25jt sekali bayar / Rp99rb per bulan, Butik Rp1,75jt / Rp129rb, Toko Rp2jt / Rp149rb, Company Rp3,5jt / Rp249rb. Dashboard pemilik adalah add-on +Rp750rb / +Rp50rb per bulan yang ketersediaannya dikonfirmasi saat konsultasi. Dipasang dan disesuaikan untuk bisnismu; ringkasannya di menu Templates, detail lengkap dan demo-nya di galeri template.</span>
               </span></span>
               <a class="btn btn-ghost btn-small" href="/templates"><span data-id-text="Lihat template" data-en-text="See the templates" data-ja-text="テンプレートを見る">Lihat template</span><svg class="icon icon-sm icon-arrow" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
             </li>
             <li>
               <span class="service-main"><svg class="icon" aria-hidden="true"><use href="#icon-smartphone"></use></svg><span>
                 <span class="service-name" data-id-text="Aplikasi Android &amp; iOS" data-en-text="Android &amp; iOS apps" data-ja-text="Android＆iOSアプリ">Aplikasi Android &amp; iOS</span>
-                <span class="service-desc" data-id-text="Aplikasi untuk booking servis, katalog toko, pencatatan pelanggan/servis, kasir/POS sederhana, sampai game 2D ringan — dibangun dengan Flutter dari satu codebase untuk Android dan iOS. Contoh nyata yang sedang dikembangkan: aplikasi portofolio Himitsu sendiri (v0.1.0). Rilis ke Play Store/App Store mengikuti akun developer dan proses review toko aplikasi, jadi tidak ada janji pasti diterima atau pasti sekian hari." data-en-text="Apps for service booking, shop catalogs, customer/service records, simple cashier/POS, and light 2D games — built with Flutter from one codebase for Android and iOS. A real example in development: Himitsu's own portfolio app (v0.1.0). Release to the Play Store/App Store follows the developer account and each store's review process, so there is no promise of guaranteed acceptance or a fixed timeline." data-ja-text="修理予約、店舗カタログ、顧客・修理記録、簡易レジ／POS、軽い2Dゲームまで——Flutterの1つのコードベースでAndroidとiOS向けに作ります。開発中の実例はHimitsu自身のポートフォリオアプリ（v0.1.0）です。Play Store／App Storeへの公開は開発者アカウントと各ストアの審査次第で、承認や日数の保証はありません。">Aplikasi untuk booking servis, katalog toko, pencatatan pelanggan/servis, kasir/POS sederhana, sampai game 2D ringan — dibangun dengan Flutter dari satu codebase untuk Android dan iOS. Contoh nyata yang sedang dikembangkan: aplikasi portofolio Himitsu sendiri (v0.1.0). Rilis ke Play Store/App Store mengikuti akun developer dan proses review toko aplikasi, jadi tidak ada janji pasti diterima atau pasti sekian hari.</span>
+                <span class="service-desc" data-id-text="Aplikasi untuk booking servis, katalog toko, pencatatan pelanggan/servis, kasir/POS sederhana, sampai game 2D ringan — dibangun dengan Flutter dari satu codebase untuk Android dan iOS. Contoh nyata yang sedang dikembangkan: aplikasi portofolio Himitsu sendiri (v0.2.0), teruji jalan di Android. Versi iOS dari codebase yang sama masih memerlukan macOS/Xcode atau cloud Mac untuk build dan signing, plus akun Apple Developer, dan belum teruji di perangkat iOS. Rilis ke Play Store/App Store mengikuti akun developer dan proses review toko aplikasi, jadi tidak ada janji pasti diterima atau pasti sekian hari." data-en-text="Apps for service booking, shop catalogs, customer/service records, simple cashier/POS, and light 2D games — built with Flutter from one codebase for Android and iOS. A real example in development: Himitsu's own portfolio app (v0.2.0), tested running on Android. The iOS version from the same codebase still needs macOS/Xcode or a cloud Mac for building and signing, plus an Apple Developer account, and has not been tested on an iOS device yet. Release to the Play Store/App Store follows the developer account and each store's review process, so there is no promise of guaranteed acceptance or a fixed timeline." data-ja-text="修理予約、店舗カタログ、顧客・修理記録、簡易レジ／POS、軽い2Dゲームまで——Flutterの1つのコードベースでAndroidとiOS向けに作ります。開発中の実例はHimitsu自身のポートフォリオアプリ（v0.2.0）で、Androidでの動作を確認済みです。同じコードベースのiOS版は、ビルドと署名にmacOS／XcodeまたはクラウドMacとApple Developerアカウントが必要で、iOS実機では未検証です。Play Store／App Storeへの公開は開発者アカウントと各ストアの審査次第で、承認や日数の保証はありません。">Aplikasi untuk booking servis, katalog toko, pencatatan pelanggan/servis, kasir/POS sederhana, sampai game 2D ringan — dibangun dengan Flutter dari satu codebase untuk Android dan iOS. Contoh nyata yang sedang dikembangkan: aplikasi portofolio Himitsu sendiri (v0.2.0), teruji jalan di Android. Versi iOS dari codebase yang sama masih memerlukan macOS/Xcode atau cloud Mac untuk build dan signing, plus akun Apple Developer, dan belum teruji di perangkat iOS. Rilis ke Play Store/App Store mengikuti akun developer dan proses review toko aplikasi, jadi tidak ada janji pasti diterima atau pasti sekian hari.</span>
               </span></span>
               <a class="btn btn-ghost btn-small" target="_blank" rel="noopener" data-wa="svc-app" href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20saya%20ingin%20bertanya%20soal%20pembuatan%20aplikasi%20Android%20%26%20iOS.%20Kebutuhan%20saya%3A%20"><svg class="icon icon-sm icon-chat icon-wa" aria-hidden="true"><use href="#icon-whatsapp"></use></svg><span data-id-text="Tanya aplikasi via WhatsApp" data-en-text="Ask about an app on WhatsApp" data-ja-text="アプリ制作をWhatsAppで相談">Tanya aplikasi via WhatsApp</span></a>
             </li>
@@ -3230,21 +3235,21 @@
         };
         var META = {
           en: {
-            title: "Himitsu 秘密 — Games, Music & Stories",
-            desc: "Himitsu 秘密 — playable game prototypes, music, scripts, and faceless video from one quiet workbench in Indonesia.",
-            ogDesc: "Playable game prototypes, music, scripts, and faceless video from one quiet workbench in Indonesia.",
+            title: "Himitsu 秘密 — Games, Music, Apps & Stories",
+            desc: "Himitsu 秘密 — playable game prototypes, music, scripts, faceless video, business websites, and Android/iOS apps (Flutter) from one quiet workbench in Indonesia.",
+            ogDesc: "Playable game prototypes, music, scripts, faceless video, business websites, and Android/iOS apps (Flutter) from one quiet workbench in Indonesia.",
             footLang: "Reading in English", locale: "en_US"
           },
           id: {
             title: "Himitsu 秘密 — Game, Musik & Cerita",
-            desc: "Himitsu 秘密 — prototipe game yang bisa dimainkan, musik, naskah, dan video faceless dari satu meja kerja yang tenang di Indonesia.",
-            ogDesc: "Prototipe game yang bisa dimainkan, musik, naskah, dan video faceless dari satu meja kerja yang tenang di Indonesia.",
+            desc: "Himitsu 秘密 — prototipe game yang bisa dimainkan, musik, naskah, video faceless, website bisnis, dan aplikasi Android/iOS (Flutter) dari satu meja kerja yang tenang di Indonesia.",
+            ogDesc: "Prototipe game yang bisa dimainkan, musik, naskah, video faceless, website bisnis, dan aplikasi Android/iOS (Flutter) dari satu meja kerja yang tenang di Indonesia.",
             footLang: "Dibaca dalam Bahasa Indonesia", locale: "id_ID"
           },
           ja: {
-            title: "Himitsu 秘密 — ゲーム、音楽、物語",
-            desc: "Himitsu 秘密 — プレイ可能なゲームのプロトタイプ、音楽、脚本、フェイスレス動画。インドネシアの静かな作業机から。",
-            ogDesc: "プレイ可能なゲームのプロトタイプ、音楽、脚本、フェイスレス動画。インドネシアの静かな作業机から。",
+            title: "Himitsu 秘密 — ゲーム、音楽、アプリ、物語",
+            desc: "Himitsu 秘密 — プレイ可能なゲームのプロトタイプ、音楽、脚本、フェイスレス動画、ビジネスサイト、Android／iOSアプリ（Flutter）。インドネシアの静かな作業机から。",
+            ogDesc: "プレイ可能なゲームのプロトタイプ、音楽、脚本、フェイスレス動画、ビジネスサイト、Android／iOSアプリ（Flutter）。インドネシアの静かな作業机から。",
             footLang: "日本語で表示中", locale: "ja_JP"
           }
         };
@@ -3311,7 +3316,7 @@
             a.href = "https://wa.me/6285123395842?text=" + encodeURIComponent(msg[lang]);
             a.setAttribute("aria-label", lang === "ja" ? msg.labelJa : lang === "en" ? msg.labelEn : msg.labelId);
           });
-          document.querySelectorAll("[data-lang]").forEach(function (b) {
+          document.querySelectorAll(".lang-toggle button[data-lang]").forEach(function (b) {
             b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
           });
           document.title = META[lang].title;
@@ -3336,7 +3341,7 @@
           window.requestAnimationFrame(syncLangThumb);
           syncThemeToggle();
         }
-        document.querySelectorAll("[data-lang]").forEach(function (b) {
+        document.querySelectorAll(".lang-toggle button[data-lang]").forEach(function (b) {
           b.addEventListener("click", function () { setLang(b.getAttribute("data-lang"), true, true); });
         });
 
@@ -3362,7 +3367,7 @@
           document.addEventListener("keydown", function (event) {
             if (event.key === "Escape" && menuOpen()) { setMenu(false); menuToggle.focus(); }
           });
-          headerControls.querySelectorAll("[data-lang]").forEach(function (b) {
+          headerControls.querySelectorAll(".lang-toggle button[data-lang]").forEach(function (b) {
             b.addEventListener("click", function () {
               if (window.innerWidth <= 1020) setMenu(false);
             });
@@ -3604,7 +3609,7 @@
         if (archiveIndex) {
           archiveIndex.addEventListener("scroll", updateIndexFade, { passive: true });
           window.addEventListener("resize", updateIndexFade);
-          document.querySelectorAll("[data-lang]").forEach(function (b) {
+          document.querySelectorAll(".lang-toggle button[data-lang]").forEach(function (b) {
             b.addEventListener("click", function () {
               window.setTimeout(updateIndexFade, 60);
             });
@@ -4032,7 +4037,7 @@
         /* Screenshot-proof penuh: TIDAK ada blitz otomatis setelah intro.
            Blitz hanya saat hover pointer halus dan ganti bahasa. */
         if (headline && finePointer) headline.addEventListener("pointerenter", blitz);
-        document.querySelectorAll("[data-lang]").forEach(function (b) {
+        document.querySelectorAll(".lang-toggle button[data-lang]").forEach(function (b) {
           b.addEventListener("click", function () { window.setTimeout(blitz, 220); });
         });
 
