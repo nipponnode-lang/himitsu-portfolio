@@ -541,6 +541,27 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
   .member img{height:280px}
   .client-row{grid-template-columns:minmax(0,1fr)}
 }
+/* Presisi mobile (audit screenshot 19 Des): aturan ini sengaja paling akhir
+   karena .project-grid/.benefits-row2 didefinisikan setelah media query awal,
+   sehingga aturan 1 kolom lama tertimpa cascade dan kartu tampil 3/2 kolom sempit. */
+@media (max-width:960px){
+  .project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .project-grid,.benefits,.benefits-row2{grid-template-columns:minmax(0,1fr)}
+  .project,.benefit{min-width:0}
+  .project-body h3,.project-body p,.benefit h3,.benefit p{overflow-wrap:break-word}
+  .project-cat{max-width:calc(100% - var(--s-8));white-space:nowrap}
+  .tabs .tab{width:100%;justify-content:center;text-align:center}
+}
+@media (max-width:380px){
+  /* Nama perusahaan tetap tampil di header HP kecil, bukan ikon saja */
+  header .logo span:last-child{display:block}
+  header .logo{gap:6px;min-width:0}
+  header .logo-mark{width:36px;height:36px}
+  header .logo strong{font-size:15px;white-space:nowrap}
+  header .header-actions{gap:4px}
+}
 </style>
 </head>
 <body>
