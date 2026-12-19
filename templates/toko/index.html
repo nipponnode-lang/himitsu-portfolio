@@ -143,18 +143,14 @@ nav.main + .header-actions{margin-left:0}
 .cart-badge.bump{animation:bump .32s ease}
 @keyframes bump{40%{transform:scale(1.35)}}
 .header-wa{min-height:44px;padding:0 var(--s-5);font-size:15px}
-.lang-pill{display:flex;align-items:center;gap:2px;height:44px;padding:3px;border:1px solid var(--border-strong);border-radius:var(--r-pill);background:var(--surface);flex:none}
-.lang-pill button{position:relative;min-width:38px;height:36px;padding:0 10px;border:0;border-radius:var(--r-pill);background:transparent;color:var(--muted);font-weight:700;font-size:14px;cursor:pointer;transition:background-color .18s ease,color .18s ease}
-.lang-pill button:hover{color:var(--primary)}
-.lang-pill button[aria-pressed="true"]{background:var(--primary);color:var(--on-primary)}
-.lang-pill button::after{content:"";position:absolute;inset:-4px -3px}
-@media (max-width:760px){.header-in{gap:var(--s-2)}.logo{gap:var(--s-2)}.lang-pill button{min-width:34px;padding:0 8px}.lang-pill button::after{inset:-4px -5px}}
-/* Header sempit: total kebutuhan 340px > wrap 328px@360 & 288px@320.
-   Tier <=380: wrap=100%-24, logo 38+6+81,2=125,2, gap6, aksi 70+6+44+6+44=170 -> 301,2px (wrap 336@360).
-   Tier <=340: logo 36+6+76,1=118,1, gap6, aksi 68+6+44+6+44=168 -> 292,1px (wrap 296@320).
-   Tombol dark/cart tetap 44px; lang-pill hit-area tetap 44px via ::after. */
-@media (max-width:380px){body .wrap{width:calc(100% - var(--s-6))}.header-in{gap:6px}.logo{gap:6px}.logo-mark{width:38px;height:38px}.logo-mark svg{width:22px;height:22px}.logo-text strong{font-size:16px;letter-spacing:-.01em}.header-actions{gap:6px}.lang-pill{padding:2px}.lang-pill button{min-width:31px;padding:0 6px}.lang-pill button::after{inset:-4px -7px}}
-@media (max-width:340px){.logo-mark{width:36px;height:36px}.logo-mark svg{width:20px;height:20px}.logo-text strong{font-size:15px}.lang-pill button{min-width:30px}}
+/* Tombol bahasa lingkaran: ukuran/border/background/hover ikut .icon-btn (44px) */
+.lang-btn{flex:none;padding:0;font-weight:700;font-size:14px;line-height:1}
+@media (max-width:760px){.header-in{gap:var(--s-2)}.logo{gap:var(--s-2)}}
+/* Header sempit: lingkaran bahasa 44px sama tombol dark/cart.
+   Tier <=380: wrap=100%-24, logo 38+6+81,2=125,2, gap6, aksi 44+6+44+6+44=144 -> 275,2px (wrap 336@360).
+   Tier <=340: logo 36+6+76,1=118,1, gap6, aksi 144 -> 268,1px (wrap 296@320). */
+@media (max-width:380px){body .wrap{width:calc(100% - var(--s-6))}.header-in{gap:6px}.logo{gap:6px}.logo-mark{width:38px;height:38px}.logo-mark svg{width:22px;height:22px}.logo-text strong{font-size:16px;letter-spacing:-.01em}.header-actions{gap:6px}}
+@media (max-width:340px){.logo-mark{width:36px;height:36px}.logo-mark svg{width:20px;height:20px}.logo-text strong{font-size:15px}}
 .hero{padding:var(--s-11) 0 var(--s-12)}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:var(--s-10);align-items:center}
 .hero-chip{display:inline-flex;align-items:center;gap:var(--s-2);background:var(--primary-soft);color:var(--primary);font-weight:700;font-size:14px;padding:var(--s-2) var(--s-4);border-radius:var(--r-pill);margin-bottom:var(--s-5)}
@@ -405,7 +401,7 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
       <a href="#produk" data-i18n="navProducts">Produk</a><a href="#cara" data-i18n="navHow">Cara Belanja</a><a href="#keunggulan" data-i18n="navPerks">Keunggulan</a><a href="#lokasi" data-i18n="navLoc">Lokasi</a><a href="#faq">FAQ</a>
     </nav>
     <div class="header-actions">
-      <div class="lang-pill" role="group" aria-label="Bahasa / Language"><button type="button" data-lang="id" aria-pressed="true">ID</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+      <button class="icon-btn lang-btn" id="langBtn" type="button" aria-label="Ganti ke bahasa Inggris">ID</button>
       <button class="icon-btn" id="themeBtn" type="button" aria-label="Ganti mode gelap atau terang" data-i18n-aria="themeAria"></button>
       <button class="icon-btn" id="cartBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="drawer" aria-label="Buka keranjang belanja" data-i18n-aria="cartAria">
         <svg aria-hidden="true"><use href="#i-cart"/></svg><span class="cart-badge" id="cartCount">0</span>
@@ -1007,13 +1003,13 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
       a.href = "https://wa.me/" + CONFIG.himitsuWa + "?text=" + encodeURIComponent(msg);
     });
   }
+  var langBtn = document.getElementById("langBtn");
   function applyLang(next, save){
     lang = next==="en" ? "en" : "id";
     document.documentElement.lang = lang;
     if(save){ try{ window.localStorage.setItem("toko-shiro-lang", lang); }catch(e){} }
-    document.querySelectorAll(".lang-pill button[data-lang]").forEach(function(b){
-      b.setAttribute("aria-pressed", b.getAttribute("data-lang")===lang ? "true" : "false");
-    });
+    langBtn.textContent = lang === "en" ? "EN" : "ID";
+    langBtn.setAttribute("aria-label", lang === "en" ? "Switch to Indonesian" : "Ganti ke bahasa Inggris");
     document.querySelectorAll("[data-i18n]").forEach(function(el){
       var k = el.getAttribute("data-i18n");
       el.innerHTML = lang==="en" ? (EN[k] !== undefined ? EN[k] : ID_TEXT[k]) : ID_TEXT[k];
@@ -1040,9 +1036,7 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
     paintStatus();
     syncCart();
   }
-  document.querySelectorAll(".lang-pill button[data-lang]").forEach(function(b){
-    b.addEventListener("click", function(){ applyLang(b.getAttribute("data-lang"), true); });
-  });
+  langBtn.addEventListener("click", function(){ applyLang(lang === "en" ? "id" : "en", true); });
 
 
   /* Tautan WhatsApp toko dan CTA Himitsu mengikuti bahasa aktif */

@@ -67,7 +67,7 @@ body{margin:0;font-family:var(--sans);background:var(--latar);color:var(--tinta)
   .top{flex-wrap:wrap}
   .top.nav-open nav{flex-basis:100%;flex-direction:column;align-items:stretch;gap:0;padding-top:8px}
   .top.nav-open nav a{display:flex;padding:0 4px;border-top:1px solid var(--garis)}
-  .top.nav-open nav .pill{align-self:flex-start;margin:8px 8px 4px 0}
+  .top.nav-open nav .pill,.top.nav-open nav .lang-btn{align-self:flex-start;margin:8px 8px 4px 0}
 }
 @media(max-width:480px){
   main{padding:0 16px 64px}
@@ -89,6 +89,10 @@ body{margin:0;font-family:var(--sans);background:var(--latar);color:var(--tinta)
 .top nav a:hover{color:var(--aksen)}
 .pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;border:1px solid var(--garis);background:var(--permukaan);color:var(--tinta);border-radius:999px;padding:6px 16px;cursor:pointer;font:inherit;font-size:14px;transition:border-color .2s,color .2s,transform .2s}
 .pill:hover{border-color:var(--aksen);color:var(--aksen);transform:translateY(-1px)}
+/* Tombol bahasa lingkaran 44px: border/background/hover sama gaya .pill (tombol mode) */
+.lang-btn{width:44px;height:44px;flex:none;display:grid;place-items:center;padding:0;border:1px solid var(--garis);background:var(--permukaan);color:var(--tinta);border-radius:50%;cursor:pointer;font:inherit;font-size:14px;line-height:1;transition:border-color .2s,color .2s,transform .2s}
+.lang-btn:hover{border-color:var(--aksen);color:var(--aksen);transform:translateY(-1px)}
+.lang-btn:active{transform:scale(.96)}
 main{max-width:960px;margin:0 auto;padding:0 24px 72px}
 html[data-template="v2"] main{max-width:1120px}
 section{margin-top:64px}
@@ -233,7 +237,7 @@ html[data-template="v2"] .demo-note-wrap{max-width:1120px}
     <a href="#faq" data-i18n="nav_faq">FAQ</a>
     <a href="#kontak" data-i18n="nav_kontak">Kontak</a>
     <button id="modeBtn" class="pill" type="button" aria-label="Mode terang/gelap">Gelap</button>
-    <button id="langBtn" class="pill" type="button">EN</button>
+    <button class="lang-btn" id="langBtn" type="button" aria-label="Ganti ke bahasa Inggris">ID</button>
   </nav>
 </header>
 <div class="demo-bar" role="group" aria-label="Pengaturan demo">
@@ -389,7 +393,7 @@ const DICT = {
     sales_strong: 'Ini demo template oleh ', sales_text: 'Mau website seperti ini untuk butik, salon, klinik kecantikan, wedding vendor, florist, brand fashion, MUA, spa, atau studio foto? Nama, foto, katalog, warna, dan nomor WhatsApp tinggal diganti dengan milik bisnismu — lalu siap dibagikan ke pelanggan. Harga paten template Butik Shiro: Rp1,75jt sekali bayar atau langganan Rp129rb/bulan. Dashboard pemilik adalah add-on +Rp750rb sekali bayar / +Rp50rb per bulan, ketersediaannya dikonfirmasi saat konsultasi. Cocok untuk: butik dan jasa jahit, salon, klinik kecantikan, wedding vendor, florist, brand fashion, MUA, spa, dan studio foto. Himitsu juga membuat aplikasi Android dengan Flutter (versi iOS segera hadir); harga aplikasi belum dipatenkan dan dibahas saat konsultasi.',
     sales_cta: 'Mau website seperti ini? Chat Himitsu', balloon: 'Mau website seperti ini?',
     wa_sales: 'Halo Himitsu, saya lihat demo template butik (Butik Shiro) dan mau website seperti itu untuk bisnis saya. Boleh info harga dan prosesnya?',
-    mode_dark: 'Gelap', mode_light: 'Terang', mode_aria: 'Mode terang/gelap', lang_aria: 'Ganti bahasa / Switch language',
+    mode_dark: 'Gelap', mode_light: 'Terang', mode_aria: 'Mode terang/gelap', lang_aria: 'Ganti ke bahasa Inggris',
     stars_aria: n => n + ' dari 5 bintang',
     title: 'Butik Shiro — Demo Template Website Butik Himitsu',
     wa_item: n => 'Halo, saya tertarik dengan "' + n + '". Boleh info detail dan ketersediaannya?',
@@ -428,7 +432,7 @@ const DICT = {
     sales_strong: 'This is a template demo by ', sales_text: 'Want a website like this for your boutique, salon, beauty clinic, wedding vendor business, florist, fashion brand, MUA service, spa, or photo studio? Just swap in your business name, photos, catalogue, colours, and WhatsApp number — then it is ready to share with customers. Fixed price for the Butik Shiro template: Rp1.75M one-time or Rp129k/month subscription. An owner dashboard is an add-on (+Rp750k one-time / +Rp50k per month), with availability confirmed at consultation. Good for: boutiques and tailoring services, salons, beauty clinics, wedding vendors, florists, fashion brands, MUAs, spas, and photo studios. Himitsu also builds Android apps with Flutter (iOS version coming soon); app pricing is not fixed yet and is discussed at consultation.',
     sales_cta: 'Want a website like this? Chat Himitsu', balloon: 'Want a website like this?',
     wa_sales: 'Hello Himitsu, I saw the boutique template demo (Butik Shiro) and would like a website like that for my business. Could you share pricing and the process?',
-    mode_dark: 'Dark', mode_light: 'Light', mode_aria: 'Light/dark mode', lang_aria: 'Switch language / Ganti bahasa',
+    mode_dark: 'Dark', mode_light: 'Light', mode_aria: 'Light/dark mode', lang_aria: 'Switch to Indonesian',
     stars_aria: n => n + ' out of 5 stars',
     title: 'Butik Shiro — Himitsu Boutique Website Template Demo',
     wa_item: n => 'Hello, I am interested in "' + n + '". Could you share details and availability?',
@@ -463,6 +467,13 @@ let activeCategory = '';
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 const rupiah = n => 'Rp' + Number(n || 0).toLocaleString('id-ID');
 const t = k => DICT[lang][k] || k;
+/* Lingkaran bahasa menampilkan bahasa AKTIF; aria-label menyebut bahasa tujuan */
+function syncLangBtn(){
+  const b = document.getElementById('langBtn');
+  b.textContent = lang === 'en' ? 'EN' : 'ID';
+  b.setAttribute('aria-label', t('lang_aria'));
+}
+syncLangBtn();
 const field = (row, base) => (lang === 'en' && row[base + '_en']) ? row[base + '_en'] : (row[base] || '');
 const initials = name => String(name || 'B').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
 
@@ -579,11 +590,10 @@ function render() {
   });
   document.getElementById('brand').textContent = s.brand || '';
   document.getElementById('footBrand').textContent = s.brand || '';
-  document.getElementById('langBtn').textContent = lang === 'id' ? 'EN' : 'ID';
+  syncLangBtn();
   const modeBtn = document.getElementById('modeBtn');
   modeBtn.textContent = mode === 'light' ? t('mode_dark') : t('mode_light');
   modeBtn.setAttribute('aria-label', t('mode_aria'));
-  document.getElementById('langBtn').setAttribute('aria-label', t('lang_aria'));
   document.getElementById('skipLink').textContent = t('skip');
   document.getElementById('watermark').textContent = t('watermark');
   document.getElementById('cocokLabel').textContent = t('cocok_label');
@@ -722,6 +732,7 @@ function render() {
 document.getElementById('langBtn').addEventListener('click', () => {
   lang = lang === 'id' ? 'en' : 'id';
   try { localStorage.setItem('butik-lang', lang); } catch (e) {}
+  syncLangBtn();
   render();
 });
 /* Menu mobile: tautan nav disembunyikan <=760px, tombol Menu membukanya */

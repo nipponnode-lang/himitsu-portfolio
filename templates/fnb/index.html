@@ -86,7 +86,7 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body
 html.theme-anim body,html.theme-anim header,html.theme-anim section,html.theme-anim footer,
 html.theme-anim .dish,html.theme-anim .step,html.theme-anim .quote,html.theme-anim .info-card,
 html.theme-anim .point,html.theme-anim .faq,html.theme-anim .drawer,html.theme-anim .trust,
-html.theme-anim .hero-badge,html.theme-anim .float-card,html.theme-anim .tab,html.theme-anim .icon-btn,html.theme-anim .add-btn,html.theme-anim .lang-pill{
+html.theme-anim .hero-badge,html.theme-anim .float-card,html.theme-anim .tab,html.theme-anim .icon-btn,html.theme-anim .add-btn{
   transition:background-color .25s ease,color .25s ease,border-color .25s ease}
 img{max-width:100%;display:block}
 h1,h2,h3{font-family:var(--font-head);line-height:1.15;margin:0}
@@ -134,16 +134,8 @@ nav.main + .header-actions{margin-left:var(--s-2)}
 .icon-btn:hover{border-color:var(--primary);color:var(--primary)}
 .icon-btn:active{transform:scale(.96)}
 .icon-btn svg{width:20px;height:20px}
-.lang-pill{display:inline-flex;align-items:center;gap:2px;height:44px;padding:3px;flex:none;
-  border:1px solid var(--border);border-radius:var(--r-pill);background:var(--surface)}
-.lang-pill button{position:relative;min-width:34px;height:36px;padding:0 var(--s-2);border:0;border-radius:var(--r-pill);
-  background:transparent;color:var(--muted);font:700 13px var(--font-body);cursor:pointer;
-  transition:background .16s ease,color .16s ease,transform .16s ease}
-.lang-pill button:hover{color:var(--primary)}
-.lang-pill button:active{transform:scale(.96)}
-.lang-pill button[aria-pressed="true"]{background:var(--primary);color:var(--on-primary)}
-/* Hit-area sentuh 44px tanpa mengubah ukuran visual/layout */
-.lang-pill button::after{content:"";position:absolute;inset:-4px -5px;border-radius:var(--r-pill)}
+/* Tombol bahasa lingkaran: ukuran/border/background/hover ikut .icon-btn (44px) */
+.lang-btn{flex:none;padding:0;font:700 13px var(--font-body);line-height:1}
 .cart-count{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;padding:0 var(--s-1);border-radius:var(--r-pill);
   background:var(--primary);color:var(--on-primary);font-size:12px;font-weight:700;display:grid;place-items:center;
   transform:scale(0);transition:transform .18s ease}
@@ -424,9 +416,7 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
   .header-actions{gap:6px}
   .icon-btn{width:40px;height:40px}
   .icon-btn::after{content:"";position:absolute;inset:-2px;border-radius:inherit}
-  .lang-pill{height:44px}
-  .lang-pill button{min-width:30px;height:36px;padding:0 6px;font-size:12px}
-  .lang-pill button::after{inset:-4px -7px}
+  .lang-btn{font-size:12px}
   .logo small{display:none}
   .hero-badge{left:var(--s-4);right:var(--s-4);bottom:var(--s-4)}
   .float-card{top:var(--s-4);right:var(--s-4);width:228px;padding:var(--s-3) var(--s-4)}
@@ -462,9 +452,6 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
   .header-actions{gap:5px}
   .icon-btn{width:38px;height:38px}
   .icon-btn::after{inset:-3px}
-  .lang-pill{height:42px}
-  .lang-pill button{min-width:26px;height:34px;padding:0 5px}
-  .lang-pill button::after{inset:-5px -9px}
 }
 @media (max-width:350px){ header .logo-text{display:none} }
 @media (max-width:420px){
@@ -490,7 +477,7 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
 <noscript><style>
 /* Tanpa JS: CTA WhatsApp statis tetap jalan; kontrol yang butuh JS disembunyikan,
    jawaban FAQ dibuka, dan balloon demo ditampilkan di desktop. */
-.sticky-cart,.add-btn,.tabs,#themeBtn,#cartBtn,.burger,.lang-pill,.hero-badge{display:none!important}
+.sticky-cart,.add-btn,.tabs,#themeBtn,#cartBtn,.burger,.lang-btn,.hero-badge{display:none!important}
 .faq-body{max-height:none}.faq .chev{display:none}
 @media (min-width:961px){.demo-fab{display:inline-flex}}
 </style></noscript>
@@ -510,10 +497,7 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
       <a href="#testimoni">Testimoni</a><a href="#lokasi">Lokasi</a><a href="#faq">FAQ</a>
     </nav>
     <div class="header-actions">
-      <div class="lang-pill" role="group" aria-label="Pilih bahasa">
-        <button type="button" data-lang-btn="id" aria-pressed="true" aria-label="Bahasa Indonesia">ID</button>
-        <button type="button" data-lang-btn="en" aria-pressed="false" aria-label="English">EN</button>
-      </div>
+      <button class="icon-btn lang-btn" id="langBtn" type="button" aria-label="Ganti ke bahasa Inggris">ID</button>
       <button class="icon-btn" id="themeBtn" type="button" aria-label="Ganti mode gelap/terang"></button>
       <button class="icon-btn" id="cartBtn" type="button" aria-label="Buka keranjang pesanan">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
@@ -1445,12 +1429,11 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
   paintOpenStatus();
   setInterval(paintOpenStatus, 60000);
 
-  /* Toggle bahasa ID|EN: tersimpan, semua teks + pesan WA mengikuti */
-  var langBtns = document.querySelectorAll("[data-lang-btn]");
-  function paintLangPill(){
-    langBtns.forEach(function(b){
-      b.setAttribute("aria-pressed", b.getAttribute("data-lang-btn")===lang ? "true" : "false");
-    });
+  /* Toggle bahasa lingkaran ID/EN: tersimpan, semua teks + pesan WA mengikuti */
+  var langBtn = document.getElementById("langBtn");
+  function paintLangBtn(){
+    langBtn.textContent = lang === "en" ? "EN" : "ID";
+    langBtn.setAttribute("aria-label", lang === "en" ? "Switch to Indonesian" : "Ganti ke bahasa Inggris");
   }
   function setLang(next){
     if(next!=="id" && next!=="en") return;
@@ -1459,7 +1442,7 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
     try{ window.localStorage.setItem("dapur-shiro-lang", next); }catch(e){}
     applyStaticLang();
     paintWaLinks();
-    paintLangPill();
+    paintLangBtn();
     syncCart();
     paintHours();
     paintOpenStatus();
@@ -1467,10 +1450,8 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
       panel.style.maxHeight = panel.scrollHeight + "px";
     });
   }
-  langBtns.forEach(function(b){
-    b.addEventListener("click", function(){ setLang(b.getAttribute("data-lang-btn")); });
-  });
-  paintLangPill();
+  langBtn.addEventListener("click", function(){ setLang(lang === "en" ? "id" : "en"); });
+  paintLangBtn();
 
   /* Tombol demo muncul setelah melewati hero */
   var fab = document.querySelector(".demo-fab");
