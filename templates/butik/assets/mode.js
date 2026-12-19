@@ -40,10 +40,8 @@
   }
   try {
     var mode = localStorage.getItem('butik-mode');
-    if (mode !== 'light' && mode !== 'dark') {
-      mode = 'light';
-      try { localStorage.setItem('butik-mode', mode); } catch (e) {}
-    }
+    if (mode !== 'light' && mode !== 'dark') mode = localStorage.getItem('himitsu:theme');
+    if (mode !== 'light' && mode !== 'dark') mode = 'light';
     var tema = localStorage.getItem('butik-theme') || 'v5';
     if (['v1', 'v2', 'v3', 'v4', 'v5', 'v6', 'v7', 'v8', 'v9'].indexOf(tema) === -1) tema = 'v5';
     document.documentElement.setAttribute('data-theme', tema);
@@ -51,7 +49,10 @@
     // v1.3.7: bahasa terakhir (ID/EN) dipasang di sini supaya aturan
     // CSS per bahasa (mis. label tabel bahan di mobil) sudah benar
     // sebelum cat pertama; teksnya diganti bahasa.js + site.js.
-    var bahasa = localStorage.getItem('butik-lang') || 'id';
+    var bahasa = localStorage.getItem('butik-lang');
+    if (bahasa !== 'id' && bahasa !== 'en') bahasa = localStorage.getItem('himitsu:lang');
+    try { var q = new URLSearchParams(location.search).get('lang');
+      if (q === 'id' || q === 'en') { bahasa = q; localStorage.setItem('butik-lang', q); } } catch (e) {}
     if (bahasa !== 'id' && bahasa !== 'en') bahasa = 'id';
     document.documentElement.setAttribute('lang', bahasa);
     document.documentElement.setAttribute('data-lang', bahasa);

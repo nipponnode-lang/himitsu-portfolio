@@ -30,8 +30,8 @@
 /* Default terang saat pertama dibuka (mengabaikan mode gelap sistem);
    pilihan manual tersimpan. Bahasa default Indonesia, pilihan tersimpan. */
 (function(){var d=document.documentElement,t=null,b=null,l=null;
-try{t=localStorage.getItem("shiro-karya-theme");b=localStorage.getItem("shiro-karya-brand");
-l=localStorage.getItem("shiro-karya-lang");}catch(e){}
+try{t=localStorage.getItem("shiro-karya-theme");if(t!=="dark"&&t!=="light")t=localStorage.getItem("himitsu:theme");b=localStorage.getItem("shiro-karya-brand");
+l=localStorage.getItem("shiro-karya-lang");if(l!=="en"&&l!=="id")l=localStorage.getItem("himitsu:lang");try{var q=new URLSearchParams(location.search).get("lang");if(q==="en"||q==="id"){l=q;localStorage.setItem("shiro-karya-lang",q);}}catch(e){}}catch(e){}
 d.setAttribute("data-theme",t==="dark"?"dark":"light");
 if(["biru","teal","oranye","ungu","bnw"].indexOf(b)>-1)d.setAttribute("data-brand",b);
 d.setAttribute("lang",l==="en"?"en":"id");})();

@@ -29,7 +29,7 @@
 <script>
 /* Default pengunjung baru: light + Indonesia (abaikan prefers-color-scheme & bahasa browser); pilihan tersimpan menang. */
 (function(){var d=document.documentElement,t=null,b=null,l=null;
-try{t=localStorage.getItem("servis-shiro-theme");b=localStorage.getItem("servis-shiro-brand");l=localStorage.getItem("servis-shiro-lang");}catch(e){}
+try{t=localStorage.getItem("servis-shiro-theme");if(t!=="dark"&&t!=="light")t=localStorage.getItem("himitsu:theme");b=localStorage.getItem("servis-shiro-brand");l=localStorage.getItem("servis-shiro-lang");if(l!=="en"&&l!=="id")l=localStorage.getItem("himitsu:lang");try{var q=new URLSearchParams(location.search).get("lang");if(q==="en"||q==="id"){l=q;localStorage.setItem("servis-shiro-lang",q);}}catch(e){}}catch(e){}
 d.setAttribute("data-theme",t==="dark"?"dark":"light");
 if(["teal","oranye","merah","ungu","bnw"].indexOf(b)>-1)d.setAttribute("data-brand",b);
 d.setAttribute("lang",l==="en"?"en":"id");})();

@@ -165,7 +165,7 @@ function muatBahasaAwal() {
 function tautanWA(settings) {
   var nomor = (settings.whatsapp || '').replace(/[^0-9]/g, '');
   if (!nomor) return null;
-  return 'https://wa.me/' + nomor + '?text=' + encodeURIComponent('Halo Butik Shiro, saya mau tanya soal jahit.');
+  return 'https://wa.me/' + nomor + '?text=' + encodeURIComponent(T('Halo Butik Shiro, saya mau tanya soal jahit.', 'Hi Butik Shiro, I would like to ask about tailoring.'));
 }
 
 // Tautan WhatsApp per model: pesannya menyebut nama model itu, jadi
@@ -175,7 +175,7 @@ function tautanWA(settings) {
 function tautanWAModel(settings, item) {
   var nomor = (settings.whatsapp || '').replace(/[^0-9]/g, '');
   if (!nomor) return null;
-  return 'https://wa.me/' + nomor + '?text=' + encodeURIComponent('Halo, saya mau tanya ' + (item.name || '') + ', apakah masih tersedia?');
+  return 'https://wa.me/' + nomor + '?text=' + encodeURIComponent(T('Halo, saya mau tanya ', 'Hi, I would like to ask about ') + (item.name || '') + T(', apakah masih tersedia?', ', is it still available?'));
 }
 
 // Hitungan klik WA per model dicatat di server (bukan di peramban),
@@ -454,7 +454,7 @@ function ubinVideoGaleri() {
   tombol.className = 'galeri-putar';
   tombol.setAttribute('aria-label', T('Putar video portofolio', 'Play portfolio video'));
   var poster = document.createElement('img');
-  poster.src = '/portfolio-poster.svg';
+  poster.src = 'assets/portfolio-poster.svg';
   poster.alt = '';
   poster.loading = 'lazy';
   tombol.appendChild(poster);
@@ -466,9 +466,9 @@ function ubinVideoGaleri() {
     var video = document.createElement('video');
     video.controls = true;
     video.autoplay = true;
-    video.poster = '/portfolio-poster.svg';
+    video.poster = 'assets/portfolio-poster.svg';
     var src = document.createElement('source');
-    src.src = '/portfolio-video.mp4';
+    src.src = 'assets/portfolio-video.mp4';
     src.type = 'video/mp4';
     video.appendChild(src);
     g.innerHTML = '';

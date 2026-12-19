@@ -19,7 +19,8 @@
 
   function bahasaTersimpan() {
     try {
-      var b = localStorage.getItem('butik-lang') || 'id';
+      var b = localStorage.getItem('butik-lang');
+      if (b !== 'id' && b !== 'en') b = document.documentElement.getAttribute('data-lang') || 'id';
       return LANGS.indexOf(b) === -1 ? 'id' : b;
     } catch (e) { return 'id'; }
   }
