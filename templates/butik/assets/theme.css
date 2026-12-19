@@ -1,0 +1,412 @@
+/* v1.3.32 (K4): token mati --emas / --aksen-2 dihapus (0 pemakaian var() di seluruh assets). */
+/* Token warna Butik — dinamai menurut tugas, bukan hue.
+   Satu tema aktif lewat <html data-theme="v1|v2|v3|v4|v5|v6|v7|v8|v9">.
+   Mode gelap lewat <html data-mode="light|dark">. Aturan
+   [data-mode="system"] di bawah ini pengaman lama (v1.3.10: tombol
+   Sistem dihapus, data-mode selalu "light"/"dark") — tidak lagi
+   terpakai, dibiarkan supaya tidak ada yang rusak bila nilai lama
+   sempat terbaca.
+   Tidak ada putih murni atau hitam murni di tema mana pun.
+   Palet v6–v9 bergradasi (lihat DESIGN.md §13): tiap palet punya
+   --gradasi dari DUA warna yang diukur dari video portofolio.
+   Token QR (v1.3.14): --qr-tinta / --qr-latar HANYA didefinisikan
+   di blok terang tiap palet (= --tinta / --latar terang) dan TIDAK
+   ditimpa di blok gelap — jadi panel QR di /kartu-qr selalu
+   gelap-di-atas-terang dan tetap terpindai, apa pun modenya. */
+
+html[data-mode="light"] { color-scheme: light; }
+html[data-mode="dark"] { color-scheme: dark; }
+
+:root {
+  --radius: 3px;
+  --spasi-s: 8px;
+  --spasi-m: 16px;
+  --spasi-l: 24px;
+  --spasi-xl: 48px;
+  --spasi-xxl: 96px;
+  /* Font tagline brand: Josefin Sans (Google Fonts). Milgant,
+     font utama brand, tidak tersedia gratis di Google Fonts — judul
+     tetap memakai serif yang sudah ada (lihat DESIGN.md §11). */
+  --font-tagline: "Josefin Sans", "Plus Jakarta Sans", sans-serif;
+}
+
+/* ---------- V1 Ivory Terracotta — Font A ---------- */
+html[data-theme="v1"] {
+  --latar: #FBF7F0;
+  --permukaan: #F3EAD9;
+  --tinta: #2B211C;
+  --tinta-redup: #6E5F52;
+  --aksen: #A94E33; /* v1.3.20 (S-1): #C46A4A lama 3,57:1 vs latar —
+     di bawah ambang WCAG AA 4,5:1. #A94E33 terukur 5,14:1 vs latar
+     dan 4,60:1 vs permukaan, hue tetap terracotta hangat. */
+  --aksen-dalam: #FBF7F0;
+  --garis: #DCCFB8;
+  --qr-tinta: #2B211C;
+  --qr-latar: #FBF7F0;
+  --font-judul: "Cormorant Garamond", Georgia, serif;
+  --font-badan: "Manrope", "Plus Jakarta Sans", sans-serif;
+}
+html[data-theme="v1"][data-mode="dark"] {
+  --latar: #1D150F;
+  --permukaan: #2B2016;
+  --tinta: #F0E6D6;
+  --tinta-redup: #B39D83;
+  --aksen: #CF8567;
+  --aksen-dalam: #2B1A10;
+  --garis: #463527;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme="v1"][data-mode="system"] {
+    --latar: #1D150F;
+    --permukaan: #2B2016;
+    --tinta: #F0E6D6;
+    --tinta-redup: #B39D83;
+    --aksen: #CF8567;
+    --aksen-dalam: #2B1A10;
+    --garis: #463527;
+  }
+}
+
+/* ---------- V2 Sage & Emas — Font A ---------- */
+html[data-theme="v2"] {
+  --latar: #F4F1E8;
+  --permukaan: #E9E5D5;
+  --tinta: #22281F;
+  --tinta-redup: #5C6656;
+  --aksen: #59684D;
+  --aksen-dalam: #F4F1E8;
+  --garis: #D2CDB8;
+  --qr-tinta: #22281F;
+  --qr-latar: #F4F1E8;
+  --font-judul: "Cormorant Garamond", Georgia, serif;
+  --font-badan: "Manrope", "Plus Jakarta Sans", sans-serif;
+}
+html[data-theme="v2"][data-mode="dark"] {
+  --latar: #1C211A;
+  --permukaan: #262E24;
+  --tinta: #EDF0E4;
+  --tinta-redup: #A9B39A;
+  --aksen: #93A37E;
+  --aksen-dalam: #1C211A;
+  --garis: #3A4636;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme="v2"][data-mode="system"] {
+    --latar: #1C211A;
+    --permukaan: #262E24;
+    --tinta: #EDF0E4;
+    --tinta-redup: #A9B39A;
+    --aksen: #93A37E;
+    --aksen-dalam: #1C211A;
+    --garis: #3A4636;
+  }
+}
+
+/* ---------- V3 Wine Plum — Font B ---------- */
+html[data-theme="v3"] {
+  --latar: #F8F2F4;
+  --permukaan: #F0E2E6;
+  --tinta: #2A1A1E;
+  --tinta-redup: #6E525B;
+  --aksen: #7A2436;
+  --aksen-dalam: #F8F2F4;
+  --garis: #DDC6CC;
+  --qr-tinta: #2A1A1E;
+  --qr-latar: #F8F2F4;
+  --font-judul: "Fraunces", Georgia, serif;
+  --font-badan: "Plus Jakarta Sans", "Manrope", sans-serif;
+}
+html[data-theme="v3"][data-mode="dark"] {
+  --latar: #221419;
+  --permukaan: #2E1B22;
+  --tinta: #F6E9EC;
+  --tinta-redup: #C09AA4;
+  --aksen: #D98A9B;
+  --aksen-dalam: #221419;
+  --garis: #4A2A34;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme="v3"][data-mode="system"] {
+    --latar: #221419;
+    --permukaan: #2E1B22;
+    --tinta: #F6E9EC;
+    --tinta-redup: #C09AA4;
+    --aksen: #D98A9B;
+    --aksen-dalam: #221419;
+    --garis: #4A2A34;
+  }
+}
+
+/* ---------- V5 Lavender Lembut (DEFAULT, kedua template) ---------- */
+/* Palet Lavender Lembut: latar krem lembut, aksen lavender
+   #d2c7dc, abu logo #4b4b4b, sentuhan dusty pink. Aksen lavender murni
+   terlalu terang untuk teks di latar terang, jadi aksen terang memakai
+   ungu mauve yang lebih gelap (#7A5A8C); lavender murni dipakai sebagai
+   aksen di mode gelap. Kontras terukur (lihat DESIGN.md §11):
+   terang — tinta 10.8:1, redup 5.3:1, aksen 5.3:1, tombol 5.4:1;
+   gelap — tinta 14.4:1, redup 8.5:1, aksen 10.5:1. Font: judul
+   Cormorant Garamond, badan Josefin Sans (tagline brand) + Manrope. */
+html[data-theme="v5"] {
+  --latar: #FAF6F1;
+  --permukaan: #F1E9E4;
+  --tinta: #40363E;
+  --tinta-redup: #6E6270;
+  --aksen: #7A5A8C;
+  --aksen-dalam: #FBF7F0;
+  --garis: #E0D5DA;
+  --qr-tinta: #40363E;
+  --qr-latar: #FAF6F1;
+  --font-judul: "Cormorant Garamond", Georgia, serif;
+  --font-badan: "Josefin Sans", "Manrope", "Plus Jakarta Sans", sans-serif;
+}
+html[data-theme="v5"][data-mode="dark"] {
+  --latar: #221A22;
+  --permukaan: #2E2330;
+  --tinta: #F2EAF2;
+  --tinta-redup: #C2B3C4;
+  --aksen: #D2C7DC;
+  --aksen-dalam: #221A22;
+  --garis: #453748;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme="v5"][data-mode="system"] {
+    --latar: #221A22;
+    --permukaan: #2E2330;
+    --tinta: #F2EAF2;
+    --tinta-redup: #C2B3C4;
+    --aksen: #D2C7DC;
+    --aksen-dalam: #221A22;
+    --garis: #453748;
+  }
+}
+
+html[data-theme="v4"] {
+  --latar: #F7F5F0;
+  --permukaan: #ECE7DA;
+  --tinta: #1B2430;
+  --tinta-redup: #4E5A68;
+  --aksen: #1E2A3A;
+  --aksen-dalam: #F7F5F0;
+  --garis: #D3CCBB;
+  --qr-tinta: #1B2430;
+  --qr-latar: #F7F5F0;
+  --font-judul: "Fraunces", Georgia, serif;
+  --font-badan: "Plus Jakarta Sans", "Manrope", sans-serif;
+}
+html[data-theme="v4"][data-mode="dark"] {
+  --latar: #141B26;
+  --permukaan: #1D2836;
+  --tinta: #EDE7D8;
+  --tinta-redup: #A9B0BC;
+  --aksen: #8FA3BC;
+  --aksen-dalam: #141B26;
+  --garis: #2E3B4D;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme="v4"][data-mode="system"] {
+    --latar: #141B26;
+    --permukaan: #1D2836;
+    --tinta: #EDE7D8;
+    --tinta-redup: #A9B0BC;
+    --aksen: #8FA3BC;
+    --aksen-dalam: #141B26;
+    --garis: #2E3B4D;
+  }
+}
+
+/* ---------- Palet portofolio bergradasi (v1.3.4) ----------
+   Dua warna per palet, diukur dari frame video portofolio
+   (lihat DESIGN.md §13 dan TEST.md v1.3.4). --gradasi dipakai
+   sebagai latar hero dan kartu pratinjau palet di dashboard;
+   teks di atas gradasi memakai --tinta (kontras terukur di kedua
+   ujung gradasi) dan kata beraksen memakai --aksen-teks. Latar
+   datar (--latar/--permukaan) adalah tint dari titik tengah
+   gradasi, jadi halaman tetap tenang dan ringan dibaca. */
+
+/* V6 Y2K McBling — Koleksi 1 Ready To Wear: pink permen karet
+   #ECC3D3 (t=25 dtk) bergradasi ke lavender #C3BCE0 (t=15 dtk).
+   Terang: tinta 13,3:1, redup 6,3:1, aksen 8,8:1; tinta di atas
+   gradasi 9,0 / 8,4 / 7,8:1 (A/tengah/B). */
+html[data-theme="v6"] {
+  --latar: #FAF7FB;
+  --permukaan: #F6F1F7;
+  --tinta: #3A2530;
+  --tinta-redup: #6E5560;
+  --aksen: #7C2748;
+  --aksen-dalam: #FBF7F0;
+  --aksen-teks: #7C2748;
+  --hero-redup: var(--tinta);
+  --garis: #EDE3EE;
+  --gradasi: linear-gradient(135deg, #ECC3D3 0%, #C3BCE0 100%);
+  --qr-tinta: #3A2530;
+  --qr-latar: #FAF7FB;
+  --font-judul: "Cormorant Garamond", Georgia, serif;
+  --font-badan: "Josefin Sans", "Manrope", "Plus Jakarta Sans", sans-serif;
+}
+html[data-theme="v6"][data-mode="dark"] {
+  --latar: #1F0F1E;
+  --permukaan: #271326;
+  --tinta: #F2EAF0;
+  --tinta-redup: #A598A5;
+  --aksen: #E4AAC1;
+  --aksen-dalam: #1F0F1E;
+  --aksen-teks: #E4AAC1;
+  --hero-redup: var(--tinta);
+  --garis: #4A3547;
+  --gradasi: linear-gradient(135deg, #4D192D 0%, #241D3F 100%);
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme="v6"][data-mode="system"] {
+    --latar: #1F0F1E;
+    --permukaan: #271326;
+    --tinta: #F2EAF0;
+    --tinta-redup: #A598A5;
+    --aksen: #E4AAC1;
+    --aksen-dalam: #1F0F1E;
+    --aksen-teks: #E4AAC1;
+  --hero-redup: var(--tinta);
+    --garis: #4A3547;
+    --gradasi: linear-gradient(135deg, #4D192D 0%, #241D3F 100%);
+  }
+}
+
+/* V7 Jellyfish Evening — Koleksi 2 Evening Wear: biru berdebu
+   #86A5B5 bergradasi ke hijau laut #ACC7BC (keduanya t=55 dtk,
+   moodboard ubur-ubur). Terang: tinta 13,6:1, redup 6,6:1,
+   aksen 6,9:1; tinta di atas gradasi 5,7 / 6,8 / 8,2:1. */
+html[data-theme="v7"] {
+  --latar: #F3F6F6;
+  --permukaan: #E9EFEF;
+  --tinta: #1E2A2E;
+  --tinta-redup: #4A5A5E;
+  --aksen: #3E5865;
+  --aksen-dalam: #FBF7F0;
+  --aksen-teks: #27373F;
+  --hero-redup: var(--tinta);
+  --garis: #D1DEDF;
+  --gradasi: linear-gradient(135deg, #86A5B5 0%, #ACC7BC 100%);
+  --qr-tinta: #1E2A2E;
+  --qr-latar: #F3F6F6;
+  --font-judul: "Cormorant Garamond", Georgia, serif;
+  --font-badan: "Josefin Sans", "Manrope", "Plus Jakarta Sans", sans-serif;
+}
+html[data-theme="v7"][data-mode="dark"] {
+  --latar: #151E1F;
+  --permukaan: #1B2627;
+  --tinta: #F2EAF0;
+  --tinta-redup: #9DA5A5;
+  --aksen: #B9CBD4;
+  --aksen-dalam: #151E1F;
+  --aksen-teks: #B9CBD4;
+  --hero-redup: var(--tinta);
+  --garis: #33484A;
+  --gradasi: linear-gradient(135deg, #27373F 0%, #253730 100%);
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme="v7"][data-mode="system"] {
+    --latar: #151E1F;
+    --permukaan: #1B2627;
+    --tinta: #F2EAF0;
+    --tinta-redup: #9DA5A5;
+    --aksen: #B9CBD4;
+    --aksen-dalam: #151E1F;
+    --aksen-teks: #B9CBD4;
+  --hero-redup: var(--tinta);
+    --garis: #33484A;
+    --gradasi: linear-gradient(135deg, #27373F 0%, #253730 100%);
+  }
+}
+
+/* V8 Cyber Silver — Koleksi 3 Avant Garde: perak #B8BBBF (t=60 dtk)
+   bergradasi ke mawar berdebu #B3888B (t=85 dtk, rambut pink model).
+   Terang: tinta 12,8:1, redup 6,3:1, aksen 7,3:1; tinta di atas
+   gradasi 7,3 / 5,8 / 4,5:1. Font B (Fraunces) — paling modern. */
+html[data-theme="v8"] {
+  --latar: #F6F4F4;
+  --permukaan: #EFEBEB;
+  --tinta: #2A2C2E;
+  --tinta-redup: #565A5E;
+  --aksen: #4D5156;
+  --aksen-dalam: #FBF7F0;
+  --aksen-teks: #2A2C2E;
+  --hero-redup: var(--tinta);
+  --garis: #DED5D6;
+  --gradasi: linear-gradient(135deg, #B8BBBF 0%, #B3888B 100%);
+  --qr-tinta: #2A2C2E;
+  --qr-latar: #F6F4F4;
+  --font-judul: "Fraunces", Georgia, serif;
+  --font-badan: "Plus Jakarta Sans", "Manrope", sans-serif;
+}
+html[data-theme="v8"][data-mode="dark"] {
+  --latar: #1D1819;
+  --permukaan: #241F20;
+  --tinta: #F2EAF0;
+  --tinta-redup: #A4A0A1;
+  --aksen: #C4C6CA;
+  --aksen-dalam: #1D1819;
+  --aksen-teks: #C4C6CA;
+  --hero-redup: var(--tinta);
+  --garis: #3E3A3C;
+  --gradasi: linear-gradient(135deg, #303336 0%, #382425 100%);
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme="v8"][data-mode="system"] {
+    --latar: #1D1819;
+    --permukaan: #241F20;
+    --tinta: #F2EAF0;
+    --tinta-redup: #A4A0A1;
+    --aksen: #C4C6CA;
+    --aksen-dalam: #1D1819;
+    --aksen-teks: #C4C6CA;
+  --hero-redup: var(--tinta);
+    --garis: #3E3A3C;
+    --gradasi: linear-gradient(135deg, #303336 0%, #382425 100%);
+  }
+}
+
+/* V9 Coquette — Koleksi 4 Final Project: pink pucat #E2C5CA
+   (t=125 dtk) bergradasi ke biru langit pucat #C3D1DE (t=105 dtk,
+   gaun biru dan kuning pucat). Terang: tinta 13,8:1, redup 6,5:1,
+   aksen 8,9:1; tinta di atas gradasi 9,0 / 9,1 / 9,3:1. */
+html[data-theme="v9"] {
+  --latar: #FAF9FA;
+  --permukaan: #F5F4F6;
+  --tinta: #33262B;
+  --tinta-redup: #6B5560;
+  --aksen: #6D3640;
+  --aksen-dalam: #FBF7F0;
+  --aksen-teks: #6D3640;
+  --hero-redup: var(--tinta);
+  --garis: #EBE8EC;
+  --gradasi: linear-gradient(135deg, #E2C5CA 0%, #C3D1DE 100%);
+  --qr-tinta: #33262B;
+  --qr-latar: #FAF9FA;
+  --font-judul: "Cormorant Garamond", Georgia, serif;
+  --font-badan: "Josefin Sans", "Manrope", "Plus Jakarta Sans", sans-serif;
+}
+html[data-theme="v9"][data-mode="dark"] {
+  --latar: #1C161C;
+  --permukaan: #231C23;
+  --tinta: #F2EAF0;
+  --tinta-redup: #A39EA3;
+  --aksen: #DAB4BB;
+  --aksen-dalam: #1C161C;
+  --aksen-teks: #DAB4BB;
+  --hero-redup: var(--tinta);
+  --garis: #463A41;
+  --gradasi: linear-gradient(135deg, #442228 0%, #212E3B 100%);
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme="v9"][data-mode="system"] {
+    --latar: #1C161C;
+    --permukaan: #231C23;
+    --tinta: #F2EAF0;
+    --tinta-redup: #A39EA3;
+    --aksen: #DAB4BB;
+    --aksen-dalam: #1C161C;
+    --aksen-teks: #DAB4BB;
+  --hero-redup: var(--tinta);
+    --garis: #463A41;
+    --gradasi: linear-gradient(135deg, #442228 0%, #212E3B 100%);
+  }
+}

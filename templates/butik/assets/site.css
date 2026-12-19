@@ -1,0 +1,1443 @@
+/* Gaya dasar landing Butik. Satu ide gerak: fade-up halus. */
+
+/* v1.3.13: [hidden] harus menang atas aturan display lain — tanpa
+   ini, .modal-lapisan { display: flex } mengalahkan atribut hidden
+   bawaan peramban sehingga overlay modal (opacity 0) tetap
+   menutupi halaman dan mencegat semua klik. Aturan yang sama sudah
+   ada di admin.css sejak lama (baris 11). */
+[hidden] { display: none !important; }
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--latar);
+  color: var(--tinta);
+  font-family: var(--font-badan);
+  font-size: 16px;
+  line-height: 1.6;
+  transition: background-color 300ms ease-out, color 300ms ease-out;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-judul);
+  font-weight: 600;
+  line-height: 1.08;
+  text-wrap: balance;
+  margin: 0 0 var(--spasi-m) 0;
+}
+
+p { margin: 0 0 var(--spasi-m) 0; max-width: 68ch; }
+a { color: var(--aksen); }
+img { max-width: 100%; display: block; }
+
+.pembungkus { max-width: 1120px; margin: 0 auto; padding: 0 var(--spasi-l); }
+
+header.bar {
+  border-bottom: 1px solid var(--garis);
+  position: sticky;
+  top: 0;
+  /* v1.3.9: header tembus pandang ringan, metode Shiro (portofolio
+     Himitsu): latar 88% + blur 12px, supaya isi yang bergulir di
+     bawahnya tetap kelihatan samar. Bukan glassmorphism: tanpa kartu
+     kaca, tanpa efek blur di mana-mana, hanya header. Baris pertama
+     adalah fallback untuk peramban tanpa color-mix (latar menutup
+     penuh seperti sebelumnya — tidak rusak). */
+  background: var(--latar);
+  background: color-mix(in srgb, var(--latar) 88%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  z-index: 20;
+}
+header.bar .pembungkus {
+  display: flex;
+  align-items: center;
+  gap: var(--spasi-l);
+  padding-top: var(--spasi-m);
+  padding-bottom: var(--spasi-m);
+}
+.merek {
+  font-family: var(--font-judul);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  color: var(--tinta);
+  margin-right: auto;
+}
+.merek span { color: var(--aksen); font-style: italic; }
+nav.menu { display: flex; gap: var(--spasi-l); flex-wrap: wrap; }
+nav.menu a {
+  color: var(--tinta-redup);
+  text-decoration: none;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  transition: color 200ms ease-out; /* v1.3.14 */
+}
+nav.menu a:hover { color: var(--aksen); text-decoration: underline; }
+
+.tombol {
+  display: inline-block;
+  background: var(--aksen);
+  color: var(--aksen-dalam);
+  border: 1px solid var(--aksen);
+  border-radius: var(--radius);
+  padding: 12px 24px; /* v1.3.32 (K11): 22px -> 24px, skala 4px */
+  font-family: var(--font-badan);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 200ms ease-out, background-color 200ms ease-out;
+}
+.tombol:hover { opacity: 0.88; }
+.tombol:active { opacity: 0.75; transform: translateY(1px); }
+.tombol:focus-visible,
+.filter button:focus-visible,
+.pilih-mode button:focus-visible {
+  outline: 2px solid var(--aksen);
+  outline-offset: 2px;
+}
+/* v1.3.13: focus indicator konsisten — sebelumnya hanya .tombol,
+   .filter, .pilih-mode/.pilih-bahasa, dan .porto-pratinjau yang
+   punya cincin 2px; tautan nav, merek, dan tombol Dashboard hanya
+   mendapat outline default peramban 1px (terukur audit). Aturan
+   umum ini memberi cincin 2px yang sama ke semua tautan, tombol,
+   dan kartu katalog yang bisa difokuskan (modal v1.3.13). */
+a:focus-visible,
+button:focus-visible,
+.kartu-katalog:focus-visible {
+  outline: 2px solid var(--aksen);
+  outline-offset: 2px;
+}
+.filter button:active { opacity: 0.75; }
+.tombol.garis {
+  background: transparent;
+  color: var(--tinta);
+  border-color: var(--garis);
+}
+.tombol.kecil { padding: 8px 16px; font-size: 14px; } /* v1.3.32 (K11): 14px -> 16px, skala 4px */
+
+.pilih-mode {
+  display: flex;
+  border: 1px solid var(--garis);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.pilih-mode button {
+  background: transparent;
+  color: var(--tinta-redup);
+  border: 0;
+  padding: 8px 10px;
+  font-size: 13px;
+  cursor: pointer;
+  font-family: var(--font-badan);
+  transition: background-color 200ms ease-out, color 200ms ease-out;
+}
+.pilih-mode button[aria-pressed="true"] {
+  background: var(--aksen);
+  color: var(--aksen-dalam);
+}
+/* v1.3.3: toggle mode memakai ikon + teks (Lucide 1.92.0: sun,
+   monitor, moon — path disalin verbatim dari lucide-static). Ikon
+   16px, teks tetap ada. */
+/* v1.3.12: di header publik, semua kontrol tepat 40px total supaya
+   sejajar dengan tombol Dashboard 40px (border-box): tombol segmen
+   38px + border 1px atas-bawah = 40px. Di sidebar dashboard, tombol
+   mode tetap 40px (sejajar item menu 40px) — aturan dasar di atas
+   tidak diubah. */
+header.bar .pilih-mode button { height: 38px; min-height: 38px; }
+/* v1.3.8: toggle mode jadi IKON SAJA di semua lebar (seperti
+   portofolio Himitsu) — teks disembunyikan, aria-label + title di
+   HTML menjaga nama yang dibaca pembaca layar dan tooltip. Tombol
+   40×40px supaya tetap mudah ditekan di HP. */
+.pilih-mode button {
+  min-width: 40px;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+.pilih-mode button span { display: none; }
+.pilih-mode button svg.ikon-mode {
+  width: 18px;
+  height: 18px;
+  margin-right: 0;
+}
+
+main section { padding: var(--spasi-xxl) 0; }
+main section + section { border-top: 1px solid var(--garis); }
+
+.label-seksi {
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--aksen);
+  font-weight: 700;
+  margin-bottom: var(--spasi-m);
+}
+h2.judul-seksi { font-size: 38px; }
+.lede { color: var(--tinta-redup); font-size: 17px; }
+
+/* Hero asimetris: teks 7 kolom, gambar 5 kolom. */
+/* v1.3.4: palet bergradasi (v6–v9) memakai --gradasi sebagai latar
+   hero — dua warna portofolio menyatu seperti di video. Palet lama
+   tidak mendefinisikan --gradasi, jadi hero mereka tetap datar. */
+.hero { background: var(--gradasi, none); }
+.hero h1 em { color: var(--aksen-teks, var(--aksen)); font-style: italic; }
+/* v1.3.4: di atas gradasi terang, --tinta-redup hanya 2,3–4,4:1 dan
+   --aksen hanya 2,6–2,9:1 (v7/v8), jadi lede, catatan, dan label hero
+   memakai --hero-redup (= tinta) dan --aksen-teks. Palet lama tidak
+   punya token itu dan jatuh ke warna lama seperti dulu. */
+.hero .label-seksi { color: var(--aksen-teks, var(--aksen)); }
+.hero .lede, .hero .catatan { color: var(--hero-redup, var(--tinta-redup)); }
+.hero .pembungkus {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: var(--spasi-xl);
+  align-items: start;
+}
+.hero h1 { font-size: 64px; }
+/* v1.3.4: --aksen-teks didefinisikan di atas (gradasi hero); palet
+   lama tidak punya token itu dan jatuh ke --aksen seperti dulu. */
+.hero .catatan {
+  margin-top: var(--spasi-l);
+  padding-top: var(--spasi-m);
+  border-top: 1px solid var(--garis);
+  /* Warna teks diatur di atas (v1.3.4): --hero-redup di palet
+     bergradasi, --tinta-redup di palet lama. */
+  font-size: 14px;
+}
+.lengkung {
+  border-radius: 999px 999px var(--radius) var(--radius);
+  overflow: hidden;
+  background: var(--permukaan);
+  aspect-ratio: 4 / 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--spasi-l);
+}
+.lengkung .monogram {
+  font-family: var(--font-judul);
+  font-size: 96px;
+  color: var(--aksen);
+  line-height: 1;
+}
+.lengkung img { width: 100%; height: 100%; object-fit: cover; }
+.lengkung p { color: var(--tinta-redup); font-size: 14px; }
+
+/* Filter katalog: target sentuh 40px agar mudah diketuk di HP. */
+.filter { display: flex; gap: var(--spasi-s); flex-wrap: wrap; margin: var(--spasi-l) 0; }
+.filter button {
+  background: transparent;
+  border: 1px solid var(--garis);
+  color: var(--tinta);
+  border-radius: var(--radius);
+  padding: 8px 16px; /* v1.3.32 (K11): 14px -> 16px, skala 4px */
+  min-height: 40px;
+  font-family: var(--font-badan);
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 200ms ease-out, color 200ms ease-out, border-color 200ms ease-out;
+}
+.filter button[aria-pressed="true"] {
+  background: var(--aksen);
+  border-color: var(--aksen);
+  color: var(--aksen-dalam);
+}
+
+/* Katalog: ritme tidak sama — item pertama lebih lebar. */
+.grid-katalog {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--spasi-l);
+}
+.kartu-katalog {
+  grid-column: span 2;
+  border: 1px solid var(--garis);
+  border-radius: var(--radius);
+  background: var(--permukaan);
+  overflow: hidden;
+  /* v1.3.13: kartu bisa diklik untuk membuka modal detail — kursor
+     memberi tahu pengunjung. Tautan WA di dalam kartu tetap tautan
+     (kliknya tidak membuka modal, lihat site.js). */
+  cursor: pointer;
+  /* v1.3.11: kartu sama tinggi, tombol menempel di bawah kartu —
+     deskripsi beda panjang tidak lagi menggeser tombol. Grid sudah
+     meregangkan kartu sebaris; .isi jadi kolom flex dan tombol
+     memakai margin-top auto. */
+  display: flex;
+  flex-direction: column;
+}
+.kartu-katalog.lebar { grid-column: span 3; }
+/* v1.3.29 (K-P1): kotak gambar katalog dikunci 4:3 — overflow hidden
+   membuat aspect-ratio ditegakkan apapun rasio foto (foto portrait
+   k1 3024×4032 membuat baris 1 ~190px lebih tinggi). img sudah
+   object-fit: cover, jadi foto ter-crop rapi di kotak 4:3. */
+.kartu-katalog .gambar {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--latar);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid var(--garis);
+}
+.kartu-katalog .gambar .monogram {
+  font-family: var(--font-judul);
+  font-size: 56px;
+  color: var(--aksen);
+}
+.kartu-katalog .gambar img { width: 100%; height: 100%; object-fit: cover; transition: transform 300ms ease-out; }
+/* v1.3.32 (F): foto kartu membesar halus saat kartu di-hover —
+   polish atelier, properti disebut satu-satu (bukan transition: all). */
+.kartu-katalog:hover .gambar img,
+.grid-porto figure:hover img,
+.grid-galeri figure:hover img { transform: scale(1.04); }
+.grid-porto figure img,
+.grid-galeri figure img { transition: transform 300ms ease-out; }
+.kartu-katalog .isi { padding: var(--spasi-m); display: flex; flex-direction: column; flex: 1 1 auto; }
+.kartu-katalog h3 { font-size: 24px; margin-bottom: 4px;
+  /* v1.3.32 (C): judul maks 2 baris — clamp + tinggi minimum 2 baris
+     supaya semua kartu sebaris sama tinggi (audit #4 T9: selisih
+     25,91px di 1280 dari judul 2 baris + deskripsi 3 baris). */
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden; min-height: 2lh; }
+.kartu-katalog .kategori {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--aksen);
+  font-weight: 700;
+}
+.kartu-katalog .harga { font-weight: 700; margin-top: var(--spasi-s); margin-bottom: 12px; }
+.kartu-katalog .deskripsi { color: var(--tinta-redup); font-size: 14px;
+  /* v1.3.32 (C): deskripsi maks 3 baris — clamp + tinggi minimum
+     3 baris, pasangan judul di atas. */
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+  overflow: hidden; min-height: 3lh; }
+/* v1.3.3: tombol WhatsApp per model di tiap kartu katalog — tautannya
+   membawa nama model itu. v1.3.11: margin-top auto menempelkan tombol
+   ke bawah kartu (lihat .kartu-katalog/.isi di atas); margin-bottom
+   harga memberi jarak minimum 12px saat deskripsi pendek. Tanpa
+   align-self tombol akan melebar penuh (flex item default stretch). */
+.kartu-katalog .tombol-wa-model { margin-top: auto; align-self: flex-start; }
+html[data-template="v1"] .kartu-katalog .isi .tombol-wa-model { align-self: center; }
+.lencana {
+  display: inline-block;
+  border: 1px solid var(--aksen);
+  color: var(--aksen);
+  border-radius: var(--radius);
+  padding: 2px 8px;
+  font-size: 12px;
+  margin-bottom: var(--spasi-s);
+}
+
+/* Layanan: daftar berbaris, bukan kartu simetris. */
+.daftar-layanan { list-style: none; margin: 0; padding: 0; }
+.daftar-layanan li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--spasi-s) var(--spasi-l);
+  padding: var(--spasi-l) 0;
+  border-bottom: 1px solid var(--garis);
+}
+.daftar-layanan h3 { font-size: 26px; margin-bottom: 4px; }
+.daftar-layanan .deskripsi { color: var(--tinta-redup); margin: 0; }
+.daftar-layanan .harga { font-weight: 700; white-space: nowrap; }
+.daftar-layanan .waktu { color: var(--tinta-redup); font-size: 14px; text-align: right; }
+
+/* Bahan: baris tabel. Di layar kecil tabel digulir di dalam wadahnya
+   sendiri supaya dokumen tidak melebar. */
+/* v1.3.13 (item 14, bug dari tangkapan layar 18:25 WIB): scrollbar vertikal hantu
+   di samping kolom PRICE (mode EN) — wadah punya overflow-x: auto
+   sehingga overflow-y terhitung auto; scrollHeight 448px vs
+   clientHeight 436px (selisih 12px, sumber pastinya belum ketemu —
+   bukan whitespace/padding/margin/border, semuanya 0). overflow-y:
+   hidden mematikan scrollbar hantu itu; geser horizontal tetap
+   jalan. Di ≤760px tabel jadi kartu bertumpuk dan wadah kembali
+   visible (lihat media query di bawah) — perilaku lama di sana
+   tidak diubah. */
+.gulir-tabel { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
+.tabel-bahan { width: 100%; min-width: 407px; border-collapse: collapse; }
+.tabel-bahan th, .tabel-bahan td {
+  text-align: left;
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--garis);
+  font-size: 15px;
+}
+.tabel-bahan th {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tinta-redup);
+}
+.stok-habis { color: var(--aksen); font-weight: 700; }
+.stok-menipis { font-weight: 700; }
+
+/* Langkah pemesanan: angka besar, bukan kartu. */
+.langkah {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--spasi-l);
+  counter-reset: langkah;
+}
+.langkah div { border-top: 2px solid var(--aksen); padding-top: var(--spasi-m); }
+.langkah .nomor {
+  font-family: var(--font-judul);
+  font-size: 40px;
+  color: var(--aksen);
+  line-height: 1;
+}
+.langkah h3 { font-size: 22px; margin: var(--spasi-s) 0 4px 0; }
+.langkah p { color: var(--tinta-redup); font-size: 14px; }
+
+/* Portofolio: video + empat koleksi. */
+/* v1.3.4: video tidak langsung tampil — yang tampil pratinjau poster
+   (tombol), diklik baru video jalan. Tanpa border dan tanpa bayangan
+   di wadah video maupun pratinjau, supaya tampil seperti gambar
+   editorial, bukan seperti pemutar yang dibingkai. */
+.porto-video { margin-bottom: var(--spasi-xl); }
+.porto-video video {
+  width: 100%;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--permukaan);
+  display: block;
+  aspect-ratio: 16 / 9;
+}
+.porto-video video[hidden] { display: none; }
+.porto-pratinjau {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--permukaan);
+  cursor: pointer;
+  aspect-ratio: 16 / 9;
+}
+.porto-pratinjau[hidden] { display: none; }
+.porto-pratinjau img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.porto-pratinjau .tombol-putar,
+.galeri-putar .tombol-putar {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 72px;
+  height: 72px;
+  margin: -36px 0 0 -36px;
+  border-radius: 50%;
+  background: var(--aksen);
+  color: var(--aksen-dalam);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 200ms ease-out, background-color 200ms ease-out;
+}
+.porto-pratinjau:hover .tombol-putar, .galeri-putar:hover .tombol-putar { transform: scale(1.06); }
+.porto-pratinjau:focus-visible, .galeri-putar:focus-visible { outline: 2px solid var(--aksen); outline-offset: 2px; }
+.porto-pratinjau .tombol-putar svg, .galeri-putar .tombol-putar svg { width: 32px; height: 32px; margin-left: 3px; }
+.porto-video .lede { margin-top: var(--spasi-m); }
+.porto-video .kartu-info { margin-bottom: var(--spasi-m); }
+.koleksi { margin-bottom: var(--spasi-xl); }
+
+/* ---------- Template V1 — Editorial Atelier ---------- */
+/* V2 (bawaan) memakai gaya di atas apa adanya. V1 menata ulang halaman
+   yang sama menjadi editorial yang lebih sempit dan terpusat: hero
+   di tengah dengan lengkung besar, judul seksi di tengah, kartu
+   katalog berujung lengkung. Semua seksi tetap sama isinya. */
+html[data-template="v1"] .pembungkus { max-width: 960px; }
+/* v1.3.2 P1: label adalah <p> yang dibatasi max-width: 68ch oleh aturan
+   global p — tanpa margin auto, kotaknya menempel kiri sehingga teks
+   yang text-align: center di dalamnya bergeser sampai 229px dari
+   tengah seksi di layar lebar. Margin auto memusatkan kotaknya. */
+html[data-template="v1"] .label-seksi { font-family: var(--font-tagline); margin-left: auto; margin-right: auto; }
+/* v1.3.2 P2/P3: <p> di hero (label, lede, tombol, catatan) kena batas
+   68ch yang sama — tombol WhatsApp bergeser 53,5px dan garis catatan
+   91,3px dari tengah di layar lebar. Pusatkan semua kotak <p> hero. */
+html[data-template="v1"] .hero p { margin-left: auto; margin-right: auto; }
+/* v1.3.6: akar penyebab tombol WA kontak (-153,5px) dan deskripsi
+   layanan (-153,5px) di desktop V1 adalah aturan global
+   `p { max-width: 68ch }` — kotaknya menempel kiri sementara isinya
+   text-align: center di dalam kotak itu. v1.3.2 sudah memberi margin
+   auto ke label, <p> hero, dan lede, tapi dua <p> ini terlewat: <p>
+   pembungkus tombol WA kontak dan <p class="deskripsi"> layanan.
+   Di mobil (wadah 358px < 605px) batas itu tidak mengikat sehingga
+   keduanya tampak rata tengah — persis seperti yang terlihat. Aturan ini
+   memusatkan SEMUA kotak <p> di V1 (template editorial yang memang
+   serba terpusat); teks di dalamnya tetap mengikuti text-align
+   masing-masing. Hanya V1: V2 sengaja asimetris rata kiri/kanan. */
+html[data-template="v1"] p { margin-left: auto; margin-right: auto; }
+html[data-template="v1"] .hero .pembungkus {
+  grid-template-columns: 1fr;
+  text-align: center;
+  max-width: 760px;
+}
+html[data-template="v1"] .hero h1 { font-size: 72px; }
+html[data-template="v1"] .hero h1 em { font-style: italic; }
+html[data-template="v1"] .hero .lede { margin-left: auto; margin-right: auto; }
+/* v1.3.2 P5: lengkung hanya selebar kontennya (354,4px), bukan 420px —
+   max-width saja tidak memaksa lebar pada item grid berlengkung
+   (aspect-ratio). width eksplisit min(420px, 100%) yang memastikannya. */
+html[data-template="v1"] .hero .lengkung { width: min(420px, 100%); margin: 0 auto; }
+html[data-template="v1"] h2.judul-seksi { text-align: center; }
+html[data-template="v1"] .label-seksi { text-align: center; }
+html[data-template="v1"] section .lede { margin-left: auto; margin-right: auto; text-align: center; }
+html[data-template="v1"] .kartu-katalog .gambar { border-radius: 999px 999px var(--radius) var(--radius); }
+html[data-template="v1"] .kartu-katalog .isi { text-align: center; }
+html[data-template="v1"] .kartu-katalog .isi .deskripsi { margin-left: auto; margin-right: auto; }
+html[data-template="v1"] .daftar-layanan li { grid-template-columns: 1fr; text-align: center; }
+/* v1.3.6: .daftar-layanan .deskripsi punya `margin: 0` sendiri
+   (spesifisitas 0,2,0) yang mengalahkan aturan umum `html[data-template
+   ="v1"] p` di atas — kotaknya tetap menempel kiri. Aturan ini
+   (0,3,1) memusatkan kotak deskripsi di V1. Hanya V1: di V2 deskripsi
+   sengaja rata kiri dalam kolom kirinya. */
+html[data-template="v1"] .daftar-layanan .deskripsi { margin-left: auto; margin-right: auto; }
+html[data-template="v1"] .daftar-layanan .waktu { text-align: center; }
+html[data-template="v1"] .kontak-grid { grid-template-columns: 1fr; text-align: center; }
+html[data-template="v1"] .kontak-grid dl { max-width: 480px; margin: 0 auto; }
+html[data-template="v1"] .kontak-grid dt { margin-top: var(--spasi-m); }
+@media (max-width: 760px) {
+  html[data-template="v1"] .hero h1 { font-size: 44px; }
+}
+/* v1.3.17: grid galeri memakai aturan yang sama dengan grid
+   portofolio (kartu 3 kolom, gambar 1:1, hover naik 2px) — satu
+   pola, bukan duplikat. */
+.grid-porto, .grid-galeri { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--spasi-l); }
+.grid-porto figure, .grid-galeri figure { margin: 0; border: 1px solid var(--garis); border-radius: var(--radius); overflow: hidden; background: var(--permukaan); }
+.grid-porto .gambar, .grid-galeri .gambar { aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; }
+/* v1.3.20 (S-3): foto ubin galeri/portofolio mengisi penuh kotak
+   seperti kartu katalog (.kartu-katalog .gambar img) dan poster
+   video — tanpa aturan ini <img> kecil (mis. 1×1) tampil setitik
+   di tengah kotak 286×286. Monogram tetap teks (bukan img) dan
+   ubin .hilang tidak punya img, jadi keduanya tidak terpengaruh. */
+.grid-porto .gambar img, .grid-galeri .gambar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.grid-porto .gambar .monogram { font-family: var(--font-judul); font-size: 48px; color: var(--aksen); }
+.grid-porto figcaption, .grid-galeri figcaption { padding: var(--spasi-m); }
+.grid-porto figcaption p, .grid-galeri figcaption p { color: var(--tinta-redup); font-size: 14px; margin: 0; }
+/* v1.3.17: ubin galeri yang berkasnya belum terunggah — tetap tampil
+   dengan keterangan jujur (bukan hilang diam-diam), supaya yang
+   mengecek langsung tahu mana yang gagal. */
+.grid-galeri figure.hilang .gambar { flex-direction: column; gap: 8px; padding: 16px; text-align: center; }
+.grid-galeri .ikon-kosong { width: 32px; height: 32px; color: var(--tinta-redup); }
+.galeri-hilang-teks { font-weight: 600; margin: 0; }
+.galeri-kunci { font-size: 12px; color: var(--tinta-redup); margin: 0; word-break: break-all; }
+/* v1.3.17: ubin video galeri — tombol putar memenuhi ubin persegi;
+   lingkaran putar memakai ukuran yang sama dengan pratinjau video
+   portofolio (72px). */
+.galeri-putar { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: var(--permukaan); cursor: pointer; }
+/* v1.3.42: poster video 16:9 (1280x720) di ubin galeri 1:1 — cover
+   memotong teks "VISUAL REFERENCES" dan model kanan; contain
+   menampilkan poster utuh (ruang kosong di atas-bawah sewarna
+   permukaan). */
+.grid-galeri .gambar .galeri-putar img { width: 100%; height: 100%; object-fit: contain; display: block; }
+/* v1.3.42: video di ubin galeri 1:1 juga contain — cover memotong
+   gambar yang sama seperti posternya saat diputar. */
+.grid-galeri video { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+.kartu-info {
+  border: 1px solid var(--garis);
+  border-left: 3px solid var(--aksen);
+  border-radius: var(--radius);
+  background: var(--permukaan);
+  padding: var(--spasi-l);
+}
+.kartu-info p { margin-bottom: var(--spasi-s); }
+.kosong { color: var(--tinta-redup); padding: var(--spasi-l) 0; }
+
+.tnc { white-space: pre-line; }
+.kontak-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spasi-xl); }
+.kontak-grid dl { margin: 0; }
+.kontak-grid dt { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--tinta-redup); margin-top: var(--spasi-m); }
+.kontak-grid dd { margin: 4px 0 0 0; font-size: 17px; }
+
+footer {
+  border-top: 1px solid var(--garis);
+  padding: var(--spasi-xl) 0;
+  color: var(--tinta-redup);
+  font-size: 14px;
+}
+footer .pembungkus { display: flex; justify-content: space-between; gap: var(--spasi-l); flex-wrap: wrap; }
+/* v1.3.11: hati di footer — ikon Lucide heart terisi warna saat ini
+   (fill currentColor), bukan teks "<3" dan bukan emoji.
+   v1.3.31 (D4): hati warna aksen, bukan warna teks redup — di 14px
+   sewarna teks ia tampak hilang saat dilihat sekilas (audit #4
+   membaca "Made Withby"); aksen satu-satunya warna kuat di tema. */
+footer .ikon-hati { width: 14px; height: 14px; vertical-align: -2px; color: var(--aksen); }
+
+/* Gerak: satu ide saja. */
+.muncul { opacity: 0; transform: translateY(14px); }
+.muncul.terlihat {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 600ms ease-out, transform 600ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .muncul { opacity: 1; transform: none; }
+  .muncul.terlihat { transition: none; }
+  * { transition-duration: 0.01ms !important; animation: none !important; }
+}
+
+@media (max-width: 760px) {
+  .hero .pembungkus { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 40px; }
+  h2.judul-seksi { font-size: 30px; }
+  .grid-katalog { grid-template-columns: 1fr; }
+  .kartu-katalog, .kartu-katalog.lebar { grid-column: span 1; }
+  .langkah { grid-template-columns: 1fr 1fr; }
+  .grid-porto, .grid-galeri { grid-template-columns: 1fr; }
+  .kontak-grid { grid-template-columns: 1fr; }
+  nav.menu { display: none; }
+  main section { padding: var(--spasi-xl) 0; }
+  header.bar .pembungkus { gap: var(--spasi-m); flex-wrap: wrap; }
+  /* v1.3.12: hanya header publik — tombol mode di kaki sidebar
+     dashboard tetap 40px (sejajar item menu 40px). */
+  header.bar .pilih-mode button { min-height: 38px; padding: 8px 12px; }
+}
+
+/* Layar kecil 320–414px: tidak ada overflow horizontal, hero V1
+   tetap proporsional, tombol tetap bisa diketuk. */
+@media (max-width: 414px) {
+  .pembungkus { padding: 0 var(--spasi-m); }
+  .hero h1 { font-size: 36px; }
+  html[data-template="v1"] .hero h1 { font-size: 36px; }
+  h2.judul-seksi { font-size: 28px; }
+  .tombol { padding: 12px 16px; }
+  .langkah { grid-template-columns: 1fr; }
+  /* v1.3.13: di HP satu kolom, langkah 1 lebih pendek 22px dari
+     langkah 2–4 (150,14 vs 172,53 di 390, terukur audit) karena
+     teksnya 2 baris vs 3 baris. min-height menyamakan keempatnya;
+     180px menutup tinggi terukur tertinggi (172,53) di 320/390/440,
+     ID+EN, V1+V2, dengan ruang untuk font asli yang sedikit lebih
+     tinggi dari fallback. Di atas 414px grid meregangkan barisnya
+     sendiri, jadi tidak disentuh. Hanya #cara dan hanya anak
+     LANGSUNG (>) — tanpa >, aturan ini ikut kena <div class="nomor">
+     di dalam langkah dan membuatnya 176px (cacat yang ketahuan saat
+     uji: langkah jadi 268/290px). Kelas .langkah juga dipakai
+     koleksi portofolio yang tidak boleh dipaksa tingginya. */
+  #cara .langkah > div { min-height: 180px; }
+  .lengkung { aspect-ratio: 4 / 5; }
+  .porto-video video { aspect-ratio: 16 / 9; }
+}
+
+/* ---------- v1.3.2 — Perbaikan presisi Template V1 ---------- */
+/* v1.3.2 P4: grid katalog 6 kolom (kartu pertama span 3, sisanya span 2)
+   menyisakan lubang 1 kolom di baris pertama dan satu kartu sendirian
+   di baris terakhir (2+3+1) — di V1 yang terpusat terlihat tidak
+   seimbang. V1 memakai 3 kolom sama rata (3+3). Hanya di atas 760px;
+   di bawah itu aturan 1 kolom yang sudah ada tetap berlaku. V2 tidak
+   diubah: di sana kartu lebar pertama adalah ritme editorial sengaja. */
+@media (min-width: 761px) {
+  html[data-template="v1"] .grid-katalog { grid-template-columns: repeat(3, 1fr); }
+  html[data-template="v1"] .kartu-katalog,
+  html[data-template="v1"] .kartu-katalog.lebar { grid-column: span 1; }
+}
+/* v1.3.2 P6: di V1 yang terpusat, isi langkah, koleksi, dan caption
+   portofolio rata kiri sementara judulnya rata tengah. Pusatkan
+   isinya supaya satu garis editorial. Teks panjang (TnC, ulasan)
+   tetap rata kiri demi keterbacaan. */
+html[data-template="v1"] .langkah div,
+html[data-template="v1"] .koleksi div,
+html[data-template="v1"] .grid-porto figcaption, html[data-template="v1"] .grid-galeri figcaption { text-align: center; }
+/* v1.3.2 P7 (cacat bersama V1+V2, terbukti di keduanya pada 320/390/
+   768px): header membungkus tanpa pola — nav terlipat 3 baris di
+   768px, tombol Dashboard sendirian di barisnya di 320–390px
+   (header 189px di 320px). Perbaikan bersama: di bawah 900px nav
+   pindah ke baris kedua selebar penuh dan terpusat; di bawah 760px
+   tombol Dashboard rata kanan saat turun baris; di bawah 414px
+   merek dan tombol mode mengecil supaya baris pertama muat di 320px.
+   v1.3.13: media query-nya 1024px padahal komentar ini bilang
+   900px — di 901–1024 header jadi 113px dua baris padahal nav muat
+   satu baris (terukur audit: total elemen ~833px < 976px tersedia
+   di 1024). Disamakan dengan komentar: 900px. "Di bawah 900px"
+   berarti 899 ke bawah membungkus; di 900 tepat nav masih satu
+   baris — jadi batasnya 899px, bukan 900px.
+   v1.3.27: "tombol Dashboard rata kanan saat turun baris"
+   di atas sudah TIDAK BERLAKU sejak v1.3.13 (kontrol header
+   disembunyikan ≤760px, pindah ke drawer) — aturan
+   `header.bar .tombol.kecil { margin-left: auto; }` yang
+   dulu melakukannya DIHAPUS. Satu-satunya target hidup
+   aturan itu kini ikon di drawer; di v1.3.26 ikon itu
+   elemen PERTAMA baris kontrol, jadi auto-margin itu
+   meratakan-kanan SELURUH grup (x=165,33..366 @390).
+   Sejak v1.3.27 ikon elemen TERAKHIR — auto-margin yang
+   sama malah mendorong ikon sendirian ke tepi kanan
+   (celah bahasa→ikon 153,33px, terukur). Penggantinya
+   ada di aturan .menu-mobil-kontrol di bawah
+   (auto-margin pindah ke .pilih-mode, elemen pertama). */
+@media (max-width: 899px) {
+  header.bar .pembungkus { flex-wrap: wrap; }
+  header.bar nav.menu { flex-basis: 100%; justify-content: center; order: 3; }
+}
+@media (max-width: 760px) {
+  html[data-template="v1"] footer .pembungkus {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+}
+@media (max-width: 414px) {
+  header.bar .merek { font-size: 24px; }
+  header.bar .pilih-mode button { font-size: 12px; padding: 8px 10px; }
+}
+
+/* ---------- v1.3.2 — Perluasan ke Template V2 + polesan bersama ---------- */
+/* v1.3.2 P-V2-1: ritme katalog V2 (kartu pertama span 3, sisanya span 2)
+   memang sengaja asimetris, tapi kartu terakhir (ke-6) selalu sendirian
+   di baris ke-3 dengan lubang 4 kolom di kanannya (2+3+1) — di lebar
+   1280px itu lubang ~700px. Ritme dipertahankan, tapi baris yang hanya
+   berisi satu kartu ditengahkan oleh JS (rapikanBarisKatalog di site.js
+   memberi kelas 'sendiri'). Berlaku juga di V1 bila filter menyisakan
+   1/4/7 item. Hanya di atas 760px; di bawah itu grid 1 kolom. */
+@media (min-width: 761px) {
+  html[data-template="v2"] .kartu-katalog.sendiri { grid-column: 3 / span 2; }
+  /* v1.3.13: kartu LEBAR sendirian di V2 tidak tepat di tengah —
+     grid-column 2/span 3 pusatnya di kolom 3, bukan di tengah grid
+     (offset -91px di 1360, -83px di 1024, terukur audit). Perbaikan:
+     rentangkan ke seluruh lebar grid, lalu batasi lebarnya ke lebar
+     kartu span-3 persis (50% grid − setengah gap) dan pusatkan —
+     offset 0 di semua lebar. Kartu 'sendiri' biasa (span 2) sudah
+     tepat tengah dan tidak diubah. */
+  html[data-template="v2"] .kartu-katalog.lebar.sendiri { grid-column: 1 / -1; width: calc(50% - var(--spasi-l) / 2); justify-self: center; }
+  html[data-template="v1"] .kartu-katalog.sendiri { grid-column: 2 / span 1; }
+}
+/* v1.3.2 P-V2-2 (polesan bersama V1+V2): kartu katalog dan gambar
+   portofolio selama ini tidak punya umpan balik hover sama sekali.
+   Naik 2px + garis tepi berubah ke warna aksen saat hover, transisi
+   menyebut properti (bukan transition: all), durasi 200ms. Gerakan
+   dimatikan bila pengguna memilih reduced motion. */
+.kartu-katalog,
+.grid-porto figure,
+.grid-galeri figure {
+  transition: transform 200ms ease-out, border-color 200ms ease-out;
+}
+.kartu-katalog:hover,
+.grid-porto figure:hover,
+.grid-galeri figure:hover {
+  transform: translateY(-2px);
+  border-color: var(--aksen);
+}
+@media (prefers-reduced-motion: reduce) {
+  .kartu-katalog:hover,
+  .grid-porto figure:hover, .grid-galeri figure:hover { transform: none; }
+}
+/* v1.3.2 P-V2-3 (polesan bersama V1+V2): tombol WhatsApp dan baris
+   kontak kini memakai ikon Lucide yang sama dengan dashboard (ikon
+   'pesan' di tombol; ikon per baris kontak). Lucide 1.92.0 tidak lagi
+   punya ikon merek, jadi Instagram memakai 'tanda' (@), Facebook
+   memakai 'web', TikTok memakai 'musik' — dicatat di DESIGN.md §12. */
+.tombol .ikon-tombol {
+  width: 16px;
+  height: 16px;
+  vertical-align: -3px;
+  margin-right: 8px;
+}
+.kontak-grid dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.kontak-grid dt .ikon-kontak {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--aksen);
+}
+html[data-template="v1"] .kontak-grid dt { justify-content: center; }
+/* v1.3.2 P-V2-4 (cacat bersama V1+V2, terlihat di tangkapan V2 1280px):
+   teks TnC menampilkan "\n" harfiah sebagai karakter di layar, karena
+   nilai seed SQL menyimpan backslash-n mentah (SQLite tidak menafsir
+   \n) dan <p> menampilkannya apa adanya. Perbaikan di dua lapis:
+   site.js menormalkan backslash-n menjadi baris baru saat render, dan
+   aturan ini membuat baris baru tampil sebagai jeda baris. Data live
+   tidak diubah — nilai TnC live saat ini kosong dan akan diisi pemilik
+   lewat dashboard (textarea menyimpan baris baru asli). */
+#teks-tnc { white-space: pre-line; }
+/* v1.3.2 P-V2-5 (cacat bersama V1+V2, terlihat di tangkapan V1 390px):
+   tabel bahan punya min-width 407px dan digulir horizontal di dalam
+   wadahnya — di 320–414px kolom HARGA (kolom terpenting bagi pembeli)
+   terpotong dan tidak terlihat tanpa menggeser. Dokumen tidak overflow,
+   tapi isinya tersembunyi. Di bawah 760px tabel diubah menjadi kartu
+   bertumpuk: nama bahan jadi judul kartu, empat kolom lain jadi
+   baris label:nilai. Murni CSS (label dari :nth-child), tanpa ubah JS.
+   Di atas 760px tabel biasa tetap dipakai (wadah 713px+ muat 407px). */
+@media (max-width: 760px) {
+  /* v1.3.13: overflow-y ikut visible di sini — di bawah 760px tabel
+     jadi kartu bertumpuk dan wadah bukan lagi area geser; perilaku
+     lama dipertahankan (overflow-x: visible + overflow-y: hidden
+     akan membuat overflow-x terhitung auto menurut spesifikasi). */
+  .gulir-tabel { overflow-x: visible; overflow-y: visible; }
+  .tabel-bahan { min-width: 0; }
+  .tabel-bahan thead { display: none; }
+  .tabel-bahan,
+  .tabel-bahan tbody,
+  .tabel-bahan tr,
+  .tabel-bahan td { display: block; }
+  .tabel-bahan tr {
+    border: 1px solid var(--garis);
+    border-radius: var(--radius);
+    background: var(--permukaan);
+    padding: 12px 16px;
+    margin-bottom: 12px;
+  }
+  .tabel-bahan td {
+    border-bottom: 0;
+    padding: 3px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    text-align: right;
+  }
+  .tabel-bahan td:nth-child(1) {
+    display: block;
+    text-align: left;
+    font-weight: 700;
+    font-size: 17px;
+    padding-bottom: 6px;
+  }
+  .tabel-bahan td:nth-child(2)::before { content: 'Jenis'; }
+  .tabel-bahan td:nth-child(3)::before { content: 'Warna'; }
+  .tabel-bahan td:nth-child(4)::before { content: 'Stok'; }
+  .tabel-bahan td:nth-child(5)::before { content: 'Harga'; }
+  .tabel-bahan td::before {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--tinta-redup);
+  }
+}
+
+/* ---------- v1.3.5 — Perbaikan dari tangkapan layar (desktop + mobil) ---------- */
+/* D2/D3/M2: cadangan lompatan anchor (JS di site.js menghitung dari
+   tinggi header saat itu; ini penahannya bila JS belum jalan). Nilai
+   mengikuti tinggi header tiap lebar: 73px desktop (v1.3.12: semua
+   kontrol 40px), ~121px saat nav membungkus (≤900px), ~90px di HP
+   (v1.3.13: header HP satu baris ~73px di semua lebar karena toggle
+   mode+bahasa pindah ke drawer hamburger; 100px memberi ruang
+   aman). */
+main section[id] { scroll-margin-top: 90px; }
+@media (max-width: 899px) {
+  main section[id] { scroll-margin-top: 136px; }
+}
+@media (max-width: 760px) {
+  main section[id] { scroll-margin-top: 100px; }
+}
+/* M1: di HP toggle mode 233px (ikon+teks) memaksa header jadi 2–3
+   baris (131px di 390/440px, 186px di 320px) dengan tombol Dashboard
+   sendirian di baris bawah. v1.3.8: toggle mode sudah ikon saja di
+   SEMUA lebar (lihat atas), jadi toggle ~120px dan header muat satu
+   baris di 360–440px tanpa trik font-size: 0 lagi. */
+@media (max-width: 760px) {
+  header.bar .pembungkus { gap: 12px; }
+}
+@media (max-width: 414px) {
+  header.bar .tombol.kecil { padding: 8px 12px; }
+}
+/* M3: lengkung hero 4/5 di HP jadi 392×490px (440px) — sebagian besar
+   kosong dengan hanya huruf V di tengahnya. Di bawah 760px rasio 4/3
+   supaya hero lebih padat di layar kecil. Desktop tidak diubah. */
+@media (max-width: 760px) {
+  .lengkung { aspect-ratio: 4 / 3; }
+}
+
+/* ---------- v1.3.7 — Pengalih bahasa ID/EN ---------- */
+/* Tombol ID/EN di header, segaya toggle mode (kotak bersegmen, yang
+   aktif memakai aksen). Dua huruf saja, jadi muat di samping toggle
+   mode bahkan di HP. Dashboard tetap bahasa Indonesia — itu bahasa
+   kerja pemilik, jadi tidak ada tombol bahasa di sana.
+   PERBAIKAN HEADER: tombol ini menambah ~88px lebar header — di
+   template V1 (wadah 960px) tautan "Contact" jadi terlipat ke baris
+   kedua di 960–1360px (terukur: header 101px, nav 2 baris). Karena
+   itu wadah header V1 dilebarkan ke 1120px (sama seperti V2; isi
+   seksi tetap 960px) dan jarak header dirapatkan di bawah 1200px. */
+html[data-template="v1"] header.bar .pembungkus { max-width: 1120px; }
+@media (min-width: 761px) and (max-width: 1200px) {
+  header.bar .pembungkus { gap: 16px; }
+  nav.menu { gap: 16px; }
+}
+.pilih-bahasa {
+  display: flex;
+  border: 1px solid var(--garis);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.pilih-bahasa button {
+  background: transparent;
+  color: var(--tinta-redup);
+  border: 0;
+  /* v1.3.12: 38px + border 1px atas-bawah = 40px total, sama dengan
+     toggle mode dan tombol Dashboard (sebelumnya 31px — 9px lebih
+     pendek dari toggle mode). Flex supaya teks ID/EN terpusat 0px. */
+  height: 38px;
+  min-height: 38px;
+  padding: 8px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font-badan);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 200ms ease-out, color 200ms ease-out, transform 200ms ease-out;
+}
+.pilih-bahasa button[aria-pressed="true"] {
+  background: var(--aksen);
+  color: var(--aksen-dalam);
+}
+.pilih-bahasa button:active { transform: scale(0.95); }
+.pilih-bahasa button:focus-visible {
+  outline: 2px solid var(--aksen);
+  outline-offset: 2px;
+}
+@media (max-width: 760px) {
+  .pilih-bahasa button { min-height: 38px; padding: 8px 8px; }
+  /* M1 (v1.3.5) + v1.3.7: tombol bahasa menambah lebar header di HP —
+     tanpa ini Dashboard terdesak ke baris kedua (header 130px di
+     390px). v1.3.8: tombol Dashboard sudah ikon saja di semua lebar,
+     jadi header kembali satu baris 75px di 360–440px. */
+  header.bar .tombol.kecil { padding: 8px 8px; }
+}
+@media (max-width: 414px) {
+  header.bar .pilih-bahasa button { font-size: 12px; padding: 8px 6px; }
+  header.bar .pilih-mode button { padding: 8px 8px; }
+  header.bar .tombol.kecil { padding: 8px 8px; }
+}
+/* Tombol Dashboard di header (v1.3.8): IKON SAJA di semua lebar —
+   aria-label + title "Dashboard" di HTML.
+   v1.3.12: dua perbaikan terukur. (1) Tombol jadi flex sejati
+   40×40px (border-box) — sebelumnya .tombol inline-block di atas
+   baseline teks, ikonnya bergeser dx=-2, dy=-3.2 dari tengah tombol.
+   (2) Ikon diganti dari circle-user-round ke user-round (keduanya
+   Lucide 1.92.0, path verbatim): tanpa cincin luar yang tipis,
+   kepala paling besar dari semua kandidat (r=5 vs r=4/r=3), bahu
+   selebar 16 unit — paling terbaca pada 18px, dan bobot visualnya
+   cocok dengan matahari/bulan yang juga tanpa cincin luar.
+   v1.3.27: tombol pindah ke PALING KANAN grup kontrol, SESUDAH
+   .pilih-bahasa, di header desktop (index.html) maupun di baris
+   kontrol drawer HP — urutan [mode] [bahasa] [ikon orang] di
+   kedua tempat. Tautan ikon di drawer memakai ulang kelas
+   .tombol-admin yang sama — aturan di bawah ini (header.bar ...)
+   mencakup keduanya, jadi ukuran 40×40 dan ikon 18px berlaku
+   di desktop DAN drawer tanpa aturan baru. Di header, TIDAK ADA
+   aturan CSS baru di batch ini: celah antar kontrol berasal
+   dari gap kontainer (header: var(--spasi-l)/16px), jadi
+   pemindahan elemen saja sudah memberi celah yang sama di
+   semua sambungan (mode→bahasa = bahasa→ikon orang). Di
+   drawer, SATU aturan baru diperlukan — margin-left: auto
+   lama (v1.3.2 P7) mengikat ikon dan kini mendorongnya
+   sendirian ke tepi kanan; lihat aturan .menu-mobil-kontrol
+   di bawah (auto-margin pindah ke .pilih-mode). */
+header.bar .tombol.kecil.tombol-admin {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+header.bar .tombol.kecil svg.ikon-dashboard {
+  width: 18px;
+  height: 18px;
+  margin-right: 0;
+  display: block;
+}
+/* Label tabel bahan di mobil berasal dari ::before CSS (bukan dari
+   JS), jadi versi Inggrisnya juga ditulis di sini. */
+@media (max-width: 760px) {
+  html[data-lang="en"] .tabel-bahan td:nth-child(2)::before { content: 'Type'; }
+  html[data-lang="en"] .tabel-bahan td:nth-child(3)::before { content: 'Colour'; }
+  html[data-lang="en"] .tabel-bahan td:nth-child(4)::before { content: 'Stock'; }
+  html[data-lang="en"] .tabel-bahan td:nth-child(5)::before { content: 'Price'; }
+}
+
+/* ---------- v1.3.7 — Sistem animasi & interaksi ---------- */
+/* Sebelum batch ini situs hanya punya 0 keyframes, 9 transisi, dan 7
+   aturan hover: fade-up seksi 600ms, hover kartu naik 2px, tombol
+   berubah opacity. Padahal "smooth animation" dan "animasi semua
+   wajib bagus dan interaktif" diminta sejak awal. Sistem di bawah
+   ini menebusnya — tetap dalam karakter palet Lavender (elegan, tenang,
+   atelier), tetap CSS keyframes + sedikit JS, tanpa library.
+   Durasi: masuk 600ms, interaksi 200ms, toast 250ms. */
+@keyframes masukHero {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes masukLengkung {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes gradasiGeser {
+  from { background-position: 0% 0%; }
+  to { background-position: 100% 100%; }
+}
+@keyframes ikonPop {
+  0% { transform: scale(0.6); }
+  60% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+/* v1.3.32 (F): dua keyframes baru (total situs 11 -> 15).
+   modalMasuk: dialog katalog masuk naik + membesar sedikit dari
+   0,98 — konsisten dengan masukHero 600ms/transisi 200ms yang ada.
+   tombolAtasMasuk: tombol kembali-ke-atas muncul dengan pop kecil
+   saat kelas .tampil dipasang. Keduanya dimatikan di blok
+   prefers-reduced-motion di akhir berkas. */
+@keyframes modalMasuk {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes tombolAtasMasuk {
+  from { opacity: 0; transform: translateY(8px) scale(0.8); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+/* Hero: masuk bertahap — label, judul, lede, tombol, catatan,
+   lengkung. */
+.hero .label-seksi { animation: masukHero 600ms ease-out backwards; }
+.hero h1 { animation: masukHero 600ms ease-out 80ms backwards; }
+.hero .lede { animation: masukHero 600ms ease-out 160ms backwards; }
+.hero .aksi-hero { animation: masukHero 600ms ease-out 240ms backwards; }
+/* v1.3.28: tombol hero terlalu mepet (terukur 1px di HP) — jadikan
+   .aksi-hero flex dengan gap 16px, rata tengah. Di HP tombol menumpuk
+   dengan jarak 16px; di desktop berdampingan dengan jarak yang sama. */
+.hero .aksi-hero {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+}
+.hero .catatan { animation: masukHero 600ms ease-out 320ms backwards; }
+.hero .lengkung { animation: masukLengkung 600ms ease-out 400ms backwards; }
+/* Gradasi hero (palet portofolio v6–v9) bergerak sangat pelan —
+   posisi gradasi bergeser 30 detik sekali, bukan berkedip. Hanya
+   palet bergradasi; palet lama tidak punya --gradasi jadi tidak
+   terpengaruh. */
+html[data-theme="v6"] .hero,
+html[data-theme="v7"] .hero,
+html[data-theme="v8"] .hero,
+html[data-theme="v9"] .hero {
+  background-size: 180% 180%;
+  animation: gradasiGeser 30s ease-in-out infinite alternate;
+}
+/* Seksi: anak-anaknya masuk satu per satu (stagger --d dari JS,
+   dibatasi 6 langkah) saat seksi terlihat. Lihat amatiMuncul di
+   site.js. */
+main section .muncul-anak {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 600ms ease-out var(--d, 0ms), transform 600ms ease-out var(--d, 0ms);
+}
+main section.terlihat .muncul-anak {
+  opacity: 1;
+  transform: none;
+}
+/* Tombol: umpan balik tekan yang nyata (bukan hanya opacity) +
+   transisi warna 300ms saat tema/palet berganti. Daftar transition
+   ditulis lengkap di sini supaya tidak menimpa aturan lama yang
+   hanya menyebut sebagian properti. */
+.tombol {
+  transition: opacity 200ms ease-out, background-color 300ms ease-out, color 300ms ease-out, border-color 300ms ease-out, transform 200ms ease-out, box-shadow 200ms ease-out;
+}
+.tombol:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 10px rgba(64, 54, 62, 0.16);
+}
+.tombol:active {
+  opacity: 0.8;
+  transform: translateY(1px) scale(0.97);
+  box-shadow: none;
+}
+.filter button {
+  transition: background-color 200ms ease-out, color 200ms ease-out, border-color 200ms ease-out, transform 200ms ease-out;
+}
+.filter button:hover { transform: translateY(-1px); }
+.filter button:active { opacity: 0.75; transform: scale(0.97); }
+/* Toggle mode: ikon tombol yang aktif beranimasi pop saat berpindah.
+   Animasi dipicu ulang setiap aria-pressed berubah menjadi true. */
+.pilih-mode button[aria-pressed="true"] svg.ikon-mode { animation: ikonPop 300ms ease-out; }
+/* Transisi warna 300ms saat tema/palet/mode berganti (bukan berkedip
+   instan). Daftar ditulis lengkap untuk elemen yang transisinya
+   sudah ada (.kartu-katalog, .grid-porto figure) supaya transisi
+   geraknya tidak hilang. */
+header.bar { transition: background-color 300ms ease-out, border-color 300ms ease-out; }
+.kartu-katalog,
+.grid-porto figure,
+.grid-galeri figure {
+  transition: transform 200ms ease-out, border-color 300ms ease-out, background-color 300ms ease-out, color 300ms ease-out;
+}
+.kartu-info,
+.lengkung,
+.porto-pratinjau {
+  transition: background-color 300ms ease-out, color 300ms ease-out, border-color 300ms ease-out;
+}
+/* ---------- v1.3.41 — Perhalus animasi situs publik ---------- */
+/* Situs publik terasa kurang hidup dibanding situs
+   Shiro (15 keyframes vs 37) — minta animasi diperhalus. Tujuh
+   keyframes baru di bawah, semuanya transform/opacity saja (ramah
+   GPU), elegan-minimal sesuai palet Lavender, tanpa library, tanpa ubah
+   layout/warna/font/konten. Yang sudah ada sejak v1.3.7 TIDAK
+   diulang: masuk hero berurutan (masukHero 0-320ms), reveal seksi
+   (.muncul/.terlihat 600ms), stagger kartu/baris (.muncul-anak
+   --d), hover kartu naik 2px + foto membesar 1.04. Baru di sini:
+   (1) fotoTenang — foto lengkung hero + foto modal masuk tenang
+   (skala 1.05 -> 1); (2) headerMasuk — header turun halus saat
+   muat; (3) nomorMasuk — angka langkah naik saat seksi terlihat,
+   memakai --d yang sama dengan stagger langkah; (4) filterMasuk —
+   tombol filter katalog masuk berurutan saat #katalog terlihat;
+   (5) drawerTautan — tautan drawer HP masuk berurutan saat drawer
+   dibuka; (6) putarMasuk — tombol putar video/galeri muncul saat
+   seksinya terlihat; (7) hatiDenyut — hati footer berdenyut sekali
+   saat kaki terlihat (footer ikut reveal .muncul/.terlihat lewat
+   amatiMuncul di site.js — tanpa JS kaki tetap terlihat penuh).
+   Semua dimatikan di blok prefers-reduced-motion di bawah ini;
+   elemen yang dianimasikan tetap terlihat penuh tanpa animasi
+   (tidak ada opacity 0 di keadaan dasar — hanya fill backwards
+   selama animasi berjalan). */
+@keyframes fotoTenang {
+  from { opacity: 0; transform: scale(1.05); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes headerMasuk {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes nomorMasuk {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes filterMasuk {
+  from { opacity: 0; transform: translateY(6px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes drawerTautan {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes putarMasuk {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes hatiDenyut {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.35); }
+  60% { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+/* (1) Foto hero + foto modal: masuk tenang, sekali saat muat/dibuka. */
+.hero .lengkung img { animation: fotoTenang 1400ms ease-out backwards; }
+.modal-lapisan.buka .modal-gambar img { animation: fotoTenang 600ms ease-out backwards; }
+/* (2) Header: turun halus 8px saat halaman dimuat. */
+header.bar { animation: headerMasuk 500ms ease-out backwards; }
+/* (3) Angka langkah: naik 6px saat seksi terlihat, jeda --d dari JS
+   (langkah ke-n = n*70ms, sama seperti stagger induknya). */
+main section.terlihat .langkah > div .nomor { animation: nomorMasuk 500ms ease-out var(--d, 0ms) backwards; }
+/* (4) Tombol filter: masuk berurutan saat #katalog terlihat. Jumlah
+   tombol mengikuti kategori live (saat ini 9: Semua + 6 koleksi +
+   Kebaya + Dress); nth-child ditulis sampai 9 supaya tidak ada yang
+   kehilangan jedanya bila kategori bertambah satu-dua. */
+#katalog.terlihat .filter button { animation: filterMasuk 400ms ease-out backwards; }
+#katalog.terlihat .filter button:nth-child(2) { animation-delay: 40ms; }
+#katalog.terlihat .filter button:nth-child(3) { animation-delay: 80ms; }
+#katalog.terlihat .filter button:nth-child(4) { animation-delay: 120ms; }
+#katalog.terlihat .filter button:nth-child(5) { animation-delay: 160ms; }
+#katalog.terlihat .filter button:nth-child(6) { animation-delay: 200ms; }
+#katalog.terlihat .filter button:nth-child(7) { animation-delay: 240ms; }
+#katalog.terlihat .filter button:nth-child(8) { animation-delay: 280ms; }
+#katalog.terlihat .filter button:nth-child(9) { animation-delay: 320ms; }
+/* (5) Tautan drawer HP: masuk berurutan saat drawer dibuka (6 tautan). */
+.menu-mobil.buka nav a { animation: drawerTautan 250ms ease-out backwards; }
+.menu-mobil.buka nav a:nth-child(2) { animation-delay: 30ms; }
+.menu-mobil.buka nav a:nth-child(3) { animation-delay: 60ms; }
+.menu-mobil.buka nav a:nth-child(4) { animation-delay: 90ms; }
+.menu-mobil.buka nav a:nth-child(5) { animation-delay: 120ms; }
+.menu-mobil.buka nav a:nth-child(6) { animation-delay: 150ms; }
+/* (6) Tombol putar: muncul saat seksi portofolio/galeri terlihat. */
+main section.terlihat .porto-pratinjau .tombol-putar,
+main section.terlihat .galeri-putar .tombol-putar { animation: putarMasuk 500ms ease-out 150ms backwards; }
+/* (7) Hati footer: berdenyut sekali saat kaki terlihat. */
+footer.terlihat .ikon-hati { animation: hatiDenyut 700ms ease-out; }
+
+/* Reduced motion: semua animasi gerak baru dimatikan di sini (blok
+   ini ada di akhir berkas supaya menang dari aturan di atas).
+   Konten langsung terlihat tanpa animasi. */
+@media (prefers-reduced-motion: reduce) {
+  .hero .label-seksi,
+  .hero h1,
+  .hero .lede,
+  .hero .aksi-hero,
+  .hero .catatan,
+  .hero .lengkung { animation: none; }
+  html[data-theme="v6"] .hero,
+  html[data-theme="v7"] .hero,
+  html[data-theme="v8"] .hero,
+  html[data-theme="v9"] .hero { animation: none; }
+  .pilih-mode button[aria-pressed="true"] svg.ikon-mode { animation: none; }
+  /* v1.3.41: ketujuh keyframes baru dimatikan juga — elemen tetap
+     terlihat penuh (tidak ada opacity 0 di keadaan dasar). */
+  .hero .lengkung img,
+  .modal-lapisan.buka .modal-gambar img,
+  header.bar,
+  main section.terlihat .langkah > div .nomor,
+  #katalog.terlihat .filter button,
+  .menu-mobil.buka nav a,
+  main section.terlihat .porto-pratinjau .tombol-putar,
+  main section.terlihat .galeri-putar .tombol-putar,
+  footer.terlihat .ikon-hati { animation: none; }
+  main section .muncul-anak { opacity: 1; transform: none; transition: none; }
+}
+
+/* ---------- v1.3.13 — Menu hamburger HP, modal katalog, kembali ke atas ---------- */
+/* Tombol hamburger: hanya di HP (≤760px); di desktop nav biasa yang
+   dipakai. 40×40px seperti tombol Dashboard (v1.3.12), ikon menu/x
+   18px Lucide. */
+.tombol-menu-utama { display: none; }
+@media (max-width: 760px) {
+  .tombol-menu-utama {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0;
+    background: transparent;
+    border: 1px solid var(--garis);
+    border-radius: var(--radius);
+    color: var(--tinta);
+    cursor: pointer;
+  }
+  .tombol-menu-utama svg { width: 18px; height: 18px; display: block; }
+  .tombol-menu-utama .ikon-tutup-menu { display: none; }
+  .tombol-menu-utama.buka .ikon-buka-menu { display: none; }
+  .tombol-menu-utama.buka .ikon-tutup-menu { display: block; }
+  /* Toggle mode + bahasa PINDAH ke dalam drawer di HP: lima kontrol
+     di baris header (merek 85 + mode 82 + bahasa 55 + Dashboard 40
+     + celah = 328px penuh di 360px) tidak muat satu baris bila
+     ditambah hamburger 40px (terukur probe). v1.3.27: ikon orang
+     JUGA pindah ke baris kontrol drawer — kini PALING KANAN
+     (sesudah bahasa), jadi di header HP tinggal merek +
+     hamburger di pojok kanan (merek margin-right auto mendorong
+     hamburger ke tepi kanan, satu baris di semua lebar, 40px,
+     sejajar). Terukur probe v1.3.27 @390: drawer tertutup =
+     tidak ada kontrol terlihat di header; baris kontrol hanya
+     tampil di drawer yang terbuka. Duplikat di drawer
+     tetap tersinkron karena mode.js/bahasa.js memperbarui SEMUA
+     [data-mode-pilih] dan [data-bahasa] (aria-pressed), dan site.js
+     mengikat klik ke semuanya. Aturan ini hanya menyembunyikan
+     yang di baris header (.pembungkus > ...), bukan yang di drawer
+     (.menu-mobil-kontrol > .tombol-admin TIDAK tersentuh karena
+     bukan anak langsung .pembungkus). */
+  header.bar .pembungkus > .pilih-mode,
+  header.bar .pembungkus > .pilih-bahasa,
+  header.bar .pembungkus > .tombol.kecil.tombol-admin { display: none; }
+}
+/* Drawer menu HP: anak langsung header.bar, menggantung di bawah
+   header (position absolute, top 100%) sehingga tidak menambah
+   tinggi header dan tidak mengubah hitungan lompatan anchor.
+   Latarnya sama seperti header transparan v1.3.9 (88% + blur 12px).
+   Tautan 48px tinggi sentuh, dipisah garis. Di desktop selalu
+   tersembunyi walau kelas .buka tertinggal saat jendela diperlebar. */
+.menu-mobil {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 25;
+  /* Latar penuh (bukan 88% seperti header v1.3.9): drawer menutupi hero
+     yang teksnya besar — dengan 88% + blur, judul hero masih tembus di
+     antara baris tautan dan mengganggu keterbacaan (ditemukan saat
+     memeriksa screenshot drawer-390). Menu tetap harus menutupi isi. */
+  background: var(--latar);
+  border-bottom: 1px solid var(--garis);
+  max-height: calc(100vh - 80px);
+  overflow-y: auto;
+}
+.menu-mobil.buka { display: block; animation: drawerMasuk 200ms ease-out backwards; }
+/* v1.3.14: drawer masuk dengan geser turun halus 8px (bukan muncul
+   instan); dimatikan di prefers-reduced-motion (blok di bawah). */
+@keyframes drawerMasuk {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (min-width: 761px) { .menu-mobil { display: none !important; } }
+.menu-mobil nav { display: flex; flex-direction: column; }
+.menu-mobil nav a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 12px 24px;
+  color: var(--tinta);
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+  border-top: 1px solid var(--garis);
+  transition: color 200ms ease-out; /* v1.3.14 */
+}
+.menu-mobil nav a:hover { color: var(--aksen); }
+/* v1.3.26: tautan TEKS Dashboard di nav drawer DIHAPUS (bersama
+   aturan .tautan-dashboard di bawah ini) — ikon orang di baris
+   kontrol drawer memakai ulang kelas .tombol-admin (40×40,
+   ikon 18px, aturan "Tombol Dashboard di header" di atas sudah
+   mencakupnya karena drawer anak header.bar). v1.3.27: ikon
+   orang kini PALING KANAN baris kontrol (sesudah bahasa) —
+   SATU aturan baru di bawah (margin-left: auto pindah ke
+   .pilih-mode, lihat komentarnya); .menu-mobil-kontrol sudah
+   flex, gap 12px, align center, jadi celah bahasa→ikon sama
+   dengan celah mode→bahasa dan ikon sejajar vertikal dengan
+   tombol mode dan bahasa. */
+.menu-mobil-kontrol {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 16px 24px;
+  border-top: 1px solid var(--garis);
+}
+/* v1.3.27: grup kontrol drawer RATA KANAN sebagai satu grup —
+   margin-left: auto di .pilih-mode (elemen PERTAMA baris),
+   bukan di ikon. Aturan lama (v1.3.2 P7, `header.bar
+   .tombol.kecil { margin-left: auto; }` ≤760px) mengikat
+   IKON; sejak ikon pindah ke paling kanan, aturan itu
+   mendorong ikon sendirian ke tepi kanan (celah 153,33px
+   @390, terukur) — aturan lama dihapus, diganti yang ini.
+   Hasil: celah mode→bahasa = bahasa→ikon = 12px, grup
+   berakhir di tepi kanan padding (x=366 @390) seperti
+   v1.3.26. Drawer hanya ada ≤760px (display: none
+   !important ≥761px), jadi aturan ini tanpa media query. */
+.menu-mobil-kontrol > .pilih-mode { margin-left: auto; }
+/* Modal detail katalog: lapisan gelap + kartu dialog di tengah.
+   Foto besar di atas, isi di bawah. z-index 60 (sama seperti
+   dialog hapus dashboard) — di atas header (20), drawer (25), dan
+   tombol kembali ke atas (30). */
+.modal-lapisan {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(20, 16, 12, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
+.modal-lapisan.buka { opacity: 1; }
+.modal-katalog {
+  background: var(--permukaan);
+  color: var(--tinta);
+  border: 1px solid var(--garis);
+  border-radius: var(--radius);
+  max-width: 560px;
+  width: 100%;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  position: relative;
+  transform: translateY(12px);
+  transition: transform 200ms ease-out;
+  box-shadow: 0 12px 40px rgba(20, 16, 12, 0.35);
+}
+.modal-lapisan.buka .modal-katalog { transform: translateY(0); animation: modalMasuk 300ms ease-out; }
+.modal-tutup {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--permukaan);
+  border: 1px solid var(--garis);
+  border-radius: var(--radius);
+  color: var(--tinta);
+  cursor: pointer;
+}
+.modal-tutup svg { width: 18px; height: 18px; }
+.modal-gambar {
+  aspect-ratio: 4 / 3;
+  background: var(--latar);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid var(--garis);
+  overflow: hidden;
+}
+.modal-gambar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.modal-gambar .monogram { font-family: var(--font-judul); font-size: 72px; color: var(--aksen); line-height: 1; }
+.modal-isi { padding: 24px; }
+.modal-isi .kategori { margin: 0; }
+.modal-isi h3 { font-size: 28px; margin: 4px 0 8px; }
+.modal-isi .deskripsi { color: var(--tinta-redup); margin: 0; }
+.modal-isi .harga { font-weight: 700; font-size: 18px; margin: 16px 0; }
+.modal-isi p { max-width: none; }
+/* Tombol kembali ke atas: pojok kanan bawah, muncul setelah
+   menggulir 600px. z-index 30 — di atas header (20), di bawah
+   modal (60). Tombol WA di halaman ada di dalam alur, bukan
+   menempel, jadi tidak tertutup di HP. */
+.tombol-atas {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 30;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--aksen);
+  color: var(--aksen-dalam);
+  border: 1px solid var(--aksen);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(20, 16, 12, 0.25);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 200ms ease-out, visibility 200ms ease-out, transform 200ms ease-out;
+}
+.tombol-atas.tampil { opacity: 1; visibility: visible; pointer-events: auto; animation: tombolAtasMasuk 300ms ease-out; }
+.tombol-atas:hover { transform: translateY(-2px); }
+.tombol-atas svg { width: 18px; height: 18px; }
+@media (max-width: 760px) { .tombol-atas { right: 16px; bottom: 16px; } }
+@media (prefers-reduced-motion: reduce) {
+  .modal-lapisan,
+  .modal-katalog,
+  .tombol-atas { transition: none; }
+  .modal-katalog { transform: none; }
+  /* v1.3.32 (F): animasi baru dimatikan juga. */
+  .modal-lapisan.buka .modal-katalog,
+  .tombol-atas.tampil { animation: none; }
+  .kartu-katalog .gambar img,
+  .grid-porto figure img,
+  .grid-galeri figure img { transition: none; }
+  .kartu-katalog:hover .gambar img,
+  .grid-porto figure:hover img,
+  .grid-galeri figure:hover img { transform: none; }
+}
+
+/* ---------- v1.3.14 (lanjutan) — ikon empty state + bintang ulasan ---------- */
+/* Ikon empty state 32px, di tengah di atas teks; bintang nilai 16px. */
+.kosong .ikon-kosong, .kartu-info .ikon-kosong { display: block; width: 32px; height: 32px; margin: 0 auto 12px; color: var(--tinta-redup); }
+#katalog-kosong { text-align: center; }
+.bintang { display: inline-flex; gap: 2px; vertical-align: -2px; }
+.bintang svg { width: 16px; height: 16px; }
