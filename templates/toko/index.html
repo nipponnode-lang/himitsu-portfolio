@@ -202,9 +202,9 @@ nav.main + .header-actions{margin-left:0}
 .product h3{font-size:17px;font-weight:700}
 .product-unit{color:var(--muted);font-size:14px}
 .product-foot{margin-top:auto;padding-top:var(--s-3)}
-.price-row{display:flex;align-items:baseline;gap:var(--s-2);flex-wrap:wrap}
-.price{font-family:var(--font-head);font-size:21px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.price-was{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums;text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:color-mix(in srgb,var(--promo) 65%,transparent)}
+.price-row{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:44px}
+.price{font-family:var(--font-head);font-size:21px;line-height:1.2;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.price-was{color:var(--muted);font-size:14px;line-height:1.2;font-variant-numeric:tabular-nums;text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:color-mix(in srgb,var(--promo) 65%,transparent)}
 .add-btn{width:100%;min-height:48px;margin-top:var(--s-3);border-radius:var(--r-pill);border:1px solid var(--primary);background:var(--primary);color:var(--on-primary);font-weight:700;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);transition:background-color .18s ease,transform .18s ease}
 .add-btn svg{width:18px;height:18px}
 .add-btn:hover{background:var(--primary-hover)}
@@ -352,6 +352,7 @@ footer{border-top:1px solid var(--border);padding:var(--s-10) 0 var(--s-8)}
   .product-body{padding:var(--s-3)}
   .product h3{font-size:15px}
   .price{font-size:18px}
+  .price-row{min-height:41px}
   .steps,.quotes{grid-template-columns:1fr}
   .perk-list{grid-template-columns:1fr}
   .faq-grid{grid-template-columns:1fr}
