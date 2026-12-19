@@ -1,8 +1,6 @@
 # Cloudflare Pages headers for the Himitsu portfolio.
-# CSP starts in Report-Only mode (2026-12-17): it observes without
-# blocking, so the playable games, Google Fonts in one game, wa.me links
-# and Cloudflare Web Analytics keep working while violations surface in
-# the browser console. Enforce only after a clean observation period.
+# CSP enforced (2026-12-19), matching the main server at himitsu.web.id
+# after a clean report-only observation period since 2026-12-17.
 
 /*
   X-Content-Type-Options: nosniff
@@ -11,7 +9,7 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   Reporting-Endpoints: csp="/csp-report"
-  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://cloudflareinsights.com; frame-src 'self' blob:; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; report-uri /csp-report
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://cloudflareinsights.com; frame-src 'self' blob:; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; report-uri /csp-report
 
 # HTML always revalidates so updates show up immediately.
 /index.html
@@ -46,3 +44,32 @@
 
 /assets/*.vtt
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+# Clean-URL pages revalidate like the home page.
+/about
+  Cache-Control: public, max-age=0, must-revalidate
+
+/servis
+  Cache-Control: public, max-age=0, must-revalidate
+
+/templates
+  Cache-Control: public, max-age=0, must-revalidate
+
+/templates/galeri/
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Gallery assets: same week-long cache as the main server.
+/templates/galeri/assets/*.jpg
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/templates/galeri/assets/*.webp
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/templates/galeri/assets/*.png
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/templates/galeri/assets/*.svg
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/templates/galeri/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
