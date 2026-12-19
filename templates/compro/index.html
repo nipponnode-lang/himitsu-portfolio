@@ -217,9 +217,9 @@ nav.main a:hover{background:var(--surface-2);color:var(--primary)}
 /* Layanan */
 .tabs{display:inline-flex;gap:var(--s-1);background:var(--surface-2);border:1px solid var(--border);padding:var(--s-1);border-radius:var(--r-pill);margin-bottom:var(--s-7);max-width:100%}
 .tab{min-height:46px;padding:0 var(--s-6);border:0;border-radius:var(--r-pill);background:transparent;color:var(--muted);
-  font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:var(--s-2);
+  font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:var(--s-2);
   transition:background-color .18s ease,color .18s ease,transform .18s ease}
-.tab svg{width:19px;height:19px}
+.tab svg{width:19px;height:19px;flex:none}
 .tab:hover{color:var(--primary)}
 .tab[aria-selected="true"]{background:var(--primary);color:var(--on-primary)}
 .tab:active{transform:scale(.97)}
@@ -230,8 +230,8 @@ nav.main a:hover{background:var(--surface-2);color:var(--primary)}
 .service-icon{width:52px;height:52px;border-radius:var(--r-sm);background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;margin-bottom:var(--s-5)}
 .service-icon svg{width:27px;height:27px}
 .service h3{font-size:21px;font-weight:800}
-.service p{color:var(--muted);font-size:15px;margin-top:var(--s-2);flex:1}
-.ask-btn{display:inline-flex;align-items:center;justify-content:center;margin-top:var(--s-6);text-decoration:none;min-height:46px;padding:0 var(--s-4);border-radius:var(--r-pill);border:1px solid var(--primary);
+.service p{color:var(--muted);font-size:15px;margin-top:var(--s-2)}
+.ask-btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;margin-top:auto;text-decoration:none;min-height:46px;padding:0 var(--s-4);border-radius:var(--r-pill);border:1px solid var(--primary);
   background:transparent;color:var(--primary);font-weight:800;cursor:pointer;white-space:nowrap;
   transition:background-color .18s ease,color .18s ease,transform .18s ease}
 .ask-btn:hover{background:var(--primary);color:var(--on-primary);transform:translateY(-1px)}
@@ -449,6 +449,7 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
 @media (max-width:380px){
   .hero-ctas{grid-template-columns:minmax(0,1fr)}
   }
+@media (max-width:1100px) and (max-height:600px) and (orientation:landscape){nav.main{display:none}.burger{display:grid}.header-cta{display:none}.demo-fab{display:none}.sticky-bar{position:fixed;left:0;right:0;bottom:0;z-index:58;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-2);padding:var(--s-2) var(--s-4) calc(var(--s-2) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--border)}.sticky-bar .btn{min-height:52px;padding:0 var(--s-3);font-size:15px;white-space:nowrap;min-width:0;width:100%}body{padding-bottom:calc(var(--s-12) + var(--s-2) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   }
@@ -481,7 +482,7 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
 .about-list strong{font-family:var(--font-head)}
 .legal-chips{display:flex;flex-wrap:wrap;gap:var(--s-2);margin:var(--s-6) 0 0;padding:0;list-style:none}
 .legal-chips li{background:var(--primary-soft);color:var(--primary);border-radius:var(--r-pill);padding:var(--s-2) var(--s-4);font-weight:700;font-size:14px}
-.service ul{list-style:none;margin:var(--s-4) 0 0;padding:0;display:grid;gap:var(--s-2);color:var(--muted);font-size:14px;font-weight:600}
+.service ul{list-style:none;margin:var(--s-4) 0 var(--s-6);padding:0;display:grid;gap:var(--s-2);color:var(--muted);font-size:14px;font-weight:600}
 .service ul li{display:flex;gap:var(--s-2);align-items:center}
 .service ul svg{width:16px;height:16px;color:var(--primary);flex:none}
 .benefits-row2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-5);margin-top:var(--s-5)}
