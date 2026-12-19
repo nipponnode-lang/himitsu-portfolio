@@ -142,8 +142,8 @@ function sync(){var d=isDark();btn.setAttribute('aria-pressed',d?'true':'false')
 btn.addEventListener('click',function(){var next=isDark()?'light':'dark';document.documentElement.dataset.theme=next;try{localStorage.setItem('himitsu:theme',next)}catch(e){}sync()});sync()})();
 (function(){var els=document.querySelectorAll('.io');
 if(!('IntersectionObserver' in window)||document.documentElement.dataset.motion==='reduce'){els.forEach(function(e){e.classList.add('in')});return}
-var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
-els.forEach(function(e){io.observe(e)})})();
+var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:0,rootMargin:'0px 0px -4% 0px'});
+els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(function(e){var r=e.getBoundingClientRect();if(r.top<innerHeight)e.classList.add('in')})},1200)})();
 (function(){var bar=document.querySelector('.sticky-wa'),cta=document.querySelector('.cta');if(!bar||!cta||!('IntersectionObserver' in window)){if(bar)bar.classList.add('show');return}new IntersectionObserver(function(en){bar.classList.toggle('show',!en[0].isIntersecting&&en[0].boundingClientRect.top<0)},{threshold:0}).observe(cta)})();
 </script>
 <script>
