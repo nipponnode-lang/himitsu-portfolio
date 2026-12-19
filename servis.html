@@ -30,7 +30,8 @@
 <link rel="preload" href="assets/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* Font & variabel header — dari templates.html (Archivo/IBM Plex Mono/Noto Sans JP) */
-@font-face { font-family: "Archivo"; font-style: normal; font-weight: 700 800; font-display: swap; src: url("assets/fonts/archivo-var.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("assets/fonts/ibm-plex-sans-var.woff2") format("woff2"); }
+      @font-face { font-family: "Archivo"; font-style: normal; font-weight: 700 800; font-display: swap; src: url("assets/fonts/archivo-var.woff2") format("woff2"); }
 @font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("assets/fonts/ibm-plex-mono-400.woff2") format("woff2"); }
 @font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("assets/fonts/ibm-plex-mono-500.woff2") format("woff2"); }
 @font-face { font-family: "Noto Sans JP"; font-style: normal; font-weight: 400; font-display: swap; src: url("assets/fonts/noto-sans-jp-400.woff2") format("woff2"); }
@@ -119,6 +120,7 @@ footer a{color:var(--mut)}
 
 /* Header: sama persis dengan beranda */
 .site-header {
+  font-family: "IBM Plex Sans", "Noto Sans JP", system-ui, sans-serif;
   position: sticky; top: 0; z-index: 80; padding-top: var(--safe-top);
   background: var(--header-bg);
   -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
