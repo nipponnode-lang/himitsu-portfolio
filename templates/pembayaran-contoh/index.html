@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contoh Asisten Pembayaran Manual — Himitsu</title>
+<meta name="description" content="Contoh fiktif alur pembayaran manual: pesanan dibuat sistem, konsumen membayar ke QRIS/transfer/e-wallet milik pemilik usaha, unggah bukti, pemilik mengonfirmasi dana masuk, invoice terbit otomatis.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%23ffffff%27%2F%3E%3Cg%20transform%3D%27translate%283%205%29%20scale%28.145%29%27%3E%3Cpolygon%20fill%3D%27%23111%27%20points%3D%2792%2C158%20104%2C66%20180%2C118%27%2F%3E%3Cpolygon%20fill%3D%27%23111%27%20points%3D%27220%2C118%20296%2C66%20308%2C158%27%2F%3E%3Cpolygon%20fill%3D%27%23fff%27%20points%3D%27114%2C132%20120%2C92%20156%2C116%27%2F%3E%3Cpolygon%20fill%3D%27%23fff%27%20points%3D%27244%2C116%20280%2C92%20286%2C132%27%2F%3E%3Cpath%20fill%3D%27%23111%27%20d%3D%27M68%20332%20L76%20198%20Q80%20122%20150%20110%20L250%20110%20Q320%20122%20324%20198%20L332%20332%20Q332%20358%20302%20358%20L98%20358%20Q68%20358%2068%20332%20Z%27%2F%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27%23111%27%20stroke-width%3D%278%27%20stroke-linecap%3D%27round%27%20d%3D%27M182%2034q8-10%200-20M218%2034q-8-10%200-20%27%2F%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27%23111%27%20stroke-width%3D%2712%27%20stroke-linecap%3D%27round%27%20d%3D%27M240%2052a20%2020%200%200%201%200%2032%27%2F%3E%3Crect%20fill%3D%27%23fff%27%20stroke%3D%27%23111%27%20stroke-width%3D%277%27%20x%3D%27158%27%20y%3D%2740%27%20width%3D%2784%27%20height%3D%2756%27%20rx%3D%2713%27%2F%3E%3Cellipse%20fill%3D%27%23111%27%20cx%3D%27200%27%20cy%3D%2755%27%20rx%3D%2732%27%20ry%3D%279%27%2F%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%2711%27%20stroke-linecap%3D%27round%27%20d%3D%27M118%20202a23%2017%200%200%200%2046%200M236%20202a23%2017%200%200%200%2046%200%27%2F%3E%3Cpolygon%20fill%3D%27%23fff%27%20points%3D%27191%2C230%20209%2C230%20200%2C240%27%2F%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%277%27%20stroke-linecap%3D%27round%27%20d%3D%27M178%20238a11%2011%200%200%200%2022%200M200%20238a11%2011%200%200%200%2022%200%27%2F%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%20d%3D%27M112%20226l-34-7M112%20242l-34%207M288%20226l34-7M288%20242l34%207%27%2F%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%278%27%20stroke-linecap%3D%27round%27%20d%3D%27M132%20358a30%2024%200%200%201%2060%200M208%20358a30%2024%200%200%201%2060%200%27%2F%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%277%27%20stroke-linecap%3D%27round%27%20d%3D%27M200%20286v34%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<script>
+/* Default kunjungan pertama: terang + Bahasa Indonesia. Pilihan pengunjung yang
+   kembali selalu dipertahankan, tidak pernah direset. */
+(function(){try{var t=localStorage.getItem('pm-tema'),l=localStorage.getItem('pm-bahasa');
+if(t==='gelap')document.documentElement.dataset.tema='gelap';
+if(l==='en')document.documentElement.lang='en';}catch(e){}})();
+</script>
+<style>
+:root{--bg:#fafafa;--kartu:#fff;--teks:#141414;--redup:#5c5c5c;--garis:#e4e4e4;--aksen:#141414;--aksen-teks:#fff;--ok:#0a7a42;--warn:#9a6200;--bahaya:#b3261e}
+[data-tema="gelap"]{--bg:#101010;--kartu:#1a1a1a;--teks:#f2f2f2;--redup:#a8a8a8;--garis:#2c2c2c;--aksen:#f2f2f2;--aksen-teks:#101010;--ok:#4cc38a;--warn:#e0a63c;--bahaya:#ff8a80}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--teks);line-height:1.55}
+header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--garis);z-index:5}
+.bar{max-width:960px;margin:auto;padding:.7rem 1rem;display:flex;align-items:center;gap:.6rem}
+.bar b{font-size:1.05rem}.bar small{color:var(--redup)}
+.spasi{flex:1}
+button{font:inherit;cursor:pointer;border-radius:999px;border:1px solid var(--garis);background:var(--kartu);color:var(--teks);padding:.5rem 1rem;min-height:44px;transition:transform .15s,background .15s}
+button:hover{transform:translateY(-1px)}button:active{transform:translateY(0)}
+button.utama{background:var(--aksen);color:var(--aksen-teks);border-color:var(--aksen);font-weight:600}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.lingkaran{width:44px;height:44px;padding:0;display:grid;place-items:center;font-weight:700}
+main{max-width:960px;margin:auto;padding:1rem}
+.label-demo{display:inline-block;border:1.5px dashed var(--warn);color:var(--warn);border-radius:8px;padding:.25rem .6rem;font-weight:700;font-size:.85rem}
+h1{font-size:clamp(1.5rem,4.5vw,2.2rem);line-height:1.2;margin:.6rem 0}
+.sub{color:var(--redup);max-width:44rem}
+.tab{display:flex;gap:.5rem;margin:1.2rem 0;flex-wrap:wrap}
+.tab button[aria-selected="true"]{background:var(--aksen);color:var(--aksen-teks);border-color:var(--aksen);font-weight:600}
+.kisi{display:grid;grid-template-columns:1fr;gap:1rem}
+@media(min-width:820px){.kisi{grid-template-columns:1fr 1fr}}
+.kartu{background:var(--kartu);border:1px solid var(--garis);border-radius:16px;padding:1rem}
+.kartu h2{margin:.1rem 0 .6rem;font-size:1.1rem}
+.produk{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.55rem 0;border-bottom:1px solid var(--garis)}
+.produk:last-child{border-bottom:0}
+.qty{display:flex;align-items:center;gap:.4rem}.qty button{width:40px;height:40px;min-height:40px;padding:0}
+input,select,textarea{font:inherit;width:100%;padding:.6rem .7rem;border:1px solid var(--garis);border-radius:10px;background:var(--bg);color:var(--teks);margin:.25rem 0 .7rem}
+label{font-weight:600;font-size:.92rem}
+.baris{display:flex;justify-content:space-between;gap:1rem;padding:.3rem 0}
+.total{font-size:1.25rem;font-weight:800}
+.status{display:inline-block;padding:.15rem .6rem;border-radius:999px;border:1px solid var(--garis);font-weight:700;font-size:.85rem}
+.st-menunggu_pembayaran{color:var(--warn)}.st-menunggu_konfirmasi{color:var(--warn)}
+.st-lunas{color:var(--ok)}.st-ditolak,.st-kedaluwarsa,.st-dibatalkan{color:var(--bahaya)}
+.qr-contoh{width:180px;height:180px;margin:.6rem auto;display:grid;grid-template-columns:repeat(9,1fr);gap:2px;background:#fff;padding:10px;border:1px solid var(--garis);border-radius:12px}
+.qr-contoh i{background:#141414;border-radius:1px}.qr-contoh i.kosong{background:transparent}
+.tengah{text-align:center}.kecil{font-size:.88rem;color:var(--redup)}
+.peringatan{border-left:4px solid var(--warn);padding:.5rem .8rem;background:var(--bg);border-radius:0 10px 10px 0;margin:.7rem 0}
+img.bukti{max-width:100%;max-height:240px;border-radius:10px;border:1px solid var(--garis)}
+.invoice{border:2px solid var(--teks);border-radius:12px;padding:1rem;margin-top:.8rem}
+.cap-lunas{display:inline-block;border:2px solid var(--ok);color:var(--ok);font-weight:800;letter-spacing:.1em;padding:.15rem .7rem;border-radius:6px;transform:rotate(-3deg)}
+footer{border-top:1px solid var(--garis);margin-top:2rem;padding:1.2rem 1rem;text-align:center;color:var(--redup)}
+.sembunyi{display:none!important}
+@media print{header,.tab,footer,.tanpa-cetak{display:none!important}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div><b>Himitsu</b> <small data-i18n="kepala">· Contoh pembayaran manual</small></div>
+  <div class="spasi"></div>
+  <button class="lingkaran" id="tombolBahasa" aria-label="Ganti bahasa / Switch language">ID</button>
+  <button class="lingkaran" id="tombolTema" aria-label="Mode terang/gelap">◐</button>
+</div></header>
+
+<main>
+  <span class="label-demo" data-i18n="labelDemo">CONTOH FIKTIF — bukan toko sungguhan, jangan dibayar</span>
+  <h1 data-i18n="judul">Asisten Pembayaran Manual</h1>
+  <p class="sub" data-i18n="sub">Pesanan dibuat sistem. Konsumen membayar ke QRIS statis, transfer, atau e-wallet <strong>milik pemilik usaha</strong> — bukan ke Himitsu. Konsumen mengunggah bukti, statusnya <em>menunggu konfirmasi</em> (bukti transfer bukan bukti lunas). Pemilik memeriksa dananya, menekan “Dana sudah masuk”, lalu invoice terbit otomatis.</p>
+  <p class="sub kecil" data-i18n="paket">Versi dasar termasuk di template Toko dan Dapur. Versi lengkap (laporan, pengingat, banyak metode, riwayat) adalah add-on +Rp750rb sekali bayar / +Rp50rb per bulan. Biaya QRIS (MDR) ditanggung pemilik usaha dan tidak dibebankan ke konsumen.</p>
+
+  <div class="tab" role="tablist">
+    <button role="tab" id="tabKonsumen" aria-selected="true" data-i18n="tabKonsumen">Sisi konsumen</button>
+    <button role="tab" id="tabPemilik" aria-selected="false" data-i18n="tabPemilik">Sisi pemilik usaha</button>
+    <button id="tombolReset" class="tanpa-cetak" data-i18n="reset">Ulangi contoh</button>
+  </div>
+
+  <!-- SISI KONSUMEN -->
+  <section id="panelKonsumen">
+    <div class="kisi">
+      <div class="kartu">
+        <h2 data-i18n="pilihMenu">1 · Pilih pesanan (contoh Dapur/Toko Shiro)</h2>
+        <div id="daftarProduk"></div>
+        <div class="baris"><span data-i18n="subtotal">Subtotal</span><strong id="subtotal">Rp0</strong></div>
+        <label for="nama" data-i18n="nama">Nama kamu</label>
+        <input id="nama" autocomplete="name" placeholder="mis. Budi">
+        <label for="metode" data-i18n="metode">Metode pembayaran</label>
+        <select id="metode">
+          <option value="qris_statis">QRIS statis milik usaha</option>
+          <option value="transfer">Transfer bank milik usaha</option>
+          <option value="ewallet">E-wallet milik usaha</option>
+        </select>
+        <button class="utama" id="tombolBuat" data-i18n="buat">Buat pesanan</button>
+        <p class="kecil" data-i18n="kodeUnikInfo">Sistem menambahkan kode unik 3 digit supaya pembayaranmu mudah dicocokkan. Kode itu ditampilkan terbuka sebagai bagian dari total — bukan biaya QRIS dan bukan biaya tersembunyi.</p>
+      </div>
+
+      <div class="kartu" id="kartuBayar">
+        <h2 data-i18n="bayarJudul">2 · Bayar &amp; unggah bukti</h2>
+        <div id="isiBayar"><p class="kecil" data-i18n="belumAda">Belum ada pesanan. Buat pesanan dulu di sebelah kiri.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SISI PEMILIK -->
+  <section id="panelPemilik" class="sembunyi">
+    <div class="peringatan" data-i18n="pemilikInfo">Di website sungguhan, panel ini ada di dashboard pemilik yang terkunci passkey sidik jari/wajah + PIN cadangan. Himitsu tidak pernah meminta password bank/e-wallet kamu, dan tidak ada login bank otomatis.</div>
+    <div id="daftarPemilik"></div>
+  </section>
+
+  <div class="kartu tanpa-cetak" style="margin-top:1rem">
+    <h2 data-i18n="ctaJudul">Mau alur seperti ini di website usahamu?</h2>
+    <p class="kecil" data-i18n="ctaIsi">Uang konsumen masuk langsung ke akunmu sendiri. Himitsu membantu memasang dan mengaturnya di template Toko/Dapur kamu.</p>
+    <a id="ctaWa" href="https://wa.me/6285123395842" target="_blank" rel="noopener"><button class="utama" data-i18n="ctaTombol">Chat Himitsu di WhatsApp</button></a>
+  </div>
+</main>
+
+<footer><span data-i18n="kaki">Dibuat oleh Himitsu</span> · <span data-i18n="kakiDemo">Halaman contoh fiktif untuk template Toko &amp; Dapur</span></footer>
+
+<script>
+'use strict';
+/* ===== Logika inti (sama dengan backend PHP): bukti != lunas ===== */
+const TRANSISI = {
+  menunggu_pembayaran: ['menunggu_konfirmasi','lunas','kedaluwarsa','dibatalkan'],
+  menunggu_konfirmasi: ['lunas','ditolak','dibatalkan'],
+  ditolak: ['menunggu_konfirmasi','dibatalkan','kedaluwarsa'],
+  lunas: [], kedaluwarsa: [], dibatalkan: []
+};
+const PRODUK = [
+  {id:'kopi', nama:{id:'Kopi susu gula aren',en:'Palm-sugar milk coffee'}, harga:18000},
+  {id:'nasi', nama:{id:'Nasi ayam geprek',en:'Smashed fried chicken rice'}, harga:22000},
+  {id:'roti', nama:{id:'Roti cokelat',en:'Chocolate bun'}, harga:12000},
+  {id:'teh',  nama:{id:'Es teh melati',en:'Jasmine iced tea'}, harga:8000}
+];
+const TEKS = {
+  id:{kepala:'· Contoh pembayaran manual',labelDemo:'CONTOH FIKTIF — bukan toko sungguhan, jangan dibayar',
+    judul:'Asisten Pembayaran Manual',
+    sub:'Pesanan dibuat sistem. Konsumen membayar ke QRIS statis, transfer, atau e-wallet <strong>milik pemilik usaha</strong> — bukan ke Himitsu. Konsumen mengunggah bukti, statusnya <em>menunggu konfirmasi</em> (bukti transfer bukan bukti lunas). Pemilik memeriksa dananya, menekan “Dana sudah masuk”, lalu invoice terbit otomatis.',
+    paket:'Versi dasar termasuk di template Toko dan Dapur. Versi lengkap (laporan, pengingat, banyak metode, riwayat) adalah add-on +Rp750rb sekali bayar / +Rp50rb per bulan. Biaya QRIS (MDR) ditanggung pemilik usaha dan tidak dibebankan ke konsumen.',
+    tabKonsumen:'Sisi konsumen',tabPemilik:'Sisi pemilik usaha',reset:'Ulangi contoh',
+    pilihMenu:'1 · Pilih pesanan (contoh Dapur/Toko Shiro)',subtotal:'Subtotal',nama:'Nama kamu',
+    metode:'Metode pembayaran',buat:'Buat pesanan',
+    kodeUnikInfo:'Sistem menambahkan kode unik 3 digit supaya pembayaranmu mudah dicocokkan. Kode itu ditampilkan terbuka sebagai bagian dari total — bukan biaya QRIS dan bukan biaya tersembunyi.',
+    bayarJudul:'2 · Bayar & unggah bukti',belumAda:'Belum ada pesanan. Buat pesanan dulu di sebelah kiri.',
+    pemilikInfo:'Di website sungguhan, panel ini ada di dashboard pemilik yang terkunci passkey sidik jari/wajah + PIN cadangan. Himitsu tidak pernah meminta password bank/e-wallet kamu, dan tidak ada login bank otomatis.',
+    ctaJudul:'Mau alur seperti ini di website usahamu?',
+    ctaIsi:'Uang konsumen masuk langsung ke akunmu sendiri. Himitsu membantu memasang dan mengaturnya di template Toko/Dapur kamu.',
+    ctaTombol:'Chat Himitsu di WhatsApp',kaki:'Dibuat oleh Himitsu',kakiDemo:'Halaman contoh fiktif untuk template Toko & Dapur',
+    status:{menunggu_pembayaran:'Menunggu pembayaran',menunggu_konfirmasi:'Menunggu konfirmasi pemilik',lunas:'Lunas',ditolak:'Ditolak pemilik',kedaluwarsa:'Kedaluwarsa',dibatalkan:'Dibatalkan'},
+    pesanan:'Pesanan',totalDasar:'Total pesanan',kodeUnik:'Kode unik (untuk pencocokan)',totalBayar:'Total yang harus dibayar',
+    batas:'Bayar sebelum',menit:'menit lagi',
+    qrisInfo:'Pindai QRIS statis milik usaha, lalu ketik nominal persis seperti total di atas. Periksa nama usaha yang muncul sebelum memasukkan PIN. (Gambar di bawah hanya contoh pola — bukan QRIS asli.)',
+    transferInfo:'Transfer ke rekening milik usaha: Bank Contoh 1234567890 a.n. Toko Shiro (contoh fiktif). Nominal persis seperti total di atas.',
+    ewalletInfo:'Kirim ke e-wallet milik usaha: 0812-0000-0000 a.n. Toko Shiro (contoh fiktif). Nominal persis seperti total di atas.',
+    unggah:'Unggah bukti transfer (opsional, tetap diperiksa pemilik)',sudahBayar:'Saya sudah bayar',
+    tungguInfo:'Bukti diterima. Status masih <strong>menunggu konfirmasi</strong> — pesanan baru lunas setelah pemilik melihat dana masuk di akunnya. Bukti transfer saja bukan bukti lunas.',
+    ditolakInfo:'Pemilik belum menemukan danamu. Periksa nominal/tujuan, lalu unggah ulang atau hubungi usaha.',
+    lunasInfo:'Pemilik sudah mengonfirmasi dana masuk. Invoice kamu:',
+    danaMasuk:'Dana sudah masuk',tolak:'Dana belum terlihat',batal:'Batalkan',
+    pemilikKosong:'Belum ada pesanan masuk. Buat pesanan dari sisi konsumen dulu.',
+    periksaDulu:'Periksa dulu aplikasi bank/e-wallet/QRIS milikmu. Tekan tombol ini hanya bila dananya benar-benar sudah masuk.',
+    invoice:'Invoice',pelanggan:'Pelanggan',totalDibayar:'Total dibayar',cetak:'Cetak / simpan PDF',
+    waPesan:'Halo Himitsu, aku mau tanya Asisten Pembayaran Manual untuk template Toko/Dapur. Boleh info detailnya?',
+    namaWajib:'Isi nama dulu ya.',pilihDulu:'Pilih minimal satu item dulu ya.'},
+  en:{kepala:'· Manual payment example',labelDemo:'FICTIONAL EXAMPLE — not a real shop, do not pay',
+    judul:'Manual Payment Assistant',
+    sub:'The system creates the order. The customer pays the business owner’s own static QRIS, bank account, or e-wallet — never Himitsu. The customer uploads proof and the status becomes <em>awaiting confirmation</em> (a transfer receipt is not proof of payment). The owner checks the funds, taps “Funds received”, and the invoice is issued automatically.',
+    paket:'The basic version is included in the Toko (shop) and Dapur (food) templates. The full version (reports, reminders, more methods, history) is an add-on (+Rp750k one-time / +Rp50k per month). QRIS fees (MDR) are borne by the business owner and never charged to customers.',
+    tabKonsumen:'Customer side',tabPemilik:'Business owner side',reset:'Restart example',
+    pilihMenu:'1 · Pick your order (Dapur/Toko Shiro example)',subtotal:'Subtotal',nama:'Your name',
+    metode:'Payment method',buat:'Create order',
+    kodeUnikInfo:'The system adds a 3-digit unique code so your payment is easy to match. It is shown openly as part of the total — not a QRIS fee and not a hidden charge.',
+    bayarJudul:'2 · Pay & upload proof',belumAda:'No order yet. Create one on the left first.',
+    pemilikInfo:'On a real website this panel lives in the owner dashboard, locked with a fingerprint/face passkey + backup PIN. Himitsu never asks for your bank/e-wallet password, and there is no automatic bank login.',
+    ctaJudul:'Want this flow on your business website?',
+    ctaIsi:'Customer money goes straight into your own account. Himitsu helps install and set it up on your Toko/Dapur template.',
+    ctaTombol:'Chat Himitsu on WhatsApp',kaki:'Made by Himitsu',kakiDemo:'Fictional example page for the Toko & Dapur templates',
+    status:{menunggu_pembayaran:'Awaiting payment',menunggu_konfirmasi:'Awaiting owner confirmation',lunas:'Paid',ditolak:'Rejected by owner',kedaluwarsa:'Expired',dibatalkan:'Cancelled'},
+    pesanan:'Order',totalDasar:'Order total',kodeUnik:'Unique code (for matching)',totalBayar:'Total to pay',
+    batas:'Pay within',menit:'minutes left',
+    qrisInfo:'Scan the business’s static QRIS, then type the exact total above. Check the business name shown before entering your PIN. (The pattern below is only an illustration — not a real QRIS.)',
+    transferInfo:'Transfer to the business account: Example Bank 1234567890, Toko Shiro (fictional example). Use the exact total above.',
+    ewalletInfo:'Send to the business e-wallet: 0812-0000-0000, Toko Shiro (fictional example). Use the exact total above.',
+    unggah:'Upload transfer proof (optional; the owner still checks)',sudahBayar:'I have paid',
+    tungguInfo:'Proof received. Status is still <strong>awaiting confirmation</strong> — the order is only paid once the owner sees the funds in their account. A receipt alone is not proof of payment.',
+    ditolakInfo:'The owner has not found your funds yet. Check the amount/destination, then re-upload or contact the business.',
+    lunasInfo:'The owner has confirmed the funds arrived. Your invoice:',
+    danaMasuk:'Funds received',tolak:'Funds not seen yet',batal:'Cancel',
+    pemilikKosong:'No orders yet. Create one from the customer side first.',
+    periksaDulu:'Check your own bank/e-wallet/QRIS app first. Tap this only when the funds have truly arrived.',
+    invoice:'Invoice',pelanggan:'Customer',totalDibayar:'Total paid',cetak:'Print / save PDF',
+    waPesan:'Hi Himitsu, I’d like to ask about the Manual Payment Assistant for the Toko/Dapur template. Could I get the details?',
+    namaWajib:'Please enter your name first.',pilihDulu:'Please pick at least one item first.'}
+};
+
+let bahasa = document.documentElement.lang === 'en' ? 'en' : 'id';
+let keranjang = {};           // id produk -> jumlah
+let pesanan = [];             // daftar pesanan contoh (hanya di browser ini)
+try { pesanan = JSON.parse(localStorage.getItem('pm-pesanan') || '[]'); } catch(e) { pesanan = []; }
+
+const rp = n => 'Rp' + n.toLocaleString('id-ID');
+const t = k => TEKS[bahasa][k];
+const el = id => document.getElementById(id);
+function simpan(){ try{ localStorage.setItem('pm-pesanan', JSON.stringify(pesanan)); }catch(e){} }
+function pindah(p, baru){
+  if(!(TRANSISI[p.status]||[]).includes(baru)) throw new Error('Transisi tidak sah: '+p.status+' -> '+baru);
+  p.status = baru;
+}
+function kedaluwarsakan(){
+  const kini = Date.now(); let berubah = false;
+  pesanan.forEach(p=>{ if(p.status==='menunggu_pembayaran' && p.kedaluwarsa < kini){ pindah(p,'kedaluwarsa'); berubah=true; }});
+  if(berubah) simpan();
+}
+
+/* ===== Render ===== */
+function renderProduk(){
+  el('daftarProduk').innerHTML = PRODUK.map(p=>`
+    <div class="produk"><div>${p.nama[bahasa]}<br><small>${rp(p.harga)}</small></div>
+    <div class="qty"><button data-kurang="${p.id}" aria-label="-">−</button>
+    <strong>${keranjang[p.id]||0}</strong>
+    <button data-tambah="${p.id}" aria-label="+">+</button></div></div>`).join('');
+  document.querySelectorAll('[data-tambah]').forEach(b=>b.onclick=()=>{keranjang[b.dataset.tambah]=(keranjang[b.dataset.tambah]||0)+1;renderProduk();});
+  document.querySelectorAll('[data-kurang]').forEach(b=>b.onclick=()=>{keranjang[b.dataset.kurang]=Math.max(0,(keranjang[b.dataset.kurang]||0)-1);renderProduk();});
+  el('subtotal').textContent = rp(PRODUK.reduce((s,p)=>s+p.harga*(keranjang[p.id]||0),0));
+}
+function polaQrContoh(){
+  let sel=''; let biji=42;
+  for(let i=0;i<81;i++){ biji=(biji*1103515245+12345)%2147483648; sel+=`<i class="${biji%2?'':'kosong'}"></i>`; }
+  return `<div class="qr-contoh" aria-hidden="true">${sel}</div>`;
+}
+function htmlInvoice(p){
+  const baris = p.rincian.map(i=>`<div class="baris"><span>${i.nama[bahasa]} × ${i.jumlah}</span><span>${rp(i.harga*i.jumlah)}</span></div>`).join('');
+  return `<div class="invoice"><div class="baris"><strong>${t('invoice')} ${p.nomorInvoice}</strong><span class="cap-lunas">${bahasa==='en'?'PAID':'LUNAS'}</span></div>
+    <div class="kecil">${t('pesanan')} ${p.nomor} · ${t('pelanggan')}: ${p.nama}</div>${baris}
+    <div class="baris"><span>${t('kodeUnik')}</span><span>${rp(p.kodeUnik)}</span></div>
+    <div class="baris total"><span>${t('totalDibayar')}</span><span>${rp(p.totalBayar)}</span></div>
+    <button class="tanpa-cetak" onclick="window.print()">${t('cetak')}</button></div>`;
+}
+function renderBayar(){
+  kedaluwarsakan();
+  const p = pesanan[pesanan.length-1];
+  if(!p){ el('isiBayar').innerHTML = `<p class="kecil">${t('belumAda')}</p>`; return; }
+  const sisaMenit = Math.max(0, Math.ceil((p.kedaluwarsa-Date.now())/60000));
+  let isi = `<div class="baris"><span>${t('pesanan')} <strong>${p.nomor}</strong></span>
+    <span class="status st-${p.status}">${t('status')[p.status]}</span></div>
+    <div class="baris"><span>${t('totalDasar')}</span><span>${rp(p.totalDasar)}</span></div>
+    <div class="baris"><span>${t('kodeUnik')}</span><span>${rp(p.kodeUnik)}</span></div>
+    <div class="baris total"><span>${t('totalBayar')}</span><span>${rp(p.totalBayar)}</span></div>`;
+  if(p.status==='menunggu_pembayaran' || p.status==='ditolak'){
+    if(p.metode==='qris_statis') isi += `<p class="kecil">${t('qrisInfo')}</p>${polaQrContoh()}`;
+    if(p.metode==='transfer') isi += `<p class="kecil">${t('transferInfo')}</p>`;
+    if(p.metode==='ewallet') isi += `<p class="kecil">${t('ewalletInfo')}</p>`;
+    if(p.status==='menunggu_pembayaran') isi += `<p class="kecil">${t('batas')} ${sisaMenit} ${t('menit')}.</p>`;
+    if(p.status==='ditolak') isi += `<div class="peringatan">${t('ditolakInfo')}</div>`;
+    isi += `<label>${t('unggah')}<input type="file" id="fileBukti" accept="image/jpeg,image/png,image/webp"></label>
+      <div id="pratinjauBukti"></div>
+      <button class="utama" id="tombolSudahBayar">${t('sudahBayar')}</button>`;
+  } else if(p.status==='menunggu_konfirmasi'){
+    isi += `<div class="peringatan">${t('tungguInfo')}</div>`;
+    if(p.bukti) isi += `<img class="bukti" src="${p.bukti}" alt="Bukti transfer (contoh)">`;
+  } else if(p.status==='lunas'){
+    isi += `<p>${t('lunasInfo')}</p>${htmlInvoice(p)}`;
+  }
+  el('isiBayar').innerHTML = isi;
+  const file = el('fileBukti');
+  if(file) file.onchange = ()=>{
+    const f = file.files[0]; if(!f) return;
+    const r = new FileReader();
+    r.onload = ()=>{ p._buktiBaru = r.result; el('pratinjauBukti').innerHTML = `<img class="bukti" src="${r.result}" alt="">`; };
+    r.readAsDataURL(f); /* bukti hanya di browser contoh ini, tidak dikirim ke mana pun */
+  };
+  const tombol = el('tombolSudahBayar');
+  if(tombol) tombol.onclick = ()=>{
+    if(p._buktiBaru){ p.bukti = p._buktiBaru; delete p._buktiBaru; }
+    pindah(p,'menunggu_konfirmasi'); /* BUKAN lunas */
+    simpan(); renderSemua();
+  };
+}
+function renderPemilik(){
+  kedaluwarsakan();
+  if(!pesanan.length){ el('daftarPemilik').innerHTML = `<div class="kartu"><p class="kecil">${t('pemilikKosong')}</p></div>`; return; }
+  el('daftarPemilik').innerHTML = pesanan.slice().reverse().map(p=>`
+    <div class="kartu" style="margin-bottom:1rem">
+      <div class="baris"><span><strong>${p.nomor}</strong> · ${p.nama}</span>
+      <span class="status st-${p.status}">${t('status')[p.status]}</span></div>
+      <div class="baris"><span>${t('totalBayar')}</span><strong>${rp(p.totalBayar)}</strong></div>
+      ${p.bukti?`<img class="bukti" src="${p.bukti}" alt="Bukti transfer (contoh)">`:''}
+      ${(p.status==='menunggu_konfirmasi'||p.status==='menunggu_pembayaran')?`
+        <p class="kecil">${t('periksaDulu')}</p>
+        <button class="utama" data-konfirmasi="${p.nomor}">${t('danaMasuk')}</button>
+        ${p.status==='menunggu_konfirmasi'?`<button data-tolak="${p.nomor}">${t('tolak')}</button>`:''}
+        <button data-batal="${p.nomor}">${t('batal')}</button>`:''}
+      ${p.status==='lunas'?htmlInvoice(p):''}
+    </div>`).join('');
+  document.querySelectorAll('[data-konfirmasi]').forEach(b=>b.onclick=()=>{
+    const p = pesanan.find(x=>x.nomor===b.dataset.konfirmasi);
+    if(p.status==='lunas') return; /* idempoten */
+    pindah(p,'lunas');
+    p.nomorInvoice = 'INV-' + p.nomor.replace('PSN-','');
+    simpan(); renderSemua();
+  });
+  document.querySelectorAll('[data-tolak]').forEach(b=>b.onclick=()=>{
+    const p = pesanan.find(x=>x.nomor===b.dataset.tolak); pindah(p,'ditolak'); simpan(); renderSemua();
+  });
+  document.querySelectorAll('[data-batal]').forEach(b=>b.onclick=()=>{
+    const p = pesanan.find(x=>x.nomor===b.dataset.batal); pindah(p,'dibatalkan'); simpan(); renderSemua();
+  });
+}
+function renderSemua(){ renderProduk(); renderBayar(); renderPemilik(); }
+function terapkanBahasa(){
+  document.documentElement.lang = bahasa;
+  el('tombolBahasa').textContent = bahasa.toUpperCase();
+  document.querySelectorAll('[data-i18n]').forEach(n=>{ n.innerHTML = t(n.dataset.i18n); });
+  el('ctaWa').href = 'https://wa.me/6285123395842?text=' + encodeURIComponent(t('waPesan'));
+  renderSemua();
+}
+
+/* ===== Aksi ===== */
+el('tombolBuat').onclick = ()=>{
+  const nama = el('nama').value.trim();
+  const rincian = PRODUK.filter(p=>keranjang[p.id]>0)
+    .map(p=>({nama:p.nama, harga:p.harga, jumlah:keranjang[p.id]}));
+  if(!nama){ alert(t('namaWajib')); return; }
+  if(!rincian.length){ alert(t('pilihDulu')); return; }
+  const totalDasar = rincian.reduce((s,i)=>s+i.harga*i.jumlah,0);
+  kedaluwarsakan();
+  const terpakai = new Set(pesanan.filter(p=>['menunggu_pembayaran','menunggu_konfirmasi'].includes(p.status)).map(p=>p.totalBayar));
+  let kode = 1 + Math.floor(Math.random()*999), coba = 0;
+  while(terpakai.has(totalDasar+kode) && coba++ < 999) kode = kode % 999 + 1;
+  pesanan.push({
+    nomor:'PSN-' + new Date().toISOString().slice(0,10).replace(/-/g,'') + '-' + Math.random().toString(16).slice(2,8).toUpperCase(),
+    nama, rincian, totalDasar, kodeUnik:kode, totalBayar:totalDasar+kode,
+    metode:el('metode').value, status:'menunggu_pembayaran',
+    kedaluwarsa:Date.now() + 60*60000, bukti:null, nomorInvoice:null
+  });
+  simpan(); renderSemua();
+};
+el('tabKonsumen').onclick = ()=>{ el('panelKonsumen').classList.remove('sembunyi'); el('panelPemilik').classList.add('sembunyi');
+  el('tabKonsumen').setAttribute('aria-selected','true'); el('tabPemilik').setAttribute('aria-selected','false'); };
+el('tabPemilik').onclick = ()=>{ el('panelPemilik').classList.remove('sembunyi'); el('panelKonsumen').classList.add('sembunyi');
+  el('tabPemilik').setAttribute('aria-selected','true'); el('tabKonsumen').setAttribute('aria-selected','false'); renderPemilik(); };
+el('tombolReset').onclick = ()=>{ pesanan=[]; keranjang={}; simpan(); renderSemua(); };
+el('tombolBahasa').onclick = ()=>{ bahasa = bahasa==='id' ? 'en' : 'id';
+  try{ localStorage.setItem('pm-bahasa', bahasa); }catch(e){} terapkanBahasa(); };
+el('tombolTema').onclick = ()=>{
+  const gelap = document.documentElement.dataset.tema === 'gelap';
+  if(gelap) delete document.documentElement.dataset.tema; else document.documentElement.dataset.tema = 'gelap';
+  try{ localStorage.setItem('pm-tema', gelap ? 'terang' : 'gelap'); }catch(e){}
+};
+terapkanBahasa();
+</script>
+</body>
+</html>
