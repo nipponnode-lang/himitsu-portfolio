@@ -1350,24 +1350,17 @@ footer h3{font-size:16px;font-weight:800;margin-bottom:var(--s-4)}
     }).join("");
   }
   function renderStatus(){
-    var now = new Date();
-    var d = now.getDay();
-    var cur = now.getHours() + now.getMinutes() / 60;
-    var h = CONFIG.hours[d];
+    /* Status kanonis 09.00-21.00 WIB (Asia/Jakarta), sama di /servis, demo, aplikasi */
+    var hour = parseInt(new Intl.DateTimeFormat("en-GB",{hour:"numeric",hour12:false,timeZone:"Asia/Jakarta"}).format(new Date()),10) % 24;
     var badge = document.getElementById("openBadge");
     var text = document.getElementById("openText");
     var en = LANG === "en";
-    if(cur >= h[0] && cur < h[1]){
+    if(hour >= 9 && hour < 21){
       badge.classList.remove("closed");
-      text.textContent = (en ? "Open now · closes " : "Buka sekarang · tutup ") + fmtHour(h[1]);
+      text.textContent = en ? "Open now · 09.00–21.00 WIB" : "Sedang Buka · 09.00–21.00 WIB";
     }else{
       badge.classList.add("closed");
-      if(cur < h[0]){
-        text.textContent = (en ? "Closed · opens today at " : "Tutup · buka hari ini ") + fmtHour(h[0]);
-      }else{
-        var nd = (d + 1) % 7;
-        text.textContent = (en ? "Closed · opens tomorrow at " : "Tutup · buka besok ") + fmtHour(CONFIG.hours[nd][0]);
-      }
+      text.textContent = en ? "Closed now · Open 09.00–21.00 WIB" : "Sedang Tutup · Buka 09.00–21.00 WIB";
     }
   }
   renderHours();

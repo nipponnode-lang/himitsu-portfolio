@@ -1410,21 +1410,17 @@ footer h3{font-size:15px;margin-bottom:var(--s-4)}
   }
   paintHours();
   function paintOpenStatus(){
-    var now = new Date(), d = now.getDay(), cur = now.getHours() + now.getMinutes()/60;
-    var h = CONFIG.hours[d], badge = document.getElementById("openBadge"),
+    /* Status kanonis 09.00-21.00 WIB (Asia/Jakarta), sama di /servis, demo, aplikasi */
+    var hour = parseInt(new Intl.DateTimeFormat("en-GB",{hour:"numeric",hour12:false,timeZone:"Asia/Jakarta"}).format(new Date()),10) % 24;
+    var badge = document.getElementById("openBadge"),
         title = document.getElementById("openTitle"), sub = document.getElementById("openSub");
-    if(cur >= h[0] && cur < h[1]){
+    if(hour >= 9 && hour < 21){
       badge.classList.remove("closed");
-      title.textContent = t("openNow")+fmtHour(h[1]);
+      title.textContent = lang === "en" ? "Open now · 09.00–21.00 WIB" : "Sedang Buka · 09.00–21.00 WIB";
       sub.textContent = t("openSub");
     } else {
       badge.classList.add("closed");
-      if(cur < h[0]){
-        title.textContent = t("closedToday")+fmtHour(h[0]);
-      } else {
-        var nd = (d+1)%7;
-        title.textContent = t("closedNext")+(nd===((todayIdx+1)%7)?t("tomorrow"):t("days")[nd])+" "+fmtHour(CONFIG.hours[nd][0]);
-      }
+      title.textContent = lang === "en" ? "Closed now · Open 09.00–21.00 WIB" : "Sedang Tutup · Buka 09.00–21.00 WIB";
       sub.textContent = t("closedSub");
     }
   }

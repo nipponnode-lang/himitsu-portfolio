@@ -16,6 +16,12 @@
         try { theme = window.localStorage.getItem("himitsu:theme"); } catch (e) {}
         if (theme !== "dark" && theme !== "light") theme = "light";
         document.documentElement.setAttribute("data-theme", theme);
+        var lang = null;
+        try { lang = window.localStorage.getItem("himitsu:lang"); } catch (e) {}
+        if (lang === "jp") lang = "ja";
+        if (lang !== "id" && lang !== "en" && lang !== "ja") lang = "id";
+        document.documentElement.setAttribute("lang", lang);
+        document.documentElement.setAttribute("data-lang", lang);
         document.documentElement.style.colorScheme = theme;
         var meta = document.getElementById("theme-color-meta");
         if (meta) meta.setAttribute("content", theme === "dark" ? "#000000" : "#ffffff");

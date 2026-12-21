@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="id" data-lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" id="theme-color-meta" content="#ffffff">
+<title>Laptop lemot? Kapan upgrade SSD/RAM masuk akal, kapan tidak — Dwi Komputer</title>
+<meta name="description" content="Tanda laptop masih layak di-upgrade, tanda sebaiknya ganti unit, dan data apa yang perlu disiapkan sebelum konsultasi.">
+<link rel="canonical" href="https://himitsu.web.id/servis/laptop-lemot-upgrade-ssd-ram">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Laptop lemot? Kapan upgrade SSD/RAM masuk akal, kapan tidak — Dwi Komputer">
+<meta property="og:description" content="Tanda laptop masih layak di-upgrade, tanda sebaiknya ganti unit, dan data apa yang perlu disiapkan sebelum konsultasi.">
+<meta property="og:url" content="https://himitsu.web.id/servis/laptop-lemot-upgrade-ssd-ram">
+<meta property="og:locale" content="id_ID">
+<meta property="og:image" content="https://himitsu.web.id/assets/og-servis.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dwi Komputer — servis laptop, komputer, dan HP di Pondok Aren, Tangerang Selatan">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Laptop lemot? Kapan upgrade SSD/RAM masuk akal, kapan tidak — Dwi Komputer">
+<meta name="twitter:description" content="Tanda laptop masih layak di-upgrade, tanda sebaiknya ganti unit, dan data apa yang perlu disiapkan sebelum konsultasi.">
+<meta name="twitter:image" content="https://himitsu.web.id/assets/og-servis.jpg">
+<meta name="twitter:image:alt" content="Dwi Komputer — servis laptop, komputer, dan HP di Pondok Aren, Tangerang Selatan">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23000'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='%23fff'%3E%E7%A7%98%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Laptop lemot? Kapan upgrade SSD/RAM masuk akal, kapan tidak", "description": "Tanda laptop masih layak di-upgrade, tanda sebaiknya ganti unit, dan data apa yang perlu disiapkan sebelum konsultasi.", "inLanguage": "id", "author": {"@type": "Organization", "name": "Dwi Komputer"}, "mainEntityOfPage": "https://himitsu.web.id/servis/laptop-lemot-upgrade-ssd-ram"}
+</script>
+<link rel="preload" href="/assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Font & variabel header — dari templates.html (Archivo/IBM Plex Mono/Noto Sans JP) */
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("/assets/fonts/ibm-plex-sans-var.woff2") format("woff2"); }
+      @font-face { font-family: "Archivo"; font-style: normal; font-weight: 700 800; font-display: swap; src: url("/assets/fonts/archivo-var.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("/assets/fonts/ibm-plex-mono-400.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("/assets/fonts/ibm-plex-mono-500.woff2") format("woff2"); }
+@font-face { font-family: "Noto Sans JP"; font-style: normal; font-weight: 400; font-display: swap; src: url("/assets/fonts/noto-sans-jp-400.woff2") format("woff2"); }
+@font-face { font-family: "Noto Sans JP"; font-style: normal; font-weight: 700; font-display: swap; src: url("/assets/fonts/noto-sans-jp-700.woff2") format("woff2"); }
+:root {
+  color-scheme: light;
+  --paper: #fff;
+  --paper-2: rgba(0, 0, 0, 0.045);
+  --paper-3: rgba(0, 0, 0, 0.09);
+  --ink: #000;
+  --ink-2: rgba(0, 0, 0, 0.86);
+  --line: rgba(0, 0, 0, 0.2);
+  --line-strong: rgba(0, 0, 0, 0.62);
+  --dot: rgba(0, 0, 0, 0.16);
+  --header-bg: rgba(255, 255, 255, 0.88);
+  --shadow: 8px 8px 0 #000;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px;
+  --space-12: 48px; --space-14: 56px; --space-16: 64px;
+  --radius-sm: 4px; --radius-md: 8px; --radius-lg: 12px;
+  --control-h: 48px; --control-h-sm: 44px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 180ms; --dur: 220ms; --dur-slow: 320ms;
+  --wrap: 1180px;
+  --safe-top: env(safe-area-inset-top, 0px);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #000;
+  --paper-2: rgba(255, 255, 255, 0.07);
+  --paper-3: rgba(255, 255, 255, 0.13);
+  --ink: #fff;
+  --ink-2: rgba(255, 255, 255, 0.9);
+  --line: rgba(255, 255, 255, 0.26);
+  --line-strong: rgba(255, 255, 255, 0.66);
+  --dot: rgba(255, 255, 255, 0.2);
+  --header-bg: rgba(0, 0, 0, 0.88);
+  --shadow: 8px 8px 0 #fff;
+}
+:root{color-scheme:light;--bg:#fff;--fg:#0a0a0a;--mut:#555;--line-soft:#e5e5e5;--card:#fafafa}
+/* Default terkunci terang: tanpa @media prefers-color-scheme. */
+:root[data-theme=dark]{color-scheme:dark;--bg:#0a0a0a;--fg:#f5f5f5;--mut:#aaa;--line-soft:#262626;--card:#141414}
+*{box-sizing:border-box}html,body{overflow-x:clip}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,'Segoe UI',sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:36px 20px 64px}
+h1{font-size:clamp(30px,6vw,48px);line-height:1.12;margin:18px 0 14px;letter-spacing:-.02em}
+.lede{color:var(--mut);font-size:18px;max-width:640px}
+.badge{display:inline-block;border:1px solid var(--line-soft);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--mut)}
+.cta{display:inline-block;background:var(--fg);color:var(--bg);padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:700;margin:22px 10px 8px 0;transition:transform .18s ease,opacity .18s ease}
+.cta:hover{transform:translateY(-2px);opacity:.88}
+.cta.ghost{background:transparent;color:var(--fg);border:1.5px solid var(--fg)}
+h2{font-size:24px;margin:44px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line-soft);border-radius:16px;padding:18px}
+.card h3{margin:0 0 8px;font-size:17px}.card ul{margin:0;padding-left:18px;color:var(--mut)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.step{border-top:2px solid var(--fg);padding-top:12px}.step b{display:block;margin-bottom:4px}
+.faq details{border-bottom:1px solid var(--line-soft);padding:14px 0}
+.faq summary{cursor:pointer;font-weight:650}
+.faq p{color:var(--mut);margin:8px 0 2px}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line-soft);color:var(--mut);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer a{color:var(--mut)}
+.status-pill{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--fg);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:650;margin:14px 0 2px}
+.status-pill .dot{width:10px;height:10px;border-radius:50%;background:var(--fg);flex:0 0 auto}
+.status-pill.closed .dot{background:transparent;border:2px solid var(--fg);width:7px;height:7px}
+.art-card{display:block;background:var(--card);border:1px solid var(--line-soft);border-radius:16px;padding:18px;text-decoration:none;color:var(--fg);transition:transform .18s ease,border-color .18s ease}
+.art-card:hover{transform:translateY(-2px);border-color:var(--fg)}
+.art-card h3{margin:0 0 8px;font-size:17px}.art-card p{margin:0;color:var(--mut)}
+article p,article li{color:var(--mut)}article strong{color:var(--fg)}
+.qr-box{display:flex;gap:24px;flex-wrap:wrap;align-items:center;background:var(--card);border:1px solid var(--line-soft);border-radius:16px;padding:22px;margin:24px 0}
+.qr-box img{width:180px;height:180px;background:#fff;padding:10px;border-radius:12px;border:1px solid var(--line-soft)}
+
+
+/* Header sama persis templates/about. Reset button/a di-scope ke header
+   (di templates global) supaya isi servis di luar header tidak berubah. */
+:where(.site-header) button{font:inherit;cursor:pointer;color:inherit;background:none;border:0}
+:where(.site-header) a,.back-link{color:inherit}
+.kanji { font-family: "Noto Sans JP", sans-serif; }
+.icon-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.icon {
+  width: 20px; height: 20px; flex: 0 0 auto;
+  fill: none; stroke: currentColor; stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round; vertical-align: -4px;
+  transition: transform var(--dur) var(--ease);
+}
+.icon-sm { width: 16px; height: 16px; }
+.icon-wa .wa-phone { fill: currentColor; stroke: none; }
+.nav-label-short { display: none; }
+/* Nav 5 item: label pendek + padding ringkas di desktop sempit
+   supaya header tetap satu baris presisi tanpa tumpang tindih. */
+@media (min-width: 1021px) and (max-width: 1200px) {
+  .site-nav a { padding-inline: 6px; font-size: 0.88rem; }
+  .nav-label-full { display: none; }
+  .nav-label-short { display: inline; }
+}
+
+/* Header: sama persis dengan beranda */
+.site-header {
+  font-family: "IBM Plex Sans", "Noto Sans JP", system-ui, sans-serif;
+  position: sticky; top: 0; z-index: 80; padding-top: var(--safe-top);
+  background: var(--header-bg);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  border-bottom: 1.5px solid var(--line);
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.site-header.scrolled { border-bottom-color: var(--ink); box-shadow: 0 1px 0 var(--ink); }
+.header-inner {
+  max-width: var(--wrap); margin: 0 auto; padding: var(--space-2) var(--space-6);
+  min-height: 64px;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--space-2) var(--space-5);
+}
+.brand {
+  justify-self: start;
+  font-family: "Archivo", "Noto Sans JP", sans-serif; font-weight: 800; font-size: 1.22rem;
+  letter-spacing: -0.01em; text-decoration: none; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  min-height: var(--control-h-sm);
+}
+.brand .kanji { font-size: 0.98rem; font-weight: 700; transition: transform var(--dur) var(--ease); }
+.brand:hover .kanji { transform: translateY(-2px); }
+.site-nav {
+  justify-self: center; display: flex; align-items: center; justify-content: center; gap: var(--space-1);
+}
+.site-nav a {
+  position: relative; display: inline-flex; align-items: center; white-space: nowrap;
+  min-height: var(--control-h-sm); padding: 0 var(--space-3);
+  font-weight: 600; font-size: 0.95rem; text-decoration: none; border-radius: var(--radius-md);
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.site-nav a::after {
+  content: ""; position: absolute; left: var(--space-3); right: var(--space-3); bottom: 6px; height: 2px;
+  background: currentColor; transform: scaleX(0); transform-origin: 0 50%;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.site-nav a:hover::after, .site-nav a:focus-visible::after, .site-nav a.active::after { transform: scaleX(1); }
+.site-nav a:hover { background: var(--paper-3); }
+.site-nav a:active { transform: scale(0.97); }
+.header-controls { justify-self: end; display: flex; align-items: center; gap: var(--space-2); }
+.control-row { display: contents; }
+.control-label { display: none; }
+.menu-toggle { display: none; }
+.lang-toggle {
+  position: relative; display: inline-flex; align-items: center;
+  border: 1.5px solid var(--line-strong); border-radius: 999px; padding: 3px;
+}
+.lang-thumb {
+  position: absolute; top: 3px; bottom: 3px; left: 0; width: var(--thumb-w, 44px);
+  background: var(--ink); border-radius: 999px;
+  transform: translateX(var(--thumb-x, 3px));
+  transition: transform var(--dur-slow) var(--ease-out), width var(--dur-slow) var(--ease-out);
+}
+.lang-toggle button {
+  position: relative; z-index: 1; min-width: 44px; min-height: 44px; padding: 0 var(--space-3);
+  border-radius: 999px; font-family: "IBM Plex Mono", "Noto Sans JP", monospace; font-size: 0.85rem; font-weight: 500;
+  transition: color var(--dur) var(--ease), background-color 0ms linear 0ms, transform var(--dur-fast) var(--ease);
+}
+.lang-toggle button[aria-pressed="true"] {
+  color: var(--paper); background: var(--ink);
+  transition: color var(--dur) var(--ease), background-color 0ms linear 320ms, transform var(--dur-fast) var(--ease);
+}
+.lang-toggle button:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 4px var(--ink); }
+.lang-toggle button:active { transform: scale(0.94); }
+.theme-toggle {
+  position: relative; width: var(--control-h-sm); height: var(--control-h-sm);
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1.5px solid var(--line-strong); border-radius: 999px; overflow: hidden;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease), transform var(--dur-fast) var(--ease);
+}
+.theme-toggle:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.theme-toggle:active { transform: scale(0.94); }
+.theme-toggle .icon { position: absolute; transition: opacity var(--dur) var(--ease), transform var(--dur-slow) var(--ease-out); }
+.theme-toggle .icon-sun { opacity: 0; transform: rotate(-50deg) scale(0.6); }
+.theme-toggle .icon-moon { opacity: 1; transform: rotate(0) scale(1); }
+:root[data-theme="dark"] .theme-toggle .icon-sun { opacity: 1; transform: rotate(0) scale(1); }
+:root[data-theme="dark"] .theme-toggle .icon-moon { opacity: 0; transform: rotate(50deg) scale(0.6); }
+.motion-toggle .icon-motion-off { opacity: 0; transform: rotate(-40deg) scale(0.6); }
+.motion-toggle .icon-motion-on { opacity: 1; transform: rotate(0) scale(1); }
+:root[data-motion="reduce"] .motion-toggle .icon-motion-on { opacity: 0; transform: rotate(40deg) scale(0.6); }
+:root[data-motion="reduce"] .motion-toggle .icon-motion-off { opacity: 1; transform: rotate(0) scale(1); }
+.wa-circle {
+  position: relative; isolation: isolate; overflow: hidden; flex: 0 0 auto;
+  width: var(--control-h-sm); height: var(--control-h-sm);
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1.5px solid var(--ink); border-radius: 999px;
+  background: var(--ink); color: var(--paper); text-decoration: none;
+  transition: color var(--dur) var(--ease), transform var(--dur-fast) var(--ease),
+    box-shadow var(--dur) var(--ease);
+}
+.wa-circle::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--paper); transform: scaleX(0); transform-origin: 0 50%;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.wa-circle:hover, .wa-circle:focus-visible {
+  color: var(--ink); box-shadow: 4px 4px 0 var(--ink); transform: translate(-2px, -2px);
+}
+.wa-circle:hover::before, .wa-circle:focus-visible::before { transform: scaleX(1); }
+.wa-circle:active { transform: scale(0.94); box-shadow: 0 0 0 var(--ink); }
+.wa-circle:hover .icon-chat, .wa-circle:focus-visible .icon-chat { transform: rotate(-8deg) scale(1.1); }
+/* Versi mobile hanya hidup ≤1020px: baris atas, tepat di kiri
+   hamburger. Di desktop versi .header-controls yang tampil. */
+.wa-circle--mobile { display: none; }
+
+/* Tombol kembali ke beranda — sama seperti templates/about */
+.back-link {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  font-family: "IBM Plex Mono", "Noto Sans JP", monospace; font-size: 0.85rem; font-weight: 500;
+  text-decoration: none; min-height: var(--control-h-sm); margin-bottom: var(--space-4);
+  border: 1.5px solid var(--line-strong); border-radius: 999px; padding: 0 var(--space-4);
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease), transform var(--dur-fast) var(--ease);
+}
+.back-link:hover, .back-link:focus-visible { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.back-link:active { transform: scale(0.97); }
+.back-link:hover .icon, .back-link:focus-visible .icon { transform: translateX(-3px); }
+
+main.lang-switching { opacity: 0.35; transition: opacity 160ms var(--ease); }
+main { transition: opacity 160ms var(--ease); }
+
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(var(--line-soft) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(#000 0 340px,transparent 520px)}
+.wrap{position:relative}
+.reveal{animation:rise .7s cubic-bezier(.22,1,.36,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.card{transition:transform .2s ease,border-color .2s ease}.card:hover{transform:translateY(-3px);border-color:var(--fg)}
+:root[data-motion=reduce] .reveal{animation:none}:root[data-motion=reduce] .cta,:root[data-motion=reduce] .card{transition:none}
+
+.kanji-bg{position:absolute;top:68px;right:8px;font-size:clamp(90px,22vw,190px);line-height:1;font-weight:800;color:transparent;-webkit-text-stroke:1.5px var(--line-soft);pointer-events:none;user-select:none}
+.marquee{overflow:hidden;border-block:1px solid var(--line-soft);margin:34px -20px 0;padding:10px 0;white-space:nowrap;font-weight:700;letter-spacing:.14em;font-size:13px}
+.marquee span{display:inline-block;animation:slide 22s linear infinite}
+@keyframes slide{to{transform:translateX(-50%)}}
+.sticky-wa{display:none}
+@media(max-width:680px){.sticky-wa{display:block;position:fixed;left:14px;right:14px;bottom:max(14px,env(safe-area-inset-bottom));background:var(--fg);color:var(--bg);text-align:center;padding:15px;border-radius:999px;font-weight:800;text-decoration:none;z-index:20;box-shadow:0 10px 30px rgba(0,0,0,.25)}body{padding-bottom:76px}.kanji-bg{top:100px;opacity:.7}}
+html.js .io{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.22,1,.36,1)}
+:focus-visible{outline:3px solid var(--fg);outline-offset:2px;border-radius:4px}
+.io.in{opacity:1;transform:none}
+:root[data-motion=reduce] .marquee span{animation:none}:root[data-motion=reduce].js .io{opacity:1;transform:none;transition:none}
+
+body{transition:background .25s ease,color .25s ease}
+
+@media(max-width:680px){
+.wrap{padding:24px 16px 64px}.marquee{margin-inline:-16px}.kanji-bg{max-width:100vw}
+.sticky-wa{opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .3s ease,transform .3s cubic-bezier(.22,1,.36,1)}
+.sticky-wa.show{opacity:1;transform:none;pointer-events:auto}
+body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+}
+:root[data-motion=reduce] .sticky-wa{transition:none}
+
+/* Header responsif + kurangi animasi — dari templates.html */
+@media (max-width: 1020px) {
+  .header-inner {
+    --pad-l: max(var(--space-4), env(safe-area-inset-left, 0px));
+    --pad-r: max(var(--space-4), env(safe-area-inset-right, 0px));
+    grid-template-columns: 1fr auto auto;
+    padding-inline: var(--pad-l) var(--pad-r);
+    row-gap: 0; column-gap: var(--space-2); min-height: 0; padding-block: var(--space-2) 0;
+  }
+  .brand { grid-column: 1; grid-row: 1; }
+  .wa-circle--mobile { grid-column: 2; grid-row: 1; justify-self: end; display: inline-flex; }
+  .menu-toggle {
+    grid-column: 3; grid-row: 1; justify-self: end;
+    position: relative; width: var(--control-h-sm); height: var(--control-h-sm);
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 1.5px solid var(--line-strong); border-radius: 999px; overflow: hidden;
+    transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease),
+      border-color var(--dur) var(--ease), transform var(--dur-fast) var(--ease);
+  }
+  .menu-toggle:active { transform: scale(0.94); }
+  .menu-toggle[aria-expanded="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .menu-toggle .icon { position: absolute; transition: opacity var(--dur) var(--ease), transform var(--dur-slow) var(--ease-out); }
+  .menu-toggle .icon-menu-close { opacity: 0; transform: rotate(-50deg) scale(0.6); }
+  .menu-toggle[aria-expanded="true"] .icon-menu-open { opacity: 0; transform: rotate(50deg) scale(0.6); }
+  .menu-toggle[aria-expanded="true"] .icon-menu-close { opacity: 1; transform: rotate(0) scale(1); }
+  .site-nav {
+    grid-column: 1 / -1; grid-row: 2; justify-self: stretch;
+    justify-content: center; flex-wrap: nowrap;
+    border-top: 1px solid var(--line); margin-top: var(--space-2);
+    margin-inline: calc(-1 * var(--pad-l)) calc(-1 * var(--pad-r));
+    padding-inline: var(--pad-l) var(--pad-r);
+    padding-block: 3px var(--space-1);
+  }
+  .site-nav a { padding-inline: var(--space-3); min-height: var(--control-h-sm); }
+  .wa-circle--controls { display: none; }
+  .header-controls {
+    position: absolute; top: calc(100% + var(--space-2)); right: max(var(--space-4), env(safe-area-inset-right, 0px)); z-index: 85;
+    width: min(320px, calc(100vw - 2 * var(--space-4)));
+    flex-direction: column; align-items: stretch; gap: 0;
+    padding: var(--space-2);
+    background: var(--paper); border: 1.5px solid var(--ink); border-radius: var(--radius-lg);
+    box-shadow: 6px 6px 0 var(--ink);
+    display: none;
+    opacity: 0; pointer-events: none;
+    transform: translateY(-8px) scale(0.98); transform-origin: calc(100% - 22px) 0;
+    transition: opacity var(--dur) var(--ease), transform var(--dur-slow) var(--ease-out),
+      display var(--dur) allow-discrete;
+  }
+  .header-controls.open { display: flex; opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
+  @starting-style {
+    .header-controls.open { opacity: 0; transform: translateY(-8px) scale(0.98); }
+  }
+  .control-row {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: var(--space-4); min-height: 56px; padding-inline: var(--space-3);
+  }
+  .control-row + .control-row { border-top: 1px solid var(--line); }
+  .control-label { display: block; font-weight: 600; font-size: 0.95rem; white-space: nowrap; }
+  .header-controls .lang-toggle button { min-width: 48px; min-height: var(--control-h-sm); padding-inline: var(--space-3); font-size: 0.85rem; }
+  .header-controls .theme-toggle, .header-controls .motion-toggle { width: var(--control-h-sm); height: var(--control-h-sm); }
+}
+@media (max-width: 640px) {
+    /* Nav 5 teks: space-between, tepi kiri-kanan simetris
+       sejajar padding header di semua lebar HP. */
+    .site-nav { gap: 0; justify-content: space-between; }
+    .site-nav a { padding-inline: 6px; font-size: 0.84rem; }
+    .nav-label-full { display: none; }
+    .nav-label-short { display: inline; }
+    .brand { font-size: 1.08rem; }
+}
+@media (max-width: 380px) {
+  .site-nav { gap: 0; }
+  .site-nav a { padding-inline: 3px; font-size: 0.76rem; letter-spacing: -0.01em; }
+}
+@media (max-width: 1020px) and (max-height: 500px) and (orientation: landscape) {
+  .header-inner { grid-template-columns: auto 1fr auto auto; align-items: center; padding-block: 6px; }
+  .brand { grid-column: 1; grid-row: 1; font-size: 1.05rem; }
+  .site-nav { grid-column: 2; grid-row: 1; justify-content: center; border-top: 0; margin: 0; padding: 0; }
+  .site-nav a { padding-inline: 6px; font-size: 0.88rem; }
+  .nav-label-full { display: none; }
+  .nav-label-short { display: inline; }
+  .wa-circle--mobile { grid-column: 3; grid-row: 1; }
+  .menu-toggle { grid-column: 4; grid-row: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html.js [data-reveal] { opacity: 1 !important; transform: none; }
+}
+:root[data-motion="reduce"] { scroll-behavior: auto; }
+:root[data-motion="reduce"] *, :root[data-motion="reduce"] *::before, :root[data-motion="reduce"] *::after {
+  animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+:root[data-motion="reduce"] [data-reveal] { opacity: 1 !important; transform: none !important; }
+html.theme-switching *, html.theme-switching *::before,
+html.theme-switching *::after { transition: none !important; }
+</style>
+<script>(function(){var r=document.documentElement;r.classList.add("js");var t=null,l=null,mo=null;try{t=localStorage.getItem("himitsu:theme");l=localStorage.getItem("himitsu:lang");mo=localStorage.getItem("himitsu:motion")}catch(e){}try{var q=new URLSearchParams(location.search).get("lang");if(q==="jp")q="ja";if(q==="id"||q==="en"||q==="ja")l=q}catch(e){}if(l!=="id"&&l!=="en"&&l!=="ja")l="id";r.lang=l;r.dataset.lang=l;r.dataset.theme=(t==="dark"||t==="light")?t:"light";r.style.colorScheme=r.dataset.theme;var sys=false;try{sys=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}r.dataset.motion=(mo==="reduce"||(mo!=="full"&&sys))?"reduce":"full";var m=document.getElementById("theme-color-meta");if(m)m.setAttribute("content",r.dataset.theme==="dark"?"#000000":"#ffffff")})();</script>
+</head>
+<body>
+    <svg class="icon-sprite" aria-hidden="true" focusable="false">
+      <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 6h16"></path><path d="M4 12h16"></path><path d="M4 18h16"></path></symbol>
+      <symbol id="icon-x" viewBox="0 0 24 24"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></symbol>
+      <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></symbol>
+      <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></symbol>
+      <symbol id="icon-whatsapp" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path><path class="wa-phone" transform="translate(6.4 5.6) scale(0.47)" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></symbol>
+      <symbol id="icon-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></symbol>
+      <symbol id="icon-motion-on" viewBox="0 0 24 24"><path d="M2 12c2.5 0 2.5-6 5-6s2.5 12 5 12 2.5-12 5-12 2.5 6 5 6"></path></symbol>
+      <symbol id="icon-motion-off" viewBox="0 0 24 24"><path d="M2 12h20"></path><path d="m4 4 16 16"></path></symbol>
+    </svg>
+
+    <header class="site-header" id="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" data-id-aria="Himitsu — beranda" data-en-aria="Himitsu — home" data-ja-aria="Himitsu — ホーム" aria-label="Himitsu — beranda">Himitsu <span class="kanji">秘密</span></a>
+        <a class="wa-circle wa-circle--mobile" target="_blank" rel="noopener" data-wa="general" aria-label="Chat WhatsApp"
+           href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20saya%20melihat%20portofolio%20Anda%20dan%20ingin%20bertanya%20soal%20karya%20atau%20layanan%20Anda.">
+          <svg class="icon icon-chat icon-wa" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
+        </a>
+        <nav class="site-nav" data-id-aria="Navigasi utama" data-en-aria="Main navigation" data-ja-aria="メインナビゲーション" aria-label="Navigasi utama">
+          <a href="/#archive" data-id-aria="Arsip karya" data-en-aria="Archive" data-ja-aria="アーカイブ" aria-label="Arsip karya"><span class="nav-label-full" data-id-text="Arsip karya" data-en-text="Archive" data-ja-text="アーカイブ">Arsip karya</span><span class="nav-label-short" aria-hidden="true" data-id-text="Arsip" data-en-text="Archive" data-ja-text="アーカイブ">Arsip</span></a>
+          <a href="/#abilities"><span class="nav-label-full" data-id-text="Kemampuan" data-en-text="What I do" data-ja-text="できること">Kemampuan</span><span class="nav-label-short" aria-hidden="true" data-id-text="Jasa" data-en-text="Services" data-ja-text="できること">Jasa</span></a>
+          <a href="/templates"><span class="nav-label-full" data-id-text="Template" data-en-text="Templates" data-ja-text="テンプレート">Template</span><span class="nav-label-short" aria-hidden="true" data-id-text="Template" data-en-text="Templates" data-ja-text="テンプレ">Template</span></a>
+          <a href="/about"><span class="nav-label-full" data-id-text="Tentang" data-en-text="About" data-ja-text="プロフィール">Tentang</span><span class="nav-label-short" aria-hidden="true" data-id-text="Tentang" data-en-text="About" data-ja-text="紹介">Tentang</span></a>
+          <a href="/servis" class="active" aria-current="page"><span class="nav-label-full" data-id-text="Perbaikan" data-en-text="Repair" data-ja-text="修理">Perbaikan</span><span class="nav-label-short" aria-hidden="true" data-id-text="Servis" data-en-text="Repair" data-ja-text="修理">Servis</span></a>
+        </nav>
+        <div class="header-controls" id="header-controls">
+          <div class="control-row">
+            <span class="control-label" data-id-text="Bahasa" data-en-text="Language" data-ja-text="言語">Bahasa</span>
+            <div class="lang-toggle" role="group" aria-label="Bahasa / Language / 言語">
+              <span class="lang-thumb" aria-hidden="true"></span>
+              <button type="button" data-lang="id" aria-pressed="true" aria-label="Bahasa Indonesia">ID</button>
+              <button type="button" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
+              <button type="button" data-lang="ja" aria-pressed="false" aria-label="日本語">JP</button>
+            </div>
+          </div>
+          <a class="wa-circle wa-circle--controls" target="_blank" rel="noopener" data-wa="general" aria-label="Chat WhatsApp"
+             href="https://wa.me/6285123395842?text=Halo%20Himitsu%2C%20saya%20melihat%20portofolio%20Anda%20dan%20ingin%20bertanya%20soal%20karya%20atau%20layanan%20Anda.">
+            <svg class="icon icon-chat icon-wa" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
+          </a>
+          <div class="control-row">
+            <span class="control-label" data-id-text="Animasi" data-en-text="Animation" data-ja-text="アニメーション">Animasi</span>
+            <button type="button" class="theme-toggle motion-toggle" data-motion-toggle aria-pressed="false" aria-label="Kurangi animasi" title="Kurangi animasi">
+              <svg class="icon icon-motion-on" aria-hidden="true"><use href="#icon-motion-on"></use></svg>
+              <svg class="icon icon-motion-off" aria-hidden="true"><use href="#icon-motion-off"></use></svg>
+            </button>
+          </div>
+          <div class="control-row">
+            <span class="control-label" data-id-text="Tema" data-en-text="Theme" data-ja-text="テーマ">Tema</span>
+            <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Aktifkan mode gelap" title="Mode gelap">
+              <svg class="icon icon-moon" aria-hidden="true"><use href="#icon-moon"></use></svg>
+              <svg class="icon icon-sun" aria-hidden="true"><use href="#icon-sun"></use></svg>
+            </button>
+          </div>
+        </div>
+        <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="header-controls"
+                data-id-aria="Menu bahasa, animasi, dan tema" data-en-aria="Language, animation and theme menu" data-ja-aria="言語・アニメーション・テーマのメニュー" aria-label="Menu bahasa, animasi, dan tema">
+          <svg class="icon icon-menu-open" aria-hidden="true"><use href="#icon-menu"></use></svg>
+          <svg class="icon icon-menu-close" aria-hidden="true"><use href="#icon-x"></use></svg>
+        </button>
+      </div>
+    </header>
+
+<div class="wrap">
+<main>
+<div class="kanji-bg" aria-hidden="true">秘密</div>
+<div><a class="back-link" href="/servis"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-arrow-left"></use></svg><span data-id-text="Kembali ke halaman servis" data-en-text="Back to repair page" data-ja-text="修理ページへ戻る">Kembali ke halaman servis</span></a></div>
+<span class="badge">Panduan servis · Dwi Komputer · area Pondok Aren, Tangerang Selatan</span>
+<div><span class="status-pill" data-open-status role="status"><span class="dot" aria-hidden="true"></span><span data-open-text>Setiap hari 09.00–21.00 WIB</span></span></div>
+<article>
+<h1>Laptop lemot? Kapan upgrade SSD/RAM masuk akal, kapan tidak</h1>
+<p class="lede">SSD dan RAM sering jadi upgrade paling terasa untuk laptop lama — tapi tidak selalu. Ini cara membedakan laptop yang masih layak di-upgrade dari yang masalahnya di tempat lain.</p>
+<h2>Tanda laptop masih layak di-upgrade</h2>
+<ul>
+<li><strong>Booting dan buka aplikasi lama, tapi setelah terbuka terasa normal.</strong> Ini pola klasik hard disk mekanik (HDD) yang sudah lambat; pindah ke SSD biasanya perubahan paling terasa.</li>
+<li><strong>RAM sering penuh saat banyak tab/aplikasi terbuka</strong> dan laptop mulai tersendat saat berpindah aplikasi. Menambah RAM membantu bila slot dan batas maksimum unit masih memungkinkan.</li>
+<li><strong>Body, layar, keyboard, dan baterai masih sehat.</strong> Upgrade masuk akal bila komponen lain tidak ikut bermasalah.</li>
+</ul>
+<h2>Tanda upgrade mungkin tidak menyelesaikan masalah</h2>
+<ul>
+<li>Laptop sering mati sendiri, layar bergaris/berkedip, atau ada bunyi aneh dari dalam — itu mengarah ke kerusakan hardware lain, bukan sekadar penyimpanan lambat.</li>
+<li>Unit sangat panas dan kipas berisik terus-menerus; bisa jadi perlu pembersihan dan penggantian thermal paste dulu, atau ada komponen yang bermasalah.</li>
+<li>Prosesor sudah sangat tua untuk kebutuhanmu sekarang (misalnya editing video berat). SSD/RAM membantu, tapi tidak mengubah kemampuan prosesor.</li>
+</ul>
+<h2>Yang perlu disiapkan sebelum konsultasi</h2>
+<ul>
+<li>Merek dan tipe persis laptop (biasanya di stiker bawah unit atau di pengaturan sistem).</li>
+<li>Kapasitas RAM dan penyimpanan saat ini, kalau tahu.</li>
+<li>Keluhan utama: lambat di bagian mana — booting, buka aplikasi, atau saat dipakai kerja.</li>
+<li>Backup data penting terlebih dahulu bila unit masih bisa menyala; penggantian penyimpanan selalu lebih aman dengan backup.</li>
+</ul>
+<p>Soal biaya: tidak ada harga paten yang bisa ditulis di sini karena tergantung tipe unit, kapasitas, dan merek komponen yang dipilih. Estimasi disampaikan setelah tahu tipe unit dan kebutuhanmu, sebelum pengerjaan dimulai — kamu bebas memutuskan lanjut atau tidak.</p>
+<h2>Masih ragu? Konsultasi dulu, gratis</h2>
+<p>Ceritakan kondisi unit lewat WhatsApp — sertakan merek/tipe dan foto atau video gejalanya kalau ada. Estimasi biaya disampaikan sebelum pengerjaan, dan tidak ada kewajiban melanjutkan setelah konsultasi. Usaha ini berbasis rumah di area Pondok Aren, Tangerang Selatan; alamat persis tidak ditampilkan publik, titik temu disepakati lewat WhatsApp.</p>
+<a class="cta" href="https://wa.me/6285123395842?text=Halo%20Dwi%20Komputer%2C%20saya%20membaca%20panduan%20%22Laptop%20lemot%3F%20Kapan%20upgrade%20SSD/RAM%20masuk%20akal%2C%20kapan%20tidak%22%20dan%20mau%20konsultasi%20servis.">Chat WhatsApp</a>
+<a class="cta ghost" href="/servis">Lihat layanan servis</a>
+</article>
+<h2>Panduan lain</h2>
+<div class="grid"><a class="art-card" href="/servis/hp-mati-total-langkah-awal"><h3>HP mati total: langkah awal yang aman sebelum servis</h3><p>Cek charger, kabel, dan tombol dengan urutan yang benar — tanpa membongkar unit dan tanpa mengorbankan data.</p></a><a class="art-card" href="/servis/install-ulang-windows-data-aman"><h3>Install ulang Windows tanpa kehilangan data: persiapan yang benar</h3><p>Apa yang perlu di-backup, lisensi dan akun apa yang perlu dicatat, dan kapan install ulang memang solusinya.</p></a></div>
+</main>
+<footer><span data-i18n="foot">Dwi Komputer — bagian dari Himitsu 秘密</span><span><a href="/">himitsu.web.id</a> · <a href="https://wa.me/6285123395842">WhatsApp</a></span></footer>
+</div>
+<a class="sticky-wa" href="https://wa.me/6285123395842?text=Halo%20Dwi%20Komputer%2C%20saya%20mau%20konsultasi%20servis." data-i18n="sticky">Chat WhatsApp — konsultasi gratis</a>
+<script>
+/* Header sama persis templates/about: oval bahasa ID/EN/JP benar-benar
+   mengganti bahasa halaman. Teks ID asli ditangkap saat load (HTML
+   memang ID) supaya bisa balik ke ID; kamus EN/JA data-i18n yang sudah
+   ada dipakai apa adanya. ?lang= dan pilihan tersimpan dihormati tanpa
+   menimpa himitsu:lang — hanya klik user yang menyimpan pilihan.
+   Default terkunci terang + ID; tema/bahasa/animasi tersimpan dihormati. */
+(function(){
+var root=document.documentElement;
+var main=document.querySelector("main");
+var reduceMotion=root.getAttribute("data-motion")==="reduce";
+var langAttr=root.getAttribute("data-lang");
+var currentLang=(langAttr==="en"||langAttr==="ja")?langAttr:"id";
+function store(key,value){try{window.localStorage.setItem(key,value)}catch(e){}}
+
+/* Teks ID asli (sebelum bahasa apa pun diterapkan) */
+var idTitle=document.title;
+function metaContent(sel){var n=document.querySelector(sel);return n?n.getAttribute("content"):null}
+var idMeta={desc:metaContent('meta[name="description"]'),
+  ogTitle:metaContent('meta[property="og:title"]'),ogDesc:metaContent('meta[property="og:description"]'),
+  twTitle:metaContent('meta[name="twitter:title"]'),twDesc:metaContent('meta[name="twitter:description"]')};
+var i18nEls=Array.prototype.map.call(document.querySelectorAll("[data-i18n]"),function(el){return{el:el,id:el.textContent}});
+var servisWa=Array.prototype.map.call(document.querySelectorAll('[data-i18n="waCta"],[data-i18n="sticky"]'),function(a){return{a:a,id:a.href}});
+
+var T={
+en:{title:"Laptop lemot? Kapan upgrade SSD/RAM masuk akal, kapan tidak — Dwi Komputer (guide in Indonesian)",
+desc:"Tanda laptop masih layak di-upgrade, tanda sebaiknya ganti unit, dan data apa yang perlu disiapkan sebelum konsultasi.",
+navHome:"Portfolio",navTpl:"Templates",navAbout:"About",
+badge:"Dwi Komputer · Pondok Aren area, South Tangerang · ★ 5.0 on Google (26 reviews, as of Dec 2026; figures may change)",
+h1:"Laptop, computer & phone repair — consult first on WhatsApp, free.",
+lede:"Over 12 years of experience with hardware and software faults. Describe the problem on WhatsApp and we will help diagnose it and estimate the cost before any work starts. Open daily 09.00–21.00.",
+waCta:"Chat on WhatsApp",mapsCta:"Profile & reviews on Google Maps",services:"Services",how:"How it works",faq:"Questions",
+card1:"Laptops & Computers",c1a:"Dead laptop repair",c1b:"Screen, keyboard, battery replacement",c1c:"SSD & RAM upgrades",c1d:"Windows reinstallation",c1e:"Virus & malware removal",c1f:"Slow laptop / performance tuning",c1g:"Motherboard repair",c1h:"PC building & upgrades",
+card2:"Smartphones",c2a:"Smartphone screen replacement",c2b:"Smartphone battery replacement",c2c:"Software repair",c2d:"Fault diagnosis",
+card3:"Remote Service",c3a:"Laptop & computer software problems",c3b:"App installation & configuration",c3c:"System optimization and cleanup",c3d:"No need to come in — just an internet connection",
+s1t:"1. Chat on WhatsApp",s1:"Describe the problem with your device; photos/video if you have them.",
+s2t:"2. Diagnosis & estimate",s2:"We help analyze it and give a cost estimate before any work.",
+s3t:"3. The work",s3:"Work starts after you agree. Software issues can be done remotely.",
+s4t:"4. Done",s4:"The device is tested together and ready to use again.",
+faqLocQ:"Where is it located?",faqLocA:"This is a home-based business in the Pondok Aren area, South Tangerang, so the exact address is not shown publicly and there is no precise pin or route on Google Maps. The Maps button above opens the business profile and reviews on Google. A meeting point or device drop-off is agreed on WhatsApp before you come.",
+faqHoursQ:"Opening hours?",faqHoursA:"Every day, 09.00–21.00 WIB.",
+faqRemoteQ:"Can it be repaired without coming in?",faqRemoteA:"Yes — remote service is available for laptop and computer software problems. Hardware damage needs hands-on work.",
+faqPayQ:"Is the consultation paid?",faqPayA:"Consultation and initial diagnosis on WhatsApp are free. The repair cost is given as an estimate before work begins.",
+artTitle:"Repair guides (in Indonesian)",otherTitle:"More from Himitsu",otherBody:"Beyond device repair, Himitsu builds websites and ready-made business website templates (fixed price per template), plus Android apps with Flutter — app pricing is not fixed yet and is discussed at consultation; the iOS version is coming soon.",otherTpl:"See business website templates",otherGal:"Open the template gallery",otherApp:"See the sample app",foot:"Dwi Komputer — part of Himitsu 秘密",sticky:"Chat on WhatsApp — free consultation",
+waMsg:"Hi Dwi Komputer, I would like a repair consultation.",themeDark:"Switch to dark mode",themeLight:"Switch to light mode"},
+ja:{title:"Laptop lemot? Kapan upgrade SSD/RAM masuk akal, kapan tidak — Dwi Komputer（インドネシア語ガイド）",
+desc:"Tanda laptop masih layak di-upgrade, tanda sebaiknya ganti unit, dan data apa yang perlu disiapkan sebelum konsultasi.",
+navHome:"ポートフォリオ",navTpl:"テンプレート",navAbout:"プロフィール",
+badge:"Dwi Komputer · 南タンゲランPondok Aren周辺 · Googleで★5.0（レビュー26件、2026年12月時点。数値は変わる場合があります）",
+h1:"ノートPC・PC・スマホ修理——まずWhatsAppで無料相談。",
+lede:"ハードウェアとソフトウェアの故障対応に12年以上の経験。WhatsAppで症状を教えてください。作業前に診断と費用の見積もりをお手伝いします。毎日09.00–21.00営業。",
+waCta:"WhatsAppでチャット",mapsCta:"Google Mapsのプロフィールとレビュー",services:"サービス",how:"進め方",faq:"よくある質問",
+card1:"ノートPC＆PC",c1a:"起動しないノートPCの修理",c1b:"液晶・キーボード・バッテリー交換",c1c:"SSD＆RAM増設",c1d:"Windows再インストール",c1e:"ウイルス・マルウェア除去",c1f:"動作が重いノートPC／性能最適化",c1g:"マザーボード修理",c1h:"PC組み立て＆アップグレード",
+card2:"スマートフォン",c2a:"スマートフォン液晶交換",c2b:"スマートフォンバッテリー交換",c2c:"ソフトウェア修理",c2d:"故障診断",
+card3:"リモート修理",c3a:"ノートPC＆PCのソフトウェア不調",c3b:"アプリのインストールと設定",c3c:"システムの最適化と整理",c3d:"来店不要——インターネット接続だけでOK",
+s1t:"1. WhatsAppでチャット",s1:"機器の症状を教えてください。写真や動画があれば一緒に。",
+s2t:"2. 診断と見積もり",s2:"分析をお手伝いし、作業前に費用の見積もりをお伝えします。",
+s3t:"3. 作業",s3:"ご承諾後に作業します。ソフトウェアはリモート対応可能です。",
+s4t:"4. 完了",s4:"一緒にテストして、すぐ使える状態でお返しします。",
+faqLocQ:"場所はどこですか？",faqLocA:"南タンゲランPondok Aren周辺の自宅ベースの事業のため、正確な住所は公開しておらず、Google Mapsにも正確なピンやルートはありません。上のMapsボタンはGoogle上の事業プロフィールとレビューを開きます。待ち合わせ場所や機器の受け渡しは、来店前にWhatsAppで決めます。",
+faqHoursQ:"営業時間は？",faqHoursA:"毎日09.00–21.00（WIB）。",
+faqRemoteQ:"来店せずに修理できますか？",faqRemoteA:"はい。ノートPCとPCのソフトウェア不調はリモート修理に対応します。ハードウェアの故障は直接の作業が必要です。",
+faqPayQ:"相談は有料ですか？",faqPayA:"WhatsAppでの相談と初期診断は無料です。修理費用は作業開始前に見積もりとしてお伝えします。",
+artTitle:"修理ガイド（インドネシア語）",otherTitle:"Himitsuのほかのサービス",otherBody:"機器修理のほかに、Himitsuはウェブサイトとすぐ使えるビジネスサイト用テンプレート（テンプレートごとの固定価格）、そしてFlutterによるAndroidアプリも作ります。アプリの価格はまだ固定されておらず相談時に決めます。iOS版は近日公開です。",otherTpl:"ビジネスサイト用テンプレートを見る",otherGal:"テンプレートギャラリーを開く",otherApp:"サンプルアプリを見る",foot:"Dwi Komputer — Himitsu 秘密の一部",sticky:"WhatsAppでチャット——無料相談",
+waMsg:"こんにちは、Dwi Komputerさん。修理の相談をしたいです。",themeDark:"ダークモードに切り替え",themeLight:"ライトモードに切り替え"}
+};
+
+var WA_GENERAL={
+  en:"Hi Himitsu, I saw your portfolio and would like to ask about your work.",
+  id:"Halo Himitsu, saya melihat portofolio Anda dan ingin bertanya soal karya atau layanan Anda.",
+  ja:"こんにちは、Himitsuさん。ポートフォリオを拝見しました。作品について相談したいです。",
+  labelEn:"Chat on WhatsApp",labelId:"Chat WhatsApp",labelJa:"WhatsAppでチャット"
+};
+var LOCALES={id:"id_ID",en:"en_US",ja:"ja_JP"};
+
+/* Tema: kunci localStorage sama dengan beranda/templates */
+var themeToggle=document.querySelector("[data-theme-toggle]");
+function currentTheme(){return root.getAttribute("data-theme")==="dark"?"dark":"light"}
+function syncThemeToggle(){
+  if(!themeToggle)return;
+  var dark=currentTheme()==="dark";
+  themeToggle.setAttribute("aria-pressed",dark?"true":"false");
+  themeToggle.setAttribute("aria-label",currentLang==="ja"
+    ?(dark?"ライトモードに切り替え":"ダークモードに切り替え")
+    :currentLang==="en"
+    ?(dark?"Switch to light mode":"Switch to dark mode")
+    :(dark?"Aktifkan mode terang":"Aktifkan mode gelap"));
+  themeToggle.setAttribute("title",currentLang==="ja"
+    ?(dark?"ライトモード":"ダークモード")
+    :currentLang==="en"
+    ?(dark?"Light mode":"Dark mode")
+    :(dark?"Mode terang":"Mode gelap"));
+}
+function setTheme(theme,persist){
+  root.classList.add("theme-switching");
+  window.requestAnimationFrame(function(){
+    window.requestAnimationFrame(function(){root.classList.remove("theme-switching")});
+  });
+  root.setAttribute("data-theme",theme);
+  root.style.colorScheme=theme;
+  var themeMeta=document.getElementById("theme-color-meta");
+  if(themeMeta)themeMeta.setAttribute("content",theme==="dark"?"#000000":"#ffffff");
+  if(persist)store("himitsu:theme",theme);
+  syncThemeToggle();
+}
+if(themeToggle)themeToggle.addEventListener("click",function(){
+  setTheme(currentTheme()==="dark"?"light":"dark",true);
+});
+
+/* Toggle kurangi animasi */
+var motionToggle=document.querySelector("[data-motion-toggle]");
+function syncMotionToggle(){
+  if(!motionToggle)return;
+  motionToggle.setAttribute("aria-pressed",reduceMotion?"true":"false");
+  var label=currentLang==="ja"
+    ?(reduceMotion?"アニメーションを有効にする":"アニメーションを減らす")
+    :currentLang==="en"
+    ?(reduceMotion?"Enable animation":"Reduce animation")
+    :(reduceMotion?"Aktifkan animasi":"Kurangi animasi");
+  motionToggle.setAttribute("aria-label",label);
+  motionToggle.setAttribute("title",label);
+}
+if(motionToggle)motionToggle.addEventListener("click",function(){
+  reduceMotion=!reduceMotion;
+  root.setAttribute("data-motion",reduceMotion?"reduce":"full");
+  store("himitsu:motion",reduceMotion?"reduce":"full");
+  if(reduceMotion)document.querySelectorAll(".io").forEach(function(el){el.classList.add("in")});
+  syncMotionToggle();
+});
+
+/* Bahasa ID/EN/JP */
+var langToggle=document.querySelector(".lang-toggle");
+function syncLangThumb(){
+  if(!langToggle)return;
+  var active=langToggle.querySelector('[aria-pressed="true"]');
+  if(!active||!active.offsetWidth)return;
+  langToggle.style.setProperty("--thumb-x",active.offsetLeft+"px");
+  langToggle.style.setProperty("--thumb-w",active.offsetWidth+"px");
+}
+window.addEventListener("resize",syncLangThumb);
+
+function setLang(lang,animate,persist){
+  currentLang=lang;
+  root.setAttribute("lang",lang);
+  root.setAttribute("data-lang",lang);
+  if(persist)store("himitsu:lang",lang);
+  if(animate&&!reduceMotion&&main){
+    main.classList.add("lang-switching");
+    window.setTimeout(function(){main.classList.remove("lang-switching")},170);
+  }
+  /* Label nav/kontrol/back-link ikut bahasa */
+  document.querySelectorAll("[data-id-text]").forEach(function(node){
+    var text=node.getAttribute("data-"+lang+"-text");
+    if(text===null)text=node.getAttribute("data-en-text");
+    if(text!==null)node.textContent=text;
+  });
+  document.querySelectorAll("[data-id-aria]").forEach(function(node){
+    var label=node.getAttribute("data-"+lang+"-aria");
+    if(label===null)label=node.getAttribute("data-en-aria");
+    if(label!==null)node.setAttribute("aria-label",label);
+  });
+  /* Isi servis: kamus EN/JA lama; ID dari teks asli yang ditangkap */
+  var d=lang==="id"?null:T[lang];
+  i18nEls.forEach(function(item){
+    var v=d?d[item.el.getAttribute("data-i18n")]:null;
+    item.el.textContent=v||item.id;
+  });
+  document.title=d?d.title:idTitle;
+  var setMeta=function(sel,value){
+    if(value==null)return;
+    var node=document.querySelector(sel);
+    if(node)node.setAttribute("content",value);
+  };
+  setMeta('meta[name="description"]',d?d.desc:idMeta.desc);
+  setMeta('meta[property="og:title"]',d?d.title:idMeta.ogTitle);
+  setMeta('meta[property="og:description"]',d?d.desc:idMeta.ogDesc);
+  setMeta('meta[name="twitter:title"]',d?d.title:idMeta.twTitle);
+  setMeta('meta[name="twitter:description"]',d?d.desc:idMeta.twDesc);
+  setMeta('meta[property="og:locale"]',LOCALES[lang]);
+  /* WhatsApp header: pesan umum portofolio, seperti templates */
+  document.querySelectorAll("[data-wa]").forEach(function(a){
+    a.href="https://wa.me/6285123395842?text="+encodeURIComponent(WA_GENERAL[lang]);
+    a.setAttribute("aria-label",lang==="ja"?WA_GENERAL.labelJa:lang==="en"?WA_GENERAL.labelEn:WA_GENERAL.labelId);
+  });
+  /* WhatsApp servis (CTA + sticky): pesan konsultasi servis per bahasa */
+  servisWa.forEach(function(item){
+    item.a.href=d?"https://wa.me/6285123395842?text="+encodeURIComponent(d.waMsg):item.id;
+  });
+  document.querySelectorAll(".lang-toggle button[data-lang]").forEach(function(b){
+    b.setAttribute("aria-pressed",b.getAttribute("data-lang")===lang?"true":"false");
+  });
+  if(persist){
+    try{
+      var params=new URLSearchParams(window.location.search);
+      params.set("lang",lang==="ja"?"jp":lang);
+      window.history.replaceState(null,"",window.location.pathname+"?"+params.toString()+window.location.hash);
+    }catch(e){}
+  }
+  syncMotionToggle();
+  syncThemeToggle();
+  syncLangThumb();
+  window.requestAnimationFrame(syncLangThumb);
+}
+document.querySelectorAll(".lang-toggle button[data-lang]").forEach(function(b){
+  b.addEventListener("click",function(){setLang(b.getAttribute("data-lang"),true,true)});
+});
+
+/* Menu hamburger mobile */
+var menuToggle=document.querySelector("[data-menu-toggle]");
+var headerControls=document.getElementById("header-controls");
+function setMenu(open){
+  headerControls.classList.toggle("open",open);
+  menuToggle.setAttribute("aria-expanded",open?"true":"false");
+  if(open){syncLangThumb();window.requestAnimationFrame(syncLangThumb)}
+}
+if(menuToggle&&headerControls){
+  menuToggle.addEventListener("click",function(){
+    setMenu(!headerControls.classList.contains("open"));
+  });
+  document.addEventListener("click",function(event){
+    if(!headerControls.classList.contains("open"))return;
+    if(!headerControls.contains(event.target)&&!menuToggle.contains(event.target))setMenu(false);
+  });
+  document.addEventListener("keydown",function(event){
+    if(event.key==="Escape"&&headerControls.classList.contains("open")){
+      setMenu(false);
+      menuToggle.focus();
+    }
+  });
+  headerControls.querySelectorAll(".lang-toggle button[data-lang]").forEach(function(b){
+    b.addEventListener("click",function(){setMenu(false)});
+  });
+}
+
+/* Header scrolled state, seperti templates */
+var header=document.getElementById("site-header");
+var ticking=false;
+function syncScrolled(){if(header)header.classList.toggle("scrolled",window.scrollY>40)}
+window.addEventListener("scroll",function(){
+  if(ticking)return;
+  ticking=true;
+  window.requestAnimationFrame(function(){syncScrolled();ticking=false});
+},{passive:true});
+syncScrolled();
+
+/* Reveal isi servis */
+var ioEls=document.querySelectorAll(".io");
+if(!("IntersectionObserver" in window)||reduceMotion){
+  ioEls.forEach(function(e){e.classList.add("in")});
+}else{
+  var io=new IntersectionObserver(function(en){
+    en.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}});
+  },{threshold:0,rootMargin:"0px 0px -4% 0px"});
+  ioEls.forEach(function(e){io.observe(e)});
+  setTimeout(function(){
+    ioEls.forEach(function(e){var r=e.getBoundingClientRect();if(r.top<innerHeight)e.classList.add("in")});
+  },1200);
+}
+
+/* Sticky WhatsApp mobile muncul setelah CTA utama lewat */
+var bar=document.querySelector(".sticky-wa"),cta=document.querySelector(".cta");
+if(!bar||!cta||!("IntersectionObserver" in window)){
+  if(bar)bar.classList.add("show");
+}else{
+  new IntersectionObserver(function(en){
+    bar.classList.toggle("show",!en[0].isIntersecting&&en[0].boundingClientRect.top<0);
+  },{threshold:0}).observe(cta);
+}
+
+setLang(currentLang,false,false);
+})();
+</script>
+
+<script>
+/* Status Buka/Tutup otomatis 09.00-21.00 WIB (Asia/Jakarta), wording kanonis
+   sama untuk /servis, artikel, demo, dan aplikasi. */
+(function(){
+var W={id:{o:"Sedang Buka · 09.00–21.00 WIB",c:"Sedang Tutup · Buka 09.00–21.00 WIB"},
+en:{o:"Open now · 09.00–21.00 WIB",c:"Closed now · Open 09.00–21.00 WIB"},
+ja:{o:"営業中 · 09.00–21.00 WIB",c:"営業時間外 · 09.00–21.00 WIB"}};
+function upd(){
+ var h=parseInt(new Intl.DateTimeFormat("en-GB",{hour:"numeric",hour12:false,timeZone:"Asia/Jakarta"}).format(new Date()),10)%24;
+ var open=h>=9&&h<21, lang=document.documentElement.getAttribute("data-lang")||"id";
+ if(!W[lang])lang="id";
+ document.querySelectorAll("[data-open-status]").forEach(function(el){
+   el.classList.toggle("closed",!open);
+   var t=el.querySelector("[data-open-text]"); if(t)t.textContent=open?W[lang].o:W[lang].c;
+ });
+}
+upd(); setInterval(upd,60000);
+new MutationObserver(upd).observe(document.documentElement,{attributes:true,attributeFilter:["data-lang"]});
+})();
+</script>
+</body>
+</html>

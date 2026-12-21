@@ -9,6 +9,12 @@
 <meta name="description" content="Dwi Komputer: servis laptop, komputer, dan smartphone di Pondok Aren, Tangerang Selatan. Mati total, ganti LCD, upgrade SSD/RAM, install ulang, servis HP, dan servis remote. Konsultasi gratis via WhatsApp, buka setiap hari 09.00–21.00.">
 <link rel="canonical" href="https://himitsu.web.id/servis">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Himitsu 秘密">
+<link rel="alternate" hreflang="id" href="https://himitsu.web.id/servis?lang=id">
+<link rel="alternate" hreflang="en" href="https://himitsu.web.id/servis?lang=en">
+<link rel="alternate" hreflang="ja" href="https://himitsu.web.id/servis?lang=jp">
+<link rel="alternate" hreflang="x-default" href="https://himitsu.web.id/servis">
+<link rel="manifest" href="assets/manifest.webmanifest">
 <meta property="og:title" content="Servis Laptop, Komputer & HP — Dwi Komputer, Pondok Aren">
 <meta property="og:description" content="Servis laptop, komputer, dan smartphone di Tangerang Selatan. Konsultasi gratis via WhatsApp. Buka setiap hari 09.00–21.00.">
 <meta property="og:url" content="https://himitsu.web.id/servis">
@@ -94,6 +100,16 @@ h2{font-size:24px;margin:44px 0 14px;letter-spacing:-.01em}
 .faq p{color:var(--mut);margin:8px 0 2px}
 footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line-soft);color:var(--mut);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 footer a{color:var(--mut)}
+.status-pill{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--fg);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:650;margin:14px 0 2px}
+.status-pill .dot{width:10px;height:10px;border-radius:50%;background:var(--fg);flex:0 0 auto}
+.status-pill.closed .dot{background:transparent;border:2px solid var(--fg);width:7px;height:7px}
+.art-card{display:block;background:var(--card);border:1px solid var(--line-soft);border-radius:16px;padding:18px;text-decoration:none;color:var(--fg);transition:transform .18s ease,border-color .18s ease}
+.art-card:hover{transform:translateY(-2px);border-color:var(--fg)}
+.art-card h3{margin:0 0 8px;font-size:17px}.art-card p{margin:0;color:var(--mut)}
+article p,article li{color:var(--mut)}article strong{color:var(--fg)}
+.qr-box{display:flex;gap:24px;flex-wrap:wrap;align-items:center;background:var(--card);border:1px solid var(--line-soft);border-radius:16px;padding:22px;margin:24px 0}
+.qr-box img{width:180px;height:180px;background:#fff;padding:10px;border-radius:12px;border:1px solid var(--line-soft)}
+
 
 /* Header sama persis templates/about. Reset button/a di-scope ke header
    (di templates global) supaya isi servis di luar header tidak berubah. */
@@ -441,6 +457,7 @@ html.theme-switching *::after { transition: none !important; }
 <div class="kanji-bg" aria-hidden="true">秘密</div>
 <div><a class="back-link" href="/"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-arrow-left"></use></svg><span data-id-text="Kembali ke beranda" data-en-text="Back to home" data-ja-text="ホームへ戻る">Kembali ke beranda</span></a></div>
 <span class="badge reveal" data-i18n="badge">Dwi Komputer · area Pondok Aren, Tangerang Selatan · ★ 5,0 di Google (26 ulasan, per Des 2026; angka bisa berubah)</span>
+<div><span class="status-pill" data-open-status role="status"><span class="dot" aria-hidden="true"></span><span data-open-text>Setiap hari 09.00–21.00 WIB</span></span></div>
 <h1 class="reveal" data-i18n="h1">Servis laptop, komputer &amp; HP — konsultasi dulu lewat WhatsApp, gratis.</h1>
 <p class="lede" data-i18n="lede">Berpengalaman lebih dari 12 tahun menangani kerusakan hardware dan software. Ceritakan kendalanya lewat WhatsApp, kami bantu diagnosa dan estimasi biayanya sebelum unit dikerjakan. Buka setiap hari pukul 09.00–21.00.</p>
 <a class="cta" href="https://wa.me/6285123395842?text=Halo%20Dwi%20Komputer%2C%20saya%20mau%20konsultasi%20servis." data-i18n="waCta">Chat WhatsApp</a>
@@ -470,9 +487,13 @@ html.theme-switching *::after { transition: none !important; }
 <details><summary><span data-i18n="faqPayQ">Konsultasi bayar?</span></summary><p><span data-i18n="faqPayA">Konsultasi dan diagnosa awal lewat WhatsApp gratis. Biaya servis disampaikan sebagai estimasi sebelum pengerjaan dimulai.</span></p></details>
 </div>
 
+
+<h2 class="io" data-i18n="artTitle">Panduan servis (Bahasa Indonesia)</h2>
+<div class="grid"><a class="art-card io" href="/servis/laptop-lemot-upgrade-ssd-ram"><h3>Laptop lemot? Kapan upgrade SSD/RAM masuk akal, kapan tidak</h3><p>Tanda laptop masih layak di-upgrade, tanda sebaiknya ganti unit, dan data apa yang perlu disiapkan sebelum konsultasi.</p></a><a class="art-card io" href="/servis/hp-mati-total-langkah-awal"><h3>HP mati total: langkah awal yang aman sebelum servis</h3><p>Cek charger, kabel, dan tombol dengan urutan yang benar — tanpa membongkar unit dan tanpa mengorbankan data.</p></a><a class="art-card io" href="/servis/install-ulang-windows-data-aman"><h3>Install ulang Windows tanpa kehilangan data: persiapan yang benar</h3><p>Apa yang perlu di-backup, lisensi dan akun apa yang perlu dicatat, dan kapan install ulang memang solusinya.</p></a></div>
+
 <h2 class="io" data-i18n="otherTitle">Layanan lain Himitsu</h2>
 <div class="card io"><p data-i18n="otherBody" style="margin:0 0 12px;color:var(--mut)">Selain servis perangkat, Himitsu membuat website dan template website bisnis siap pakai (harga paten per template), serta aplikasi Android dengan Flutter — harga aplikasi belum dipatenkan dan dibahas saat konsultasi; versi iOS segera hadir.</p>
-<p style="margin:0"><a href="/templates" data-i18n="otherTpl">Lihat template website bisnis</a> · <a href="/templates/galeri/" data-i18n="otherGal">Buka galeri template</a></p></div>
+<p style="margin:0"><a href="/templates" data-i18n="otherTpl">Lihat template website bisnis</a> · <a href="/templates/galeri/" data-i18n="otherGal">Buka galeri template</a> · <a href="/app" data-i18n="otherApp">Lihat aplikasi contoh</a></p></div>
 </main>
 <footer><span data-i18n="foot">Dwi Komputer — bagian dari Himitsu 秘密</span><span><a href="/">himitsu.web.id</a> · <a href="https://wa.me/6285123395842">WhatsApp</a></span></footer>
 </div>
@@ -520,7 +541,7 @@ faqLocQ:"Where is it located?",faqLocA:"This is a home-based business in the Pon
 faqHoursQ:"Opening hours?",faqHoursA:"Every day, 09.00–21.00 WIB.",
 faqRemoteQ:"Can it be repaired without coming in?",faqRemoteA:"Yes — remote service is available for laptop and computer software problems. Hardware damage needs hands-on work.",
 faqPayQ:"Is the consultation paid?",faqPayA:"Consultation and initial diagnosis on WhatsApp are free. The repair cost is given as an estimate before work begins.",
-otherTitle:"More from Himitsu",otherBody:"Beyond device repair, Himitsu builds websites and ready-made business website templates (fixed price per template), plus Android apps with Flutter — app pricing is not fixed yet and is discussed at consultation; the iOS version is coming soon.",otherTpl:"See business website templates",otherGal:"Open the template gallery",foot:"Dwi Komputer — part of Himitsu 秘密",sticky:"Chat on WhatsApp — free consultation",
+artTitle:"Repair guides (in Indonesian)",otherTitle:"More from Himitsu",otherBody:"Beyond device repair, Himitsu builds websites and ready-made business website templates (fixed price per template), plus Android apps with Flutter — app pricing is not fixed yet and is discussed at consultation; the iOS version is coming soon.",otherTpl:"See business website templates",otherGal:"Open the template gallery",otherApp:"See the sample app",foot:"Dwi Komputer — part of Himitsu 秘密",sticky:"Chat on WhatsApp — free consultation",
 waMsg:"Hi Dwi Komputer, I would like a repair consultation.",themeDark:"Switch to dark mode",themeLight:"Switch to light mode"},
 ja:{title:"南タンゲラン・Pondok ArenのノートPC／PC／スマホ修理 — Dwi Komputer",
 desc:"Dwi Komputer：南タンゲランPondok Aren周辺のノートPC、PC、スマートフォン修理。WhatsAppで無料相談、毎日09.00–21.00営業。",
@@ -540,7 +561,7 @@ faqLocQ:"場所はどこですか？",faqLocA:"南タンゲランPondok Aren周�
 faqHoursQ:"営業時間は？",faqHoursA:"毎日09.00–21.00（WIB）。",
 faqRemoteQ:"来店せずに修理できますか？",faqRemoteA:"はい。ノートPCとPCのソフトウェア不調はリモート修理に対応します。ハードウェアの故障は直接の作業が必要です。",
 faqPayQ:"相談は有料ですか？",faqPayA:"WhatsAppでの相談と初期診断は無料です。修理費用は作業開始前に見積もりとしてお伝えします。",
-otherTitle:"Himitsuのほかのサービス",otherBody:"機器修理のほかに、Himitsuはウェブサイトとすぐ使えるビジネスサイト用テンプレート（テンプレートごとの固定価格）、そしてFlutterによるAndroidアプリも作ります。アプリの価格はまだ固定されておらず相談時に決めます。iOS版は近日公開です。",otherTpl:"ビジネスサイト用テンプレートを見る",otherGal:"テンプレートギャラリーを開く",foot:"Dwi Komputer — Himitsu 秘密の一部",sticky:"WhatsAppでチャット——無料相談",
+artTitle:"修理ガイド（インドネシア語）",otherTitle:"Himitsuのほかのサービス",otherBody:"機器修理のほかに、Himitsuはウェブサイトとすぐ使えるビジネスサイト用テンプレート（テンプレートごとの固定価格）、そしてFlutterによるAndroidアプリも作ります。アプリの価格はまだ固定されておらず相談時に決めます。iOS版は近日公開です。",otherTpl:"ビジネスサイト用テンプレートを見る",otherGal:"テンプレートギャラリーを開く",otherApp:"サンプルアプリを見る",foot:"Dwi Komputer — Himitsu 秘密の一部",sticky:"WhatsAppでチャット——無料相談",
 waMsg:"こんにちは、Dwi Komputerさん。修理の相談をしたいです。",themeDark:"ダークモードに切り替え",themeLight:"ライトモードに切り替え"}
 };
 
@@ -747,6 +768,27 @@ if(!bar||!cta||!("IntersectionObserver" in window)){
 }
 
 setLang(currentLang,false,false);
+})();
+</script>
+
+<script>
+/* Status Buka/Tutup otomatis 09.00-21.00 WIB (Asia/Jakarta), wording kanonis
+   sama untuk /servis, artikel, demo, dan aplikasi. */
+(function(){
+var W={id:{o:"Sedang Buka · 09.00–21.00 WIB",c:"Sedang Tutup · Buka 09.00–21.00 WIB"},
+en:{o:"Open now · 09.00–21.00 WIB",c:"Closed now · Open 09.00–21.00 WIB"},
+ja:{o:"営業中 · 09.00–21.00 WIB",c:"営業時間外 · 09.00–21.00 WIB"}};
+function upd(){
+ var h=parseInt(new Intl.DateTimeFormat("en-GB",{hour:"numeric",hour12:false,timeZone:"Asia/Jakarta"}).format(new Date()),10)%24;
+ var open=h>=9&&h<21, lang=document.documentElement.getAttribute("data-lang")||"id";
+ if(!W[lang])lang="id";
+ document.querySelectorAll("[data-open-status]").forEach(function(el){
+   el.classList.toggle("closed",!open);
+   var t=el.querySelector("[data-open-text]"); if(t)t.textContent=open?W[lang].o:W[lang].c;
+ });
+}
+upd(); setInterval(upd,60000);
+new MutationObserver(upd).observe(document.documentElement,{attributes:true,attributeFilter:["data-lang"]});
 })();
 </script>
 </body>
